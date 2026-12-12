@@ -1,0 +1,243 @@
+{
+  "kind": "Native near/far head material review",
+  "browserRender": false,
+  "levels": [
+    {
+      "lod": "high",
+      "seam": {
+        "samples": 379,
+        "maxError": 0
+      },
+      "material": {
+        "gain": 1.02,
+        "roughness": 0.84,
+        "anisotropy": 0.42,
+        "normalStrength": 0.24,
+        "specular": [
+          0.014,
+          0.0128,
+          0.0112
+        ],
+        "specularF90": 0.46,
+        "lod": "high",
+        "attribute": "hinakoHairData",
+        "version": 8
+      },
+      "faceVisible": true,
+      "vertices": 135032,
+      "triangles": 238093
+    },
+    {
+      "lod": "low",
+      "seam": {
+        "samples": 381,
+        "maxError": 0
+      },
+      "material": {
+        "gain": 0.69,
+        "roughness": 0.88,
+        "anisotropy": 0.42,
+        "normalStrength": 0.24,
+        "specular": [
+          0.014,
+          0.0128,
+          0.0112
+        ],
+        "specularF90": 0.46,
+        "lod": "low",
+        "attribute": "hinakoHairData",
+        "version": 8
+      },
+      "faceVisible": false,
+      "vertices": 3940,
+      "triangles": 5167
+    }
+  ],
+  "sourceMaterial": {
+    "version": 8,
+    "method": "native hair mask, strand-direction anisotropic dielectric BRDF",
+    "sourceGeometryUnchanged": true,
+    "sourceUVUnchanged": true,
+    "sourceTexturesUnchanged": true,
+    "levels": [
+      {
+        "lod": "high",
+        "vertices": 133204,
+        "hairVertices": 74247,
+        "protectedFaceVertices": 39807,
+        "maxProtectedFaceMask": 0,
+        "protectedWhiteClipVertices": 236,
+        "settings": {
+          "gain": 1.02,
+          "roughness": 0.84,
+          "anisotropy": 0.42,
+          "normalStrength": 0.24,
+          "specular": [
+            0.014,
+            0.0128,
+            0.0112
+          ],
+          "specularF90": 0.46
+        }
+      },
+      {
+        "lod": "low",
+        "vertices": 3940,
+        "hairVertices": 1717,
+        "protectedFaceVertices": 1382,
+        "maxProtectedFaceMask": 0,
+        "protectedWhiteClipVertices": 12,
+        "settings": {
+          "gain": 0.69,
+          "roughness": 0.88,
+          "anisotropy": 0.42,
+          "normalStrength": 0.24,
+          "specular": [
+            0.014,
+            0.0128,
+            0.0112
+          ],
+          "specularF90": 0.46
+        }
+      }
+    ],
+    "addedDrawCalls": 0
+  },
+  "shaderValidation": {
+    "method": "Three r170 complete shaders compiled and linked in surfaceless GLES; not a browser render",
+    "egl": "1.5",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+    "passed": true,
+    "results": [
+      {
+        "name": "hinako-hair-high",
+        "features": {
+          "skinning": true,
+          "instancing": false,
+          "normalMap": false,
+          "vertexColors": false,
+          "anisotropy": true,
+          "shadowMap": true
+        },
+        "stages": {
+          "vertex": {
+            "compiled": true,
+            "log": ""
+          },
+          "fragment": {
+            "compiled": true,
+            "log": ""
+          }
+        },
+        "linked": true,
+        "linkLog": ""
+      },
+      {
+        "name": "hinako-hair-low",
+        "features": {
+          "skinning": true,
+          "instancing": false,
+          "normalMap": true,
+          "vertexColors": false,
+          "anisotropy": true,
+          "shadowMap": true
+        },
+        "stages": {
+          "vertex": {
+            "compiled": true,
+            "log": ""
+          },
+          "fragment": {
+            "compiled": true,
+            "log": ""
+          }
+        },
+        "linked": true,
+        "linkLog": ""
+      }
+    ]
+  },
+  "controlledPixelChecks": [
+    {
+      "lod": "high",
+      "centralFaceROI": [
+        285,
+        365,
+        420,
+        555
+      ],
+      "centralFaceMaxChannelDifference": 0,
+      "uniformROI": [
+        0,
+        640,
+        700,
+        770
+      ],
+      "uniformMaxChannelDifference": 0,
+      "whiteClipROI": [
+        475,
+        265,
+        540,
+        350
+      ],
+      "whiteClipCorePixels": 175,
+      "whiteClipCoreMaxChannelDifference": 0
+    },
+    {
+      "lod": "low",
+      "centralFaceROI": [
+        285,
+        365,
+        420,
+        555
+      ],
+      "centralFaceMaxChannelDifference": 0,
+      "uniformROI": [
+        0,
+        640,
+        700,
+        770
+      ],
+      "uniformMaxChannelDifference": 0,
+      "whiteClipROI": [
+        475,
+        265,
+        540,
+        350
+      ],
+      "whiteClipCorePixels": 173,
+      "whiteClipCoreMaxChannelDifference": 0
+    }
+  ],
+  "assets": [
+    {
+      "file": "src/assets/hinako-head.glb",
+      "sha256": "d4f5c1a0b8bd7797341274baa2954c8f6d087228594ded532de663199bba7818",
+      "matchesV7": true
+    },
+    {
+      "file": "src/assets/hinako-game.glb",
+      "sha256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+      "matchesV7": true
+    },
+    {
+      "file": "src/hair-material.js",
+      "sha256": "2efe922242a49a538056a1d26d454f1ae7586332a126b303f10897c2a2ac36ba"
+    },
+    {
+      "file": "src/meshy-head.js",
+      "sha256": "9f2a32c831cc0f719ecd0c42e7cad2dc6d7bc2dd3777e6078ad3968f43bd0d12"
+    }
+  ],
+  "rendering": {
+    "engine": "Mesa GLES llvmpipe software",
+    "shaders": "actual Three r170 material shaders after onBeforeCompile, expanded by Three WebGLProgram",
+    "geometry": "actual production evaluated geometry; source UV/vertices retained",
+    "lighting": "controlled directional + hemisphere, no environment or shadow atlas",
+    "status": "material review, not browser game screenshot",
+    "source": "tests/v8-hair-review.mjs and tests/render-v8-hair-gles.py",
+    "before": "same source maps/geometry with hair mask zero, retains original Standard isotropic shading"
+  },
+  "fragmentClipGuard": "native clip volume combined with source bright texels protects atlas edges between vertices"
+}

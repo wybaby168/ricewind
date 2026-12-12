@@ -1,0 +1,1739 @@
+{
+  "asset": "production packed GLB + original 4K + local N1 tone + secondary motion",
+  "sourceSHA": {
+    "src/meshy-character.js": "47f71b68f89179817c528a97c2b829e9963093475f7828ee5cc7bcb4397cc8e9",
+    "src/rider.js": "7d4a8d3c3bc058fae70b97b72b82b09418d78f6f4fa412c1daa1541905a87543",
+    "src/secondary-motion.js": "22b9dfbeef889b0eb69547dc5faf881f8c1b8acb1d15c202c7c0e69e18329a1c",
+    "src/assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+    "src/assets/hinako-tone.jpg": "ddf64c426c7f8083756523f168142e5ced8d3e1149ebf3ab1fceba9b18e7304e"
+  },
+  "triangles": 28464,
+  "bones": 75,
+  "clipNames": [
+    "walk",
+    "idle",
+    "run"
+  ],
+  "gaitOffsets": {
+    "walk": {
+      "left": 0.1875,
+      "right": 0.6875
+    },
+    "run": {
+      "left": 0.21875,
+      "right": 0.734375
+    }
+  },
+  "soleVertices": [
+    {
+      "side": 1,
+      "count": 524
+    },
+    {
+      "side": -1,
+      "count": 561
+    }
+  ],
+  "ride": {
+    "samples": 480,
+    "maxFootError": 0.000003,
+    "maxHandError": 0,
+    "maxIKClamps": 0,
+    "minKneeSide": 0.059582,
+    "minFootSide": 0.145,
+    "worstHandCase": {
+      "yaw": 0.93,
+      "steer": 0.59,
+      "phase": 0.7853981633974483
+    }
+  },
+  "walk": {
+    "samples": 389,
+    "minSoleY": 0,
+    "maxSoleY": 0,
+    "minFootSide": 0.04024428845969571,
+    "maxShoePitch": 0.28921664814391934,
+    "idleDrift": 0.000005028773412744656,
+    "nonfinite": 0
+  },
+  "poses": [
+    {
+      "label": "ride phase 0",
+      "bones": {
+        "hips": [
+          -0.002381,
+          1.034311,
+          -0.225803
+        ],
+        "spine": [
+          -0.001252,
+          1.13168,
+          -0.225107
+        ],
+        "spine1": [
+          -0.000124,
+          1.209364,
+          -0.166401
+        ],
+        "spine2": [
+          0.001039,
+          1.2739,
+          -0.093483
+        ],
+        "neck": [
+          0.002652,
+          1.318872,
+          -0.052253
+        ],
+        "head": [
+          0.004458,
+          1.387329,
+          -0.036834
+        ],
+        "leftShoulder": [
+          0.030369,
+          1.3072,
+          -0.086544
+        ],
+        "leftArm": [
+          0.136773,
+          1.317354,
+          -0.05472
+        ],
+        "leftForeArm": [
+          0.250633,
+          1.140887,
+          -0.096437
+        ],
+        "leftHand": [
+          0.316325,
+          1.180025,
+          0.1045
+        ],
+        "leftUpLeg": [
+          0.048693,
+          0.943,
+          -0.229
+        ],
+        "leftLeg": [
+          0.118598,
+          0.832836,
+          0.113128
+        ],
+        "leftFoot": [
+          0.145,
+          0.468952,
+          0.066938
+        ],
+        "leftToeBase": [
+          0.148583,
+          0.387892,
+          0.157625
+        ],
+        "rightShoulder": [
+          -0.023658,
+          1.306346,
+          -0.08599
+        ],
+        "rightArm": [
+          -0.124904,
+          1.31706,
+          -0.056436
+        ],
+        "rightForeArm": [
+          -0.248543,
+          1.137753,
+          -0.093033
+        ],
+        "rightHand": [
+          -0.314042,
+          1.17956,
+          0.1045
+        ],
+        "rightUpLeg": [
+          -0.048693,
+          0.943,
+          -0.229
+        ],
+        "rightLeg": [
+          -0.136595,
+          0.711923,
+          0.040943
+        ],
+        "rightFoot": [
+          -0.145,
+          0.474204,
+          -0.234842
+        ],
+        "rightToeBase": [
+          -0.145,
+          0.381333,
+          -0.141971
+        ]
+      },
+      "metrics": {
+        "triangles": 28464,
+        "boneCount": 75,
+        "mode": "ride",
+        "footErrors": [
+          {
+            "side": 1,
+            "error": 0.000002152011175840679
+          },
+          {
+            "side": -1,
+            "error": 0.000001001671751729124
+          }
+        ],
+        "handErrors": [
+          {
+            "side": 1,
+            "error": 3.302014821782417e-8
+          },
+          {
+            "side": -1,
+            "error": 1.575120671400011e-8
+          }
+        ],
+        "ikClamps": 0,
+        "walkStride": 1.25,
+        "runStride": 1.7,
+        "gaitOffsets": {
+          "walk": {
+            "left": 0.1875,
+            "right": 0.6875
+          },
+          "run": {
+            "left": 0.21875,
+            "right": 0.734375
+          }
+        },
+        "clipNames": [
+          "walk",
+          "idle",
+          "run"
+        ],
+        "skinMeshes": 1,
+        "transitioning": false,
+        "rideBlend": 1,
+        "secondary": {
+          "method": "bounded CPU garment and hair deformation",
+          "vertices": 20279,
+          "activeVertices": 9389,
+          "hairVertices": 1729,
+          "skirtVertices": 6572,
+          "collarVertices": 629,
+          "protectedFaceVertices": 1292,
+          "protectedFaceMoving": 0,
+          "crownMoving": 0,
+          "waistMoving": 0,
+          "rewrittenSkirtWeights": 6981,
+          "updates": 482,
+          "normalUpdates": 121,
+          "maxWindMetres": 0.006228450664360668,
+          "maxWindByRegionMetres": {
+            "hair": 0.004263938794353608,
+            "skirt": 0.006228450664360668,
+            "collar": 0.00616963713074348
+          },
+          "maxGarmentCorrectionMetres": 0.36234292023956205,
+          "normalization": {
+            "height": 1.585,
+            "sourceHeight": 1.9013540148735046,
+            "rawHeight": 1.9013543082735338
+          },
+          "quality": "high",
+          "lastWind": {
+            "x": 0.6274005153737361,
+            "z": -3.1059085622755185
+          },
+          "rideBlend": 1
+        }
+      }
+    },
+    {
+      "label": "ride phase 1.570796",
+      "bones": {
+        "hips": [
+          -0.002381,
+          1.034311,
+          -0.225803
+        ],
+        "spine": [
+          -0.001252,
+          1.13168,
+          -0.225107
+        ],
+        "spine1": [
+          -0.000124,
+          1.209364,
+          -0.166401
+        ],
+        "spine2": [
+          0.001039,
+          1.2739,
+          -0.093483
+        ],
+        "neck": [
+          0.002652,
+          1.318872,
+          -0.052253
+        ],
+        "head": [
+          0.004458,
+          1.387329,
+          -0.036834
+        ],
+        "leftShoulder": [
+          0.030369,
+          1.3072,
+          -0.086544
+        ],
+        "leftArm": [
+          0.136773,
+          1.317354,
+          -0.05472
+        ],
+        "leftForeArm": [
+          0.250633,
+          1.140887,
+          -0.096437
+        ],
+        "leftHand": [
+          0.316325,
+          1.180025,
+          0.1045
+        ],
+        "leftUpLeg": [
+          0.048693,
+          0.943,
+          -0.229
+        ],
+        "leftLeg": [
+          0.12026,
+          0.684784,
+          0.020553
+        ],
+        "leftFoot": [
+          0.145,
+          0.329423,
+          -0.070817
+        ],
+        "leftToeBase": [
+          0.148583,
+          0.2435,
+          0.015276
+        ],
+        "rightShoulder": [
+          -0.023658,
+          1.306346,
+          -0.08599
+        ],
+        "rightArm": [
+          -0.124904,
+          1.31706,
+          -0.056436
+        ],
+        "rightForeArm": [
+          -0.248543,
+          1.137753,
+          -0.093033
+        ],
+        "rightHand": [
+          -0.314042,
+          1.17956,
+          0.1045
+        ],
+        "rightUpLeg": [
+          -0.048693,
+          0.943,
+          -0.229
+        ],
+        "rightLeg": [
+          -0.110428,
+          0.896322,
+          0.128774
+        ],
+        "rightFoot": [
+          -0.145,
+          0.612688,
+          -0.097046
+        ],
+        "rightToeBase": [
+          -0.145,
+          0.525063,
+          0.00079
+        ]
+      },
+      "metrics": {
+        "triangles": 28464,
+        "boneCount": 75,
+        "mode": "ride",
+        "footErrors": [
+          {
+            "side": 1,
+            "error": 0.0000016019608067491075
+          },
+          {
+            "side": -1,
+            "error": 0.0000010276267267893586
+          }
+        ],
+        "handErrors": [
+          {
+            "side": 1,
+            "error": 3.302014821782417e-8
+          },
+          {
+            "side": -1,
+            "error": 1.575120671400011e-8
+          }
+        ],
+        "ikClamps": 0,
+        "walkStride": 1.25,
+        "runStride": 1.7,
+        "gaitOffsets": {
+          "walk": {
+            "left": 0.1875,
+            "right": 0.6875
+          },
+          "run": {
+            "left": 0.21875,
+            "right": 0.734375
+          }
+        },
+        "clipNames": [
+          "walk",
+          "idle",
+          "run"
+        ],
+        "skinMeshes": 1,
+        "transitioning": false,
+        "rideBlend": 1,
+        "secondary": {
+          "method": "bounded CPU garment and hair deformation",
+          "vertices": 20279,
+          "activeVertices": 9389,
+          "hairVertices": 1729,
+          "skirtVertices": 6572,
+          "collarVertices": 629,
+          "protectedFaceVertices": 1292,
+          "protectedFaceMoving": 0,
+          "crownMoving": 0,
+          "waistMoving": 0,
+          "rewrittenSkirtWeights": 6981,
+          "updates": 483,
+          "normalUpdates": 122,
+          "maxWindMetres": 0.006228450664360668,
+          "maxWindByRegionMetres": {
+            "hair": 0.004263938794353608,
+            "skirt": 0.006228450664360668,
+            "collar": 0.00616963713074348
+          },
+          "maxGarmentCorrectionMetres": 0.36234292023956205,
+          "normalization": {
+            "height": 1.585,
+            "sourceHeight": 1.9013540148735046,
+            "rawHeight": 1.9013543082735338
+          },
+          "quality": "high",
+          "lastWind": {
+            "x": 0.5454358049336125,
+            "z": -2.9548986279822156
+          },
+          "rideBlend": 1
+        }
+      }
+    },
+    {
+      "label": "ride phase 3.141593",
+      "bones": {
+        "hips": [
+          -0.002381,
+          1.034311,
+          -0.225803
+        ],
+        "spine": [
+          -0.001252,
+          1.13168,
+          -0.225107
+        ],
+        "spine1": [
+          -0.000124,
+          1.209364,
+          -0.166401
+        ],
+        "spine2": [
+          0.001039,
+          1.2739,
+          -0.093483
+        ],
+        "neck": [
+          0.002652,
+          1.318872,
+          -0.052253
+        ],
+        "head": [
+          0.004458,
+          1.387329,
+          -0.036834
+        ],
+        "leftShoulder": [
+          0.030369,
+          1.3072,
+          -0.086544
+        ],
+        "leftArm": [
+          0.136773,
+          1.317354,
+          -0.05472
+        ],
+        "leftForeArm": [
+          0.250633,
+          1.140887,
+          -0.096437
+        ],
+        "leftHand": [
+          0.316325,
+          1.180025,
+          0.1045
+        ],
+        "leftUpLeg": [
+          0.048693,
+          0.943,
+          -0.229
+        ],
+        "leftLeg": [
+          0.135173,
+          0.718414,
+          0.046965
+        ],
+        "leftFoot": [
+          0.145,
+          0.468953,
+          -0.223062
+        ],
+        "leftToeBase": [
+          0.148583,
+          0.387892,
+          -0.132375
+        ],
+        "rightShoulder": [
+          -0.023658,
+          1.306346,
+          -0.08599
+        ],
+        "rightArm": [
+          -0.124904,
+          1.31706,
+          -0.056436
+        ],
+        "rightForeArm": [
+          -0.248543,
+          1.137753,
+          -0.093033
+        ],
+        "rightHand": [
+          -0.314042,
+          1.17956,
+          0.1045
+        ],
+        "rightUpLeg": [
+          -0.048693,
+          0.943,
+          -0.229
+        ],
+        "rightLeg": [
+          -0.118775,
+          0.832824,
+          0.112968
+        ],
+        "rightFoot": [
+          -0.145,
+          0.474204,
+          0.055158
+        ],
+        "rightToeBase": [
+          -0.145,
+          0.381333,
+          0.148029
+        ]
+      },
+      "metrics": {
+        "triangles": 28464,
+        "boneCount": 75,
+        "mode": "ride",
+        "footErrors": [
+          {
+            "side": 1,
+            "error": 0.0000019388543069056445
+          },
+          {
+            "side": -1,
+            "error": 0.0000010251777470786845
+          }
+        ],
+        "handErrors": [
+          {
+            "side": 1,
+            "error": 3.302014821782417e-8
+          },
+          {
+            "side": -1,
+            "error": 1.575120671400011e-8
+          }
+        ],
+        "ikClamps": 0,
+        "walkStride": 1.25,
+        "runStride": 1.7,
+        "gaitOffsets": {
+          "walk": {
+            "left": 0.1875,
+            "right": 0.6875
+          },
+          "run": {
+            "left": 0.21875,
+            "right": 0.734375
+          }
+        },
+        "clipNames": [
+          "walk",
+          "idle",
+          "run"
+        ],
+        "skinMeshes": 1,
+        "transitioning": false,
+        "rideBlend": 1,
+        "secondary": {
+          "method": "bounded CPU garment and hair deformation",
+          "vertices": 20279,
+          "activeVertices": 9389,
+          "hairVertices": 1729,
+          "skirtVertices": 6572,
+          "collarVertices": 629,
+          "protectedFaceVertices": 1292,
+          "protectedFaceMoving": 0,
+          "crownMoving": 0,
+          "waistMoving": 0,
+          "rewrittenSkirtWeights": 6981,
+          "updates": 484,
+          "normalUpdates": 122,
+          "maxWindMetres": 0.006228450664360668,
+          "maxWindByRegionMetres": {
+            "hair": 0.004263938794353608,
+            "skirt": 0.006228450664360668,
+            "collar": 0.00616963713074348
+          },
+          "maxGarmentCorrectionMetres": 0.36234292023956205,
+          "normalization": {
+            "height": 1.585,
+            "sourceHeight": 1.9013540148735046,
+            "rawHeight": 1.9013543082735338
+          },
+          "quality": "high",
+          "lastWind": {
+            "x": 0.4741791089004127,
+            "z": -2.8236168979773
+          },
+          "rideBlend": 1
+        }
+      }
+    },
+    {
+      "label": "ride phase 4.712389",
+      "bones": {
+        "hips": [
+          -0.002381,
+          1.034311,
+          -0.225803
+        ],
+        "spine": [
+          -0.001252,
+          1.13168,
+          -0.225107
+        ],
+        "spine1": [
+          -0.000124,
+          1.209364,
+          -0.166401
+        ],
+        "spine2": [
+          0.001039,
+          1.2739,
+          -0.093483
+        ],
+        "neck": [
+          0.002652,
+          1.318872,
+          -0.052253
+        ],
+        "head": [
+          0.004458,
+          1.387329,
+          -0.036834
+        ],
+        "leftShoulder": [
+          0.030369,
+          1.3072,
+          -0.086544
+        ],
+        "leftArm": [
+          0.136773,
+          1.317354,
+          -0.05472
+        ],
+        "leftForeArm": [
+          0.250633,
+          1.140887,
+          -0.096437
+        ],
+        "leftHand": [
+          0.316325,
+          1.180025,
+          0.1045
+        ],
+        "leftUpLeg": [
+          0.048693,
+          0.943,
+          -0.229
+        ],
+        "leftLeg": [
+          0.109144,
+          0.904252,
+          0.130052
+        ],
+        "leftFoot": [
+          0.145001,
+          0.608092,
+          -0.084994
+        ],
+        "leftToeBase": [
+          0.148584,
+          0.532139,
+          0.010012
+        ],
+        "rightShoulder": [
+          -0.023658,
+          1.306346,
+          -0.08599
+        ],
+        "rightArm": [
+          -0.124904,
+          1.31706,
+          -0.056436
+        ],
+        "rightForeArm": [
+          -0.248543,
+          1.137753,
+          -0.093033
+        ],
+        "rightHand": [
+          -0.314042,
+          1.17956,
+          0.1045
+        ],
+        "rightUpLeg": [
+          -0.048693,
+          0.943,
+          -0.229
+        ],
+        "rightLeg": [
+          -0.121074,
+          0.68417,
+          0.019517
+        ],
+        "rightFoot": [
+          -0.145,
+          0.335315,
+          -0.082291
+        ],
+        "rightToeBase": [
+          -0.145,
+          0.237479,
+          0.005334
+        ]
+      },
+      "metrics": {
+        "triangles": 28464,
+        "boneCount": 75,
+        "mode": "ride",
+        "footErrors": [
+          {
+            "side": 1,
+            "error": 0.000001943392809732941
+          },
+          {
+            "side": -1,
+            "error": 8.0602506934873e-7
+          }
+        ],
+        "handErrors": [
+          {
+            "side": 1,
+            "error": 3.302014821782417e-8
+          },
+          {
+            "side": -1,
+            "error": 1.575120671400011e-8
+          }
+        ],
+        "ikClamps": 0,
+        "walkStride": 1.25,
+        "runStride": 1.7,
+        "gaitOffsets": {
+          "walk": {
+            "left": 0.1875,
+            "right": 0.6875
+          },
+          "run": {
+            "left": 0.21875,
+            "right": 0.734375
+          }
+        },
+        "clipNames": [
+          "walk",
+          "idle",
+          "run"
+        ],
+        "skinMeshes": 1,
+        "transitioning": false,
+        "rideBlend": 1,
+        "secondary": {
+          "method": "bounded CPU garment and hair deformation",
+          "vertices": 20279,
+          "activeVertices": 9389,
+          "hairVertices": 1729,
+          "skirtVertices": 6572,
+          "collarVertices": 629,
+          "protectedFaceVertices": 1292,
+          "protectedFaceMoving": 0,
+          "crownMoving": 0,
+          "waistMoving": 0,
+          "rewrittenSkirtWeights": 6981,
+          "updates": 485,
+          "normalUpdates": 123,
+          "maxWindMetres": 0.006228450664360668,
+          "maxWindByRegionMetres": {
+            "hair": 0.004263938794353608,
+            "skirt": 0.006228450664360668,
+            "collar": 0.00616963713074348
+          },
+          "maxGarmentCorrectionMetres": 0.36234292023956205,
+          "normalization": {
+            "height": 1.585,
+            "sourceHeight": 1.9013540148735046,
+            "rawHeight": 1.9013543082735338
+          },
+          "quality": "high",
+          "lastWind": {
+            "x": 0.412231513376641,
+            "z": -2.709486044840124
+          },
+          "rideBlend": 1
+        }
+      }
+    },
+    {
+      "label": "walk frame 59 speed 0",
+      "bones": {
+        "hips": [
+          -0.006838,
+          0.938167,
+          0.014882
+        ],
+        "spine": [
+          -0.00571,
+          1.035501,
+          0.01217
+        ],
+        "spine1": [
+          -0.002307,
+          1.132051,
+          0.024382
+        ],
+        "spine2": [
+          0.010243,
+          1.224603,
+          0.051946
+        ],
+        "neck": [
+          0.019705,
+          1.28334,
+          0.065567
+        ],
+        "head": [
+          0.015715,
+          1.353396,
+          0.063677
+        ],
+        "leftShoulder": [
+          0.030492,
+          1.257745,
+          0.029388
+        ],
+        "leftArm": [
+          0.093301,
+          1.272001,
+          -0.061659
+        ],
+        "leftForeArm": [
+          0.119852,
+          1.077502,
+          -0.147159
+        ],
+        "leftHand": [
+          0.228531,
+          0.913141,
+          -0.061152
+        ],
+        "leftUpLeg": [
+          0.044235,
+          0.8468,
+          0.014882
+        ],
+        "leftLeg": [
+          0.064968,
+          0.481333,
+          0.006049
+        ],
+        "leftFoot": [
+          0.041034,
+          0.115454,
+          -0.022236
+        ],
+        "leftToeBase": [
+          0.044617,
+          0.034393,
+          0.068451
+        ],
+        "rightShoulder": [
+          -0.015258,
+          1.256703,
+          0.058124
+        ],
+        "rightArm": [
+          -0.106304,
+          1.233349,
+          0.107157
+        ],
+        "rightForeArm": [
+          -0.246126,
+          1.096144,
+          0.005168
+        ],
+        "rightHand": [
+          -0.299231,
+          0.892137,
+          0.030037
+        ],
+        "rightUpLeg": [
+          -0.053151,
+          0.8468,
+          0.014882
+        ],
+        "rightLeg": [
+          -0.071809,
+          0.481333,
+          0.006049
+        ],
+        "rightFoot": [
+          -0.040244,
+          0.120732,
+          -0.034053
+        ],
+        "rightToeBase": [
+          -0.040244,
+          0.027861,
+          0.058818
+        ]
+      },
+      "metrics": {
+        "triangles": 28464,
+        "boneCount": 75,
+        "mode": "walk",
+        "footErrors": [],
+        "handErrors": [],
+        "ikClamps": 0,
+        "walkStride": 1.25,
+        "runStride": 1.7,
+        "gaitOffsets": {
+          "walk": {
+            "left": 0.1875,
+            "right": 0.6875
+          },
+          "run": {
+            "left": 0.21875,
+            "right": 0.734375
+          }
+        },
+        "clipNames": [
+          "walk",
+          "idle",
+          "run"
+        ],
+        "skinMeshes": 1,
+        "transitioning": false,
+        "rideBlend": 0,
+        "walkBlend": 0,
+        "runBlend": 0,
+        "walkPhase": 0,
+        "idlePlanted": true,
+        "secondary": {
+          "method": "bounded CPU garment and hair deformation",
+          "vertices": 20279,
+          "activeVertices": 9389,
+          "hairVertices": 1729,
+          "skirtVertices": 6572,
+          "collarVertices": 629,
+          "protectedFaceVertices": 1292,
+          "protectedFaceMoving": 0,
+          "crownMoving": 0,
+          "waistMoving": 0,
+          "rewrittenSkirtWeights": 6981,
+          "updates": 537,
+          "normalUpdates": 138,
+          "maxWindMetres": 0.006228450664360668,
+          "maxWindByRegionMetres": {
+            "hair": 0.004263938794353608,
+            "skirt": 0.006228450664360668,
+            "collar": 0.00616963713074348
+          },
+          "maxGarmentCorrectionMetres": 0.3773401691111273,
+          "normalization": {
+            "height": 1.585,
+            "sourceHeight": 1.9013540148735046,
+            "rawHeight": 1.9013543082735338
+          },
+          "quality": "high",
+          "lastWind": {
+            "x": 0.006181649326661221,
+            "z": -0.04063030612941247
+          },
+          "rideBlend": 0.000015259322464883657
+        }
+      }
+    },
+    {
+      "label": "walk frame 120 speed 1.25",
+      "bones": {
+        "hips": [
+          -0.006838,
+          0.922489,
+          0.014882
+        ],
+        "spine": [
+          -0.005982,
+          1.019851,
+          0.013342
+        ],
+        "spine1": [
+          -0.005844,
+          1.116587,
+          0.024506
+        ],
+        "spine2": [
+          -0.007113,
+          1.212802,
+          0.039478
+        ],
+        "neck": [
+          -0.006911,
+          1.273408,
+          0.032269
+        ],
+        "head": [
+          -0.005845,
+          1.341445,
+          0.015026
+        ],
+        "leftShoulder": [
+          0.022647,
+          1.240675,
+          0.020642
+        ],
+        "leftArm": [
+          0.130353,
+          1.212699,
+          0.013261
+        ],
+        "leftForeArm": [
+          0.187257,
+          1.008022,
+          -0.013472
+        ],
+        "leftHand": [
+          0.219004,
+          0.795445,
+          -0.00838
+        ],
+        "leftUpLeg": [
+          0.044396,
+          0.831249,
+          0.01228
+        ],
+        "leftLeg": [
+          0.099017,
+          0.506893,
+          0.173165
+        ],
+        "leftFoot": [
+          0.045,
+          0.178125,
+          0.017488
+        ],
+        "leftToeBase": [
+          0.048583,
+          0.108234,
+          0.117038
+        ],
+        "rightShoulder": [
+          -0.031302,
+          1.238864,
+          0.018158
+        ],
+        "rightArm": [
+          -0.129058,
+          1.208765,
+          -0.009715
+        ],
+        "rightForeArm": [
+          -0.199658,
+          1.00033,
+          0.008919
+        ],
+        "rightHand": [
+          -0.217404,
+          0.810202,
+          0.101622
+        ],
+        "rightUpLeg": [
+          -0.05295,
+          0.83102,
+          0.015087
+        ],
+        "rightLeg": [
+          -0.065792,
+          0.468928,
+          0.067209
+        ],
+        "rightFoot": [
+          -0.045,
+          0.120705,
+          -0.037412
+        ],
+        "rightToeBase": [
+          -0.045,
+          0.027834,
+          0.055459
+        ]
+      },
+      "metrics": {
+        "triangles": 28464,
+        "boneCount": 75,
+        "mode": "walk",
+        "footErrors": [],
+        "handErrors": [],
+        "ikClamps": 0,
+        "walkStride": 1.25,
+        "runStride": 1.7,
+        "gaitOffsets": {
+          "walk": {
+            "left": 0.1875,
+            "right": 0.6875
+          },
+          "run": {
+            "left": 0.21875,
+            "right": 0.734375
+          }
+        },
+        "clipNames": [
+          "walk",
+          "idle",
+          "run"
+        ],
+        "skinMeshes": 1,
+        "transitioning": false,
+        "rideBlend": 0,
+        "walkBlend": 0.9999993415210833,
+        "runBlend": 0,
+        "walkPhase": 0.01666666666666794,
+        "idlePlanted": false,
+        "secondary": {
+          "method": "bounded CPU garment and hair deformation",
+          "vertices": 20279,
+          "activeVertices": 9389,
+          "hairVertices": 1729,
+          "skirtVertices": 6572,
+          "collarVertices": 629,
+          "protectedFaceVertices": 1292,
+          "protectedFaceMoving": 0,
+          "crownMoving": 0,
+          "waistMoving": 0,
+          "rewrittenSkirtWeights": 6981,
+          "updates": 598,
+          "normalUpdates": 153,
+          "maxWindMetres": 0.006228450664360668,
+          "maxWindByRegionMetres": {
+            "hair": 0.004263938794353608,
+            "skirt": 0.006228450664360668,
+            "collar": 0.00616963713074348
+          },
+          "maxGarmentCorrectionMetres": 0.3773401691111273,
+          "normalization": {
+            "height": 1.585,
+            "sourceHeight": 1.9013540148735046,
+            "rawHeight": 1.9013543082735338
+          },
+          "quality": "high",
+          "lastWind": {
+            "x": 0.00008643048041535717,
+            "z": -0.8017078853176678
+          },
+          "rideBlend": 3.635334698696792e-12
+        }
+      }
+    },
+    {
+      "label": "walk frame 210 speed 1.25",
+      "bones": {
+        "hips": [
+          -0.006838,
+          0.912246,
+          0.014882
+        ],
+        "spine": [
+          -0.008386,
+          1.009388,
+          0.00829
+        ],
+        "spine1": [
+          -0.007357,
+          1.10667,
+          0.012508
+        ],
+        "spine2": [
+          -0.007165,
+          1.203762,
+          0.019999
+        ],
+        "neck": [
+          -0.004451,
+          1.263538,
+          0.007972
+        ],
+        "head": [
+          0.000603,
+          1.330252,
+          -0.013266
+        ],
+        "leftShoulder": [
+          0.02469,
+          1.229138,
+          0.00106
+        ],
+        "leftArm": [
+          0.131136,
+          1.19595,
+          0.003438
+        ],
+        "leftForeArm": [
+          0.188147,
+          0.992655,
+          0.039013
+        ],
+        "leftHand": [
+          0.177742,
+          0.808182,
+          0.148943
+        ],
+        "leftUpLeg": [
+          0.046521,
+          0.822198,
+          0.015711
+        ],
+        "leftLeg": [
+          0.067646,
+          0.469492,
+          0.111766
+        ],
+        "leftFoot": [
+          0.045,
+          0.115454,
+          0.01489
+        ],
+        "leftToeBase": [
+          0.048583,
+          0.034393,
+          0.105577
+        ],
+        "rightShoulder": [
+          -0.029009,
+          1.228648,
+          -0.004949
+        ],
+        "rightArm": [
+          -0.12676,
+          1.200284,
+          -0.034603
+        ],
+        "rightForeArm": [
+          -0.192419,
+          0.99066,
+          -0.057484
+        ],
+        "rightHand": [
+          -0.243489,
+          0.784905,
+          -0.046808
+        ],
+        "rightUpLeg": [
+          -0.050696,
+          0.819876,
+          0.020975
+        ],
+        "rightLeg": [
+          -0.118197,
+          0.521955,
+          0.222667
+        ],
+        "rightFoot": [
+          -0.045,
+          0.245568,
+          -0.002921
+        ],
+        "rightToeBase": [
+          -0.045,
+          0.164203,
+          0.10018
+        ]
+      },
+      "metrics": {
+        "triangles": 28464,
+        "boneCount": 75,
+        "mode": "walk",
+        "footErrors": [],
+        "handErrors": [],
+        "ikClamps": 0,
+        "walkStride": 1.25,
+        "runStride": 1.7,
+        "gaitOffsets": {
+          "walk": {
+            "left": 0.1875,
+            "right": 0.6875
+          },
+          "run": {
+            "left": 0.21875,
+            "right": 0.734375
+          }
+        },
+        "clipNames": [
+          "walk",
+          "idle",
+          "run"
+        ],
+        "skinMeshes": 1,
+        "transitioning": false,
+        "rideBlend": 0,
+        "walkBlend": 0.9999999999999994,
+        "runBlend": 0,
+        "walkPhase": 0.5166666666666626,
+        "idlePlanted": false,
+        "secondary": {
+          "method": "bounded CPU garment and hair deformation",
+          "vertices": 20279,
+          "activeVertices": 9389,
+          "hairVertices": 1729,
+          "skirtVertices": 6572,
+          "collarVertices": 629,
+          "protectedFaceVertices": 1292,
+          "protectedFaceMoving": 0,
+          "crownMoving": 0,
+          "waistMoving": 0,
+          "rewrittenSkirtWeights": 6981,
+          "updates": 688,
+          "normalUpdates": 175,
+          "maxWindMetres": 0.006228450664360668,
+          "maxWindByRegionMetres": {
+            "hair": 0.004263938794353608,
+            "skirt": 0.006228450664360668,
+            "collar": 0.00616963713074348
+          },
+          "maxGarmentCorrectionMetres": 0.3773401691111273,
+          "normalization": {
+            "height": 1.585,
+            "sourceHeight": 1.9013540148735046,
+            "rawHeight": 1.9013543082735338
+          },
+          "quality": "high",
+          "lastWind": {
+            "x": 1.5871270406762437e-7,
+            "z": -0.8124801823882546
+          },
+          "rideBlend": 6.150615224735813e-22
+        }
+      }
+    },
+    {
+      "label": "walk frame 300 speed 3",
+      "bones": {
+        "hips": [
+          -0.006838,
+          0.883111,
+          0.014882
+        ],
+        "spine": [
+          -0.007236,
+          0.979915,
+          0.025437
+        ],
+        "spine1": [
+          -0.008662,
+          1.072169,
+          0.056577
+        ],
+        "spine2": [
+          -0.013302,
+          1.164919,
+          0.085886
+        ],
+        "neck": [
+          -0.016398,
+          1.225862,
+          0.084679
+        ],
+        "head": [
+          -0.016126,
+          1.295067,
+          0.072937
+        ],
+        "leftShoulder": [
+          0.014835,
+          1.196078,
+          0.069925
+        ],
+        "leftArm": [
+          0.126071,
+          1.190057,
+          0.064617
+        ],
+        "leftForeArm": [
+          0.221694,
+          1.042202,
+          -0.057203
+        ],
+        "leftHand": [
+          0.174556,
+          0.873777,
+          0.067833
+        ],
+        "leftUpLeg": [
+          0.045606,
+          0.793501,
+          0.001609
+        ],
+        "leftLeg": [
+          0.13996,
+          0.448916,
+          -0.078595
+        ],
+        "leftFoot": [
+          0.045,
+          0.721678,
+          -0.306246
+        ],
+        "leftToeBase": [
+          0.048583,
+          0.641021,
+          -0.215199
+        ],
+        "rightShoulder": [
+          -0.038947,
+          1.191605,
+          0.067204
+        ],
+        "rightArm": [
+          -0.140516,
+          1.17511,
+          0.041694
+        ],
+        "rightForeArm": [
+          -0.194592,
+          1.022207,
+          -0.108217
+        ],
+        "rightHand": [
+          -0.2141,
+          0.864774,
+          0.03282
+        ],
+        "rightUpLeg": [
+          -0.051753,
+          0.791795,
+          0.003184
+        ],
+        "rightLeg": [
+          -0.072529,
+          0.483461,
+          0.199377
+        ],
+        "rightFoot": [
+          -0.045,
+          0.120551,
+          0.212622
+        ],
+        "rightToeBase": [
+          -0.045,
+          0.028653,
+          0.306456
+        ]
+      },
+      "metrics": {
+        "triangles": 28464,
+        "boneCount": 75,
+        "mode": "walk",
+        "footErrors": [],
+        "handErrors": [],
+        "ikClamps": 0,
+        "walkStride": 1.25,
+        "runStride": 1.7,
+        "gaitOffsets": {
+          "walk": {
+            "left": 0.1875,
+            "right": 0.6875
+          },
+          "run": {
+            "left": 0.21875,
+            "right": 0.734375
+          }
+        },
+        "clipNames": [
+          "walk",
+          "idle",
+          "run"
+        ],
+        "skinMeshes": 1,
+        "transitioning": false,
+        "rideBlend": 0,
+        "walkBlend": 0.9999999999999998,
+        "runBlend": 0.9999993415210833,
+        "walkPhase": 0.8278610992523996,
+        "idlePlanted": false,
+        "secondary": {
+          "method": "bounded CPU garment and hair deformation",
+          "vertices": 20279,
+          "activeVertices": 9389,
+          "hairVertices": 1729,
+          "skirtVertices": 6572,
+          "collarVertices": 629,
+          "protectedFaceVertices": 1292,
+          "protectedFaceMoving": 0,
+          "crownMoving": 0,
+          "waistMoving": 0,
+          "rewrittenSkirtWeights": 6981,
+          "updates": 778,
+          "normalUpdates": 198,
+          "maxWindMetres": 0.006228450664360668,
+          "maxWindByRegionMetres": {
+            "hair": 0.004263938794353608,
+            "skirt": 0.006228450664360668,
+            "collar": 0.00616963713074348
+          },
+          "maxGarmentCorrectionMetres": 0.3773401691111273,
+          "normalization": {
+            "height": 1.585,
+            "sourceHeight": 1.9013540148735046,
+            "rawHeight": 1.9013543082735338
+          },
+          "quality": "high",
+          "lastWind": {
+            "x": 2.9144489665455527e-10,
+            "z": -1.9340956852719027
+          },
+          "rideBlend": 1.0406213121535523e-31
+        }
+      }
+    },
+    {
+      "label": "walk frame 419 speed 0",
+      "bones": {
+        "hips": [
+          -0.006838,
+          0.938167,
+          0.014882
+        ],
+        "spine": [
+          -0.00571,
+          1.035501,
+          0.01217
+        ],
+        "spine1": [
+          -0.00385,
+          1.131971,
+          0.025311
+        ],
+        "spine2": [
+          0.002664,
+          1.223936,
+          0.056667
+        ],
+        "neck": [
+          0.009028,
+          1.282012,
+          0.074323
+        ],
+        "head": [
+          0.013054,
+          1.351431,
+          0.083919
+        ],
+        "leftShoulder": [
+          0.030895,
+          1.256339,
+          0.043613
+        ],
+        "leftArm": [
+          0.134756,
+          1.24444,
+          0.004768
+        ],
+        "leftForeArm": [
+          0.188238,
+          1.052978,
+          -0.074774
+        ],
+        "leftHand": [
+          0.246155,
+          0.89571,
+          0.059893
+        ],
+        "leftUpLeg": [
+          0.044235,
+          0.8468,
+          0.014882
+        ],
+        "leftLeg": [
+          0.064968,
+          0.481333,
+          0.006049
+        ],
+        "leftFoot": [
+          0.041034,
+          0.115454,
+          -0.022236
+        ],
+        "leftToeBase": [
+          0.044618,
+          0.034393,
+          0.068451
+        ],
+        "rightShoulder": [
+          -0.022069,
+          1.257125,
+          0.054299
+        ],
+        "rightArm": [
+          -0.127939,
+          1.251692,
+          0.055278
+        ],
+        "rightForeArm": [
+          -0.223758,
+          1.106113,
+          -0.080377
+        ],
+        "rightHand": [
+          -0.301586,
+          0.912161,
+          -0.043194
+        ],
+        "rightUpLeg": [
+          -0.053151,
+          0.8468,
+          0.014882
+        ],
+        "rightLeg": [
+          -0.071809,
+          0.481333,
+          0.006049
+        ],
+        "rightFoot": [
+          -0.040244,
+          0.120732,
+          -0.034053
+        ],
+        "rightToeBase": [
+          -0.040244,
+          0.027861,
+          0.058818
+        ]
+      },
+      "metrics": {
+        "triangles": 28464,
+        "boneCount": 75,
+        "mode": "walk",
+        "footErrors": [],
+        "handErrors": [],
+        "ikClamps": 0,
+        "walkStride": 1.25,
+        "runStride": 1.7,
+        "gaitOffsets": {
+          "walk": {
+            "left": 0.1875,
+            "right": 0.6875
+          },
+          "run": {
+            "left": 0.21875,
+            "right": 0.734375
+          }
+        },
+        "clipNames": [
+          "walk",
+          "idle",
+          "run"
+        ],
+        "skinMeshes": 1,
+        "transitioning": false,
+        "rideBlend": 0,
+        "walkBlend": 8.315287191035661e-7,
+        "runBlend": 8.315287191029919e-7,
+        "walkPhase": 0.5631552364067485,
+        "idlePlanted": true,
+        "secondary": {
+          "method": "bounded CPU garment and hair deformation",
+          "vertices": 20279,
+          "activeVertices": 9389,
+          "hairVertices": 1729,
+          "skirtVertices": 6572,
+          "collarVertices": 629,
+          "protectedFaceVertices": 1292,
+          "protectedFaceMoving": 0,
+          "crownMoving": 0,
+          "waistMoving": 0,
+          "rewrittenSkirtWeights": 6981,
+          "updates": 867,
+          "normalUpdates": 228,
+          "maxWindMetres": 0.006228450664360668,
+          "maxWindByRegionMetres": {
+            "hair": 0.004263938794353608,
+            "skirt": 0.006228450664360668,
+            "collar": 0.00616963713074348
+          },
+          "maxGarmentCorrectionMetres": 0.3773401691111273,
+          "normalization": {
+            "height": 1.585,
+            "sourceHeight": 1.9013540148735046,
+            "rawHeight": 1.9013543082735338
+          },
+          "quality": "high",
+          "lastWind": {
+            "x": 7.028836169559958e-14,
+            "z": -0.029237539123826203
+          },
+          "rideBlend": 1.2503508091079905e-44
+        }
+      }
+    }
+  ],
+  "parkedBikeUnchanged": true,
+  "pass": true
+}

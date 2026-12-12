@@ -1,0 +1,38 @@
+{
+  "version": 11,
+  "input": "src/assets/hinako-head-v11.glb",
+  "output": "src/assets/hinako-head-v11.glb",
+  "sourceSHA256": "21ab1f9521f6b860ca0dfb6098d0c3c6cd0311e0fb18d821ba99a4658d933ab8",
+  "outputSHA256": "daf4cd4f72ba7a540e480f91939f0fac937c981634e6eb7456c91e6679f1e091",
+  "bytes": 4018920,
+  "mapSize": [
+    2048,
+    2048
+  ],
+  "coveredPixels": 2981276,
+  "paddingTexels": 8,
+  "dataMaps": [
+    {
+      "texture": 1,
+      "image": 1,
+      "bytes": 158047,
+      "sha256": "e41349f0e5eb201c8eb71d6a6d47ee4c383a4bdbc7bc49ba9e49a92246d63342"
+    },
+    {
+      "texture": 2,
+      "image": 2,
+      "bytes": 495611,
+      "sha256": "a61c5d161971bcfa6264a78c281e6a5684bf231ccbe6831f9d95cbe120504a82"
+    }
+  ],
+  "roughnessRange": [
+    0.458559513092041,
+    0.6850000023841858
+  ],
+  "baseColorEncodedBytesPreserved": true,
+  "meshBuffersUnchanged": true,
+  "uvsUnchanged": true,
+  "normalScale": 0.42,
+  "detailHeightAmplitudeCanonical": 2.1e-06,
+  "claims": "Authored procedural PBR maps; not scanned skin, not subsurface scattering."
+}

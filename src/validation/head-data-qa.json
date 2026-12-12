@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Hinako anatomical skin",
+    "vertexCount": 68613,
+    "triangleCount": 137024,
+    "indexType": "u32",
+    "maxIndex": 68612,
+    "normalLengthRange": [
+      0.9999760017898909,
+      1.000024531767346
+    ],
+    "bounds": [
+      [
+        -0.08035,
+        1.4700300000000002,
+        -0.100915
+      ],
+      [
+        0.08035,
+        1.7476850000000002,
+        0.105355
+      ]
+    ],
+    "upperCraniumDepthWidthRatio": 1.2120944325211465,
+    "upperCraniumExtent": [
+      0.15842,
+      0.1200000000000001,
+      0.19202000000000002
+    ]
+  },
+  {
+    "name": "Hinako left eye",
+    "vertexCount": 4281,
+    "triangleCount": 8480,
+    "indexType": "u16",
+    "maxIndex": 4280,
+    "normalLengthRange": [
+      0.9999762029726535,
+      1.0000216715672205
+    ],
+    "bounds": [
+      [
+        0.013445,
+        1.6104850000000002,
+        0.060515000000000006
+      ],
+      [
+        0.043345,
+        1.643375,
+        0.0814
+      ]
+    ]
+  },
+  {
+    "name": "Hinako right eye",
+    "vertexCount": 4281,
+    "triangleCount": 8480,
+    "indexType": "u16",
+    "maxIndex": 4280,
+    "normalLengthRange": [
+      0.9999765126636326,
+      1.000023185490514
+    ],
+    "bounds": [
+      [
+        -0.043345,
+        1.6104850000000002,
+        0.060515000000000006
+      ],
+      [
+        -0.013445,
+        1.643375,
+        0.0814
+      ]
+    ]
+  }
+]

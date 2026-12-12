@@ -1,0 +1,884 @@
+{
+  "version": 9,
+  "kind": "evaluated production head, hair, facial articulation and actual material shaders",
+  "browserRender": false,
+  "toneMapping": "AgX, exposure 1.02; controlled inspection illumination",
+  "sourceHashes": {
+    "head-proportions.js": "4279d2aebdd94b5b1f2421e155eb9458134dd3a94d03388e3bb33add3f557350",
+    "hair-modules.js": "8ed6e7fe861a0553ab72d5e24e6dd4df5c01b4c3af54d0a0cf84bae17a0d5915",
+    "hair-material.js": "479b78b782fe282667542fc7571b42bacba2e219b5a695ece963e32633007a1d",
+    "meshy-head.js": "7442f03e5ebe906a978f77b73c68d42b45eb8d04304ee05660a534ca2e64d2a5",
+    "meshy-mouth.js": "4b568bb7e64af534910f7bb1e84f19ebaa09dffd17c64479d656f11d72c9b280",
+    "facial-rig.js": "c138b80ee86ae2a93e90108df762cc84375ee1ea9a5cc24f1e88bc7e50a8c186",
+    "secondary-motion.js": "bac95a8fae560225fb067c411a3646cdd890b3721d5dde0eeeb7d3c079c9efc3",
+    "meshy-character.js": "3484d127b8bbbedadaa503744ffa485f5d19831cc8c8ae867b8a96d2287c979c"
+  },
+  "proportions": {
+    "version": 9,
+    "method": "native lower-face volume correction; fixed lips, eyes and neck seam",
+    "maximumCanonicalChinLift": 0.0134,
+    "levels": [
+      {
+        "lod": "high",
+        "vertices": 133204,
+        "modifiedVertices": 7457,
+        "maximumDisplacement": 0.013259378758024227,
+        "minimumJacobian": 0.5914211628091914,
+        "maxPinnedNeckChange": 0,
+        "maxLipEyeChange": 0
+      },
+      {
+        "lod": "low",
+        "vertices": 3940,
+        "modifiedVertices": 215,
+        "maximumDisplacement": 0.013367135873711092,
+        "minimumJacobian": 0.6172223511802486,
+        "maxPinnedNeckChange": 0,
+        "maxLipEyeChange": 0
+      }
+    ],
+    "sourceUVUnchanged": true,
+    "sourceSkinWeightsUnchanged": true,
+    "lipAndEyeLandmarksUnchanged": true
+  },
+  "hair": {
+    "version": 9,
+    "method": "independent skinned scalp, fringe, left/right side locks, rear bob and clip; strand UVs separate from skin atlas",
+    "sourceSilhouettePreserved": true,
+    "faceAtlasUsedByHair": false,
+    "levels": [
+      {
+        "lod": "high",
+        "sourceTriangles": 237555,
+        "skinTriangles": 52312,
+        "hairTriangles": 185243,
+        "scalpTriangles": 4992,
+        "modules": [
+          {
+            "name": "fringe",
+            "vertices": 26222,
+            "triangles": 46965,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-left",
+            "vertices": 11812,
+            "triangles": 20441,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-right",
+            "vertices": 12822,
+            "triangles": 21765,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "rear",
+            "vertices": 54040,
+            "triangles": 95592,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "clip",
+            "vertices": 327,
+            "triangles": 480,
+            "faceAtlasUsed": true
+          },
+          {
+            "name": "scalp",
+            "vertices": 2665,
+            "triangles": 4992,
+            "faceAtlasUsed": false
+          }
+        ],
+        "preservedVertexIndexing": true
+      },
+      {
+        "lod": "low",
+        "sourceTriangles": 5167,
+        "skinTriangles": 1699,
+        "hairTriangles": 3468,
+        "scalpTriangles": 1216,
+        "modules": [
+          {
+            "name": "fringe",
+            "vertices": 671,
+            "triangles": 853,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-left",
+            "vertices": 312,
+            "triangles": 347,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-right",
+            "vertices": 385,
+            "triangles": 421,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "rear",
+            "vertices": 1421,
+            "triangles": 1837,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "clip",
+            "vertices": 20,
+            "triangles": 10,
+            "faceAtlasUsed": true
+          },
+          {
+            "name": "scalp",
+            "vertices": 693,
+            "triangles": 1216,
+            "faceAtlasUsed": false
+          }
+        ],
+        "preservedVertexIndexing": true
+      }
+    ],
+    "addedDrawCalls": 6,
+    "modules": [
+      "fringe",
+      "side-left",
+      "side-right",
+      "rear",
+      "clip",
+      "scalp"
+    ]
+  },
+  "poses": [
+    {
+      "pose": "neutral",
+      "lod": "high",
+      "seam": {
+        "samples": 379,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 24047
+        },
+        {
+          "name": "Meshy 原生眼表面 negativeX",
+          "triangles": 729
+        },
+        {
+          "name": "Meshy 原生眼表面 positiveX",
+          "triangles": 795
+        },
+        {
+          "name": "Hinako_Meshy_UpperArch",
+          "triangles": 4917
+        },
+        {
+          "name": "Hinako_Meshy_LowerArchAndTongue",
+          "triangles": 7079
+        },
+        {
+          "name": "阳菜子 · 皮肤与连续头颈 · high",
+          "triangles": 52850
+        },
+        {
+          "name": "阳菜子 · fringe · high",
+          "triangles": 46965
+        },
+        {
+          "name": "阳菜子 · side-left · high",
+          "triangles": 20441
+        },
+        {
+          "name": "阳菜子 · side-right · high",
+          "triangles": 21765
+        },
+        {
+          "name": "阳菜子 · rear · high",
+          "triangles": 95592
+        },
+        {
+          "name": "阳菜子 · clip · high",
+          "triangles": 480
+        },
+        {
+          "name": "阳菜子 · scalp · high",
+          "triangles": 4992
+        }
+      ],
+      "facial": {
+        "version": 7,
+        "method": "Native Meshy eyelid and lip articulation",
+        "sourceHead": "Meshy 7.1",
+        "eyeCount": 2,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "nativeNeutralPreserved": true,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 0,
+        "mouthOpen": 0,
+        "gaze": [
+          0,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 47,
+        "geometryUpdates": 2,
+        "cutEyeTriangles": 1081,
+        "cutLipTriangles": 214,
+        "triangles": 13520,
+        "drawCalls": 4,
+        "visible": true,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 7,
+          "source": "Meshy generated oral anatomy",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "headProportions": [
+            {
+              "name": "Hinako_Meshy_UpperArch",
+              "version": 9,
+              "changedVertices": 37,
+              "maximumDisplacement": 8.593257915116109e-07
+            },
+            {
+              "name": "Hinako_Meshy_LowerArchAndTongue",
+              "version": 9,
+              "changedVertices": 2839,
+              "maximumDisplacement": 0.006464127464928965
+            }
+          ],
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.755,
+            -0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 184,
+          "neutralUpperBounds": {
+            "min": [
+              -0.03099999949336052,
+              0.7314408421516418,
+              0.033831726759672165
+            ],
+            "max": [
+              0.03099999949336052,
+              0.7542941570281982,
+              0.0943836122751236
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.029403697699308395,
+              0.7132976651191711,
+              0.039295922964811325
+            ],
+            "max": [
+              0.029411381110548973,
+              0.7325757741928101,
+              0.0925000011920929
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 1633,
+        "nativeJawVertices": 4511
+      }
+    },
+    {
+      "pose": "blink",
+      "lod": "high",
+      "seam": {
+        "samples": 379,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 24047
+        },
+        {
+          "name": "Meshy 原生眼表面 negativeX",
+          "triangles": 729
+        },
+        {
+          "name": "Meshy 原生眼表面 positiveX",
+          "triangles": 795
+        },
+        {
+          "name": "Hinako_Meshy_UpperArch",
+          "triangles": 4917
+        },
+        {
+          "name": "Hinako_Meshy_LowerArchAndTongue",
+          "triangles": 7079
+        },
+        {
+          "name": "阳菜子 · 皮肤与连续头颈 · high",
+          "triangles": 52850
+        },
+        {
+          "name": "阳菜子 · fringe · high",
+          "triangles": 46965
+        },
+        {
+          "name": "阳菜子 · side-left · high",
+          "triangles": 20441
+        },
+        {
+          "name": "阳菜子 · side-right · high",
+          "triangles": 21765
+        },
+        {
+          "name": "阳菜子 · rear · high",
+          "triangles": 95592
+        },
+        {
+          "name": "阳菜子 · clip · high",
+          "triangles": 480
+        },
+        {
+          "name": "阳菜子 · scalp · high",
+          "triangles": 4992
+        }
+      ],
+      "facial": {
+        "version": 7,
+        "method": "Native Meshy eyelid and lip articulation",
+        "sourceHead": "Meshy 7.1",
+        "eyeCount": 2,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "nativeNeutralPreserved": true,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 1,
+        "mouthOpen": 0,
+        "gaze": [
+          0,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 92,
+        "geometryUpdates": 3,
+        "cutEyeTriangles": 1081,
+        "cutLipTriangles": 214,
+        "triangles": 13520,
+        "drawCalls": 4,
+        "visible": true,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 7,
+          "source": "Meshy generated oral anatomy",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "headProportions": [
+            {
+              "name": "Hinako_Meshy_UpperArch",
+              "version": 9,
+              "changedVertices": 37,
+              "maximumDisplacement": 8.593257915116109e-07
+            },
+            {
+              "name": "Hinako_Meshy_LowerArchAndTongue",
+              "version": 9,
+              "changedVertices": 2839,
+              "maximumDisplacement": 0.006464127464928965
+            }
+          ],
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.755,
+            -0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 184,
+          "neutralUpperBounds": {
+            "min": [
+              -0.03099999949336052,
+              0.7314408421516418,
+              0.033831726759672165
+            ],
+            "max": [
+              0.03099999949336052,
+              0.7542941570281982,
+              0.0943836122751236
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.029403697699308395,
+              0.7132976651191711,
+              0.039295922964811325
+            ],
+            "max": [
+              0.029411381110548973,
+              0.7325757741928101,
+              0.0925000011920929
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 1633,
+        "nativeJawVertices": 4511
+      }
+    },
+    {
+      "pose": "greeting",
+      "lod": "high",
+      "seam": {
+        "samples": 379,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 24047
+        },
+        {
+          "name": "Meshy 原生眼表面 negativeX",
+          "triangles": 729
+        },
+        {
+          "name": "Meshy 原生眼表面 positiveX",
+          "triangles": 795
+        },
+        {
+          "name": "Hinako_Meshy_UpperArch",
+          "triangles": 4917
+        },
+        {
+          "name": "Hinako_Meshy_LowerArchAndTongue",
+          "triangles": 7079
+        },
+        {
+          "name": "阳菜子 · 皮肤与连续头颈 · high",
+          "triangles": 52850
+        },
+        {
+          "name": "阳菜子 · fringe · high",
+          "triangles": 46965
+        },
+        {
+          "name": "阳菜子 · side-left · high",
+          "triangles": 20441
+        },
+        {
+          "name": "阳菜子 · side-right · high",
+          "triangles": 21765
+        },
+        {
+          "name": "阳菜子 · rear · high",
+          "triangles": 95592
+        },
+        {
+          "name": "阳菜子 · clip · high",
+          "triangles": 480
+        },
+        {
+          "name": "阳菜子 · scalp · high",
+          "triangles": 4992
+        }
+      ],
+      "facial": {
+        "version": 7,
+        "method": "Native Meshy eyelid and lip articulation",
+        "sourceHead": "Meshy 7.1",
+        "eyeCount": 2,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "nativeNeutralPreserved": true,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 0,
+        "mouthOpen": 0.22,
+        "gaze": [
+          0.02,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 137,
+        "geometryUpdates": 4,
+        "cutEyeTriangles": 1081,
+        "cutLipTriangles": 214,
+        "triangles": 13520,
+        "drawCalls": 4,
+        "visible": true,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 7,
+          "source": "Meshy generated oral anatomy",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "headProportions": [
+            {
+              "name": "Hinako_Meshy_UpperArch",
+              "version": 9,
+              "changedVertices": 37,
+              "maximumDisplacement": 8.593257915116109e-07
+            },
+            {
+              "name": "Hinako_Meshy_LowerArchAndTongue",
+              "version": 9,
+              "changedVertices": 2839,
+              "maximumDisplacement": 0.006464127464928965
+            }
+          ],
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.755,
+            -0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 184,
+          "neutralUpperBounds": {
+            "min": [
+              -0.03099999949336052,
+              0.7314408421516418,
+              0.033831726759672165
+            ],
+            "max": [
+              0.03099999949336052,
+              0.7542941570281982,
+              0.0943836122751236
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.029403697699308395,
+              0.7132976651191711,
+              0.039295922964811325
+            ],
+            "max": [
+              0.029411381110548973,
+              0.7325757741928101,
+              0.0925000011920929
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 1633,
+        "nativeJawVertices": 4511
+      }
+    },
+    {
+      "pose": "oral-open",
+      "lod": "high",
+      "seam": {
+        "samples": 379,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 24047
+        },
+        {
+          "name": "Meshy 原生眼表面 negativeX",
+          "triangles": 729
+        },
+        {
+          "name": "Meshy 原生眼表面 positiveX",
+          "triangles": 795
+        },
+        {
+          "name": "Hinako_Meshy_UpperArch",
+          "triangles": 4917
+        },
+        {
+          "name": "Hinako_Meshy_LowerArchAndTongue",
+          "triangles": 7079
+        },
+        {
+          "name": "阳菜子 · 皮肤与连续头颈 · high",
+          "triangles": 52850
+        },
+        {
+          "name": "阳菜子 · fringe · high",
+          "triangles": 46965
+        },
+        {
+          "name": "阳菜子 · side-left · high",
+          "triangles": 20441
+        },
+        {
+          "name": "阳菜子 · side-right · high",
+          "triangles": 21765
+        },
+        {
+          "name": "阳菜子 · rear · high",
+          "triangles": 95592
+        },
+        {
+          "name": "阳菜子 · clip · high",
+          "triangles": 480
+        },
+        {
+          "name": "阳菜子 · scalp · high",
+          "triangles": 4992
+        }
+      ],
+      "facial": {
+        "version": 7,
+        "method": "Native Meshy eyelid and lip articulation",
+        "sourceHead": "Meshy 7.1",
+        "eyeCount": 2,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "nativeNeutralPreserved": true,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 0,
+        "mouthOpen": 0.65,
+        "gaze": [
+          0,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 182,
+        "geometryUpdates": 5,
+        "cutEyeTriangles": 1081,
+        "cutLipTriangles": 214,
+        "triangles": 13520,
+        "drawCalls": 4,
+        "visible": true,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 7,
+          "source": "Meshy generated oral anatomy",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "headProportions": [
+            {
+              "name": "Hinako_Meshy_UpperArch",
+              "version": 9,
+              "changedVertices": 37,
+              "maximumDisplacement": 8.593257915116109e-07
+            },
+            {
+              "name": "Hinako_Meshy_LowerArchAndTongue",
+              "version": 9,
+              "changedVertices": 2839,
+              "maximumDisplacement": 0.006464127464928965
+            }
+          ],
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.755,
+            -0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 184,
+          "neutralUpperBounds": {
+            "min": [
+              -0.03099999949336052,
+              0.7314408421516418,
+              0.033831726759672165
+            ],
+            "max": [
+              0.03099999949336052,
+              0.7542941570281982,
+              0.0943836122751236
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.029403697699308395,
+              0.7132976651191711,
+              0.039295922964811325
+            ],
+            "max": [
+              0.029411381110548973,
+              0.7325757741928101,
+              0.0925000011920929
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 1633,
+        "nativeJawVertices": 4511
+      }
+    },
+    {
+      "pose": "low",
+      "lod": "low",
+      "seam": {
+        "samples": 381,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 24047
+        },
+        {
+          "name": "阳菜子 · 皮肤与连续头颈 · low",
+          "triangles": 1699
+        },
+        {
+          "name": "阳菜子 · fringe · low",
+          "triangles": 853
+        },
+        {
+          "name": "阳菜子 · side-left · low",
+          "triangles": 347
+        },
+        {
+          "name": "阳菜子 · side-right · low",
+          "triangles": 421
+        },
+        {
+          "name": "阳菜子 · rear · low",
+          "triangles": 1837
+        },
+        {
+          "name": "阳菜子 · clip · low",
+          "triangles": 10
+        },
+        {
+          "name": "阳菜子 · scalp · low",
+          "triangles": 1216
+        }
+      ],
+      "facial": {
+        "version": 7,
+        "method": "Native Meshy eyelid and lip articulation",
+        "sourceHead": "Meshy 7.1",
+        "eyeCount": 2,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "nativeNeutralPreserved": true,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 0,
+        "mouthOpen": 0,
+        "gaze": [
+          0,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 183,
+        "geometryUpdates": 6,
+        "cutEyeTriangles": 1081,
+        "cutLipTriangles": 214,
+        "triangles": 13520,
+        "drawCalls": 4,
+        "visible": false,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 7,
+          "source": "Meshy generated oral anatomy",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "headProportions": [
+            {
+              "name": "Hinako_Meshy_UpperArch",
+              "version": 9,
+              "changedVertices": 37,
+              "maximumDisplacement": 8.593257915116109e-07
+            },
+            {
+              "name": "Hinako_Meshy_LowerArchAndTongue",
+              "version": 9,
+              "changedVertices": 2839,
+              "maximumDisplacement": 0.006464127464928965
+            }
+          ],
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.755,
+            -0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 184,
+          "neutralUpperBounds": {
+            "min": [
+              -0.03099999949336052,
+              0.7314408421516418,
+              0.033831726759672165
+            ],
+            "max": [
+              0.03099999949336052,
+              0.7542941570281982,
+              0.0943836122751236
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.029403697699308395,
+              0.7132976651191711,
+              0.039295922964811325
+            ],
+            "max": [
+              0.029411381110548973,
+              0.7325757741928101,
+              0.0925000011920929
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 1633,
+        "nativeJawVertices": 4511
+      }
+    }
+  ]
+}

@@ -1,0 +1,2127 @@
+{
+  "status": "Conservative fitting landmarks for integration; no final animation acceptance",
+  "source": "/workspace/scratch/2d14e02e29a1/meshy-v7/assets/meshy-high-head.glb",
+  "sourceSHA256": "48af66d0a46201855997a36193eb1ed74e56baa11e49b24bed7bc8a9e508a92d",
+  "coordinates": {
+    "frame": "Y-up, +Z front, centred original full-body Meshy canonical",
+    "transform": "canonical=(sourcePosition-originalFullBodyCentre)*canonicalScale",
+    "originalFullBodyCentre": [
+      8.450448513031006e-05,
+      0.00025847554206848145,
+      0.0026905015110969543
+    ],
+    "canonicalScale": 1.000087857246399,
+    "important": "Do not normalize by the extracted head bounding box"
+  },
+  "method": "Frontmost native triangle raster with original base-colour UV, manual opening contour traced and normal image checked; Z, UV and triangle identity interpolated from actual mesh",
+  "eyes": {
+    "negativeX": {
+      "anatomicalSide": "right",
+      "screenSideInFrontView": "left",
+      "centreDefinition": "Apparent iris centre on existing UV texture; NOT a fitted globe rotation pivot",
+      "centre": [
+        -0.03505263,
+        0.80315582,
+        0.09325957
+      ],
+      "apparentIrisCentre": {
+        "canonical": [
+          -0.03505263,
+          0.80315582,
+          0.09325957
+        ],
+        "pixel": [
+          505,
+          322
+        ],
+        "triangleIndex": 171540,
+        "vertexIndices": [
+          97873,
+          97870,
+          97877
+        ],
+        "barycentric": [
+          0.2311648,
+          0.6353418,
+          0.1334934
+        ],
+        "uv": [
+          0.5637064,
+          0.6390687
+        ]
+      },
+      "innerCorner": {
+        "canonical": [
+          -0.02278999,
+          0.79991528,
+          0.09146436
+        ],
+        "pixel": [
+          664,
+          364
+        ],
+        "triangleIndex": 172203,
+        "vertexIndices": [
+          98212,
+          98201,
+          98200
+        ],
+        "barycentric": [
+          0.093226,
+          0.2157878,
+          0.6909862
+        ],
+        "uv": [
+          0.5670197,
+          0.6337327
+        ]
+      },
+      "outerCorner": {
+        "canonical": [
+          -0.05147994,
+          0.80431316,
+          0.08471174
+        ],
+        "pixel": [
+          292,
+          307
+        ],
+        "triangleIndex": 169240,
+        "vertexIndices": [
+          96575,
+          96580,
+          96572
+        ],
+        "barycentric": [
+          0.4241511,
+          0.384705,
+          0.1911439
+        ],
+        "uv": [
+          0.0803905,
+          0.9202233
+        ]
+      },
+      "cornerMidpointXY": [
+        -0.03713496,
+        0.80211422
+      ],
+      "upperLidOpeningCurve": [
+        {
+          "canonical": [
+            -0.05147994,
+            0.80431316,
+            0.08471174
+          ],
+          "pixel": [
+            292,
+            307
+          ],
+          "triangleIndex": 169240,
+          "vertexIndices": [
+            96575,
+            96580,
+            96572
+          ],
+          "barycentric": [
+            0.4241511,
+            0.384705,
+            0.1911439
+          ],
+          "uv": [
+            0.0803905,
+            0.9202233
+          ]
+        },
+        {
+          "canonical": [
+            -0.04854924,
+            0.80493041,
+            0.08935578
+          ],
+          "pixel": [
+            330,
+            299
+          ],
+          "triangleIndex": 169291,
+          "vertexIndices": [
+            96608,
+            96618,
+            96617
+          ],
+          "barycentric": [
+            0.0080416,
+            0.8974277,
+            0.0945307
+          ],
+          "uv": [
+            0.0829812,
+            0.9212477
+          ]
+        },
+        {
+          "canonical": [
+            -0.0454643,
+            0.80608775,
+            0.09333135
+          ],
+          "pixel": [
+            370,
+            284
+          ],
+          "triangleIndex": 171560,
+          "vertexIndices": [
+            97796,
+            97887,
+            97797
+          ],
+          "barycentric": [
+            0.0183659,
+            0.6039714,
+            0.3776626
+          ],
+          "uv": [
+            0.0851079,
+            0.9222935
+          ]
+        },
+        {
+          "canonical": [
+            -0.04237936,
+            0.8068593,
+            0.09591156
+          ],
+          "pixel": [
+            410,
+            274
+          ],
+          "triangleIndex": 171643,
+          "vertexIndices": [
+            97900,
+            97927,
+            97920
+          ],
+          "barycentric": [
+            0.15997,
+            0.0260603,
+            0.8139697
+          ],
+          "uv": [
+            0.0864969,
+            0.9233566
+          ]
+        },
+        {
+          "canonical": [
+            -0.03929442,
+            0.80701362,
+            0.09671433
+          ],
+          "pixel": [
+            450,
+            272
+          ],
+          "triangleIndex": 171650,
+          "vertexIndices": [
+            97930,
+            97931,
+            97928
+          ],
+          "barycentric": [
+            0.6693523,
+            0.1935055,
+            0.1371423
+          ],
+          "uv": [
+            0.0871761,
+            0.9244924
+          ]
+        },
+        {
+          "canonical": [
+            -0.03620948,
+            0.8068593,
+            0.09637127
+          ],
+          "pixel": [
+            490,
+            274
+          ],
+          "triangleIndex": 171742,
+          "vertexIndices": [
+            97969,
+            97977,
+            97970
+          ],
+          "barycentric": [
+            0.305651,
+            0.3732705,
+            0.3210785
+          ],
+          "uv": [
+            0.0874958,
+            0.9257699
+          ]
+        },
+        {
+          "canonical": [
+            -0.03312454,
+            0.80639637,
+            0.09555993
+          ],
+          "pixel": [
+            530,
+            280
+          ],
+          "triangleIndex": 171759,
+          "vertexIndices": [
+            97974,
+            97969,
+            97975
+          ],
+          "barycentric": [
+            0.3808141,
+            0.1959556,
+            0.4232303
+          ],
+          "uv": [
+            0.0876758,
+            0.9271454
+          ]
+        },
+        {
+          "canonical": [
+            -0.0300396,
+            0.80554766,
+            0.09458886
+          ],
+          "pixel": [
+            570,
+            291
+          ],
+          "triangleIndex": 172274,
+          "vertexIndices": [
+            98208,
+            98271,
+            97973
+          ],
+          "barycentric": [
+            0.3654085,
+            0.1200457,
+            0.5145458
+          ],
+          "uv": [
+            0.0877493,
+            0.9286029
+          ]
+        },
+        {
+          "canonical": [
+            -0.02695466,
+            0.80400454,
+            0.09314334
+          ],
+          "pixel": [
+            610,
+            311
+          ],
+          "triangleIndex": 172162,
+          "vertexIndices": [
+            98196,
+            98202,
+            98203
+          ],
+          "barycentric": [
+            0.2980015,
+            0.0917824,
+            0.6102162
+          ],
+          "uv": [
+            0.5644227,
+            0.6351673
+          ]
+        },
+        {
+          "canonical": [
+            -0.02448671,
+            0.80230711,
+            0.09182416
+          ],
+          "pixel": [
+            642,
+            333
+          ],
+          "triangleIndex": 172180,
+          "vertexIndices": [
+            98214,
+            98195,
+            98211
+          ],
+          "barycentric": [
+            0.4002855,
+            0.4226621,
+            0.1770524
+          ],
+          "uv": [
+            0.5656734,
+            0.634206
+          ]
+        },
+        {
+          "canonical": [
+            -0.02278999,
+            0.79991528,
+            0.09146436
+          ],
+          "pixel": [
+            664,
+            364
+          ],
+          "triangleIndex": 172203,
+          "vertexIndices": [
+            98212,
+            98201,
+            98200
+          ],
+          "barycentric": [
+            0.093226,
+            0.2157878,
+            0.6909862
+          ],
+          "uv": [
+            0.5670197,
+            0.6337327
+          ]
+        }
+      ],
+      "lowerLidOpeningCurve": [
+        {
+          "canonical": [
+            -0.05147994,
+            0.80431316,
+            0.08471174
+          ],
+          "pixel": [
+            292,
+            307
+          ],
+          "triangleIndex": 169240,
+          "vertexIndices": [
+            96575,
+            96580,
+            96572
+          ],
+          "barycentric": [
+            0.4241511,
+            0.384705,
+            0.1911439
+          ],
+          "uv": [
+            0.0803905,
+            0.9202233
+          ]
+        },
+        {
+          "canonical": [
+            -0.04854924,
+            0.80323298,
+            0.08619467
+          ],
+          "pixel": [
+            330,
+            321
+          ],
+          "triangleIndex": 169277,
+          "vertexIndices": [
+            96594,
+            96606,
+            96585
+          ],
+          "barycentric": [
+            0.4690495,
+            0.3615076,
+            0.1694429
+          ],
+          "uv": [
+            0.0813035,
+            0.9217089
+          ]
+        },
+        {
+          "canonical": [
+            -0.0454643,
+            0.80122693,
+            0.0877397
+          ],
+          "pixel": [
+            370,
+            347
+          ],
+          "triangleIndex": 169509,
+          "vertexIndices": [
+            96600,
+            96737,
+            96738
+          ],
+          "barycentric": [
+            0.5299024,
+            0.0042546,
+            0.4658431
+          ],
+          "uv": [
+            0.5634543,
+            0.6449308
+          ]
+        },
+        {
+          "canonical": [
+            -0.04237936,
+            0.79968381,
+            0.08927124
+          ],
+          "pixel": [
+            410,
+            367
+          ],
+          "triangleIndex": 169525,
+          "vertexIndices": [
+            96746,
+            96736,
+            96735
+          ],
+          "barycentric": [
+            0.4024039,
+            0.4845387,
+            0.1130574
+          ],
+          "uv": [
+            0.5645995,
+            0.6434511
+          ]
+        },
+        {
+          "canonical": [
+            -0.03929442,
+            0.79898941,
+            0.09072975
+          ],
+          "pixel": [
+            450,
+            376
+          ],
+          "triangleIndex": 169532,
+          "vertexIndices": [
+            96749,
+            96743,
+            96744
+          ],
+          "barycentric": [
+            0.1201317,
+            0.0874965,
+            0.7923718
+          ],
+          "uv": [
+            0.5652969,
+            0.6418868
+          ]
+        },
+        {
+          "canonical": [
+            -0.03620948,
+            0.79875794,
+            0.09182854
+          ],
+          "pixel": [
+            490,
+            379
+          ],
+          "triangleIndex": 171487,
+          "vertexIndices": [
+            97847,
+            97849,
+            96745
+          ],
+          "barycentric": [
+            0.2306453,
+            0.5510761,
+            0.2182786
+          ],
+          "uv": [
+            0.5657549,
+            0.6403159
+          ]
+        },
+        {
+          "canonical": [
+            -0.03312454,
+            0.79875794,
+            0.09239641
+          ],
+          "pixel": [
+            530,
+            379
+          ],
+          "triangleIndex": 171505,
+          "vertexIndices": [
+            97857,
+            97858,
+            97850
+          ],
+          "barycentric": [
+            0.2892825,
+            0.1535884,
+            0.5571291
+          ],
+          "uv": [
+            0.5661314,
+            0.6387911
+          ]
+        },
+        {
+          "canonical": [
+            -0.0300396,
+            0.79898941,
+            0.09233061
+          ],
+          "pixel": [
+            570,
+            376
+          ],
+          "triangleIndex": 172139,
+          "vertexIndices": [
+            98188,
+            97860,
+            97859
+          ],
+          "barycentric": [
+            0.3273813,
+            0.3695338,
+            0.3030849
+          ],
+          "uv": [
+            0.5664428,
+            0.6372725
+          ]
+        },
+        {
+          "canonical": [
+            -0.02695466,
+            0.79945234,
+            0.09196177
+          ],
+          "pixel": [
+            610,
+            370
+          ],
+          "triangleIndex": 172157,
+          "vertexIndices": [
+            98197,
+            98193,
+            98191
+          ],
+          "barycentric": [
+            0.1521358,
+            0.4221099,
+            0.4257544
+          ],
+          "uv": [
+            0.5666673,
+            0.6357413
+          ]
+        },
+        {
+          "canonical": [
+            -0.02448671,
+            0.79960666,
+            0.09173986
+          ],
+          "pixel": [
+            642,
+            368
+          ],
+          "triangleIndex": 172161,
+          "vertexIndices": [
+            98200,
+            98201,
+            98197
+          ],
+          "barycentric": [
+            0.1730176,
+            0.2032909,
+            0.6236915
+          ],
+          "uv": [
+            0.5669368,
+            0.6345668
+          ]
+        },
+        {
+          "canonical": [
+            -0.02278999,
+            0.79991528,
+            0.09146436
+          ],
+          "pixel": [
+            664,
+            364
+          ],
+          "triangleIndex": 172203,
+          "vertexIndices": [
+            98212,
+            98201,
+            98200
+          ],
+          "barycentric": [
+            0.093226,
+            0.2157878,
+            0.6909862
+          ],
+          "uv": [
+            0.5670197,
+            0.6337327
+          ]
+        }
+      ],
+      "curveOrder": "ascending canonical X",
+      "openingWidthX": 0.02868995,
+      "openingYRange": [
+        0.79875794,
+        0.80701362
+      ],
+      "eyeSurfaceExtractionGuide": {
+        "polygonXY": [
+          [
+            -0.05147994,
+            0.80431316
+          ],
+          [
+            -0.04854924,
+            0.80493041
+          ],
+          [
+            -0.0454643,
+            0.80608775
+          ],
+          [
+            -0.04237936,
+            0.8068593
+          ],
+          [
+            -0.03929442,
+            0.80701362
+          ],
+          [
+            -0.03620948,
+            0.8068593
+          ],
+          [
+            -0.03312454,
+            0.80639637
+          ],
+          [
+            -0.0300396,
+            0.80554766
+          ],
+          [
+            -0.02695466,
+            0.80400454
+          ],
+          [
+            -0.02448671,
+            0.80230711
+          ],
+          [
+            -0.02278999,
+            0.79991528
+          ],
+          [
+            -0.02448671,
+            0.79960666
+          ],
+          [
+            -0.02695466,
+            0.79945234
+          ],
+          [
+            -0.0300396,
+            0.79898941
+          ],
+          [
+            -0.03312454,
+            0.79875794
+          ],
+          [
+            -0.03620948,
+            0.79875794
+          ],
+          [
+            -0.03929442,
+            0.79898941
+          ],
+          [
+            -0.04237936,
+            0.79968381
+          ],
+          [
+            -0.0454643,
+            0.80122693
+          ],
+          [
+            -0.04854924,
+            0.80323298
+          ]
+        ],
+        "requiresFrontmostSurfaceGate": true,
+        "maxFrontDepthDeviation": 0.0015,
+        "triangleCentroidCandidates": 303,
+        "uniqueCandidateVertices": 209,
+        "surfaceBounds": {
+          "min": [
+            -0.05159504,
+            0.79774662,
+            0.0843449
+          ],
+          "max": [
+            -0.02226146,
+            0.80735543,
+            0.09738305
+          ]
+        },
+        "note": "Selection contains the existing painted sclera/iris surface only. Final clipping must interpolate boundary attributes. It does not identify a watertight independent eyeball."
+      },
+      "suggestedNativeEyelidInfluence": {
+        "upperSkinBandAboveOpening": 0.0055,
+        "lowerSkinBandBelowOpening": 0.0025,
+        "lateralFalloffPastCorners": 0.0015,
+        "constraints": [
+          "Keep eye corners effectively pinned",
+          "Do not deform eyebrows or nasal bridge",
+          "Native neutral positions and UVs must remain bit-identical",
+          "Verify intermediate and fully closed blink in front and side views"
+        ],
+        "status": "Starting envelope requiring rendered validation, not an approved deformation"
+      },
+      "uncertainty": {
+        "openingMarginXYMetres": 0.0007,
+        "irisCentreXYMetres": 0.0006,
+        "reason": "Manual image/normal review of native mesh; coloured opening edge is soft and partly includes baked eyelash shading"
+      }
+    },
+    "positiveX": {
+      "anatomicalSide": "left",
+      "screenSideInFrontView": "right",
+      "centreDefinition": "Apparent iris centre on existing UV texture; NOT a fitted globe rotation pivot",
+      "centre": [
+        0.03420427,
+        0.80385023,
+        0.09321503
+      ],
+      "apparentIrisCentre": {
+        "canonical": [
+          0.03420427,
+          0.80385023,
+          0.09321503
+        ],
+        "pixel": [
+          1403,
+          313
+        ],
+        "triangleIndex": 215987,
+        "vertexIndices": [
+          122260,
+          122262,
+          122264
+        ],
+        "barycentric": [
+          0.509208,
+          0.0169422,
+          0.4738498
+        ],
+        "uv": [
+          0.9357337,
+          0.7241743
+        ]
+      },
+      "innerCorner": {
+        "canonical": [
+          0.01708286,
+          0.79929803,
+          0.09049245
+        ],
+        "pixel": [
+          1181,
+          372
+        ],
+        "triangleIndex": 212389,
+        "vertexIndices": [
+          120276,
+          120294,
+          120287
+        ],
+        "barycentric": [
+          0.2922056,
+          0.2344199,
+          0.4733745
+        ],
+        "uv": [
+          0.9310829,
+          0.7305959
+        ]
+      },
+      "outerCorner": {
+        "canonical": [
+          0.05186555,
+          0.80469894,
+          0.08546294
+        ],
+        "pixel": [
+          1632,
+          302
+        ],
+        "triangleIndex": 213132,
+        "vertexIndices": [
+          120784,
+          120668,
+          120785
+        ],
+        "barycentric": [
+          0.4183329,
+          0.5706409,
+          0.0110263
+        ],
+        "uv": [
+          0.5306566,
+          0.8809279
+        ]
+      },
+      "cornerMidpointXY": [
+        0.0344742,
+        0.80199848
+      ],
+      "upperLidOpeningCurve": [
+        {
+          "canonical": [
+            0.01708286,
+            0.79929803,
+            0.09049245
+          ],
+          "pixel": [
+            1181,
+            372
+          ],
+          "triangleIndex": 212389,
+          "vertexIndices": [
+            120276,
+            120294,
+            120287
+          ],
+          "barycentric": [
+            0.2922056,
+            0.2344199,
+            0.4733745
+          ],
+          "uv": [
+            0.9310829,
+            0.7305959
+          ]
+        },
+        {
+          "canonical": [
+            0.02009067,
+            0.80238427,
+            0.09140596
+          ],
+          "pixel": [
+            1220,
+            332
+          ],
+          "triangleIndex": 215426,
+          "vertexIndices": [
+            122002,
+            121992,
+            121990
+          ],
+          "barycentric": [
+            0.4594671,
+            0.0242498,
+            0.5162831
+          ],
+          "uv": [
+            0.9312864,
+            0.7288024
+          ]
+        },
+        {
+          "canonical": [
+            0.02317561,
+            0.80508472,
+            0.09451673
+          ],
+          "pixel": [
+            1260,
+            297
+          ],
+          "triangleIndex": 215465,
+          "vertexIndices": [
+            122022,
+            122025,
+            122024
+          ],
+          "barycentric": [
+            0.1122297,
+            0.3995697,
+            0.4882006
+          ],
+          "uv": [
+            0.9313158,
+            0.7265962
+          ]
+        },
+        {
+          "canonical": [
+            0.02626055,
+            0.80709077,
+            0.09617266
+          ],
+          "pixel": [
+            1300,
+            271
+          ],
+          "triangleIndex": 215686,
+          "vertexIndices": [
+            122123,
+            122125,
+            122122
+          ],
+          "barycentric": [
+            0.6011578,
+            0.2332046,
+            0.1656377
+          ],
+          "uv": [
+            0.9316057,
+            0.7248912
+          ]
+        },
+        {
+          "canonical": [
+            0.02934549,
+            0.80832526,
+            0.09717949
+          ],
+          "pixel": [
+            1340,
+            255
+          ],
+          "triangleIndex": 215712,
+          "vertexIndices": [
+            122139,
+            122140,
+            122137
+          ],
+          "barycentric": [
+            0.2364637,
+            0.4352552,
+            0.3282811
+          ],
+          "uv": [
+            0.9321787,
+            0.7234652
+          ]
+        },
+        {
+          "canonical": [
+            0.03243043,
+            0.8087882,
+            0.09760625
+          ],
+          "pixel": [
+            1380,
+            249
+          ],
+          "triangleIndex": 216049,
+          "vertexIndices": [
+            122141,
+            122161,
+            122142
+          ],
+          "barycentric": [
+            0.0217318,
+            0.7324502,
+            0.245818
+          ],
+          "uv": [
+            0.9330339,
+            0.7223619
+          ]
+        },
+        {
+          "canonical": [
+            0.03551537,
+            0.80871104,
+            0.09744449
+          ],
+          "pixel": [
+            1420,
+            250
+          ],
+          "triangleIndex": 216073,
+          "vertexIndices": [
+            122294,
+            122301,
+            122293
+          ],
+          "barycentric": [
+            0.8999773,
+            0.0779623,
+            0.0220604
+          ],
+          "uv": [
+            0.934091,
+            0.7214992
+          ]
+        },
+        {
+          "canonical": [
+            0.03860031,
+            0.80817095,
+            0.0966595
+          ],
+          "pixel": [
+            1460,
+            257
+          ],
+          "triangleIndex": 216059,
+          "vertexIndices": [
+            122297,
+            122291,
+            122295
+          ],
+          "barycentric": [
+            0.5205062,
+            0.0293526,
+            0.4501412
+          ],
+          "uv": [
+            0.9353493,
+            0.720826
+          ]
+        },
+        {
+          "canonical": [
+            0.04168525,
+            0.80693646,
+            0.0948409
+          ],
+          "pixel": [
+            1500,
+            273
+          ],
+          "triangleIndex": 216118,
+          "vertexIndices": [
+            122326,
+            122327,
+            122289
+          ],
+          "barycentric": [
+            0.3109498,
+            0.3406428,
+            0.3484074
+          ],
+          "uv": [
+            0.9369735,
+            0.7204295
+          ]
+        },
+        {
+          "canonical": [
+            0.04477019,
+            0.80593343,
+            0.09266272
+          ],
+          "pixel": [
+            1540,
+            286
+          ],
+          "triangleIndex": 216025,
+          "vertexIndices": [
+            122279,
+            120626,
+            122281
+          ],
+          "barycentric": [
+            0.0608082,
+            0.456764,
+            0.4824278
+          ],
+          "uv": [
+            0.9386276,
+            0.7199372
+          ]
+        },
+        {
+          "canonical": [
+            0.04785513,
+            0.80493041,
+            0.08991817
+          ],
+          "pixel": [
+            1580,
+            299
+          ],
+          "triangleIndex": 213147,
+          "vertexIndices": [
+            120792,
+            120627,
+            120789
+          ],
+          "barycentric": [
+            0.0390972,
+            0.5122284,
+            0.4486745
+          ],
+          "uv": [
+            0.9404772,
+            0.7194014
+          ]
+        },
+        {
+          "canonical": [
+            0.05186555,
+            0.80469894,
+            0.08546294
+          ],
+          "pixel": [
+            1632,
+            302
+          ],
+          "triangleIndex": 213132,
+          "vertexIndices": [
+            120784,
+            120668,
+            120785
+          ],
+          "barycentric": [
+            0.4183329,
+            0.5706409,
+            0.0110263
+          ],
+          "uv": [
+            0.5306566,
+            0.8809279
+          ]
+        }
+      ],
+      "lowerLidOpeningCurve": [
+        {
+          "canonical": [
+            0.01708286,
+            0.79929803,
+            0.09049245
+          ],
+          "pixel": [
+            1181,
+            372
+          ],
+          "triangleIndex": 212389,
+          "vertexIndices": [
+            120276,
+            120294,
+            120287
+          ],
+          "barycentric": [
+            0.2922056,
+            0.2344199,
+            0.4733745
+          ],
+          "uv": [
+            0.9310829,
+            0.7305959
+          ]
+        },
+        {
+          "canonical": [
+            0.02009067,
+            0.79968381,
+            0.09082829
+          ],
+          "pixel": [
+            1220,
+            367
+          ],
+          "triangleIndex": 212396,
+          "vertexIndices": [
+            120293,
+            120295,
+            120299
+          ],
+          "barycentric": [
+            0.3124383,
+            0.1008432,
+            0.5867185
+          ],
+          "uv": [
+            0.9319861,
+            0.7297595
+          ]
+        },
+        {
+          "canonical": [
+            0.02317561,
+            0.79968381,
+            0.09128981
+          ],
+          "pixel": [
+            1260,
+            367
+          ],
+          "triangleIndex": 215395,
+          "vertexIndices": [
+            120295,
+            121985,
+            121983
+          ],
+          "barycentric": [
+            0.548599,
+            0.3575889,
+            0.0938121
+          ],
+          "uv": [
+            0.9330817,
+            0.7289703
+          ]
+        },
+        {
+          "canonical": [
+            0.02626055,
+            0.79937519,
+            0.09149904
+          ],
+          "pixel": [
+            1300,
+            371
+          ],
+          "triangleIndex": 215472,
+          "vertexIndices": [
+            121840,
+            122028,
+            122027
+          ],
+          "barycentric": [
+            0.0458671,
+            0.1237957,
+            0.8303371
+          ],
+          "uv": [
+            0.934289,
+            0.7282955
+          ]
+        },
+        {
+          "canonical": [
+            0.02934549,
+            0.79891225,
+            0.09175746
+          ],
+          "pixel": [
+            1340,
+            377
+          ],
+          "triangleIndex": 215482,
+          "vertexIndices": [
+            122026,
+            122034,
+            122028
+          ],
+          "barycentric": [
+            0.3641399,
+            0.6340991,
+            0.0017609
+          ],
+          "uv": [
+            0.935525,
+            0.7276451
+          ]
+        },
+        {
+          "canonical": [
+            0.03243043,
+            0.79875794,
+            0.09209375
+          ],
+          "pixel": [
+            1380,
+            379
+          ],
+          "triangleIndex": 215932,
+          "vertexIndices": [
+            122240,
+            122038,
+            122035
+          ],
+          "barycentric": [
+            0.6164224,
+            0.1867408,
+            0.1968368
+          ],
+          "uv": [
+            0.936689,
+            0.7268037
+          ]
+        },
+        {
+          "canonical": [
+            0.03551537,
+            0.79914372,
+            0.09200783
+          ],
+          "pixel": [
+            1420,
+            374
+          ],
+          "triangleIndex": 215948,
+          "vertexIndices": [
+            122241,
+            122247,
+            122242
+          ],
+          "barycentric": [
+            0.6977921,
+            0.1688375,
+            0.1333704
+          ],
+          "uv": [
+            0.9377554,
+            0.7257302
+          ]
+        },
+        {
+          "canonical": [
+            0.03860031,
+            0.80045537,
+            0.09124491
+          ],
+          "pixel": [
+            1460,
+            357
+          ],
+          "triangleIndex": 215969,
+          "vertexIndices": [
+            122256,
+            120590,
+            122255
+          ],
+          "barycentric": [
+            0.1733956,
+            0.3710127,
+            0.4555917
+          ],
+          "uv": [
+            0.9386608,
+            0.7242864
+          ]
+        },
+        {
+          "canonical": [
+            0.04168525,
+            0.80261573,
+            0.08992654
+          ],
+          "pixel": [
+            1500,
+            329
+          ],
+          "triangleIndex": 212837,
+          "vertexIndices": [
+            120598,
+            120599,
+            120600
+          ],
+          "barycentric": [
+            0.651691,
+            0.1542593,
+            0.1940497
+          ],
+          "uv": [
+            0.9394069,
+            0.7224811
+          ]
+        },
+        {
+          "canonical": [
+            0.04477019,
+            0.80392738,
+            0.08909937
+          ],
+          "pixel": [
+            1540,
+            312
+          ],
+          "triangleIndex": 212878,
+          "vertexIndices": [
+            120622,
+            120623,
+            120621
+          ],
+          "barycentric": [
+            0.1573545,
+            0.6396917,
+            0.2029539
+          ],
+          "uv": [
+            0.9402393,
+            0.7209899
+          ]
+        },
+        {
+          "canonical": [
+            0.04785513,
+            0.80462179,
+            0.08936286
+          ],
+          "pixel": [
+            1580,
+            303
+          ],
+          "triangleIndex": 213146,
+          "vertexIndices": [
+            120789,
+            120627,
+            120625
+          ],
+          "barycentric": [
+            0.6413285,
+            0.1883593,
+            0.1703121
+          ],
+          "uv": [
+            0.9407334,
+            0.7195426
+          ]
+        },
+        {
+          "canonical": [
+            0.05186555,
+            0.80469894,
+            0.08546294
+          ],
+          "pixel": [
+            1632,
+            302
+          ],
+          "triangleIndex": 213132,
+          "vertexIndices": [
+            120784,
+            120668,
+            120785
+          ],
+          "barycentric": [
+            0.4183329,
+            0.5706409,
+            0.0110263
+          ],
+          "uv": [
+            0.5306566,
+            0.8809279
+          ]
+        }
+      ],
+      "curveOrder": "ascending canonical X",
+      "openingWidthX": 0.03478269,
+      "openingYRange": [
+        0.79875794,
+        0.8087882
+      ],
+      "eyeSurfaceExtractionGuide": {
+        "polygonXY": [
+          [
+            0.01708286,
+            0.79929803
+          ],
+          [
+            0.02009067,
+            0.80238427
+          ],
+          [
+            0.02317561,
+            0.80508472
+          ],
+          [
+            0.02626055,
+            0.80709077
+          ],
+          [
+            0.02934549,
+            0.80832526
+          ],
+          [
+            0.03243043,
+            0.8087882
+          ],
+          [
+            0.03551537,
+            0.80871104
+          ],
+          [
+            0.03860031,
+            0.80817095
+          ],
+          [
+            0.04168525,
+            0.80693646
+          ],
+          [
+            0.04477019,
+            0.80593343
+          ],
+          [
+            0.04785513,
+            0.80493041
+          ],
+          [
+            0.05186555,
+            0.80469894
+          ],
+          [
+            0.04785513,
+            0.80462179
+          ],
+          [
+            0.04477019,
+            0.80392738
+          ],
+          [
+            0.04168525,
+            0.80261573
+          ],
+          [
+            0.03860031,
+            0.80045537
+          ],
+          [
+            0.03551537,
+            0.79914372
+          ],
+          [
+            0.03243043,
+            0.79875794
+          ],
+          [
+            0.02934549,
+            0.79891225
+          ],
+          [
+            0.02626055,
+            0.79937519
+          ],
+          [
+            0.02317561,
+            0.79968381
+          ],
+          [
+            0.02009067,
+            0.79968381
+          ]
+        ],
+        "requiresFrontmostSurfaceGate": true,
+        "maxFrontDepthDeviation": 0.0015,
+        "triangleCentroidCandidates": 318,
+        "uniqueCandidateVertices": 193,
+        "surfaceBounds": {
+          "min": [
+            0.01793207,
+            0.79817461,
+            0.08623007
+          ],
+          "max": [
+            0.05131801,
+            0.80892359,
+            0.09765408
+          ]
+        },
+        "note": "Selection contains the existing painted sclera/iris surface only. Final clipping must interpolate boundary attributes. It does not identify a watertight independent eyeball."
+      },
+      "suggestedNativeEyelidInfluence": {
+        "upperSkinBandAboveOpening": 0.0055,
+        "lowerSkinBandBelowOpening": 0.0025,
+        "lateralFalloffPastCorners": 0.0015,
+        "constraints": [
+          "Keep eye corners effectively pinned",
+          "Do not deform eyebrows or nasal bridge",
+          "Native neutral positions and UVs must remain bit-identical",
+          "Verify intermediate and fully closed blink in front and side views"
+        ],
+        "status": "Starting envelope requiring rendered validation, not an approved deformation"
+      },
+      "uncertainty": {
+        "openingMarginXYMetres": 0.0007,
+        "irisCentreXYMetres": 0.0006,
+        "reason": "Manual image/normal review of native mesh; coloured opening edge is soft and partly includes baked eyelash shading"
+      }
+    }
+  },
+  "limitations": [
+    "Single continuous fused Meshy surface: there are no native separate eyeballs or mobile eyelids.",
+    "Landmarks guide precise clipping and native-surface morphing, but do not prove physically correct gaze rotation.",
+    "Small asymmetry is intentional in the retained source. Do not replace curves with one mirrored ellipse.",
+    "The 0.7 mm margin uncertainty is material for this eye size; visual verification is mandatory."
+  ],
+  "diagnostics": {
+    "colour": "/workspace/scratch/2d14e02e29a1/meshy-v7/eye-review/native-eye-surface-colour.png",
+    "normals": "/workspace/scratch/2d14e02e29a1/meshy-v7/eye-review/native-eye-surface-normals.png",
+    "grid": "/workspace/scratch/2d14e02e29a1/meshy-v7/eye-review/native-eye-surface-grid.png",
+    "landmarks": "/workspace/scratch/2d14e02e29a1/ricewind-site/.sites-checkout/validation-v7/eye-landmarks.png"
+  },
+  "mouth": {
+    "status": "Closed-lip seam fitting guide; not an open-mouth topology or oral cavity",
+    "method": "At each X, find local minimum front-surface Z inside a visually bracketed native lip groove; exact triangle interpolation at selected XY",
+    "lipCentreCurve": [
+      {
+        "canonical": [
+          -0.0264,
+          0.73654545,
+          0.08595067
+        ],
+        "pixel": [
+          310,
+          224
+        ],
+        "triangleIndex": 153245,
+        "vertexIndices": [
+          87381,
+          87385,
+          87374
+        ],
+        "barycentric": [
+          0.1065128,
+          0.0260824,
+          0.8674048
+        ],
+        "uv": [
+          0.8739549,
+          0.7929943
+        ],
+        "localSearchWindowY": [
+          0.7358,
+          0.738
+        ],
+        "atSearchBoundary": false
+      },
+      {
+        "canonical": [
+          -0.022,
+          0.73564448,
+          0.08972575
+        ],
+        "pixel": [
+          383,
+          239
+        ],
+        "triangleIndex": 153367,
+        "vertexIndices": [
+          87353,
+          87442,
+          87441
+        ],
+        "barycentric": [
+          0.0257263,
+          0.628349,
+          0.3459248
+        ],
+        "uv": [
+          0.8759054,
+          0.7911822
+        ],
+        "localSearchWindowY": [
+          0.7346806,
+          0.7368806
+        ],
+        "atSearchBoundary": false
+      },
+      {
+        "canonical": [
+          -0.0176,
+          0.73468344,
+          0.09311625
+        ],
+        "pixel": [
+          456,
+          255
+        ],
+        "triangleIndex": 154222,
+        "vertexIndices": [
+          87677,
+          87680,
+          87923
+        ],
+        "barycentric": [
+          0.6515223,
+          0.0285429,
+          0.3199348
+        ],
+        "uv": [
+          0.8779117,
+          0.7893736
+        ],
+        "localSearchWindowY": [
+          0.7337081,
+          0.7359081
+        ],
+        "atSearchBoundary": false
+      },
+      {
+        "canonical": [
+          -0.0132,
+          0.73414286,
+          0.09646262
+        ],
+        "pixel": [
+          530,
+          264
+        ],
+        "triangleIndex": 153912,
+        "vertexIndices": [
+          87746,
+          87744,
+          87752
+        ],
+        "barycentric": [
+          0.4904655,
+          0.0106144,
+          0.4989201
+        ],
+        "uv": [
+          0.8797907,
+          0.7874311
+        ],
+        "localSearchWindowY": [
+          0.7328927,
+          0.7350927
+        ],
+        "atSearchBoundary": false
+      },
+      {
+        "canonical": [
+          -0.0088,
+          0.7337224,
+          0.09910248
+        ],
+        "pixel": [
+          603,
+          271
+        ],
+        "triangleIndex": 154046,
+        "vertexIndices": [
+          87765,
+          87819,
+          87772
+        ],
+        "barycentric": [
+          0.6080434,
+          0.3597017,
+          0.0322549
+        ],
+        "uv": [
+          0.8816258,
+          0.7855954
+        ],
+        "localSearchWindowY": [
+          0.7322488,
+          0.7344488
+        ],
+        "atSearchBoundary": false
+      },
+      {
+        "canonical": [
+          -0.0044,
+          0.73336201,
+          0.10065123
+        ],
+        "pixel": [
+          676,
+          277
+        ],
+        "triangleIndex": 154101,
+        "vertexIndices": [
+          87854,
+          87850,
+          87849
+        ],
+        "barycentric": [
+          0.5756225,
+          0.0355442,
+          0.3888333
+        ],
+        "uv": [
+          0.8833892,
+          0.784004
+        ],
+        "localSearchWindowY": [
+          0.7317997,
+          0.7339997
+        ],
+        "atSearchBoundary": false
+      },
+      {
+        "canonical": [
+          0.0,
+          0.7325211,
+          0.10106283
+        ],
+        "pixel": [
+          750,
+          291
+        ],
+        "triangleIndex": 199422,
+        "vertexIndices": [
+          87863,
+          87872,
+          87862
+        ],
+        "barycentric": [
+          0.102703,
+          0.0169702,
+          0.8803268
+        ],
+        "uv": [
+          0.8745498,
+          0.6518303
+        ],
+        "localSearchWindowY": [
+          0.7316,
+          0.7338
+        ],
+        "atSearchBoundary": false
+      },
+      {
+        "canonical": [
+          0.0044,
+          0.73312175,
+          0.10061444
+        ],
+        "pixel": [
+          823,
+          281
+        ],
+        "triangleIndex": 199414,
+        "vertexIndices": [
+          112888,
+          112889,
+          112890
+        ],
+        "barycentric": [
+          0.2252805,
+          0.7391349,
+          0.0355846
+        ],
+        "uv": [
+          0.8752991,
+          0.6498946
+        ],
+        "localSearchWindowY": [
+          0.7318997,
+          0.7340997
+        ],
+        "atSearchBoundary": false
+      },
+      {
+        "canonical": [
+          0.0088,
+          0.73366234,
+          0.09934452
+        ],
+        "pixel": [
+          896,
+          272
+        ],
+        "triangleIndex": 199504,
+        "vertexIndices": [
+          112906,
+          112926,
+          112907
+        ],
+        "barycentric": [
+          0.0326016,
+          0.8797829,
+          0.0876155
+        ],
+        "uv": [
+          0.8762481,
+          0.6478543
+        ],
+        "localSearchWindowY": [
+          0.7323488,
+          0.7345488
+        ],
+        "atSearchBoundary": false
+      },
+      {
+        "canonical": [
+          0.0132,
+          0.73384253,
+          0.09675669
+        ],
+        "pixel": [
+          969,
+          269
+        ],
+        "triangleIndex": 199300,
+        "vertexIndices": [
+          112830,
+          112832,
+          112834
+        ],
+        "barycentric": [
+          0.2052922,
+          0.0198436,
+          0.7748642
+        ],
+        "uv": [
+          0.8776201,
+          0.6457505
+        ],
+        "localSearchWindowY": [
+          0.7329927,
+          0.7351927
+        ],
+        "atSearchBoundary": false
+      },
+      {
+        "canonical": [
+          0.0176,
+          0.73456331,
+          0.09327749
+        ],
+        "pixel": [
+          1043,
+          257
+        ],
+        "triangleIndex": 199831,
+        "vertexIndices": [
+          112950,
+          112949,
+          112948
+        ],
+        "barycentric": [
+          -0.0219456,
+          0.8219696,
+          0.199976
+        ],
+        "uv": [
+          0.8788993,
+          0.6434463
+        ],
+        "localSearchWindowY": [
+          0.7338081,
+          0.7360081
+        ],
+        "atSearchBoundary": false
+      },
+      {
+        "canonical": [
+          0.022,
+          0.73504383,
+          0.08981499
+        ],
+        "pixel": [
+          1116,
+          249
+        ],
+        "triangleIndex": 198054,
+        "vertexIndices": [
+          112145,
+          112196,
+          112197
+        ],
+        "barycentric": [
+          0.0138522,
+          0.4380243,
+          0.5481235
+        ],
+        "uv": [
+          0.8802827,
+          0.64125
+        ],
+        "localSearchWindowY": [
+          0.7347806,
+          0.7369806
+        ],
+        "atSearchBoundary": false
+      },
+      {
+        "canonical": [
+          0.0264,
+          0.73660552,
+          0.08578858
+        ],
+        "pixel": [
+          1189,
+          223
+        ],
+        "triangleIndex": 198073,
+        "vertexIndices": [
+          112204,
+          112209,
+          112165
+        ],
+        "barycentric": [
+          0.7798791,
+          0.1523422,
+          0.0677787
+        ],
+        "uv": [
+          0.8813182,
+          0.638757
+        ],
+        "localSearchWindowY": [
+          0.7359,
+          0.7381
+        ],
+        "atSearchBoundary": false
+      }
+    ],
+    "centralSeam": {
+      "canonical": [
+        0.0,
+        0.7325211,
+        0.10106283
+      ],
+      "pixel": [
+        750,
+        291
+      ],
+      "triangleIndex": 199422,
+      "vertexIndices": [
+        87863,
+        87872,
+        87862
+      ],
+      "barycentric": [
+        0.102703,
+        0.0169702,
+        0.8803268
+      ],
+      "uv": [
+        0.8745498,
+        0.6518303
+      ],
+      "localSearchWindowY": [
+        0.7316,
+        0.7338
+      ],
+      "atSearchBoundary": false
+    },
+    "xSpan": [
+      -0.0264,
+      0.0264
+    ],
+    "centreComparison": "Old V6 Y=.7312 lies below the native closed-lip groove; retain source smile arc rather than a horizontal slit",
+    "uncertaintyMetres": 0.0006,
+    "limitations": [
+      "The lips are fused in the source mesh. No independent lip contact edge or interior is present.",
+      "End points are provisional near the smile corners; the true coloured corner fades into skin.",
+      "The closed seam is a curved groove, not a rectangular opening. The neutral source shape must be preserved."
+    ],
+    "diagnostic": "/workspace/scratch/2d14e02e29a1/ricewind-site/.sites-checkout/validation-v7/lip-landmarks.png"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "file": "src/assets/hinako-game.glb",
+  "sha256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+  "gpuValidation": false,
+  "checks": [
+    {
+      "name": "complete_weighted_Thumb_chain",
+      "passed": true,
+      "data": {
+        "finger": "Thumb",
+        "correctParents": true,
+        "mirrorError": 4.870909018097131e-8,
+        "totalSkinWeight": 67.2750350355661
+      }
+    },
+    {
+      "name": "complete_weighted_Index_chain",
+      "passed": true,
+      "data": {
+        "finger": "Index",
+        "correctParents": true,
+        "mirrorError": 4.9933243291412907e-8,
+        "totalSkinWeight": 44.53777229585103
+      }
+    },
+    {
+      "name": "complete_weighted_Middle_chain",
+      "passed": true,
+      "data": {
+        "finger": "Middle",
+        "correctParents": true,
+        "mirrorError": 5.2503094156258726e-8,
+        "totalSkinWeight": 58.42721294858575
+      }
+    },
+    {
+      "name": "complete_weighted_Ring_chain",
+      "passed": true,
+      "data": {
+        "finger": "Ring",
+        "correctParents": true,
+        "mirrorError": 5.4308506702425605e-8,
+        "totalSkinWeight": 80.17035928595578
+      }
+    },
+    {
+      "name": "complete_weighted_Pinky_chain",
+      "passed": true,
+      "data": {
+        "finger": "Pinky",
+        "correctParents": true,
+        "mirrorError": 5.239115081043375e-8,
+        "totalSkinWeight": 82.40673031664261
+      }
+    },
+    {
+      "name": "rest_skinning_preserves_surface",
+      "passed": true,
+      "data": {
+        "maxRestDrift": 0.000001568070824826039
+      }
+    },
+    {
+      "name": "animated_walk_hand_integrity",
+      "passed": true,
+      "data": {
+        "name": "walk",
+        "samples": 5,
+        "finite": true,
+        "maxHandRadius": 0.18604450235444644,
+        "maxSegmentDrift": 2.4257198666388646e-8
+      }
+    },
+    {
+      "name": "animated_run_hand_integrity",
+      "passed": true,
+      "data": {
+        "name": "run",
+        "samples": 5,
+        "finite": true,
+        "maxHandRadius": 0.19430279418329613,
+        "maxSegmentDrift": 2.4257198666388646e-8
+      }
+    },
+    {
+      "name": "animated_idle_hand_integrity",
+      "passed": true,
+      "data": {
+        "name": "idle",
+        "samples": 5,
+        "finite": true,
+        "maxHandRadius": 0.191965745020377,
+        "maxSegmentDrift": 2.4257198666388646e-8
+      }
+    },
+    {
+      "name": "right_index_curl_is_local_and_drives_skin",
+      "passed": true,
+      "data": {
+        "movedVertices": 135,
+        "maxOutsideDelta": 0
+      }
+    }
+  ],
+  "fingers": [
+    {
+      "finger": "Thumb",
+      "correctParents": true,
+      "mirrorError": 4.870909018097131e-8,
+      "totalSkinWeight": 67.2750350355661
+    },
+    {
+      "finger": "Index",
+      "correctParents": true,
+      "mirrorError": 4.9933243291412907e-8,
+      "totalSkinWeight": 44.53777229585103
+    },
+    {
+      "finger": "Middle",
+      "correctParents": true,
+      "mirrorError": 5.2503094156258726e-8,
+      "totalSkinWeight": 58.42721294858575
+    },
+    {
+      "finger": "Ring",
+      "correctParents": true,
+      "mirrorError": 5.4308506702425605e-8,
+      "totalSkinWeight": 80.17035928595578
+    },
+    {
+      "finger": "Pinky",
+      "correctParents": true,
+      "mirrorError": 5.239115081043375e-8,
+      "totalSkinWeight": 82.40673031664261
+    }
+  ],
+  "clips": [
+    {
+      "name": "walk",
+      "samples": 5,
+      "finite": true,
+      "maxHandRadius": 0.18604450235444644,
+      "maxSegmentDrift": 2.4257198666388646e-8
+    },
+    {
+      "name": "run",
+      "samples": 5,
+      "finite": true,
+      "maxHandRadius": 0.19430279418329613,
+      "maxSegmentDrift": 2.4257198666388646e-8
+    },
+    {
+      "name": "idle",
+      "samples": 5,
+      "finite": true,
+      "maxHandRadius": 0.191965745020377,
+      "maxSegmentDrift": 2.4257198666388646e-8
+    }
+  ],
+  "passed": true
+}

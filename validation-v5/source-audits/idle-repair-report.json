@@ -1,0 +1,12 @@
+{
+  "source": "meshy-cea174aa.glb",
+  "destination": "hinako-idle-fixed.glb",
+  "renamed_right_ankle": 52,
+  "right_ankle_rest_drift_m": 6.290071080661264e-07,
+  "weight_vertices_changed": 11740,
+  "remote_foot_influences_removed": 1809,
+  "cross_leg_influences_removed": 1962,
+  "shoe_vertices_stiffened": 1002,
+  "zero_weight_fallbacks": 0,
+  "animation_right_foot_keys": 121
+}

@@ -1,0 +1,198 @@
+{
+  "version": 9,
+  "passed": true,
+  "checks": [
+    {
+      "name": "head and hair are real independent meshes",
+      "passed": true,
+      "modules": [
+        "fringe",
+        "side-left",
+        "side-right",
+        "rear",
+        "clip",
+        "scalp"
+      ],
+      "meshCount": 12
+    },
+    {
+      "name": "hair does not read the facial texture atlas",
+      "passed": true
+    },
+    {
+      "name": "skin keeps its original independent material",
+      "passed": true
+    },
+    {
+      "name": "parts share the production skeleton and bind matrix",
+      "passed": true
+    },
+    {
+      "name": "native triangles are partitioned without duplicated hair layers",
+      "passed": true,
+      "levels": [
+        {
+          "lod": "high",
+          "sourceTriangles": 237555,
+          "skinTriangles": 52312,
+          "hairTriangles": 185243,
+          "scalpTriangles": 4992,
+          "modules": [
+            {
+              "name": "fringe",
+              "vertices": 26222,
+              "triangles": 46965,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "side-left",
+              "vertices": 11812,
+              "triangles": 20441,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "side-right",
+              "vertices": 12822,
+              "triangles": 21765,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "rear",
+              "vertices": 54040,
+              "triangles": 95592,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "clip",
+              "vertices": 327,
+              "triangles": 480,
+              "faceAtlasUsed": true
+            },
+            {
+              "name": "scalp",
+              "vertices": 2665,
+              "triangles": 4992,
+              "faceAtlasUsed": false
+            }
+          ],
+          "preservedVertexIndexing": true
+        },
+        {
+          "lod": "low",
+          "sourceTriangles": 5167,
+          "skinTriangles": 1699,
+          "hairTriangles": 3468,
+          "scalpTriangles": 1216,
+          "modules": [
+            {
+              "name": "fringe",
+              "vertices": 671,
+              "triangles": 853,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "side-left",
+              "vertices": 312,
+              "triangles": 347,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "side-right",
+              "vertices": 385,
+              "triangles": 421,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "rear",
+              "vertices": 1421,
+              "triangles": 1837,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "clip",
+              "vertices": 20,
+              "triangles": 10,
+              "faceAtlasUsed": true
+            },
+            {
+              "name": "scalp",
+              "vertices": 693,
+              "triangles": 1216,
+              "faceAtlasUsed": false
+            }
+          ],
+          "preservedVertexIndexing": true
+        }
+      ]
+    },
+    {
+      "name": "all skinning and vertex buffers are finite and normalized",
+      "passed": true,
+      "invalid": 0
+    },
+    {
+      "name": "LOD 1m keeps head and all attached parts together",
+      "passed": true
+    },
+    {
+      "name": "LOD 8m keeps head and all attached parts together",
+      "passed": true
+    },
+    {
+      "name": "LOD 4.2m keeps head and all attached parts together",
+      "passed": true
+    },
+    {
+      "name": "LOD 1m keeps head and all attached parts together",
+      "passed": true
+    },
+    {
+      "name": "module hiding survives LOD changes",
+      "passed": true
+    },
+    {
+      "name": "near and far necks stay closed through head turns",
+      "passed": true,
+      "samples": 18,
+      "maximumError": 0
+    },
+    {
+      "name": "wind leaves facial skin, scalp and authored roots fixed",
+      "passed": true,
+      "skinChange": 0,
+      "rootChange": 0
+    },
+    {
+      "name": "wind moves independent strand tips within a bounded range",
+      "passed": true,
+      "tipChange": 0.010815117042656211,
+      "maximumHairChange": 0.010815117042656211,
+      "worldMotion": {
+        "hair": 0.009108697582108735,
+        "skirt": 0.015541514038423465,
+        "collar": 0.01105564866073393
+      }
+    },
+    {
+      "name": "independent hair sections retain position and smooth lighting under wind",
+      "passed": true,
+      "sharedBoundaryVertices": 908,
+      "maximumGap": 0,
+      "maximumNormalAngleDegrees": 0
+    },
+    {
+      "name": "wind preserves the authored eyelid and jaw expression normals",
+      "passed": true
+    },
+    {
+      "name": "hidden near hair receives no wind updates",
+      "passed": true
+    },
+    {
+      "name": "dispose restores original body mesh list",
+      "passed": true,
+      "remaining": 1
+    }
+  ],
+  "note": "Actual production meshes, skeleton and motion; not browser frame-rate or visual acceptance."
+}

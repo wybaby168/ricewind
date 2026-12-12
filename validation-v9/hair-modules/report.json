@@ -1,0 +1,465 @@
+{
+  "kind": "Production independent hairstyle and scalp checks; visual inspection still required",
+  "checks": [
+    {
+      "name": "Production graft owns independent hair modules",
+      "pass": true,
+      "evidence": "independent skinned scalp, fringe, left/right side locks, rear bob and clip; strand UVs separate from skin atlas"
+    },
+    {
+      "name": "high skin and hair keep original triangle partition",
+      "pass": true,
+      "evidence": {
+        "skin": 52312,
+        "hair": 185243,
+        "original": 237555
+      }
+    },
+    {
+      "name": "high skin retains native atlas and isotropic material",
+      "pass": true,
+      "evidence": {
+        "map": true,
+        "anisotropy": 0
+      }
+    },
+    {
+      "name": "high fringe independent geometry and shared skeleton",
+      "pass": true,
+      "evidence": {
+        "vertices": 26222,
+        "triangles": 46965
+      }
+    },
+    {
+      "name": "high fringe hair cannot read face atlas",
+      "pass": true,
+      "evidence": {
+        "uv": "independent strand coordinates",
+        "sourceAtlasUsed": false
+      }
+    },
+    {
+      "name": "high fringe follows Head joint and roots stay pinned",
+      "pass": true,
+      "evidence": {
+        "wrongJointVertices": 0,
+        "pinnedRootVertices": 5354,
+        "weightSum": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "high side-left independent geometry and shared skeleton",
+      "pass": true,
+      "evidence": {
+        "vertices": 11812,
+        "triangles": 20441
+      }
+    },
+    {
+      "name": "high side-left hair cannot read face atlas",
+      "pass": true,
+      "evidence": {
+        "uv": "independent strand coordinates",
+        "sourceAtlasUsed": false
+      }
+    },
+    {
+      "name": "high side-left follows Head joint and roots stay pinned",
+      "pass": true,
+      "evidence": {
+        "wrongJointVertices": 0,
+        "pinnedRootVertices": 2272,
+        "weightSum": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "high side-right independent geometry and shared skeleton",
+      "pass": true,
+      "evidence": {
+        "vertices": 12822,
+        "triangles": 21765
+      }
+    },
+    {
+      "name": "high side-right hair cannot read face atlas",
+      "pass": true,
+      "evidence": {
+        "uv": "independent strand coordinates",
+        "sourceAtlasUsed": false
+      }
+    },
+    {
+      "name": "high side-right follows Head joint and roots stay pinned",
+      "pass": true,
+      "evidence": {
+        "wrongJointVertices": 0,
+        "pinnedRootVertices": 3785,
+        "weightSum": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "high rear independent geometry and shared skeleton",
+      "pass": true,
+      "evidence": {
+        "vertices": 54040,
+        "triangles": 95592
+      }
+    },
+    {
+      "name": "high rear hair cannot read face atlas",
+      "pass": true,
+      "evidence": {
+        "uv": "independent strand coordinates",
+        "sourceAtlasUsed": false
+      }
+    },
+    {
+      "name": "high rear follows Head joint and roots stay pinned",
+      "pass": true,
+      "evidence": {
+        "wrongJointVertices": 0,
+        "pinnedRootVertices": 4597,
+        "weightSum": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "high clip independent geometry and shared skeleton",
+      "pass": true,
+      "evidence": {
+        "vertices": 327,
+        "triangles": 480
+      }
+    },
+    {
+      "name": "Near barrette excludes disconnected ear and forelock skin islands",
+      "pass": true,
+      "evidence": {
+        "vertices": 327,
+        "min": [
+          0.08628107607364655,
+          0.8317675590515137,
+          -0.004446892067790031
+        ],
+        "max": [
+          0.10014929622411728,
+          0.8572128415107727,
+          0.03373946249485016
+        ]
+      }
+    },
+    {
+      "name": "high scalp independent geometry and shared skeleton",
+      "pass": true,
+      "evidence": {
+        "vertices": 2665,
+        "triangles": 4992
+      }
+    },
+    {
+      "name": "low skin and hair keep original triangle partition",
+      "pass": true,
+      "evidence": {
+        "skin": 1699,
+        "hair": 3468,
+        "original": 5167
+      }
+    },
+    {
+      "name": "low skin retains native atlas and isotropic material",
+      "pass": true,
+      "evidence": {
+        "map": true,
+        "anisotropy": 0
+      }
+    },
+    {
+      "name": "low fringe independent geometry and shared skeleton",
+      "pass": true,
+      "evidence": {
+        "vertices": 671,
+        "triangles": 853
+      }
+    },
+    {
+      "name": "low fringe hair cannot read face atlas",
+      "pass": true,
+      "evidence": {
+        "uv": "independent strand coordinates",
+        "sourceAtlasUsed": false
+      }
+    },
+    {
+      "name": "low fringe follows Head joint and roots stay pinned",
+      "pass": true,
+      "evidence": {
+        "wrongJointVertices": 0,
+        "pinnedRootVertices": 132,
+        "weightSum": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "low side-left independent geometry and shared skeleton",
+      "pass": true,
+      "evidence": {
+        "vertices": 312,
+        "triangles": 347
+      }
+    },
+    {
+      "name": "low side-left hair cannot read face atlas",
+      "pass": true,
+      "evidence": {
+        "uv": "independent strand coordinates",
+        "sourceAtlasUsed": false
+      }
+    },
+    {
+      "name": "low side-left follows Head joint and roots stay pinned",
+      "pass": true,
+      "evidence": {
+        "wrongJointVertices": 0,
+        "pinnedRootVertices": 77,
+        "weightSum": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "low side-right independent geometry and shared skeleton",
+      "pass": true,
+      "evidence": {
+        "vertices": 385,
+        "triangles": 421
+      }
+    },
+    {
+      "name": "low side-right hair cannot read face atlas",
+      "pass": true,
+      "evidence": {
+        "uv": "independent strand coordinates",
+        "sourceAtlasUsed": false
+      }
+    },
+    {
+      "name": "low side-right follows Head joint and roots stay pinned",
+      "pass": true,
+      "evidence": {
+        "wrongJointVertices": 0,
+        "pinnedRootVertices": 112,
+        "weightSum": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "low rear independent geometry and shared skeleton",
+      "pass": true,
+      "evidence": {
+        "vertices": 1421,
+        "triangles": 1837
+      }
+    },
+    {
+      "name": "low rear hair cannot read face atlas",
+      "pass": true,
+      "evidence": {
+        "uv": "independent strand coordinates",
+        "sourceAtlasUsed": false
+      }
+    },
+    {
+      "name": "low rear follows Head joint and roots stay pinned",
+      "pass": true,
+      "evidence": {
+        "wrongJointVertices": 0,
+        "pinnedRootVertices": 125,
+        "weightSum": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "low clip independent geometry and shared skeleton",
+      "pass": true,
+      "evidence": {
+        "vertices": 20,
+        "triangles": 10
+      }
+    },
+    {
+      "name": "low scalp independent geometry and shared skeleton",
+      "pass": true,
+      "evidence": {
+        "vertices": 693,
+        "triangles": 1216
+      }
+    },
+    {
+      "name": "high only one complete hair LOD visible",
+      "pass": true,
+      "evidence": {
+        "active": "high"
+      }
+    },
+    {
+      "name": "high head/neck boundary stays closed",
+      "pass": true,
+      "evidence": {
+        "samples": 379,
+        "maxError": 0
+      }
+    },
+    {
+      "name": "low only one complete hair LOD visible",
+      "pass": true,
+      "evidence": {
+        "active": "low"
+      }
+    },
+    {
+      "name": "low head/neck boundary stays closed",
+      "pass": true,
+      "evidence": {
+        "samples": 381,
+        "maxError": 0
+      }
+    },
+    {
+      "name": "Hair modules detach without hiding face or scalp",
+      "pass": true,
+      "evidence": {
+        "visibleModules": [
+          "阳菜子 · scalp · high"
+        ]
+      }
+    }
+  ],
+  "metrics": {
+    "version": 9,
+    "method": "independent skinned scalp, fringe, left/right side locks, rear bob and clip; strand UVs separate from skin atlas",
+    "sourceSilhouettePreserved": true,
+    "faceAtlasUsedByHair": false,
+    "levels": [
+      {
+        "lod": "high",
+        "sourceTriangles": 237555,
+        "skinTriangles": 52312,
+        "hairTriangles": 185243,
+        "scalpTriangles": 4992,
+        "modules": [
+          {
+            "name": "fringe",
+            "vertices": 26222,
+            "triangles": 46965,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-left",
+            "vertices": 11812,
+            "triangles": 20441,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-right",
+            "vertices": 12822,
+            "triangles": 21765,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "rear",
+            "vertices": 54040,
+            "triangles": 95592,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "clip",
+            "vertices": 327,
+            "triangles": 480,
+            "faceAtlasUsed": true
+          },
+          {
+            "name": "scalp",
+            "vertices": 2665,
+            "triangles": 4992,
+            "faceAtlasUsed": false
+          }
+        ],
+        "preservedVertexIndexing": true
+      },
+      {
+        "lod": "low",
+        "sourceTriangles": 5167,
+        "skinTriangles": 1699,
+        "hairTriangles": 3468,
+        "scalpTriangles": 1216,
+        "modules": [
+          {
+            "name": "fringe",
+            "vertices": 671,
+            "triangles": 853,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-left",
+            "vertices": 312,
+            "triangles": 347,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-right",
+            "vertices": 385,
+            "triangles": 421,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "rear",
+            "vertices": 1421,
+            "triangles": 1837,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "clip",
+            "vertices": 20,
+            "triangles": 10,
+            "faceAtlasUsed": true
+          },
+          {
+            "name": "scalp",
+            "vertices": 693,
+            "triangles": 1216,
+            "faceAtlasUsed": false
+          }
+        ],
+        "preservedVertexIndexing": true
+      }
+    ],
+    "addedDrawCalls": 6,
+    "modules": [
+      "fringe",
+      "side-left",
+      "side-right",
+      "rear",
+      "clip",
+      "scalp"
+    ]
+  }
+}

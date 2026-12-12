@@ -1,0 +1,72 @@
+{
+  "version": 8,
+  "scope": "Production environment geometry, UVs, transforms and source textures rendered in Cycles CPU; not a browser screenshot or GPU frame-rate result.",
+  "rendering": {
+    "engine": "Blender Cycles CPU",
+    "samples": 40,
+    "resolution": [
+      1440,
+      900
+    ],
+    "toneMapping": "AgX",
+    "daylightFogDensity": 0.00067,
+    "panoramaHazeApproximation": 0.4,
+    "liveShadersNotExecuted": [
+      "wind",
+      "water ripple",
+      "custom canopy microshade"
+    ],
+    "lighting": "sun + sky + FogExp2 approximate the live setup"
+  },
+  "sourceSHA256": {
+    "vegetation.js": "160849d3360668f46126eedbaa926f8a857188dfcf5f04c82d9349e5971defc7",
+    "landscape.js": "8a5c370892aee426c262e47709d0ed7b9723764043e120f5aa8d646379201784",
+    "world.js": "519f97687958165bbb058c04385b949929d6e26d26013c902a0b7a127378c9ac"
+  },
+  "views": [
+    {
+      "name": "default-follow",
+      "pos": [
+        25,
+        1.8603897784095567,
+        -65.5
+      ],
+      "target": [
+        25,
+        0.9603897784095567,
+        -70.25
+      ],
+      "fov": 49,
+      "aspect": 1.6
+    },
+    {
+      "name": "cosmos-village",
+      "pos": [
+        25,
+        2.45,
+        -66
+      ],
+      "target": [
+        22,
+        4.3,
+        -120
+      ],
+      "fov": 49,
+      "aspect": 1.6
+    }
+  ],
+  "images": [
+    "cosmos-village-cpu.png",
+    "default-follow-cpu.png"
+  ],
+  "environmentBudget": {
+    "peakSubmittedColourTriangles": 3298689,
+    "peakEstimatedColourDraws": 184,
+    "includes": "world environment and transparent DoubleSide extra colour passes",
+    "excludes": "character, shadows, postprocess passes, browser frame time"
+  },
+  "imageSHA256": {
+    "cosmos-village-cpu.png": "4222bb1b266013ec5fd8cb9113f024351b0bee6e66ab134d4ef1594fe848dd67",
+    "default-follow-cpu.png": "aff06f400aaeb316355e7ebde4d3fac6aae7c0f644b4973bf06d5588e7df5032"
+  }
+}

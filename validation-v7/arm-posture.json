@@ -1,0 +1,148 @@
+{
+  "scope": "Production Meshy arms: posture, motion continuity, forearm cross-sections and handlebar contact",
+  "gpuValidation": false,
+  "faceValidation": false,
+  "cases": [
+    {
+      "name": "standing",
+      "speed": 0,
+      "seconds": 4,
+      "yaw": 0,
+      "samples": 180,
+      "crossSections": 6,
+      "maxElbowOutward": 0.02140009148020805,
+      "maxWristOutward": 0.045000004929629106,
+      "minElbowFlexion": 13.84179025412363,
+      "maxElbowFlexion": 13.978637658624102,
+      "maxWristBend": 8.235906842215401,
+      "maxFrameRotation": 0.005728223875972216,
+      "minSurfaceRadiusRatio": 0.9918297154548507,
+      "maxSurfaceRadiusRatio": 1.0001283733666355,
+      "maxHandContactError": 0,
+      "finite": true,
+      "maxRotationAt": {
+        "time": 3.683333333333333,
+        "bone": "mixamorigRightHand"
+      },
+      "passed": true
+    },
+    {
+      "name": "walking",
+      "speed": 1.2,
+      "seconds": 4,
+      "yaw": 0.83,
+      "samples": 180,
+      "crossSections": 6,
+      "maxElbowOutward": 0.02140009913003693,
+      "maxWristOutward": 0.04500001588679603,
+      "minElbowFlexion": 13.841763516632902,
+      "maxElbowFlexion": 13.97862774128653,
+      "maxWristBend": 12.476236609293917,
+      "maxFrameRotation": 1.0737849471478942,
+      "minSurfaceRadiusRatio": 0.9903503049954873,
+      "maxSurfaceRadiusRatio": 1.0001694335129159,
+      "maxHandContactError": 0,
+      "finite": true,
+      "maxRotationAt": {
+        "time": 2.0166666666666666,
+        "bone": "mixamorigLeftArm"
+      },
+      "passed": true
+    },
+    {
+      "name": "slow-walking",
+      "speed": 0.5,
+      "seconds": 4,
+      "yaw": -1.1,
+      "samples": 180,
+      "crossSections": 6,
+      "maxElbowOutward": 0.021400090386344495,
+      "maxWristOutward": 0.04500000415255945,
+      "minElbowFlexion": 13.841763816664399,
+      "maxElbowFlexion": 13.978626412482113,
+      "maxWristBend": 12.479611166757534,
+      "maxFrameRotation": 0.4481794329807467,
+      "minSurfaceRadiusRatio": 0.9903435670553218,
+      "maxSurfaceRadiusRatio": 1.000169200707242,
+      "maxHandContactError": 0,
+      "finite": true,
+      "maxRotationAt": {
+        "time": 2.8666666666666667,
+        "bone": "mixamorigLeftArm"
+      },
+      "passed": true
+    },
+    {
+      "name": "running",
+      "speed": 2.65,
+      "seconds": 4,
+      "yaw": -0.73,
+      "samples": 180,
+      "crossSections": 6,
+      "maxElbowOutward": 0.01587932894224875,
+      "maxWristOutward": 0.04500001634679007,
+      "minElbowFlexion": 49.42000588131303,
+      "maxElbowFlexion": 49.47273684971572,
+      "maxWristBend": 31.999999634553703,
+      "maxFrameRotation": 3.268042961988299,
+      "minSurfaceRadiusRatio": 0.9868107690698812,
+      "maxSurfaceRadiusRatio": 1.000000119636572,
+      "maxHandContactError": 0,
+      "finite": true,
+      "maxRotationAt": {
+        "time": 2.8833333333333333,
+        "bone": "mixamorigLeftArm"
+      },
+      "passed": true
+    },
+    {
+      "name": "hair-tuck",
+      "speed": 0,
+      "seconds": 23,
+      "yaw": 0.2,
+      "samples": 1320,
+      "crossSections": 6,
+      "maxElbowOutward": 0.0390559142575696,
+      "maxWristOutward": 0.04500000001368992,
+      "minElbowFlexion": 13.841790031307484,
+      "maxElbowFlexion": 147.71910760556625,
+      "maxWristBend": 32.000002553893935,
+      "maxFrameRotation": 7.8879411595228826,
+      "minSurfaceRadiusRatio": 0.9691768658759055,
+      "maxSurfaceRadiusRatio": 1.0001283014620754,
+      "maxHandContactError": 0,
+      "finite": true,
+      "maxRotationAt": {
+        "time": 21.816666666666666,
+        "bone": "mixamorigLeftHand"
+      },
+      "passed": true
+    },
+    {
+      "name": "riding",
+      "speed": 3,
+      "seconds": 8,
+      "yaw": 0.52,
+      "ride": true,
+      "samples": 420,
+      "crossSections": 6,
+      "maxElbowOutward": 0.1815691599284538,
+      "maxWristOutward": 0.1786770352734524,
+      "minElbowFlexion": 58.83812024415672,
+      "maxElbowFlexion": 112.10451346442298,
+      "maxWristBend": 38.529974966367725,
+      "maxFrameRotation": 3.236399798283925,
+      "minSurfaceRadiusRatio": 0.8210193173025989,
+      "maxSurfaceRadiusRatio": 1.0031868881028827,
+      "maxHandContactError": 6.371583096503896e-8,
+      "finite": true,
+      "maxRotationAt": {
+        "time": 2.1,
+        "bone": "mixamorigRightForeArm"
+      },
+      "passed": true
+    }
+  ],
+  "sourceSHA256": "13d396b8b76a73c1537c2fdffd118c94863724232efccf75ffbeda70ffe1ed2d",
+  "passed": true
+}

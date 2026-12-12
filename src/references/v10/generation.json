@@ -1,0 +1,28 @@
+{
+  "version": 10,
+  "purpose": "Hinako modular clean head and independent bob, requested re-model on 2026-12-12",
+  "geometryModel": "meshy-t2.5",
+  "textureModel": "meshy-n1",
+  "head": {
+    "taskId": "01a26899-0f54-72b0-b98f-2e48ae0ae44e",
+    "requestId": "hinako-v10-clean-head-20261212-1",
+    "reference": "hinako-bald-head-reference.png",
+    "targetPolycount": 30000,
+    "textured": true,
+    "estimatedCredits": 15
+  },
+  "hair": {
+    "taskId": "01a26899-5696-71b4-8e85-4cca5de67868",
+    "requestId": "hinako-v10-independent-bob-20261212-1",
+    "reference": "hinako-bob-reference.png",
+    "targetPolycount": 20000,
+    "textured": false,
+    "estimatedCredits": 5
+  },
+  "references": {
+    "tool": "built-in imagegen",
+    "headPrompt": "Preserve the original youthful Hinako identity. Remove every hair, clip and sideburn; complete anatomically correct bald cranium, unobscured ears, natural open eyes and neutral closed mouth, continuous head and neck, front orthographic studio reference.",
+    "hairPrompt": "Isolate only the original dark chestnut short bob as one hollow freestanding wig, no person or facial geometry. Coherent layered fringe, side locks, rounded nape and tapered strand tips on a neutral studio background."
+  },
+  "actualCreditsSpent": 20
+}

@@ -1,0 +1,55 @@
+{
+  "version": 11,
+  "files": [
+    {
+      "file": "standalone/ricewind.html",
+      "bytes": 30981862,
+      "sha256": "ae5cc5e1953f2efcf5f204322ff9455e9614705f050ca1648f1d4776cf0557fa"
+    },
+    {
+      "file": "art/hinako-head-modules-v11.glb",
+      "bytes": 8605140,
+      "sha256": "2c1d3e5baf5a571c5ccabb41b50c7b3466b2ad06806f56e20079cdd1d00b087d"
+    },
+    {
+      "file": "art/hinako-v11-review.png",
+      "bytes": 846186,
+      "sha256": "ef593518433ebd3061cfb75aa8e265397644cd643b429f80de44bab1960005aa"
+    },
+    {
+      "file": "src/assets/hinako-head-v11.glb",
+      "bytes": 4018920,
+      "sha256": "daf4cd4f72ba7a540e480f91939f0fac937c981634e6eb7456c91e6679f1e091"
+    },
+    {
+      "file": "src/assets/hinako-bob-v11.glb",
+      "bytes": 3940272,
+      "sha256": "1e70db3abba65049839feb1771c0206239854f5a51c3814022d4472d0fbe6616"
+    },
+    {
+      "file": "src/meshy-head.js",
+      "bytes": 36474,
+      "sha256": "f8aced81d6dea36bc92eb8e5bba5576a92535f2e6c1206c50900a91b4b600ed0"
+    },
+    {
+      "file": "src/eye-parts.js",
+      "bytes": 10211,
+      "sha256": "322fd8dda1e806a145b2d1ca3933c2baacc7f08ec0fddfe6236b48a1f7d7b413"
+    },
+    {
+      "file": "src/facial-rig.js",
+      "bytes": 23207,
+      "sha256": "2617186b675f96757a992b8ff13b4a5601eba0bf0884d9795179d44fd2892ba5"
+    },
+    {
+      "file": "src/hair-material.js",
+      "bytes": 13940,
+      "sha256": "f4f8baa7033ad1393ed5358d84d774c88c6c623b555684cf2ef5057cef16d81c"
+    }
+  ],
+  "offlineHTMLSelfContained": true,
+  "modularGLBPurpose": "17 separate editable static evaluated components; animated runtime remains in the HTML",
+  "portraitMethod": "actual evaluated geometry and Three r170 material shaders in offscreen Mesa GLES; not a browser capture",
+  "deviceFPSTested": false,
+  "newMeshyCreditsConsumed": 0
+}

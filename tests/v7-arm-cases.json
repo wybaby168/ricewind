@@ -1,0 +1,14 @@
+[
+  {"name":"standing-front","mode":"walk","speed":0,"view":"front"},
+  {"name":"standing-side","mode":"walk","speed":0,"view":"side"},
+  {"name":"standing-threequarter","mode":"walk","speed":0,"view":"threequarter"},
+  {"name":"walk-arms-forward","mode":"walk","speed":1.2,"view":"front","duration":2.25},
+  {"name":"walk-arms-back","mode":"walk","speed":1.2,"view":"front","duration":1.8333333333},
+  {"name":"walk-arms-side","mode":"walk","speed":1.2,"view":"side","duration":2.25},
+  {"name":"hair-rise","mode":"walk","speed":0,"view":"threequarter","duration":19.65},
+  {"name":"hair-touch","mode":"walk","speed":0,"view":"threequarter","duration":20.65},
+  {"name":"hair-lower","mode":"walk","speed":0,"view":"threequarter","duration":22.2},
+  {"name":"ride-front","mode":"ride","phase":0,"steer":0,"view":"front"},
+  {"name":"ride-side","mode":"ride","phase":1.5707963268,"steer":0,"view":"side"},
+  {"name":"ride-full-turn","mode":"ride","phase":0,"steer":0.59,"view":"front"}
+]

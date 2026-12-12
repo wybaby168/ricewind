@@ -1,0 +1,325 @@
+{
+  "version": 9,
+  "scope": "Production native face correction; geometry/rig assertions, not a browser screenshot",
+  "sourceCommit": "1766561030cc80e198f4319900b938b2bfac111d",
+  "levels": [
+    {
+      "lod": "high",
+      "oldChinY": 0.6886990666389465,
+      "newChinY": 0.7016780972480774,
+      "canonicalChinLift": 0.01297903060913086,
+      "mouthChange": 0,
+      "eyeChange": 0,
+      "neckChange": 0,
+      "affected": 7244,
+      "finite": true,
+      "minimumNormalDot": 0.865369242717963,
+      "reversedTriangles": 0,
+      "degenerateNew": 0,
+      "maxEdgeStretch": 1.2727578827980814,
+      "minEdgeStretch": 0.6442167207093603
+    },
+    {
+      "lod": "low",
+      "oldChinY": 0.6884103417396545,
+      "newChinY": 0.7014943957328796,
+      "canonicalChinLift": 0.013084053993225098,
+      "mouthChange": 0,
+      "eyeChange": 0,
+      "neckChange": 0,
+      "affected": 199,
+      "finite": true,
+      "minimumNormalDot": 0.8811388011173422,
+      "reversedTriangles": 0,
+      "degenerateNew": 0,
+      "maxEdgeStretch": 1.1539210546285708,
+      "minEdgeStretch": 0.684157979113134
+    }
+  ],
+  "oralClearance": [
+    {
+      "mouthOpen": 0,
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "tested": 426,
+      "visible": 0,
+      "minimumCover": 0.009823118013565724
+    },
+    {
+      "mouthOpen": 0,
+      "direction": [
+        -1,
+        0,
+        0
+      ],
+      "tested": 426,
+      "visible": 0,
+      "minimumCover": 0.008947954699732197
+    },
+    {
+      "mouthOpen": 0,
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "tested": 426,
+      "visible": 0,
+      "minimumCover": 0.006150269462808611
+    },
+    {
+      "mouthOpen": 0,
+      "direction": [
+        0,
+        -0.5,
+        0.866
+      ],
+      "tested": 426,
+      "visible": 0,
+      "minimumCover": 0.004417928669146587
+    },
+    {
+      "mouthOpen": 0,
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "tested": 426,
+      "visible": 0,
+      "minimumCover": 0.0064249860271133885
+    },
+    {
+      "mouthOpen": 1,
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "tested": 426,
+      "visible": 13,
+      "minimumCover": 0.009567379211547156
+    },
+    {
+      "mouthOpen": 1,
+      "direction": [
+        -1,
+        0,
+        0
+      ],
+      "tested": 426,
+      "visible": 14,
+      "minimumCover": 0.00825420203441618
+    },
+    {
+      "mouthOpen": 1,
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "tested": 426,
+      "visible": 0,
+      "minimumCover": 0.003400970202243503
+    },
+    {
+      "mouthOpen": 1,
+      "direction": [
+        0,
+        -0.5,
+        0.866
+      ],
+      "tested": 426,
+      "visible": 55,
+      "minimumCover": 0.0045584737205836
+    },
+    {
+      "mouthOpen": 1,
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "tested": 426,
+      "visible": 28,
+      "minimumCover": 0.00652542143940793
+    }
+  ],
+  "checks": [
+    {
+      "name": "high uses the lower-face correction",
+      "passed": true
+    },
+    {
+      "name": "high chin is geometrically shorter by at least 10 mm",
+      "passed": true,
+      "detail": 0.01297903060913086
+    },
+    {
+      "name": "high native lips and eyelids stay fixed",
+      "passed": true,
+      "detail": {
+        "mouthChange": 0,
+        "eyeChange": 0
+      }
+    },
+    {
+      "name": "high neck seam stays fixed",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "high correction creates no reversed or collapsed triangles",
+      "passed": true,
+      "detail": {
+        "reversedTriangles": 0,
+        "degenerateNew": 0,
+        "minimumNormalDot": 0.865369242717963
+      }
+    },
+    {
+      "name": "high deformed coordinates are finite",
+      "passed": true
+    },
+    {
+      "name": "low uses the lower-face correction",
+      "passed": true
+    },
+    {
+      "name": "low chin is geometrically shorter by at least 10 mm",
+      "passed": true,
+      "detail": 0.013084053993225098
+    },
+    {
+      "name": "low native lips and eyelids stay fixed",
+      "passed": true,
+      "detail": {
+        "mouthChange": 0,
+        "eyeChange": 0
+      }
+    },
+    {
+      "name": "low neck seam stays fixed",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "low correction creates no reversed or collapsed triangles",
+      "passed": true,
+      "detail": {
+        "reversedTriangles": 0,
+        "degenerateNew": 0,
+        "minimumNormalDot": 0.8811388011173422
+      }
+    },
+    {
+      "name": "low deformed coordinates are finite",
+      "passed": true
+    },
+    {
+      "name": "head/neck seam remains closed during standing, turns, walk, run, blink and jaw movement",
+      "passed": true,
+      "detail": {
+        "maxSeam": 0,
+        "maxLowSeam": 0
+      }
+    },
+    {
+      "name": "native eye and oral submeshes remain articulated",
+      "passed": true
+    },
+    {
+      "name": "closed lips conceal the original oral geometry in front/profile/under-chin probes",
+      "passed": true,
+      "detail": [
+        {
+          "mouthOpen": 0,
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "tested": 426,
+          "visible": 0,
+          "minimumCover": 0.009823118013565724
+        },
+        {
+          "mouthOpen": 0,
+          "direction": [
+            -1,
+            0,
+            0
+          ],
+          "tested": 426,
+          "visible": 0,
+          "minimumCover": 0.008947954699732197
+        },
+        {
+          "mouthOpen": 0,
+          "direction": [
+            0,
+            -1,
+            0
+          ],
+          "tested": 426,
+          "visible": 0,
+          "minimumCover": 0.006150269462808611
+        },
+        {
+          "mouthOpen": 0,
+          "direction": [
+            0,
+            -0.5,
+            0.866
+          ],
+          "tested": 426,
+          "visible": 0,
+          "minimumCover": 0.004417928669146587
+        },
+        {
+          "mouthOpen": 0,
+          "direction": [
+            0,
+            0,
+            1
+          ],
+          "tested": 426,
+          "visible": 0,
+          "minimumCover": 0.0064249860271133885
+        }
+      ]
+    },
+    {
+      "name": "opening the mouth does not expose oral geometry beneath the mandible",
+      "passed": true,
+      "detail": [
+        {
+          "mouthOpen": 0,
+          "direction": [
+            0,
+            -1,
+            0
+          ],
+          "tested": 426,
+          "visible": 0,
+          "minimumCover": 0.006150269462808611
+        },
+        {
+          "mouthOpen": 1,
+          "direction": [
+            0,
+            -1,
+            0
+          ],
+          "tested": 426,
+          "visible": 0,
+          "minimumCover": 0.003400970202243503
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

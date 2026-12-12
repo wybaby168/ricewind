@@ -1,0 +1,20 @@
+{
+  "name": "ricewind-cycling",
+  "version": "11.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.170.0",
+    "esbuild": "0.24.2"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node tools/serve.mjs",
+    "verify:package": "node tests/package-audit-v11.mjs",
+    "export:head": "node scripts/export-v11-modular-head.mjs",
+    "verify:files": "node tools/verify-files.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}

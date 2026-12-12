@@ -1,0 +1,53 @@
+{
+  "blender_bounds": {
+    "min": [
+      -0.39870110154151917,
+      -0.19854100048542023,
+      -0.9506770372390747
+    ],
+    "max": [
+      0.39870113134384155,
+      0.19854100048542023,
+      0.9506770372390747
+    ]
+  },
+  "objects": [
+    {
+      "name": "Mesh_0",
+      "vertices": 20276,
+      "polygons": 28464,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "Material_0"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "Image_1",
+      "size": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB"
+    },
+    {
+      "name": "Image_2",
+      "size": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "Viewer Node",
+      "size": [
+        256,
+        256
+      ],
+      "colorspace": ""
+    }
+  ]
+}

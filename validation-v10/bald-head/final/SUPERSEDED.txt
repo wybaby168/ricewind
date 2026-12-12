@@ -1,0 +1,1 @@
+These Blender renders inspect the earlier 8792ea43 candidate. That candidate was rejected for culling cracks. The final frozen hash and accepted FrontSide/culling images are listed in ../frozen-review.json and ../source-gles/renders.

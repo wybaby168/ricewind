@@ -1,0 +1,84 @@
+{
+  "version": 10,
+  "sourceTask": "01a26899-0f54-72b0-b98f-2e48ae0ae44e",
+  "sourceSHA256": "b875a73bda98dccd37ee7d0764d33b02aafdc1a7e8aa6c9a449a329fe7e1c376",
+  "sourceToCanonical": {
+    "scale": 0.375,
+    "translation": [
+      0.0,
+      0.7619297528266906,
+      0.007
+    ]
+  },
+  "runtimeFit": {
+    "scale": 1,
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "cutY": 0.68,
+    "blendHeight": 0.035,
+    "skinHeight": 0.04
+  },
+  "cleanup": {
+    "before": {
+      "vertices": 20324,
+      "faces": 31457,
+      "boundaryEdges": 8725,
+      "nonManifoldEdges": 8725
+    },
+    "after": {
+      "vertices": 15833,
+      "faces": 31568,
+      "boundaryEdges": 180,
+      "nonManifoldEdges": 180
+    },
+    "filledBoundaryLoops": 31,
+    "removedTinyOverlapFaces": 9,
+    "maximumRemovedOverlapAreaRaw": 6.077809189264372e-07,
+    "removedTinyInconsistentFaces": 1,
+    "inconsistentSharedEdges": 0
+  },
+  "high": {
+    "vertices": 15833,
+    "triangles": 31568
+  },
+  "low": {
+    "vertices": 7941,
+    "triangles": 15784
+  },
+  "protectedNeck": {
+    "vertices": 2007,
+    "missing": 0
+  },
+  "canonicalBounds": {
+    "min": [
+      -0.10061661899089813,
+      0.5838595032691956,
+      -0.11357486993074417
+    ],
+    "max": [
+      0.10043324530124664,
+      0.9399999976158142,
+      0.12774549424648285
+    ]
+  },
+  "output": "/workspace/scratch/2d14e02e29a1/ricewind-site/.sites-checkout/src/assets/hinako-head-v10.glb",
+  "bytes": 3364076,
+  "sha256": "1977919000c38956bb65ea8c888d96f821a01ce879cd09c701dd41afb86db8c8",
+  "lowerFaceFit": {
+    "maximumChinLift": 0.006499936771619319,
+    "supportY": [
+      0.68,
+      0.728
+    ],
+    "eyeAndMouthYAboveSupport": true
+  },
+  "geometryFairing": {
+    "method": "10 weighted Taubin pairs 0.48/-0.46; unchanged atlas/UVs",
+    "maximumDisplacement": 0.002696901989695004,
+    "meanDisplacement": 6.706098614959288e-05,
+    "protectedEyesAndLipRim": true
+  }
+}

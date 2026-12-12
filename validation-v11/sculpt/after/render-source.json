@@ -1,0 +1,26 @@
+{
+  "source": "/workspace/scratch/2d14e02e29a1/ricewind-site/.sites-checkout/validation-v11/sculpt/high-inspection.glb",
+  "renderer": "Blender Cycles CPU; actual GLB mesh and material; clay disables all textures and normal maps",
+  "boundsBlenderZUp": {
+    "min": [
+      -0.10061661899089813,
+      -0.12702077627182007,
+      0.5838595032691956
+    ],
+    "max": [
+      0.10043324530124664,
+      0.11357486993074417,
+      0.9399999976158142
+    ]
+  },
+  "views": [
+    "front",
+    "threequarter",
+    "side"
+  ],
+  "modes": [
+    "clay",
+    "material"
+  ],
+  "samples": 48
+}

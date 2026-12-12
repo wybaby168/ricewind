@@ -1,0 +1,83 @@
+{
+  "passed": 5,
+  "graphicsValidation": false,
+  "sourceHashes": {
+    "hinako-head-data.js": "4284ed535f6c551a8db141023871a7a65688fc13449d450222225654ef658699",
+    "head.js": "00aee6aae9f531c80b7bd453b487c3d792a6271e9f74721ea3168c84d8cd88fb",
+    "rider.js": "28835020a6c84ab208d07483a2958fbfa1ac372ae5e525f016a5598febcdaa4d",
+    "main.js": "b02096fe63a81fc3f1f83355ad22e58448612f655e3b8c8d5a919a52a4c7eff5"
+  },
+  "reports": [
+    {
+      "case": "V4 anatomical head modules, age metadata and detached actor roots initialize",
+      "ok": true
+    },
+    {
+      "case": "Finite anatomical head geometry with real bald cranial depth",
+      "ok": true,
+      "meshHealth": {
+        "meshes": 7,
+        "vertices": 90153
+      },
+      "shape": {
+        "mesh": "Hinako anatomical skin",
+        "vertices": 68613,
+        "headBounds": {
+          "min": [
+            -0.08034999668599596,
+            1.401029938697815,
+            -0.10091499984264375
+          ],
+          "max": [
+            0.08034999668596754,
+            1.691684955596924,
+            0.1056371033191681
+          ]
+        },
+        "cranialUpper120mm": {
+          "width": 0.15841999650001526,
+          "height": 0.11999988555908203,
+          "depth": 0.19202196598052979,
+          "depthWidthRatio": 1.2121068692266466
+        }
+      }
+    },
+    {
+      "case": "Actual portrait camera centres and frames the complete head",
+      "ok": true,
+      "framing": {
+        "minX": -0.24981388832749932,
+        "maxX": 0.29570137608477454,
+        "minY": -0.6843620085618485,
+        "maxY": 0.6226155935765666
+      },
+      "fov": 34.00479830307717,
+      "headDistance": 0.8999961711073781,
+      "portraitShadow": {
+        "extent": 6,
+        "normalBias": 0.0008,
+        "bias": -0.000002
+      }
+    },
+    {
+      "case": "Live face animation remains finite and never changes parked bicycle or actor root",
+      "ok": true,
+      "distinctFaceStates": 121,
+      "headCentreSpan": [
+        0,
+        0.0015991166880857666,
+        0
+      ],
+      "blinkMorphs": {
+        "positionTargets": 2,
+        "normalTargets": 2
+      }
+    },
+    {
+      "case": "Walking and remounting keep the new head attached to the existing rig",
+      "ok": true,
+      "restoredShadowExtent": 22
+    }
+  ],
+  "runtimeErrors": []
+}

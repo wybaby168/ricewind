@@ -1,0 +1,10 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "httpStatus": 200,
+  "pageTitle": "稻风 · 阳菜子的夏日",
+  "visibleError": "Error creating WebGL context.",
+  "webglVisualValidation": false,
+  "deviceFrameRateMeasured": false,
+  "method": "Managed preview through approved cloud browser",
+  "notes": "The originating browser extension was unavailable; the permitted cloud browser rendered the UI but could not create the WebGL context. No graphics settings or sandbox controls were changed."
+}

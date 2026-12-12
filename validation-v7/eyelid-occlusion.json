@@ -1,0 +1,2538 @@
+{
+  "status": "passed",
+  "snapshot": "/workspace/scratch/2d14e02e29a1/meshy-v7/blink-final/blink.json",
+  "snapshotSHA256": "58f60d09bf5902a6917bc0a7f09e4b07e9a08109f70efb93e85083dda4bac82e",
+  "expression": {
+    "version": 7,
+    "method": "Native Meshy eyelid and lip articulation",
+    "sourceHead": "Meshy 7.1",
+    "eyeCount": 2,
+    "articulatedLids": 4,
+    "teethSource": "Meshy mouth-interior asset",
+    "nativeNeutralPreserved": true,
+    "overlaidSkinPatches": 0,
+    "skullPreserved": true,
+    "blink": 1,
+    "mouthOpen": 0,
+    "gaze": [
+      0,
+      0
+    ],
+    "quality": "high",
+    "poseUpdates": 45,
+    "geometryUpdates": 3,
+    "cutEyeTriangles": 1081,
+    "cutLipTriangles": 214,
+    "triangles": 13520,
+    "drawCalls": 4,
+    "visible": true,
+    "teeth": true,
+    "tongue": true,
+    "oral": {
+      "version": 7,
+      "source": "Meshy generated oral anatomy",
+      "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+      "upperTriangles": 4917,
+      "lowerTriangles": 7079,
+      "triangles": 11996,
+      "nativeUV": true,
+      "nativeCurvedArches": true,
+      "tongue": true,
+      "tongueInLowerMesh": true,
+      "drawCalls": 2,
+      "upperDrawCalls": 1,
+      "lowerDrawCalls": 1,
+      "jawPivot": [
+        0,
+        0.755,
+        -0.025
+      ],
+      "maximumJawAngle": 0.065,
+      "open": 0,
+      "updates": 46,
+      "neutralUpperBounds": {
+        "min": [
+          -0.03099999949336052,
+          0.7314408421516418,
+          0.033831726759672165
+        ],
+        "max": [
+          0.03099999949336052,
+          0.7542941570281982,
+          0.0943836122751236
+        ]
+      },
+      "neutralLowerBounds": {
+        "min": [
+          -0.029499998316168785,
+          0.7071941494941711,
+          0.03939555212855339
+        ],
+        "max": [
+          0.029499998316168785,
+          0.7325757741928101,
+          0.0925000011920929
+        ]
+      },
+      "visualAcceptance": false
+    },
+    "nativeLidVertices": 1633,
+    "nativeJawVertices": 4291
+  },
+  "method": "Actual evaluated triangle intersections: skin frontmost Z must cover native ocular cap frontmost Z; front orthographic camera, 10 micron tolerance",
+  "camera": {
+    "width": 760,
+    "height": 836,
+    "orthoScale": 0.36,
+    "focus": [
+      -6.25678958620366e-08,
+      1.447606521972312,
+      -0.01903410969244094
+    ]
+  },
+  "checks": 71,
+  "failureCount": 0,
+  "minimumSkinAheadOfCap": 6.727669457895491e-05,
+  "results": [
+    {
+      "where": {
+        "pixel": [
+          441,
+          382
+        ],
+        "purpose": "Observed prior black-fragment region"
+      },
+      "worldXY": [
+        0.026483191020620883,
+        1.462893603312025
+      ],
+      "skin": {
+        "z": 0.08270442417387641,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 212816,
+        "vertices": [
+          117535,
+          119834,
+          117398
+        ]
+      },
+      "cap": {
+        "z": 0.08263714747929746,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 488,
+        "vertices": [
+          307,
+          308,
+          301
+        ]
+      },
+      "skinAheadOfCap": 6.727669457895491e-05,
+      "pass": true
+    },
+    {
+      "where": {
+        "pixel": [
+          447,
+          382
+        ],
+        "purpose": "Observed prior black-fragment region"
+      },
+      "worldXY": [
+        0.02906692307803715,
+        1.462893603312025
+      ],
+      "skin": {
+        "z": 0.08262796355451045,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207863,
+        "vertices": [
+          117539,
+          117537,
+          117538
+        ]
+      },
+      "cap": {
+        "z": 0.0825109463210367,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 737,
+        "vertices": [
+          431,
+          422,
+          429
+        ]
+      },
+      "skinAheadOfCap": 0.00011701723347375126,
+      "pass": true
+    },
+    {
+      "where": {
+        "pixel": [
+          444,
+          382
+        ],
+        "purpose": "Observed prior black-fragment region"
+      },
+      "worldXY": [
+        0.02777505704932902,
+        1.462893603312025
+      ],
+      "skin": {
+        "z": 0.08295332948832317,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207862,
+        "vertices": [
+          117534,
+          117539,
+          117535
+        ]
+      },
+      "cap": {
+        "z": 0.08263113957494372,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 700,
+        "vertices": [
+          292,
+          422,
+          421
+        ]
+      },
+      "skinAheadOfCap": 0.00032218991337944203,
+      "pass": true
+    },
+    {
+      "where": {
+        "pixel": [
+          451,
+          383
+        ],
+        "purpose": "Observed prior black-fragment region"
+      },
+      "worldXY": [
+        0.030789411116314665,
+        1.4624629813024554
+      ],
+      "skin": {
+        "z": 0.08226862783309893,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207866,
+        "vertices": [
+          117542,
+          117543,
+          117538
+        ]
+      },
+      "cap": {
+        "z": 0.08183099747961387,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 724,
+        "vertices": [
+          408,
+          420,
+          418
+        ]
+      },
+      "skinAheadOfCap": 0.00043763035348506896,
+      "pass": true
+    },
+    {
+      "where": {
+        "pixel": [
+          443,
+          384
+        ],
+        "purpose": "Observed prior black-fragment region"
+      },
+      "worldXY": [
+        0.02734443503975964,
+        1.462032359292886
+      ],
+      "skin": {
+        "z": 0.08215618330301565,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207856,
+        "vertices": [
+          117534,
+          117535,
+          117397
+        ]
+      },
+      "cap": {
+        "z": 0.08163724565171257,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 688,
+        "vertices": [
+          397,
+          398,
+          292
+        ]
+      },
+      "skinAheadOfCap": 0.000518937651303078,
+      "pass": true
+    },
+    {
+      "where": {
+        "pixel": [
+          445,
+          389
+        ],
+        "purpose": "Observed prior black-fragment region"
+      },
+      "worldXY": [
+        0.028205679058898397,
+        1.4598792492450392
+      ],
+      "skin": {
+        "z": 0.08025186931178618,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207854,
+        "vertices": [
+          117392,
+          117391,
+          117533
+        ]
+      },
+      "cap": {
+        "z": 0.07945471554357585,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 581,
+        "vertices": [
+          356,
+          364,
+          362
+        ]
+      },
+      "skinAheadOfCap": 0.0007971537682103375,
+      "pass": true
+    },
+    {
+      "where": {
+        "pixel": [
+          442,
+          392
+        ],
+        "purpose": "Observed prior black-fragment region"
+      },
+      "worldXY": [
+        0.02691381303019026,
+        1.4585873832163312
+      ],
+      "skin": {
+        "z": 0.07945740684277683,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207840,
+        "vertices": [
+          117389,
+          117531,
+          117391
+        ]
+      },
+      "cap": {
+        "z": 0.07874084403825994,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 560,
+        "vertices": [
+          352,
+          242,
+          241
+        ]
+      },
+      "skinAheadOfCap": 0.0007165628045168876,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 12
+      },
+      "worldXY": [
+        -0.03918418660759926,
+        1.4581473271052043
+      ],
+      "skin": {
+        "z": 0.07436403430074962,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 161147,
+        "vertices": [
+          91917,
+          91952,
+          91950
+        ]
+      },
+      "cap": {
+        "z": 0.07386969774961473,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 12,
+        "vertices": [
+          16,
+          17,
+          18
+        ]
+      },
+      "skinAheadOfCap": 0.0004943365511348857,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 50
+      },
+      "worldXY": [
+        -0.039398721108833946,
+        1.4590259393056233
+      ],
+      "skin": {
+        "z": 0.07496738997886998,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163195,
+        "vertices": [
+          92077,
+          92075,
+          92074
+        ]
+      },
+      "cap": {
+        "z": 0.07424094527959817,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 50,
+        "vertices": [
+          35,
+          52,
+          31
+        ]
+      },
+      "skinAheadOfCap": 0.0007264446992718138,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 80
+      },
+      "worldXY": [
+        -0.039189440508683525,
+        1.4605600039164226
+      ],
+      "skin": {
+        "z": 0.07785040038156431,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163210,
+        "vertices": [
+          93147,
+          93152,
+          93151
+        ]
+      },
+      "cap": {
+        "z": 0.07743891080220551,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 80,
+        "vertices": [
+          64,
+          69,
+          68
+        ]
+      },
+      "skinAheadOfCap": 0.00041148957935879804,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 94
+      },
+      "worldXY": [
+        -0.036017321050167084,
+        1.4562917947769165
+      ],
+      "skin": {
+        "z": 0.07583467545568813,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 161389,
+        "vertices": [
+          91691,
+          91918,
+          91679
+        ]
+      },
+      "cap": {
+        "z": 0.07545049240191778,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 94,
+        "vertices": [
+          81,
+          78,
+          80
+        ]
+      },
+      "skinAheadOfCap": 0.00038418305377034556,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 128
+      },
+      "worldXY": [
+        -0.03793103868762652,
+        1.457637111345927
+      ],
+      "skin": {
+        "z": 0.07507268970621658,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 161150,
+        "vertices": [
+          133710,
+          133708,
+          133709
+        ]
+      },
+      "cap": {
+        "z": 0.07455459237098694,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 128,
+        "vertices": [
+          71,
+          70,
+          106
+        ]
+      },
+      "skinAheadOfCap": 0.0005180973352296447,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 143
+      },
+      "worldXY": [
+        -0.03706939145922661,
+        1.457575758298238
+      ],
+      "skin": {
+        "z": 0.07541566407915776,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 161398,
+        "vertices": [
+          91918,
+          133771,
+          133772
+        ]
+      },
+      "cap": {
+        "z": 0.07488549749056499,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 143,
+        "vertices": [
+          75,
+          79,
+          107
+        ]
+      },
+      "skinAheadOfCap": 0.0005301665885927703,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 157
+      },
+      "worldXY": [
+        -0.03813195849458376,
+        1.4588292439778645
+      ],
+      "skin": {
+        "z": 0.07531414218343246,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163334,
+        "vertices": [
+          93150,
+          93244,
+          93245
+        ]
+      },
+      "cap": {
+        "z": 0.07464272032181415,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 157,
+        "vertices": [
+          119,
+          54,
+          121
+        ]
+      },
+      "skinAheadOfCap": 0.0006714218616183099,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 172
+      },
+      "worldXY": [
+        -0.03790269295374552,
+        1.4591750701268513
+      ],
+      "skin": {
+        "z": 0.07582377222445208,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163352,
+        "vertices": [
+          93247,
+          93156,
+          93245
+        ]
+      },
+      "cap": {
+        "z": 0.07493595778942097,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 172,
+        "vertices": [
+          127,
+          118,
+          128
+        ]
+      },
+      "skinAheadOfCap": 0.000887814435031109,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 186
+      },
+      "worldXY": [
+        -0.035209224869807564,
+        1.4594854513804119
+      ],
+      "skin": {
+        "z": 0.07755892737578424,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163468,
+        "vertices": [
+          93288,
+          93297,
+          93278
+        ]
+      },
+      "cap": {
+        "z": 0.07579418768485395,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 186,
+        "vertices": [
+          136,
+          138,
+          137
+        ]
+      },
+      "skinAheadOfCap": 0.0017647396909302865,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 201
+      },
+      "worldXY": [
+        -0.035820561150709786,
+        1.4596943457921345
+      ],
+      "skin": {
+        "z": 0.07754869015409308,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163445,
+        "vertices": [
+          93276,
+          93297,
+          93279
+        ]
+      },
+      "cap": {
+        "z": 0.07604924837748196,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 201,
+        "vertices": [
+          147,
+          133,
+          137
+        ]
+      },
+      "skinAheadOfCap": 0.0014994417766111129,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 216
+      },
+      "worldXY": [
+        -0.03497940550247828,
+        1.4585641622543335
+      ],
+      "skin": {
+        "z": 0.07611745694047296,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163426,
+        "vertices": [
+          93278,
+          93286,
+          93288
+        ]
+      },
+      "cap": {
+        "z": 0.07532456517219543,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 216,
+        "vertices": [
+          156,
+          158,
+          157
+        ]
+      },
+      "skinAheadOfCap": 0.0007928917682775288,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 230
+      },
+      "worldXY": [
+        -0.03399807959794998,
+        1.4585476318995159
+      ],
+      "skin": {
+        "z": 0.07684342323239092,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163428,
+        "vertices": [
+          93286,
+          93289,
+          93288
+        ]
+      },
+      "cap": {
+        "z": 0.07566626618305843,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 230,
+        "vertices": [
+          155,
+          165,
+          158
+        ]
+      },
+      "skinAheadOfCap": 0.0011771570493324945,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 245
+      },
+      "worldXY": [
+        -0.03268027429779371,
+        1.4581433137257893
+      ],
+      "skin": {
+        "z": 0.07749345945702668,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163439,
+        "vertices": [
+          93293,
+          93295,
+          93294
+        ]
+      },
+      "cap": {
+        "z": 0.07663680364688236,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 245,
+        "vertices": [
+          173,
+          175,
+          174
+        ]
+      },
+      "skinAheadOfCap": 0.0008566558101443245,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 259
+      },
+      "worldXY": [
+        -0.03215367843707403,
+        1.4570366541544597
+      ],
+      "skin": {
+        "z": 0.07756816858222718,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163433,
+        "vertices": [
+          93283,
+          93292,
+          93291
+        ]
+      },
+      "cap": {
+        "z": 0.07698996613423029,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 259,
+        "vertices": [
+          181,
+          178,
+          101
+        ]
+      },
+      "skinAheadOfCap": 0.0005782024479968895,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 274
+      },
+      "worldXY": [
+        -0.03451719010869662,
+        1.4594057003657024
+      ],
+      "skin": {
+        "z": 0.07776661042973793,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163428,
+        "vertices": [
+          93286,
+          93289,
+          93288
+        ]
+      },
+      "cap": {
+        "z": 0.07590090980132429,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 274,
+        "vertices": [
+          163,
+          192,
+          138
+        ]
+      },
+      "skinAheadOfCap": 0.0018657006284136385,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 289
+      },
+      "worldXY": [
+        -0.033559280137221016,
+        1.4593342940012615
+      ],
+      "skin": {
+        "z": 0.0782807992025022,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163429,
+        "vertices": [
+          93289,
+          93290,
+          93288
+        ]
+      },
+      "cap": {
+        "z": 0.07648328691720974,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 289,
+        "vertices": [
+          200,
+          195,
+          194
+        ]
+      },
+      "skinAheadOfCap": 0.0017975122852924574,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 303
+      },
+      "worldXY": [
+        -0.03899798293908437,
+        1.4606304566065471
+      ],
+      "skin": {
+        "z": 0.07807273236762807,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163215,
+        "vertices": [
+          93156,
+          93152,
+          93147
+        ]
+      },
+      "cap": {
+        "z": 0.07770110666751873,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 303,
+        "vertices": [
+          64,
+          207,
+          69
+        ]
+      },
+      "skinAheadOfCap": 0.0003716257001093459,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 319
+      },
+      "worldXY": [
+        -0.03293871879577637,
+        1.4597138166427612
+      ],
+      "skin": {
+        "z": 0.07921628243519147,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163545,
+        "vertices": [
+          93294,
+          93312,
+          93311
+        ]
+      },
+      "cap": {
+        "z": 0.07798991352319717,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 319,
+        "vertices": [
+          218,
+          202,
+          216
+        ]
+      },
+      "skinAheadOfCap": 0.001226368911994291,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 355
+      },
+      "worldXY": [
+        -0.03019772842526436,
+        1.4566922982533772
+      ],
+      "skin": {
+        "z": 0.07854224805994042,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163501,
+        "vertices": [
+          133949,
+          93330,
+          133950
+        ]
+      },
+      "cap": {
+        "z": 0.07810742159684499,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 355,
+        "vertices": [
+          242,
+          237,
+          243
+        ]
+      },
+      "skinAheadOfCap": 0.00043482646309543627,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 386
+      },
+      "worldXY": [
+        -0.031076551725467045,
+        1.4573681751887004
+      ],
+      "skin": {
+        "z": 0.07844512412007129,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163510,
+        "vertices": [
+          93330,
+          93333,
+          93334
+        ]
+      },
+      "cap": {
+        "z": 0.07777539889017743,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 386,
+        "vertices": [
+          204,
+          238,
+          205
+        ]
+      },
+      "skinAheadOfCap": 0.0006697252298938638,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 401
+      },
+      "worldXY": [
+        -0.03144226223230362,
+        1.4591727256774902
+      ],
+      "skin": {
+        "z": 0.07971732814439889,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163547,
+        "vertices": [
+          93335,
+          93348,
+          93312
+        ]
+      },
+      "cap": {
+        "z": 0.07869090884923935,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 401,
+        "vertices": [
+          271,
+          272,
+          217
+        ]
+      },
+      "skinAheadOfCap": 0.0010264192951595363,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 415
+      },
+      "worldXY": [
+        -0.031771570444107056,
+        1.4602489471435547
+      ],
+      "skin": {
+        "z": 0.08062452112513009,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163550,
+        "vertices": [
+          93348,
+          93313,
+          93312
+        ]
+      },
+      "cap": {
+        "z": 0.07939441253741583,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 415,
+        "vertices": [
+          272,
+          280,
+          223
+        ]
+      },
+      "skinAheadOfCap": 0.0012301085877142598,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 430
+      },
+      "worldXY": [
+        -0.02818062777320544,
+        1.4583646853764851
+      ],
+      "skin": {
+        "z": 0.08004126766591964,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163536,
+        "vertices": [
+          93339,
+          93331,
+          93344
+        ]
+      },
+      "cap": {
+        "z": 0.0791570221384366,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 430,
+        "vertices": [
+          289,
+          290,
+          270
+        ]
+      },
+      "skinAheadOfCap": 0.0008842455274830352,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 445
+      },
+      "worldXY": [
+        -0.028140366698304813,
+        1.459948976834615
+      ],
+      "skin": {
+        "z": 0.08109969413120588,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163567,
+        "vertices": [
+          93343,
+          93350,
+          93338
+        ]
+      },
+      "cap": {
+        "z": 0.07984561721483863,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 445,
+        "vertices": [
+          281,
+          293,
+          295
+        ]
+      },
+      "skinAheadOfCap": 0.0012540769163672527,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 459
+      },
+      "worldXY": [
+        -0.037852672239144645,
+        1.4606560866038005
+      ],
+      "skin": {
+        "z": 0.07866807698770231,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163360,
+        "vertices": [
+          93157,
+          93255,
+          93254
+        ]
+      },
+      "cap": {
+        "z": 0.07833199451367073,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 459,
+        "vertices": [
+          145,
+          303,
+          300
+        ]
+      },
+      "skinAheadOfCap": 0.0003360824740315793,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 507
+      },
+      "worldXY": [
+        -0.03295400242010752,
+        1.4604596296946208
+      ],
+      "skin": {
+        "z": 0.0803757440981255,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163545,
+        "vertices": [
+          93294,
+          93312,
+          93311
+        ]
+      },
+      "cap": {
+        "z": 0.07896693050861367,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 507,
+        "vertices": [
+          327,
+          221,
+          220
+        ]
+      },
+      "skinAheadOfCap": 0.001408813589511837,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 568
+      },
+      "worldXY": [
+        -0.030348348741730053,
+        1.4602810144424438
+      ],
+      "skin": {
+        "z": 0.08108039337575951,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163551,
+        "vertices": [
+          93337,
+          93349,
+          93348
+        ]
+      },
+      "cap": {
+        "z": 0.07981407145659128,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 568,
+        "vertices": [
+          278,
+          282,
+          284
+        ]
+      },
+      "skinAheadOfCap": 0.0012663219191682284,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 630
+      },
+      "worldXY": [
+        -0.025278365860382717,
+        1.4564431111017864
+      ],
+      "skin": {
+        "z": 0.07921422642429551,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 164116,
+        "vertices": [
+          93624,
+          134089,
+          134090
+        ]
+      },
+      "cap": {
+        "z": 0.07868362466494246,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 630,
+        "vertices": [
+          255,
+          389,
+          262
+        ]
+      },
+      "skinAheadOfCap": 0.0005306017593530582,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 665
+      },
+      "worldXY": [
+        -0.022648256892959278,
+        1.4595154921213787
+      ],
+      "skin": {
+        "z": 0.0802321920262863,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 164123,
+        "vertices": [
+          93630,
+          93628,
+          93627
+        ]
+      },
+      "cap": {
+        "z": 0.0791519830624263,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 665,
+        "vertices": [
+          413,
+          415,
+          416
+        ]
+      },
+      "skinAheadOfCap": 0.0010802089638600049,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 679
+      },
+      "worldXY": [
+        -0.025493306418259937,
+        1.4592127005259197
+      ],
+      "skin": {
+        "z": 0.08057095966542636,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 164148,
+        "vertices": [
+          93633,
+          93345,
+          93629
+        ]
+      },
+      "cap": {
+        "z": 0.07948263237873718,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 679,
+        "vertices": [
+          422,
+          292,
+          420
+        ]
+      },
+      "skinAheadOfCap": 0.0010883272866891863,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 695
+      },
+      "worldXY": [
+        -0.022873540719350178,
+        1.4566361904144287
+      ],
+      "skin": {
+        "z": 0.07876169518080198,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 163975,
+        "vertices": [
+          93563,
+          134039,
+          134040
+        ]
+      },
+      "cap": {
+        "z": 0.07819404949744542,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 695,
+        "vertices": [
+          396,
+          381,
+          404
+        ]
+      },
+      "skinAheadOfCap": 0.0005676456833565574,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "capTriangleCentroid": 728
+      },
+      "worldXY": [
+        -0.024576012666026752,
+        1.4603643814722698
+      ],
+      "skin": {
+        "z": 0.08122698379617502,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 164147,
+        "vertices": [
+          93633,
+          93357,
+          93346
+        ]
+      },
+      "cap": {
+        "z": 0.07998499274253854,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 negativeX",
+        "kind": "cap",
+        "triangle": 728,
+        "vertices": [
+          446,
+          430,
+          429
+        ]
+      },
+      "skinAheadOfCap": 0.001241991053636482,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 11
+      },
+      "worldXY": [
+        0.0242041473587354,
+        1.4564346472422283
+      ],
+      "skin": {
+        "z": 0.07787835958963446,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207359,
+        "vertices": [
+          117255,
+          134777,
+          134778
+        ]
+      },
+      "cap": {
+        "z": 0.07733055700858431,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 11,
+        "vertices": [
+          15,
+          16,
+          17
+        ]
+      },
+      "skinAheadOfCap": 0.0005478025810501524,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 28
+      },
+      "worldXY": [
+        0.03470678627490997,
+        1.4584487676620483
+      ],
+      "skin": {
+        "z": 0.0769565909667921,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207961,
+        "vertices": [
+          117555,
+          117594,
+          134992
+        ]
+      },
+      "cap": {
+        "z": 0.07641263554493587,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 28,
+        "vertices": [
+          34,
+          36,
+          37
+        ]
+      },
+      "skinAheadOfCap": 0.0005439554218562292,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 45
+      },
+      "worldXY": [
+        0.03479942058523496,
+        1.4591694672902424
+      ],
+      "skin": {
+        "z": 0.0772785373771589,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207976,
+        "vertices": [
+          117558,
+          117596,
+          117595
+        ]
+      },
+      "cap": {
+        "z": 0.07655719916025794,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 45,
+        "vertices": [
+          39,
+          52,
+          50
+        ]
+      },
+      "skinAheadOfCap": 0.0007213382169009575,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 63
+      },
+      "worldXY": [
+        0.03476359819372495,
+        1.4594539801279705
+      ],
+      "skin": {
+        "z": 0.07763754980788323,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207970,
+        "vertices": [
+          117595,
+          117596,
+          117597
+        ]
+      },
+      "cap": {
+        "z": 0.076765221854051,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 63,
+        "vertices": [
+          52,
+          62,
+          53
+        ]
+      },
+      "skinAheadOfCap": 0.0008723279538322276,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 80
+      },
+      "worldXY": [
+        0.036499583472808204,
+        1.4591319561004639
+      ],
+      "skin": {
+        "z": 0.07648080377942727,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207916,
+        "vertices": [
+          117557,
+          117510,
+          117567
+        ]
+      },
+      "cap": {
+        "z": 0.07582437495390575,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 80,
+        "vertices": [
+          75,
+          59,
+          58
+        ]
+      },
+      "skinAheadOfCap": 0.0006564288255215267,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 105
+      },
+      "worldXY": [
+        0.03895673404137293,
+        1.4597731828689575
+      ],
+      "skin": {
+        "z": 0.07647971582533765,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207907,
+        "vertices": [
+          116046,
+          117561,
+          134988
+        ]
+      },
+      "cap": {
+        "z": 0.0758878563841184,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 105,
+        "vertices": [
+          95,
+          72,
+          71
+        ]
+      },
+      "skinAheadOfCap": 0.0005918594412192557,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 177
+      },
+      "worldXY": [
+        0.019894154121478397,
+        1.4580884377161663
+      ],
+      "skin": {
+        "z": 0.0786433376150012,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207437,
+        "vertices": [
+          117320,
+          117319,
+          117327
+        ]
+      },
+      "cap": {
+        "z": 0.07774492601553601,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 177,
+        "vertices": [
+          140,
+          143,
+          141
+        ]
+      },
+      "skinAheadOfCap": 0.0008984115994651876,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 195
+      },
+      "worldXY": [
+        0.01948983718951543,
+        1.4589195648829143
+      ],
+      "skin": {
+        "z": 0.07943538783916468,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207434,
+        "vertices": [
+          117319,
+          117320,
+          117318
+        ]
+      },
+      "cap": {
+        "z": 0.07841271162033091,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 195,
+        "vertices": [
+          145,
+          153,
+          146
+        ]
+      },
+      "skinAheadOfCap": 0.0010226762188337707,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 212
+      },
+      "worldXY": [
+        0.018733975787957508,
+        1.4596568743387859
+      ],
+      "skin": {
+        "z": 0.08008190705900682,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207420,
+        "vertices": [
+          117310,
+          117318,
+          117315
+        ]
+      },
+      "cap": {
+        "z": 0.07953806966543206,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 212,
+        "vertices": [
+          152,
+          163,
+          156
+        ]
+      },
+      "skinAheadOfCap": 0.0005438373935747615,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 268
+      },
+      "worldXY": [
+        0.02520751642684142,
+        1.4569895267486572
+      ],
+      "skin": {
+        "z": 0.07796919202933565,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207551,
+        "vertices": [
+          117369,
+          134847,
+          117389
+        ]
+      },
+      "cap": {
+        "z": 0.07738544543584187,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 268,
+        "vertices": [
+          19,
+          196,
+          28
+        ]
+      },
+      "skinAheadOfCap": 0.000583746593493778,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 286
+      },
+      "worldXY": [
+        0.02121441935499509,
+        1.4583301544189453
+      ],
+      "skin": {
+        "z": 0.07854607402128878,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207481,
+        "vertices": [
+          117355,
+          117328,
+          117327
+        ]
+      },
+      "cap": {
+        "z": 0.07758623858292898,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 286,
+        "vertices": [
+          143,
+          202,
+          203
+        ]
+      },
+      "skinAheadOfCap": 0.000959835438359799,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 303
+      },
+      "worldXY": [
+        0.022041577845811844,
+        1.4590900739034016
+      ],
+      "skin": {
+        "z": 0.0789281806654024,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207530,
+        "vertices": [
+          117355,
+          117380,
+          117375
+        ]
+      },
+      "cap": {
+        "z": 0.0778674110770225,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 303,
+        "vertices": [
+          209,
+          211,
+          210
+        ]
+      },
+      "skinAheadOfCap": 0.0010607695883799034,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 321
+      },
+      "worldXY": [
+        0.021309320504466694,
+        1.4602220455805461
+      ],
+      "skin": {
+        "z": 0.08046916006913604,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207523,
+        "vertices": [
+          117375,
+          117374,
+          117356
+        ]
+      },
+      "cap": {
+        "z": 0.07960106680790596,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 321,
+        "vertices": [
+          220,
+          158,
+          222
+        ]
+      },
+      "skinAheadOfCap": 0.0008680932612300796,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 338
+      },
+      "worldXY": [
+        0.023257515703638394,
+        1.458382487297058
+      ],
+      "skin": {
+        "z": 0.07838504660502524,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207533,
+        "vertices": [
+          117355,
+          117361,
+          117380
+        ]
+      },
+      "cap": {
+        "z": 0.07746507475773494,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 338,
+        "vertices": [
+          23,
+          212,
+          24
+        ]
+      },
+      "skinAheadOfCap": 0.000919971847290299,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 355
+      },
+      "worldXY": [
+        0.024616939947009087,
+        1.4578204154968262
+      ],
+      "skin": {
+        "z": 0.07832400918005783,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207547,
+        "vertices": [
+          117386,
+          117361,
+          117369
+        ]
+      },
+      "cap": {
+        "z": 0.07753127068281174,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 355,
+        "vertices": [
+          228,
+          227,
+          233
+        ]
+      },
+      "skinAheadOfCap": 0.0007927384972460927,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 373
+      },
+      "worldXY": [
+        0.024561916167537372,
+        1.460546652475993
+      ],
+      "skin": {
+        "z": 0.08068865367436151,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207563,
+        "vertices": [
+          117387,
+          117395,
+          117393
+        ]
+      },
+      "cap": {
+        "z": 0.07950713485479363,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 373,
+        "vertices": [
+          244,
+          246,
+          245
+        ]
+      },
+      "skinAheadOfCap": 0.0011815188195678783,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 390
+      },
+      "worldXY": [
+        0.02401601088543733,
+        1.4608787695566814
+      ],
+      "skin": {
+        "z": 0.0809465750699859,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207560,
+        "vertices": [
+          117388,
+          117393,
+          117384
+        ]
+      },
+      "cap": {
+        "z": 0.07991139839092903,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 390,
+        "vertices": [
+          248,
+          249,
+          251
+        ]
+      },
+      "skinAheadOfCap": 0.001035176679056865,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 408
+      },
+      "worldXY": [
+        0.021226057782769203,
+        1.4614749352137248
+      ],
+      "skin": {
+        "z": 0.08177507419007424,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207525,
+        "vertices": [
+          117377,
+          117336,
+          117376
+        ]
+      },
+      "cap": {
+        "z": 0.08125388622283938,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 408,
+        "vertices": [
+          263,
+          265,
+          264
+        ]
+      },
+      "skinAheadOfCap": 0.0005211879672348541,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 425
+      },
+      "worldXY": [
+        0.021680015449722607,
+        1.4618500471115112
+      ],
+      "skin": {
+        "z": 0.08205911970884912,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207526,
+        "vertices": [
+          117377,
+          117378,
+          117338
+        ]
+      },
+      "cap": {
+        "z": 0.08151717235644658,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 425,
+        "vertices": [
+          275,
+          274,
+          266
+        ]
+      },
+      "skinAheadOfCap": 0.0005419473524025387,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 445
+      },
+      "worldXY": [
+        0.02470670019586881,
+        1.4617578188578289
+      ],
+      "skin": {
+        "z": 0.08192459267840962,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 211639,
+        "vertices": [
+          117398,
+          117394,
+          117393
+        ]
+      },
+      "cap": {
+        "z": 0.08144724120696399,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 445,
+        "vertices": [
+          258,
+          284,
+          283
+        ]
+      },
+      "skinAheadOfCap": 0.0004773514714456334,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 533
+      },
+      "worldXY": [
+        0.029742930084466934,
+        1.4564971526463826
+      ],
+      "skin": {
+        "z": 0.07857722819038704,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207765,
+        "vertices": [
+          117466,
+          117470,
+          117463
+        ]
+      },
+      "cap": {
+        "z": 0.07803343733151752,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 533,
+        "vertices": [
+          334,
+          336,
+          331
+        ]
+      },
+      "skinAheadOfCap": 0.0005437908588695195,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 555
+      },
+      "worldXY": [
+        0.0323294090727965,
+        1.4568995634714763
+      ],
+      "skin": {
+        "z": 0.07789726365958011,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207785,
+        "vertices": [
+          117485,
+          134898,
+          134899
+        ]
+      },
+      "cap": {
+        "z": 0.0773673156897227,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 555,
+        "vertices": [
+          30,
+          350,
+          346
+        ]
+      },
+      "skinAheadOfCap": 0.0005299479698574056,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 572
+      },
+      "worldXY": [
+        0.02719533381362756,
+        1.4601939519246419
+      ],
+      "skin": {
+        "z": 0.08055111700916678,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207854,
+        "vertices": [
+          117392,
+          117391,
+          117533
+        ]
+      },
+      "cap": {
+        "z": 0.07966967672109598,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 572,
+        "vertices": [
+          353,
+          360,
+          359
+        ]
+      },
+      "skinAheadOfCap": 0.0008814402880708005,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 590
+      },
+      "worldXY": [
+        0.030394943431019783,
+        1.457831899325053
+      ],
+      "skin": {
+        "z": 0.0786784744481122,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207827,
+        "vertices": [
+          134949,
+          117528,
+          117529
+        ]
+      },
+      "cap": {
+        "z": 0.07810843735933307,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 590,
+        "vertices": [
+          366,
+          369,
+          367
+        ]
+      },
+      "skinAheadOfCap": 0.0005700370887791323,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 607
+      },
+      "worldXY": [
+        0.030858544011910755,
+        1.4598550001780193
+      ],
+      "skin": {
+        "z": 0.07959826710618578,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207877,
+        "vertices": [
+          117529,
+          117552,
+          117551
+        ]
+      },
+      "cap": {
+        "z": 0.07873704284429554,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 607,
+        "vertices": [
+          373,
+          374,
+          372
+        ]
+      },
+      "skinAheadOfCap": 0.0008612242618902394,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 624
+      },
+      "worldXY": [
+        0.032439893732468285,
+        1.4601953426996868
+      ],
+      "skin": {
+        "z": 0.07928982880456698,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207884,
+        "vertices": [
+          117554,
+          117546,
+          117553
+        ]
+      },
+      "cap": {
+        "z": 0.07818040251731878,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 624,
+        "vertices": [
+          377,
+          382,
+          381
+        ]
+      },
+      "skinAheadOfCap": 0.0011094262872481941,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 642
+      },
+      "worldXY": [
+        0.03411385044455528,
+        1.4602337280909221
+      ],
+      "skin": {
+        "z": 0.07885868129584016,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207981,
+        "vertices": [
+          117598,
+          117554,
+          117597
+        ]
+      },
+      "cap": {
+        "z": 0.0777520164847375,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 642,
+        "vertices": [
+          56,
+          389,
+          384
+        ]
+      },
+      "skinAheadOfCap": 0.0011066648111026645,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 659
+      },
+      "worldXY": [
+        0.027951466540495556,
+        1.461239178975423
+      ],
+      "skin": {
+        "z": 0.08133197775334867,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207859,
+        "vertices": [
+          117537,
+          117534,
+          117392
+        ]
+      },
+      "cap": {
+        "z": 0.08043761551380148,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 659,
+        "vertices": [
+          363,
+          398,
+          399
+        ]
+      },
+      "skinAheadOfCap": 0.0008943622395471973,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 676
+      },
+      "worldXY": [
+        0.0314376795043548,
+        1.460934042930603
+      ],
+      "skin": {
+        "z": 0.08036541138250916,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207870,
+        "vertices": [
+          117541,
+          117548,
+          117545
+        ]
+      },
+      "cap": {
+        "z": 0.07938498010238011,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 676,
+        "vertices": [
+          380,
+          403,
+          383
+        ]
+      },
+      "skinAheadOfCap": 0.0009804312801290488,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 720
+      },
+      "worldXY": [
+        0.028990663588047028,
+        1.461734414100647
+      ],
+      "skin": {
+        "z": 0.08168098693761047,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207863,
+        "vertices": [
+          117539,
+          117537,
+          117538
+        ]
+      },
+      "cap": {
+        "z": 0.0809123714764913,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 720,
+        "vertices": [
+          417,
+          398,
+          415
+        ]
+      },
+      "skinAheadOfCap": 0.0007686154611191709,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 767
+      },
+      "worldXY": [
+        0.03503017251690229,
+        1.461675802866618
+      ],
+      "skin": {
+        "z": 0.08051739858414401,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207988,
+        "vertices": [
+          117601,
+          117598,
+          117602
+        ]
+      },
+      "cap": {
+        "z": 0.08017995705207198,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 767,
+        "vertices": [
+          453,
+          414,
+          455
+        ]
+      },
+      "skinAheadOfCap": 0.0003374415320720331,
+      "pass": true
+    },
+    {
+      "where": {
+        "cap": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "capTriangleCentroid": 785
+      },
+      "worldXY": [
+        0.03488781924049059,
+        1.4616553386052449
+      ],
+      "skin": {
+        "z": 0.08055823830480104,
+        "name": "\u9633\u83dc\u5b50 \u00b7 Meshy \u8fde\u7eed\u5934\u9888",
+        "kind": "skin",
+        "triangle": 207988,
+        "vertices": [
+          117601,
+          117598,
+          117602
+        ]
+      },
+      "cap": {
+        "z": 0.08016919344663609,
+        "name": "Meshy \u539f\u751f\u773c\u8868\u9762 positiveX",
+        "kind": "cap",
+        "triangle": 785,
+        "vertices": [
+          413,
+          414,
+          453
+        ]
+      },
+      "skinAheadOfCap": 0.00038904485816494694,
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "limits": [
+    "Sampled frontal occlusion only, not full multi-view exhaustive coverage.",
+    "Does not establish attractive eyelid shape, correct material appearance, or temporal smoothness."
+  ]
+}

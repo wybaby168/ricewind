@@ -1,0 +1,10 @@
+{
+  "source": "meshy-0d24cc40.glb",
+  "sourceSHA256": "a6a0118c7b1384e646f117370d5368e96c097c8f455b23e0ea9fda729e3beee2",
+  "attributesSHA256": {
+    "POSITION": "22f735c1542caaa628744caa4c16736422af920e21a6a4af565e26f6e6e85a8d",
+    "NORMAL": "dcf5ddd75fe966f42414c56a7612e387e6edce6bbefa709b042c9ac48c5f8583",
+    "TEXCOORD_0": "9684a2883a15ca97540520c59e22e2bc2db290f8e9a6044b81734a8cbad95a3d",
+    "indices": "a0247f220e63d0b639b423cd480155bbf8d267a5e6b2b60fe4a4ba17ee31539a"
+  }
+}

@@ -1,0 +1,7 @@
+import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';
+import {root,THREE as T,loadImage} from './character-runtime.mjs';
+import {getMaterialShaderSources} from './shader-source-r170.mjs';
+for(const n of ['vegetation.js','landscape.js','world.js'])vm.runInThisContext(fs.readFileSync(path.join(root,'src',n),'utf8'),{filename:n});
+const textures=Object.fromEntries(await Promise.all(['bark','road','wood','roof','ground','mountainPanorama'].map(async n=>{const t=new T.Texture(await loadImage(path.join(root,'src/assets',n+'.webp')));t.colorSpace=T.SRGBColorSpace;return[n,t];})));
+const world=window.createWorld(T,textures),shaders=[];world.group.traverse(m=>{if(!m.isMesh)return;if(m.name.startsWith('Satoyama continuous ridge')||m.name==='Satoyama panoramic forest / LDR background'||m.name==='CountrysideGround'||(/V8 (forest|cedar|leaves|grass) \/ LOD 0/.test(m.name))){shaders.push(getMaterialShaderSources(m.material,{object:m,name:m.name+' colour'}));if(m.customDepthMaterial)shaders.push(getMaterialShaderSources(m.customDepthMaterial,{object:m,name:m.name+' depth'}));if(m.customDistanceMaterial)shaders.push(getMaterialShaderSources(m.customDistanceMaterial,{object:m,name:m.name+' distance'}));}});
+const out=path.join(process.env.TMPDIR||'/tmp','ricewind-v8-landscape-shader-sources.json');fs.writeFileSync(out,JSON.stringify(shaders));console.log(out,shaders.length);

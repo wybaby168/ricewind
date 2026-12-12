@@ -1,0 +1,46 @@
+{
+  "gpuValidation": false,
+  "scope": "Quiet standing, infrequent hair tuck, restrained stride and surface-contact events",
+  "idle": {
+    "seconds": 27,
+    "footDrift": 0,
+    "gestureEntries": 1,
+    "maxHairWeight": 1,
+    "actions": [
+      "standing",
+      "looking",
+      "hair-tuck"
+    ],
+    "hairWristMaximumY": 1.3713640911773917,
+    "headTurn": 0.13593203770645557,
+    "passed": true
+  },
+  "gaits": [
+    {
+      "name": "walk",
+      "speed": 1.2,
+      "seconds": 8,
+      "footsteps": 19,
+      "maxClearance": 0.04299103019887304,
+      "minSide": 0.05200005214724879,
+      "minFeetSeparation": 0.10400012662726515,
+      "maxArmSpan": 0.1295984592501851,
+      "footContactsFinite": true,
+      "passed": true
+    },
+    {
+      "name": "run",
+      "speed": 2.65,
+      "seconds": 8,
+      "footsteps": 30,
+      "maxClearance": 0.1049996292943381,
+      "minSide": 0.05200006734307627,
+      "minFeetSeparation": 0.10400015721486522,
+      "maxArmSpan": 0.2521607029656803,
+      "footContactsFinite": true,
+      "passed": true
+    }
+  ],
+  "sourceSHA256": "5b07573b3c3a4cdec5930ecd6c610affbb209b4cea0c7d7a89058edbc2c34e30",
+  "passed": true
+}

@@ -1,0 +1,21 @@
+{
+  "headSHA256": "1977919000c38956bb65ea8c888d96f821a01ce879cd09c701dd41afb86db8c8",
+  "inspectionGLBSHA256": "b373733246112457246afa06bac96052302e146d720ca71cd4a040692669aa16",
+  "frozen": true,
+  "frontSideBackfaceCulling": true,
+  "singleHighMesh": true,
+  "castShadows": false,
+  "windingAudit": "winding-audit.json",
+  "unchangedSourceFacesCompared": 25275,
+  "unchangedSourceFacesReversed": 0,
+  "highInconsistentEdges": 0,
+  "lowInconsistentEdges": 0,
+  "portraitFiles": [
+    "source-gles/renders/bald-source-after-front.png",
+    "source-gles/renders/bald-source-after-side.png",
+    "source-gles/renders/bald-source-after-back.png",
+    "source-gles/renders/bald-source-after-leftside.png"
+  ],
+  "passed": true,
+  "scope": "Actual single high head GLB with Three material shaders under software GLES; backface culling enabled. Nose/jaw/neck culling cracks absent in all four inspected views. This verifies the bald source shell, not the final eye/hair animation assembly."
+}

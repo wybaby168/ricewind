@@ -1,0 +1,54 @@
+{
+  "version": 11,
+  "source": "/workspace/scratch/2d14e02e29a1/ricewind-site/.sites-checkout/src/assets/hinako-head-v10.glb",
+  "sourceSHA256": "1977919000c38956bb65ea8c888d96f821a01ce879cd09c701dd41afb86db8c8",
+  "output": "/workspace/scratch/2d14e02e29a1/ricewind-site/.sites-checkout/src/assets/hinako-head-v11.glb",
+  "sha256": "21ab1f9521f6b860ca0dfb6098d0c3c6cd0311e0fb18d821ba99a4658d933ab8",
+  "method": {
+    "sourceSHA256": "1977919000c38956bb65ea8c888d96f821a01ce879cd09c701dd41afb86db8c8",
+    "method": "Anatomical narrow-anchor, UV-seam welded, nonshrinking multiscale surface fairing; unchanged source face winding and original 2K atlas",
+    "pairs": 90,
+    "features": "Exact neck and traced eye/lip boundaries; controlled alar and perioral skin refinement; local area-weighted lip-corner normals"
+  },
+  "cornerNormals": {
+    "method": "Area-weighted actual geometric normals inside mouth-corner patches; angle-weighted elsewhere; continuous 3\u20139 mm canonical fade",
+    "textureOrShaderTrick": false
+  },
+  "meshes": [
+    {
+      "name": "Hinako_Head_High_Geometry",
+      "vertices": 20422,
+      "triangles": 31568,
+      "movedVertices": 6852,
+      "maximumDisplacementCanonical": 0.0038000000000000017,
+      "meanDisplacementCanonical": 0.00021040112969054352,
+      "protectedNeckMaxError": 0.0
+    },
+    {
+      "name": "Hinako_Head_Low_Geometry",
+      "vertices": 10877,
+      "triangles": 15784,
+      "movedVertices": 6126,
+      "maximumDisplacementCanonical": 0.0038000000000000017,
+      "meanDisplacementCanonical": 0.0003488831544839639,
+      "protectedNeckMaxError": 0.0
+    }
+  ],
+  "weldedVertices": 15830,
+  "apertureLockedVertices": 574,
+  "boundaryLockedVertices": 175,
+  "indexBuffersUnchanged": true,
+  "uvBuffersUnchanged": true,
+  "embeddedImagesUnchanged": true,
+  "negativeFaceOrientationChanges": 0,
+  "highFrequencyResidualCanonical": {
+    "beforeRMS": 0.0005042517831589123,
+    "afterRMS": 0.00022153430076680725
+  },
+  "anatomicalRegions": {
+    "chinMayMove": "only anterior chin z>=.073, with smooth support above y=.687; neck at z<.073 below y=.720 remains exact",
+    "eyeBoundaryProtectionCanonical": 0.0017,
+    "mouthSeamProtectionCanonical": 0.00065
+  },
+  "limits": "This is deterministic geometric resurfacing of a generated triangular mesh, not artist-authored quad retopology or AAA certification."
+}

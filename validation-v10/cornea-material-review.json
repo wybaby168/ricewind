@@ -1,0 +1,59 @@
+{
+  "scope": "Corneal material only; eye and lid geometry unchanged",
+  "sourceHash": "50eacf0383207a2b44bc72ef5ef3c2a0b787cd153d1c7c320405aa4f7f9430fe",
+  "geometryBuffersCompared": [
+    {
+      "name": "\u9633\u83dc\u5b50 \u00b7 negativeX \u00b7 \u5b8c\u6574\u773c\u7403",
+      "buffersIdentical": true
+    },
+    {
+      "name": "\u9633\u83dc\u5b50 \u00b7 negativeX \u00b7 \u8679\u819c",
+      "buffersIdentical": true
+    },
+    {
+      "name": "\u9633\u83dc\u5b50 \u00b7 negativeX \u00b7 \u77b3\u5b54",
+      "buffersIdentical": true
+    },
+    {
+      "name": "\u9633\u83dc\u5b50 \u00b7 negativeX \u00b7 \u89d2\u819c",
+      "buffersIdentical": true
+    },
+    {
+      "name": "\u9633\u83dc\u5b50 \u00b7 positiveX \u00b7 \u5b8c\u6574\u773c\u7403",
+      "buffersIdentical": true
+    },
+    {
+      "name": "\u9633\u83dc\u5b50 \u00b7 positiveX \u00b7 \u8679\u819c",
+      "buffersIdentical": true
+    },
+    {
+      "name": "\u9633\u83dc\u5b50 \u00b7 positiveX \u00b7 \u77b3\u5b54",
+      "buffersIdentical": true
+    },
+    {
+      "name": "\u9633\u83dc\u5b50 \u00b7 positiveX \u00b7 \u89d2\u819c",
+      "buffersIdentical": true
+    },
+    {
+      "name": "\u9633\u83dc\u5b50 \u00b7 \u7acb\u4f53\u773c\u7751\u5185\u7f18",
+      "buffersIdentical": true
+    }
+  ],
+  "cornea": {
+    "colorLinear": [
+      0,
+      0,
+      0
+    ],
+    "opacity": 0.025,
+    "roughness": 0.12,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.055,
+    "ior": 1.376,
+    "specularIntensity": 0.32,
+    "depthWrite": false
+  },
+  "shaderValidation": "cornea-shader.json",
+  "actualMaterialReview": "eye-review/cornea-neutral-front.png",
+  "fullGeometryTestsRerun": false
+}

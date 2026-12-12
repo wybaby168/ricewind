@@ -1,0 +1,55 @@
+{
+  "method": "Three r170 complete shaders compiled and linked in surfaceless GLES; not a browser render",
+  "egl": "1.5",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "passed": true,
+  "results": [
+    {
+      "name": "hinako-hair-high",
+      "features": {
+        "skinning": true,
+        "instancing": false,
+        "normalMap": false,
+        "vertexColors": false,
+        "anisotropy": true,
+        "shadowMap": true
+      },
+      "stages": {
+        "vertex": {
+          "compiled": true,
+          "log": ""
+        },
+        "fragment": {
+          "compiled": true,
+          "log": ""
+        }
+      },
+      "linked": true,
+      "linkLog": ""
+    },
+    {
+      "name": "hinako-hair-low",
+      "features": {
+        "skinning": true,
+        "instancing": false,
+        "normalMap": true,
+        "vertexColors": false,
+        "anisotropy": true,
+        "shadowMap": true
+      },
+      "stages": {
+        "vertex": {
+          "compiled": true,
+          "log": ""
+        },
+        "fragment": {
+          "compiled": true,
+          "log": ""
+        }
+      },
+      "linked": true,
+      "linkLog": ""
+    }
+  ]
+}

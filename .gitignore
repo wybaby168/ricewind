@@ -1,0 +1,15 @@
+node_modules/
+*.tar.gz
+*.tgz
+.DS_Store
+*.log
+__pycache__/
+*.pyc
+standalone/
+validation-v8/landscape-render/
+validation-v8/hair-review/
+
+# Local hosting, scratch and Blender backups
+.openai/
+work/
+*.blend[0-9]*

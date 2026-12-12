@@ -1,0 +1,59 @@
+# 阳菜子 V11：独立头部、发型与眼睛
+
+`hinako-head-modules-v11.glb` 是从游戏实际使用的高细节角色导出的**静态编辑与检查模型**，包含 17 个可分别选择、隐藏和修改的网格。配套 `hinako-head-modules-v11.json` 记录生产文件哈希、网格数量、独立缓冲范围、贴图校验值与重新读取的检查结果。
+
+该文件保存中性表情的实际顶点。游戏中的骨骼动画、眼球转动、眨眼、下颌和发梢运动由可玩的 HTML 运行；此 GLB 没有骨骼或动画轨道，不能直接替换完整游戏角色。
+
+## 模块层级
+
+| 组 | 独立网格 | 数量 |
+| --- | --- | ---: |
+| `BaseHead_Bald` | `Skin_And_Neck` | 1 |
+| `Hair_IndependentModules` | `Hair_RootCap`、`Hair_Fringe`、`Hair_SideLeft`、`Hair_SideRight`、`Hair_Rear` | 5 |
+| `Eyes_And_Oral` 左眼 | `Eye_Left_Globe`、`Eye_Left_Iris`、`Eye_Left_Pupil`、`Eye_Left_Cornea` | 4 |
+| `Eyes_And_Oral` 右眼 | `Eye_Right_Globe`、`Eye_Right_Iris`、`Eye_Right_Pupil`、`Eye_Right_Cornea` | 4 |
+| `Eyes_And_Oral` 眼睑内缘 | `Eyelid_Inner_Margins` | 1 |
+| `Eyes_And_Oral` 口腔 | `Oral_UpperArch`、`Oral_LowerArch_And_Tongue` | 2 |
+
+左右命名采用模型自身的规范 X 轴：Left 为负 X，Right 为正 X。每个网格拥有独立的几何对象、顶点访问器和索引访问器。GLB 使用一个标准二进制数据块容纳各自不重叠的缓冲区；这种封装允许单文件导入，不把各网格焊接为一体。
+
+头部来自新生成的完整光头头颈模型。头发来自另一份独立模型，脸部皮肤与发根帽分别存在；隐藏整个 `Hair_IndependentModules` 组可查看光头外壳。眼球拥有完整球体，虹膜、瞳孔和角膜也分别建模，使用自己的材质与几何，不引用脸部图集。上下牙弓分别保存；下牙弓与舌体沿用生产口腔模型的同一网格。
+
+坐标为米制、Y 轴向上、+Z 为正面，原点和朝向取自中性状态下生产角色的头部骨骼。各模块已放入同一坐标系，可以整体导入。
+
+## 材质与复用数据
+
+头部的原始 2K PNG 和口腔的原始 2K JPEG 直接内嵌，保留生成资产的原始编码字节；导出不重新绘制或压缩图集。清单包含原始与重新读取后的 SHA-256 校验值。
+
+棕色虹膜保留标准 `COLOR_0` 顶点颜色。角膜保留透明混合、透明度、`KHR_materials_ior` 的折射率、`KHR_materials_clearcoat` 与高光参数；透明材质的原始 `depthWrite` 状态另外保存于材质 extras，供编辑器或自定义导入器检查。文件重新读取时会检查角膜透明状态及深度写入设置。
+
+头发使用独立棕色 PBR 材质，保存 `KHR_materials_anisotropy` 和标准 `TANGENT` 发束方向。五个头发模块分别保留以下自定义通道：
+
+| 通道 | 用途 |
+| --- | --- |
+| `_HINAKO_HAIR_ROOT` | 0–1 发根固定权重 |
+| `_HINAKO_HAIR_TIP` | 0–1 发梢运动权重 |
+| `_HINAKO_HAIR_MAX_DISPLACEMENT` | 生产模型的运动位移上限 |
+| `_HINAKO_HAIR_REST_CLEARANCE` | 生产模型的静态表面间距记录 |
+| `_HINAKO_CANONICAL` | 生产资源的规范坐标 |
+
+自定义通道保存了生产资源的原值，供后续脚本处理；它们本身不会在通用模型查看器中执行运动或碰撞。皮肤还保留颈部过渡颜色与权重属性。游戏的细发丝、虹膜细纤维、颈部混色及其他 Three.js 着色规则没有烘焙进这个静态文件，因此不同编辑器的标准 glTF PBR 外观可能与游戏不同。
+
+## 导出与验证
+
+在项目根目录执行：
+
+```bash
+node scripts/export-v11-modular-head.mjs
+```
+
+导出器重新载入生产角色，求取高细节中性状态，烘焙至头部坐标系，处理变换的正反手性，然后用 GLTFLoader 再次打开生成文件。检查包括 17 个预期网格、相互独立的几何与缓冲范围、有限数值和有效索引、两眼棕色顶点颜色、角膜材质、五个发型模块的运动属性、原始贴图字节及无外部资源引用。
+
+光头源模型另有 `validation-v10/bald-head/winding-audit.json` 和 `frozen-review.json`：高低细节网格共享边绕序一致；源模型中未移动的面没有发生翻转。四个实际 FrontSide、启用背面剔除的 GLES 检查视角用于确认鼻周、下颌和后颈没有此前的剔除断口。这些是离线检查证据，不等同于浏览器中的完整游戏实录。
+
+
+## V11 surface refinement
+
+The original colour image remains unchanged; the exported head includes new 2K regional roughness and restrained tangent-space normal maps. The game includes the fully evaluated eye, blink, jaw, idle and hair update logic. This GLB is a neutral static snapshot for inspection and further art work; it does not contain the live procedural expression solver or the body animation rig.
+
+The runtime skin diffusion approximation, hair normal treatment and fine iris/fibre GLSL are not standard glTF extensions. Generic viewers therefore show the standard PBR fallback, which can differ from the complete HTML appearance. Geometry, UVs, colour, normal/roughness maps, component separation and independent eye surfaces remain portable. This is refined generated triangular geometry; no artist-authored quad retopology, facial capture, scanned skin or AAA certification is claimed.

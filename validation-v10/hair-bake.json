@@ -1,0 +1,296 @@
+{
+  "version": 10,
+  "sourceHead": "src/assets/hinako-head-v10.glb",
+  "headSHA256": "1977919000c38956bb65ea8c888d96f821a01ce879cd09c701dd41afb86db8c8",
+  "sourceWig": "src/assets/hinako-bob-clean-v10.glb",
+  "sourceWigSHA256": "8b74bb791c0cb922a87a78d6b7e0c80a3cfdd4bdd66976052f92f5f5fffd43d1",
+  "file": "src/assets/hinako-bob-v10.glb",
+  "bytes": 3942260,
+  "sha256": "f55d943c1b3d961f1d6ea3eb812ef19ebd5fed2b19d029889b924ff513b86149",
+  "parts": [
+    {
+      "name": "Hair_high_fringe",
+      "lod": "high",
+      "part": "fringe",
+      "vertices": 6629,
+      "triangles": 8338
+    },
+    {
+      "name": "Hair_high_side-left",
+      "lod": "high",
+      "part": "side-left",
+      "vertices": 6372,
+      "triangles": 8741
+    },
+    {
+      "name": "Hair_high_side-right",
+      "lod": "high",
+      "part": "side-right",
+      "vertices": 6305,
+      "triangles": 8443
+    },
+    {
+      "name": "Hair_high_rear",
+      "lod": "high",
+      "part": "rear",
+      "vertices": 9310,
+      "triangles": 13508
+    },
+    {
+      "name": "Hair_high_roots",
+      "lod": "high",
+      "part": "roots",
+      "vertices": 2124,
+      "triangles": 3641
+    },
+    {
+      "name": "Hair_low_fringe",
+      "lod": "low",
+      "part": "fringe",
+      "vertices": 2932,
+      "triangles": 4147
+    },
+    {
+      "name": "Hair_low_side-left",
+      "lod": "low",
+      "part": "side-left",
+      "vertices": 3474,
+      "triangles": 4743
+    },
+    {
+      "name": "Hair_low_side-right",
+      "lod": "low",
+      "part": "side-right",
+      "vertices": 3410,
+      "triangles": 4602
+    },
+    {
+      "name": "Hair_low_rear",
+      "lod": "low",
+      "part": "rear",
+      "vertices": 5529,
+      "triangles": 7952
+    },
+    {
+      "name": "Hair_low_roots",
+      "lod": "low",
+      "part": "roots",
+      "vertices": 375,
+      "triangles": 495
+    }
+  ],
+  "metrics": {
+    "version": 10,
+    "method": "independent Meshy wig and bald head; exact triangle rest clearance with cached wind limits",
+    "faceAtlasUsedByHair": false,
+    "independentSourceAsset": true,
+    "syntheticScalp": false,
+    "levels": [
+      {
+        "lod": "high",
+        "sourceTriangles": 42671,
+        "hairTriangles": 42671,
+        "skinTriangles": 31568,
+        "collision": {
+          "vertices": 27526,
+          "correctedVertices": 10640,
+          "maximumCorrectionCanonical": 0.03431607414919718,
+          "minimumVertexClearanceCanonical": 0.003061000956222415,
+          "faceInteriorSamples": 780600,
+          "requestedClearanceCanonical": 0.0035,
+          "conformingSubdivisions": 28726,
+          "triangleSamples": 39030,
+          "minimumTriangleClearanceCanonical": 0.0019649440653256717,
+          "restIntersectingTriangles": 0,
+          "windReserveCanonical": 0.0008,
+          "windLimit": "65% of exact incident triangle separation after the reserve; per-corner displacement clamp",
+          "winding": {
+            "components": 776,
+            "reorientedTriangles": 15514
+          },
+          "rootCap": {
+            "vertices": 2124,
+            "correctedVertices": 791,
+            "maximumCorrectionCanonical": 0.0004543017751571116,
+            "minimumVertexClearanceCanonical": 0.0016999008366838098,
+            "faceInteriorSamples": 14564,
+            "requestedClearanceCanonical": 0.0017,
+            "triangleSamples": 3641,
+            "minimumTriangleClearanceCanonical": 0.0016120237011550947,
+            "restIntersectingTriangles": 0,
+            "windReserveCanonical": 0,
+            "windLimit": "65% of exact incident triangle separation after the reserve; per-corner displacement clamp"
+          },
+          "normalTransfer": {
+            "outwardFaceCorrections": 7065,
+            "normalWindingCorrections": 27,
+            "transferredVertices": 27526,
+            "method": "smooth groom volume normals with 18% sheet detail; final face winding aligned to authored normals"
+          }
+        },
+        "modules": [
+          {
+            "name": "fringe",
+            "vertices": 6629,
+            "triangles": 8338,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-left",
+            "vertices": 6372,
+            "triangles": 8741,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-right",
+            "vertices": 6305,
+            "triangles": 8443,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "rear",
+            "vertices": 9310,
+            "triangles": 13508,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "roots",
+            "vertices": 2124,
+            "triangles": 3641,
+            "faceAtlasUsed": false
+          }
+        ]
+      },
+      {
+        "lod": "low",
+        "sourceTriangles": 21939,
+        "hairTriangles": 21939,
+        "skinTriangles": 15784,
+        "collision": {
+          "vertices": 14826,
+          "correctedVertices": 5501,
+          "maximumCorrectionCanonical": 0.03417492254764369,
+          "minimumVertexClearanceCanonical": 0.003162556793540716,
+          "faceInteriorSamples": 428880,
+          "requestedClearanceCanonical": 0.0035,
+          "conformingSubdivisions": 13546,
+          "triangleSamples": 21444,
+          "minimumTriangleClearanceCanonical": 0.0017177321844700196,
+          "restIntersectingTriangles": 0,
+          "windReserveCanonical": 0.0008,
+          "windLimit": "65% of exact incident triangle separation after the reserve; per-corner displacement clamp",
+          "winding": {
+            "components": 981,
+            "reorientedTriangles": 9606
+          },
+          "rootCap": {
+            "vertices": 375,
+            "correctedVertices": 112,
+            "maximumCorrectionCanonical": 0.0001491085456189175,
+            "minimumVertexClearanceCanonical": 0.0016999021172523499,
+            "faceInteriorSamples": 1980,
+            "requestedClearanceCanonical": 0.0017,
+            "triangleSamples": 495,
+            "minimumTriangleClearanceCanonical": 0.0015644117588492715,
+            "restIntersectingTriangles": 0,
+            "windReserveCanonical": 0,
+            "windLimit": "65% of exact incident triangle separation after the reserve; per-corner displacement clamp"
+          },
+          "normalTransfer": {
+            "outwardFaceCorrections": 4804,
+            "normalWindingCorrections": 15,
+            "transferredVertices": 14655,
+            "method": "smooth groom volume normals with 18% sheet detail; final face winding aligned to authored normals"
+          }
+        },
+        "modules": [
+          {
+            "name": "fringe",
+            "vertices": 2932,
+            "triangles": 4147,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-left",
+            "vertices": 3474,
+            "triangles": 4743,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-right",
+            "vertices": 3410,
+            "triangles": 4602,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "rear",
+            "vertices": 5529,
+            "triangles": 7952,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "roots",
+            "vertices": 375,
+            "triangles": 495,
+            "faceAtlasUsed": false
+          }
+        ]
+      }
+    ],
+    "addedDrawCalls": 5,
+    "modules": [
+      "fringe",
+      "side-left",
+      "side-right",
+      "rear",
+      "roots"
+    ],
+    "colliderTriangles": 31568,
+    "clearanceCanonical": 0.0035,
+    "fit": {
+      "matrix": [
+        0.27999999999999997,
+        0,
+        0,
+        0,
+        0,
+        0.27999999999999997,
+        0,
+        0,
+        0,
+        0,
+        0.27999999999999997,
+        0,
+        0.0006152343749999999,
+        0.826041015625,
+        -0.025794921874999998,
+        1
+      ],
+      "sourceBounds": {
+        "min": [
+          -0.439697265625,
+          -0.457275390625,
+          -0.432861328125
+        ],
+        "max": [
+          0.435302734375,
+          0.474853515625,
+          0.431396484375
+        ]
+      }
+    },
+    "rootCap": "Conforming independent hair root mesh offset from the actual skull, not a replacement scalp."
+  },
+  "preprocessed": true,
+  "runtimeCollisionQueries": 0,
+  "checks": [
+    {
+      "name": "all ten separate near/far hair modules survive GLB round trip",
+      "passed": true
+    },
+    {
+      "name": "preprocessed identity and head dependency survive GLB round trip",
+      "passed": true
+    }
+  ]
+}

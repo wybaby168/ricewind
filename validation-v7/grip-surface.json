@@ -1,0 +1,205 @@
+{
+  "scope": "Actual skinned hand vertices, edge midpoints and triangle centroids versus actual grip cylinders",
+  "gpuValidation": false,
+  "maximumPenetration": 0.004517137531853961,
+  "maximumContactGap": 0,
+  "cases": [
+    {
+      "yaw": 0,
+      "steer": -0.59,
+      "side": 1,
+      "samples": 2845,
+      "nearestSignedDistance": -0.004517135550028285
+    },
+    {
+      "yaw": 0,
+      "steer": -0.59,
+      "side": -1,
+      "samples": 2750,
+      "nearestSignedDistance": -0.0009414744756266365
+    },
+    {
+      "yaw": 0,
+      "steer": -0.4,
+      "side": 1,
+      "samples": 2845,
+      "nearestSignedDistance": -0.003088412256022438
+    },
+    {
+      "yaw": 0,
+      "steer": -0.4,
+      "side": -1,
+      "samples": 2750,
+      "nearestSignedDistance": -0.0008155742425094183
+    },
+    {
+      "yaw": 0,
+      "steer": -0.2,
+      "side": 1,
+      "samples": 2845,
+      "nearestSignedDistance": -0.002070364538449332
+    },
+    {
+      "yaw": 0,
+      "steer": -0.2,
+      "side": -1,
+      "samples": 2750,
+      "nearestSignedDistance": -0.0007999144131655318
+    },
+    {
+      "yaw": 0,
+      "steer": 0,
+      "side": 1,
+      "samples": 2845,
+      "nearestSignedDistance": -0.0017309849662941815
+    },
+    {
+      "yaw": 0,
+      "steer": 0,
+      "side": -1,
+      "samples": 2750,
+      "nearestSignedDistance": -0.0006262680985596215
+    },
+    {
+      "yaw": 0,
+      "steer": 0.2,
+      "side": 1,
+      "samples": 2845,
+      "nearestSignedDistance": -0.001053214480981432
+    },
+    {
+      "yaw": 0,
+      "steer": 0.2,
+      "side": -1,
+      "samples": 2750,
+      "nearestSignedDistance": -0.0003315389161589258
+    },
+    {
+      "yaw": 0,
+      "steer": 0.4,
+      "side": 1,
+      "samples": 2845,
+      "nearestSignedDistance": -0.00105321003500446
+    },
+    {
+      "yaw": 0,
+      "steer": 0.4,
+      "side": -1,
+      "samples": 2750,
+      "nearestSignedDistance": -0.000009237275881594093
+    },
+    {
+      "yaw": 0,
+      "steer": 0.59,
+      "side": 1,
+      "samples": 2845,
+      "nearestSignedDistance": -0.001053203247724354
+    },
+    {
+      "yaw": 0,
+      "steer": 0.59,
+      "side": -1,
+      "samples": 2750,
+      "nearestSignedDistance": -0.00018442126078495324
+    },
+    {
+      "yaw": 0.7,
+      "steer": -0.59,
+      "side": 1,
+      "samples": 2845,
+      "nearestSignedDistance": -0.004517137531853961
+    },
+    {
+      "yaw": 0.7,
+      "steer": -0.59,
+      "side": -1,
+      "samples": 2750,
+      "nearestSignedDistance": -0.00094147775831235
+    },
+    {
+      "yaw": 0.7,
+      "steer": -0.4,
+      "side": 1,
+      "samples": 2845,
+      "nearestSignedDistance": -0.0030884185716325285
+    },
+    {
+      "yaw": 0.7,
+      "steer": -0.4,
+      "side": -1,
+      "samples": 2750,
+      "nearestSignedDistance": -0.0008155765881153396
+    },
+    {
+      "yaw": 0.7,
+      "steer": -0.2,
+      "side": 1,
+      "samples": 2845,
+      "nearestSignedDistance": -0.0020703649461154064
+    },
+    {
+      "yaw": 0.7,
+      "steer": -0.2,
+      "side": -1,
+      "samples": 2750,
+      "nearestSignedDistance": -0.0007999017086474658
+    },
+    {
+      "yaw": 0.7,
+      "steer": 0,
+      "side": 1,
+      "samples": 2845,
+      "nearestSignedDistance": -0.001730987726577711
+    },
+    {
+      "yaw": 0.7,
+      "steer": 0,
+      "side": -1,
+      "samples": 2750,
+      "nearestSignedDistance": -0.0006262668287223133
+    },
+    {
+      "yaw": 0.7,
+      "steer": 0.2,
+      "side": 1,
+      "samples": 2845,
+      "nearestSignedDistance": -0.001053215010299969
+    },
+    {
+      "yaw": 0.7,
+      "steer": 0.2,
+      "side": -1,
+      "samples": 2750,
+      "nearestSignedDistance": -0.00033153631000358216
+    },
+    {
+      "yaw": 0.7,
+      "steer": 0.4,
+      "side": 1,
+      "samples": 2845,
+      "nearestSignedDistance": -0.0010532084222759988
+    },
+    {
+      "yaw": 0.7,
+      "steer": 0.4,
+      "side": -1,
+      "samples": 2750,
+      "nearestSignedDistance": -0.000009243657838456376
+    },
+    {
+      "yaw": 0.7,
+      "steer": 0.59,
+      "side": 1,
+      "samples": 2845,
+      "nearestSignedDistance": -0.001053194096944557
+    },
+    {
+      "yaw": 0.7,
+      "steer": 0.59,
+      "side": -1,
+      "samples": 2750,
+      "nearestSignedDistance": -0.00018441455105176405
+    }
+  ],
+  "passed": true
+}

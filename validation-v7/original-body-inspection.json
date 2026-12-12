@@ -1,0 +1,4984 @@
+{
+  "source": "/workspace/scratch/2d14e02e29a1/ricewind-site/.sites-checkout/src/assets/hinako-game.glb",
+  "sha256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+  "bytes": 10825560,
+  "coordinateSystem": "Loaded Three.js GLTF, Y-up; canonical = (world - boundsCentre) * 1.9013540744781494 / boundsHeight",
+  "bounds": {
+    "min": [
+      -0.39870118,
+      1.8e-7,
+      -0.19854037
+    ],
+    "max": [
+      0.39870142,
+      1.90135413,
+      0.19854183
+    ],
+    "size": [
+      0.7974026,
+      1.90135395,
+      0.39708221
+    ],
+    "centre": [
+      1.2e-7,
+      0.95067715,
+      7.3e-7
+    ],
+    "canonicalScale": 1.000000067526646
+  },
+  "totals": {
+    "meshes": 1,
+    "vertices": 20279,
+    "triangles": 28464,
+    "bones": 75
+  },
+  "meshes": [
+    {
+      "name": "Mesh_0",
+      "type": "SkinnedMesh",
+      "vertices": 20279,
+      "triangles": 28464,
+      "nonfinite": 0,
+      "degenerate": 0,
+      "localBounds": {
+        "min": [
+          -0.3987011,
+          0,
+          -0.19854102
+        ],
+        "max": [
+          0.39870119,
+          1.90135431,
+          0.19854102
+        ]
+      },
+      "worldBounds": {
+        "min": [
+          -0.3987011,
+          0,
+          -0.19854102
+        ],
+        "max": [
+          0.39870119,
+          1.90135431,
+          0.19854102
+        ]
+      },
+      "attributes": {
+        "position": {
+          "count": 20279,
+          "itemSize": 3,
+          "type": "Float32Array"
+        },
+        "normal": {
+          "count": 20279,
+          "itemSize": 3,
+          "type": "Float32Array"
+        },
+        "uv": {
+          "count": 20279,
+          "itemSize": 2,
+          "type": "Float32Array"
+        },
+        "skinIndex": {
+          "count": 20279,
+          "itemSize": 4,
+          "type": "Uint8Array"
+        },
+        "skinWeight": {
+          "count": 20279,
+          "itemSize": 4,
+          "type": "Float32Array"
+        }
+      },
+      "morphs": {},
+      "groups": [],
+      "materials": [
+        {
+          "name": "Material_0",
+          "type": "MeshStandardMaterial",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "roughness": 1,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": false,
+          "side": 2,
+          "normalScale": [
+            1,
+            -1
+          ],
+          "map": {
+            "name": "Hinako clear original 4K base colour",
+            "width": 4096,
+            "height": 4096,
+            "flipY": false,
+            "colorSpace": "srgb",
+            "channel": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "repeat": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "normalMap": {
+            "name": "Image_2",
+            "width": 2048,
+            "height": 2048,
+            "flipY": false,
+            "colorSpace": "",
+            "channel": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "repeat": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "roughnessMap": null,
+          "metalnessMap": null
+        }
+      ],
+      "joints": [
+        "mixamorigHips",
+        "mixamorigSpine",
+        "mixamorigSpine1",
+        "mixamorigSpine2",
+        "mixamorigNeck",
+        "mixamorigHead",
+        "mixamorigHeadTop_End",
+        "headfront",
+        "mixamorigLeftShoulder",
+        "mixamorigLeftArm",
+        "mixamorigLeftForeArm",
+        "mixamorigLeftHand",
+        "mixamorigLeftHandThumb1",
+        "mixamorigLeftHandThumb2",
+        "mixamorigLeftHandThumb3",
+        "mixamorigLeftHandThumb4",
+        "mixamorigLeftHandPinky1",
+        "mixamorigLeftHandPinky2",
+        "mixamorigLeftHandPinky3",
+        "mixamorigLeftHandPinky4",
+        "mixamorigLeftHandRing1",
+        "mixamorigLeftHandRing2",
+        "mixamorigLeftHandRing3",
+        "mixamorigLeftHandRing4",
+        "mixamorigLeftHandMiddle1",
+        "mixamorigLeftHandMiddle2",
+        "mixamorigLeftHandMiddle3",
+        "mixamorigLeftHandMiddle4",
+        "mixamorigLeftHandIndex1",
+        "mixamorigLeftHandIndex2",
+        "mixamorigLeftHandIndex3",
+        "mixamorigLeftHandIndex4",
+        "mixamorigRightShoulder",
+        "mixamorigRightArm",
+        "mixamorigRightForeArm",
+        "mixamorigRightHand",
+        "mixamorigRightHandMiddle1",
+        "mixamorigRightHandMiddle2",
+        "mixamorigRightHandMiddle3",
+        "mixamorigRightHandMiddle4",
+        "mixamorigRightHandThumb1",
+        "mixamorigRightHandThumb2",
+        "mixamorigRightHandThumb3",
+        "mixamorigRightHandThumb4",
+        "mixamorigLeftUpLeg",
+        "mixamorigLeftLeg",
+        "mixamorigLeftFoot",
+        "mixamorigLeftToeBase",
+        "mixamorigLeftToe_End",
+        "mixamorigRightUpLeg",
+        "mixamorigRightLeg",
+        "Bone_003",
+        "Bone_002",
+        "Bone_010",
+        "Bone_009",
+        "mixamorigRightFoot",
+        "mixamorigRightToeBase",
+        "mixamorigRightToe_End",
+        "Bone_015",
+        "Bone_014",
+        "Bone_013",
+        "Bone_012",
+        "Bone_011",
+        "mixamorigRightHandIndex1",
+        "mixamorigRightHandIndex2",
+        "mixamorigRightHandIndex3",
+        "mixamorigRightHandIndex4",
+        "mixamorigRightHandRing1",
+        "mixamorigRightHandRing2",
+        "mixamorigRightHandRing3",
+        "mixamorigRightHandRing4",
+        "mixamorigRightHandPinky1",
+        "mixamorigRightHandPinky2",
+        "mixamorigRightHandPinky3",
+        "mixamorigRightHandPinky4"
+      ]
+    }
+  ],
+  "bones": [
+    {
+      "name": "mixamorigHips",
+      "parent": "SmartRigArmature",
+      "world": [
+        -0.00820326,
+        1.12541842,
+        0.01785274
+      ],
+      "canonical": [
+        -0.00820338,
+        0.17474128,
+        0.01785201
+      ]
+    },
+    {
+      "name": "mixamorigSpine",
+      "parent": "mixamorigHips",
+      "world": [
+        -0.00684971,
+        1.24217969,
+        0.0145995
+      ],
+      "canonical": [
+        -0.00684984,
+        0.29150255,
+        0.01459877
+      ]
+    },
+    {
+      "name": "mixamorigSpine1",
+      "parent": "mixamorigSpine",
+      "world": [
+        -0.00549617,
+        1.35894091,
+        0.01134626
+      ],
+      "canonical": [
+        -0.00549629,
+        0.40826378,
+        0.01134553
+      ]
+    },
+    {
+      "name": "mixamorigSpine2",
+      "parent": "mixamorigSpine1",
+      "world": [
+        -0.00410161,
+        1.47570232,
+        0.00799444
+      ],
+      "canonical": [
+        -0.00410173,
+        0.5250252,
+        0.00799371
+      ]
+    },
+    {
+      "name": "mixamorigNeck",
+      "parent": "mixamorigSpine2",
+      "world": [
+        -0.00216555,
+        1.54656243,
+        -0.01032409
+      ],
+      "canonical": [
+        -0.00216567,
+        0.59588532,
+        -0.01032482
+      ]
+    },
+    {
+      "name": "mixamorigHead",
+      "parent": "mixamorigNeck",
+      "world": [
+        5e-8,
+        1.62582393,
+        -0.03867084
+      ],
+      "canonical": [
+        -8e-8,
+        0.67514682,
+        -0.03867158
+      ]
+    },
+    {
+      "name": "mixamorigHeadTop_End",
+      "parent": "mixamorigHead",
+      "world": [
+        0.00195449,
+        1.89193331,
+        -0.01762645
+      ],
+      "canonical": [
+        0.00195437,
+        0.94125622,
+        -0.01762718
+      ]
+    },
+    {
+      "name": "headfront",
+      "parent": "mixamorigHead",
+      "world": [
+        5e-8,
+        1.62582379,
+        0.02869278
+      ],
+      "canonical": [
+        -8e-8,
+        0.67514668,
+        0.02869205
+      ]
+    },
+    {
+      "name": "mixamorigLeftShoulder",
+      "parent": "mixamorigSpine2",
+      "world": [
+        0.03108289,
+        1.50443574,
+        -0.02097881
+      ],
+      "canonical": [
+        0.03108276,
+        0.55375863,
+        -0.02097954
+      ]
+    },
+    {
+      "name": "mixamorigLeftArm",
+      "parent": "mixamorigLeftShoulder",
+      "world": [
+        0.16407664,
+        1.50443574,
+        -0.0355011
+      ],
+      "canonical": [
+        0.16407653,
+        0.55375862,
+        -0.03550183
+      ]
+    },
+    {
+      "name": "mixamorigLeftForeArm",
+      "parent": "mixamorigLeftArm",
+      "world": [
+        0.22150404,
+        1.25421838,
+        -0.02742368
+      ],
+      "canonical": [
+        0.22150393,
+        0.30354125,
+        -0.02742441
+      ]
+    },
+    {
+      "name": "mixamorigLeftHand",
+      "parent": "mixamorigLeftForeArm",
+      "world": [
+        0.332255,
+        1.02451107,
+        0.01110626
+      ],
+      "canonical": [
+        0.3322549,
+        0.07383392,
+        0.01110552
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandThumb1",
+      "parent": "mixamorigLeftHand",
+      "world": [
+        0.34536345,
+        0.95439066,
+        0.06313099
+      ],
+      "canonical": [
+        0.34536335,
+        0.0037135,
+        0.06313026
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandThumb2",
+      "parent": "mixamorigLeftHandThumb1",
+      "world": [
+        0.35022101,
+        0.93981802,
+        0.06798856
+      ],
+      "canonical": [
+        0.35022091,
+        -0.01085914,
+        0.06798783
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandThumb3",
+      "parent": "mixamorigLeftHandThumb2",
+      "world": [
+        0.35463112,
+        0.92474744,
+        0.07055818
+      ],
+      "canonical": [
+        0.35463102,
+        -0.02592972,
+        0.07055745
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandThumb4",
+      "parent": "mixamorigLeftHandThumb3",
+      "world": [
+        0.35853855,
+        0.90911784,
+        0.07055819
+      ],
+      "canonical": [
+        0.35853845,
+        -0.04155932,
+        0.07055746
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandPinky1",
+      "parent": "mixamorigLeftHand",
+      "world": [
+        0.36764492,
+        0.93953636,
+        -0.01114071
+      ],
+      "canonical": [
+        0.36764482,
+        -0.0111408,
+        -0.01114144
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandPinky2",
+      "parent": "mixamorigLeftHandPinky1",
+      "world": [
+        0.36764492,
+        0.92046112,
+        -0.01114069
+      ],
+      "canonical": [
+        0.36764482,
+        -0.03021604,
+        -0.01114142
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandPinky3",
+      "parent": "mixamorigLeftHandPinky2",
+      "world": [
+        0.36764488,
+        0.90220018,
+        -0.00612247
+      ],
+      "canonical": [
+        0.36764478,
+        -0.04847698,
+        -0.0061232
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandPinky4",
+      "parent": "mixamorigLeftHandPinky3",
+      "world": [
+        0.36402179,
+        0.88410397,
+        -0.00371352
+      ],
+      "canonical": [
+        0.36402169,
+        -0.06657319,
+        -0.00371425
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandRing1",
+      "parent": "mixamorigLeftHand",
+      "world": [
+        0.37507216,
+        0.93953624,
+        0.01114082
+      ],
+      "canonical": [
+        0.37507206,
+        -0.01114092,
+        0.01114008
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandRing2",
+      "parent": "mixamorigLeftHandRing1",
+      "world": [
+        0.38009474,
+        0.91944572,
+        0.01114081
+      ],
+      "canonical": [
+        0.38009464,
+        -0.03123144,
+        0.01114008
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandRing3",
+      "parent": "mixamorigLeftHandRing2",
+      "world": [
+        0.37988108,
+        0.89935493,
+        0.01114082
+      ],
+      "canonical": [
+        0.37988098,
+        -0.05132223,
+        0.01114009
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandRing4",
+      "parent": "mixamorigLeftHandRing3",
+      "world": [
+        0.37467808,
+        0.87933094,
+        0.01114082
+      ],
+      "canonical": [
+        0.37467799,
+        -0.07134622,
+        0.01114009
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandMiddle1",
+      "parent": "mixamorigLeftHand",
+      "world": [
+        0.38249928,
+        0.93953622,
+        0.02599515
+      ],
+      "canonical": [
+        0.38249918,
+        -0.01114094,
+        0.02599442
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandMiddle2",
+      "parent": "mixamorigLeftHandMiddle1",
+      "world": [
+        0.38695951,
+        0.91723487,
+        0.02599515
+      ],
+      "canonical": [
+        0.38695941,
+        -0.03344228,
+        0.02599442
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandMiddle3",
+      "parent": "mixamorigLeftHandMiddle2",
+      "world": [
+        0.38813158,
+        0.89522108,
+        0.02778998
+      ],
+      "canonical": [
+        0.38813148,
+        -0.05545608,
+        0.02778925
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandMiddle4",
+      "parent": "mixamorigLeftHandMiddle3",
+      "world": [
+        0.38277103,
+        0.87377879,
+        0.03315058
+      ],
+      "canonical": [
+        0.38277094,
+        -0.07689837,
+        0.03314985
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandIndex1",
+      "parent": "mixamorigLeftHand",
+      "world": [
+        0.38249929,
+        0.93953627,
+        0.04827664
+      ],
+      "canonical": [
+        0.38249919,
+        -0.01114088,
+        0.04827591
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandIndex2",
+      "parent": "mixamorigLeftHandIndex1",
+      "world": [
+        0.38757229,
+        0.9141715,
+        0.04827665
+      ],
+      "canonical": [
+        0.38757219,
+        -0.03650566,
+        0.04827592
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandIndex3",
+      "parent": "mixamorigLeftHandIndex2",
+      "world": [
+        0.38574662,
+        0.88986089,
+        0.05245648
+      ],
+      "canonical": [
+        0.38574653,
+        -0.06081627,
+        0.05245575
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandIndex4",
+      "parent": "mixamorigLeftHandIndex3",
+      "world": [
+        0.37894094,
+        0.86588533,
+        0.05214544
+      ],
+      "canonical": [
+        0.37894084,
+        -0.08479183,
+        0.05214471
+      ]
+    },
+    {
+      "name": "mixamorigRightShoulder",
+      "parent": "mixamorigSpine2",
+      "world": [
+        -0.03372742,
+        1.50443574,
+        -0.01975743
+      ],
+      "canonical": [
+        -0.03372754,
+        0.55375862,
+        -0.01975816
+      ]
+    },
+    {
+      "name": "mixamorigRightArm",
+      "parent": "mixamorigRightShoulder",
+      "world": [
+        -0.1599749,
+        1.50443558,
+        -0.03507992
+      ],
+      "canonical": [
+        -0.15997504,
+        0.55375846,
+        -0.03508066
+      ]
+    },
+    {
+      "name": "mixamorigRightForeArm",
+      "parent": "mixamorigRightArm",
+      "world": [
+        -0.23380886,
+        1.2501164,
+        -0.02725759
+      ],
+      "canonical": [
+        -0.233809,
+        0.29943926,
+        -0.02725832
+      ]
+    },
+    {
+      "name": "mixamorigRightHand",
+      "parent": "mixamorigRightForeArm",
+      "world": [
+        -0.33635643,
+        1.02040919,
+        0.01220396
+      ],
+      "canonical": [
+        -0.33635657,
+        0.06973204,
+        0.01220323
+      ]
+    },
+    {
+      "name": "mixamorigRightHandThumb1",
+      "parent": "mixamorigRightHand",
+      "world": [
+        -0.34536342,
+        0.95439065,
+        0.06313096
+      ],
+      "canonical": [
+        -0.34536356,
+        0.0037135,
+        0.06313023
+      ]
+    },
+    {
+      "name": "mixamorigRightHandThumb2",
+      "parent": "mixamorigRightHandThumb1",
+      "world": [
+        -0.35022098,
+        0.93981801,
+        0.06798853
+      ],
+      "canonical": [
+        -0.35022112,
+        -0.01085914,
+        0.0679878
+      ]
+    },
+    {
+      "name": "mixamorigRightHandThumb3",
+      "parent": "mixamorigRightHandThumb2",
+      "world": [
+        -0.35463109,
+        0.92474744,
+        0.07055814
+      ],
+      "canonical": [
+        -0.35463123,
+        -0.02592972,
+        0.07055742
+      ]
+    },
+    {
+      "name": "mixamorigRightHandThumb4",
+      "parent": "mixamorigRightHandThumb3",
+      "world": [
+        -0.35853851,
+        0.90911783,
+        0.07055816
+      ],
+      "canonical": [
+        -0.35853866,
+        -0.04155933,
+        0.07055743
+      ]
+    },
+    {
+      "name": "mixamorigRightHandIndex1",
+      "parent": "mixamorigRightHand",
+      "world": [
+        -0.38249925,
+        0.93953627,
+        0.04827661
+      ],
+      "canonical": [
+        -0.3824994,
+        -0.01114088,
+        0.04827588
+      ]
+    },
+    {
+      "name": "mixamorigRightHandIndex2",
+      "parent": "mixamorigRightHandIndex1",
+      "world": [
+        -0.38757225,
+        0.91417149,
+        0.04827662
+      ],
+      "canonical": [
+        -0.3875724,
+        -0.03650566,
+        0.04827589
+      ]
+    },
+    {
+      "name": "mixamorigRightHandIndex3",
+      "parent": "mixamorigRightHandIndex2",
+      "world": [
+        -0.38574659,
+        0.88986089,
+        0.05245645
+      ],
+      "canonical": [
+        -0.38574673,
+        -0.06081627,
+        0.05245572
+      ]
+    },
+    {
+      "name": "mixamorigRightHandIndex4",
+      "parent": "mixamorigRightHandIndex3",
+      "world": [
+        -0.3789409,
+        0.86588533,
+        0.0521454
+      ],
+      "canonical": [
+        -0.37894105,
+        -0.08479183,
+        0.05214468
+      ]
+    },
+    {
+      "name": "mixamorigRightHandMiddle1",
+      "parent": "mixamorigRightHand",
+      "world": [
+        -0.38249924,
+        0.93953622,
+        0.02599513
+      ],
+      "canonical": [
+        -0.38249939,
+        -0.01114094,
+        0.0259944
+      ]
+    },
+    {
+      "name": "mixamorigRightHandMiddle2",
+      "parent": "mixamorigRightHandMiddle1",
+      "world": [
+        -0.38695947,
+        0.91723487,
+        0.02599512
+      ],
+      "canonical": [
+        -0.38695962,
+        -0.03344228,
+        0.02599439
+      ]
+    },
+    {
+      "name": "mixamorigRightHandMiddle3",
+      "parent": "mixamorigRightHandMiddle2",
+      "world": [
+        -0.38813154,
+        0.89522108,
+        0.02778995
+      ],
+      "canonical": [
+        -0.38813169,
+        -0.05545608,
+        0.02778922
+      ]
+    },
+    {
+      "name": "mixamorigRightHandMiddle4",
+      "parent": "mixamorigRightHandMiddle3",
+      "world": [
+        -0.38277099,
+        0.87377879,
+        0.03315055
+      ],
+      "canonical": [
+        -0.38277114,
+        -0.07689837,
+        0.03314982
+      ]
+    },
+    {
+      "name": "mixamorigRightHandRing1",
+      "parent": "mixamorigRightHand",
+      "world": [
+        -0.37507212,
+        0.93953624,
+        0.01114079
+      ],
+      "canonical": [
+        -0.37507227,
+        -0.01114092,
+        0.01114006
+      ]
+    },
+    {
+      "name": "mixamorigRightHandRing2",
+      "parent": "mixamorigRightHandRing1",
+      "world": [
+        -0.3800947,
+        0.91944572,
+        0.01114078
+      ],
+      "canonical": [
+        -0.38009485,
+        -0.03123144,
+        0.01114005
+      ]
+    },
+    {
+      "name": "mixamorigRightHandRing3",
+      "parent": "mixamorigRightHandRing2",
+      "world": [
+        -0.37988104,
+        0.89935493,
+        0.01114079
+      ],
+      "canonical": [
+        -0.37988119,
+        -0.05132223,
+        0.01114006
+      ]
+    },
+    {
+      "name": "mixamorigRightHandRing4",
+      "parent": "mixamorigRightHandRing3",
+      "world": [
+        -0.37467804,
+        0.87933094,
+        0.01114079
+      ],
+      "canonical": [
+        -0.37467819,
+        -0.07134622,
+        0.01114006
+      ]
+    },
+    {
+      "name": "mixamorigRightHandPinky1",
+      "parent": "mixamorigRightHand",
+      "world": [
+        -0.36764488,
+        0.93953636,
+        -0.01114073
+      ],
+      "canonical": [
+        -0.36764503,
+        -0.0111408,
+        -0.01114147
+      ]
+    },
+    {
+      "name": "mixamorigRightHandPinky2",
+      "parent": "mixamorigRightHandPinky1",
+      "world": [
+        -0.36764488,
+        0.92046112,
+        -0.01114072
+      ],
+      "canonical": [
+        -0.36764503,
+        -0.03021604,
+        -0.01114145
+      ]
+    },
+    {
+      "name": "mixamorigRightHandPinky3",
+      "parent": "mixamorigRightHandPinky2",
+      "world": [
+        -0.36764484,
+        0.90220018,
+        -0.0061225
+      ],
+      "canonical": [
+        -0.36764499,
+        -0.04847698,
+        -0.00612323
+      ]
+    },
+    {
+      "name": "mixamorigRightHandPinky4",
+      "parent": "mixamorigRightHandPinky3",
+      "world": [
+        -0.36402174,
+        0.88410397,
+        -0.00371355
+      ],
+      "canonical": [
+        -0.36402189,
+        -0.06657319,
+        -0.00371428
+      ]
+    },
+    {
+      "name": "mixamorigLeftUpLeg",
+      "parent": "mixamorigHips",
+      "world": [
+        0.0530645,
+        1.01581545,
+        0.01785275
+      ],
+      "canonical": [
+        0.05306438,
+        0.0651383,
+        0.01785202
+      ]
+    },
+    {
+      "name": "mixamorigLeftLeg",
+      "parent": "mixamorigLeftUpLeg",
+      "world": [
+        0.07793573,
+        0.57740378,
+        0.00725679
+      ],
+      "canonical": [
+        0.07793561,
+        -0.3732734,
+        0.00725606
+      ]
+    },
+    {
+      "name": "mixamorigLeftFoot",
+      "parent": "mixamorigLeftLeg",
+      "world": [
+        0.04922437,
+        0.13849764,
+        -0.02667357
+      ],
+      "canonical": [
+        0.04922425,
+        -0.81217957,
+        -0.02667431
+      ]
+    },
+    {
+      "name": "mixamorigLeftToeBase",
+      "parent": "mixamorigLeftFoot",
+      "world": [
+        0.05352282,
+        0.04125822,
+        0.08211442
+      ],
+      "canonical": [
+        0.0535227,
+        -0.90941899,
+        0.0821137
+      ]
+    },
+    {
+      "name": "mixamorigLeftToe_End",
+      "parent": "mixamorigLeftToeBase",
+      "world": [
+        0.06313081,
+        0.01856794,
+        0.14482973
+      ],
+      "canonical": [
+        0.06313069,
+        -0.93210928,
+        0.14482901
+      ]
+    },
+    {
+      "name": "mixamorigRightUpLeg",
+      "parent": "mixamorigHips",
+      "world": [
+        -0.06375936,
+        1.01581544,
+        0.01785275
+      ],
+      "canonical": [
+        -0.06375948,
+        0.06513829,
+        0.01785202
+      ]
+    },
+    {
+      "name": "mixamorigRightLeg",
+      "parent": "mixamorigRightUpLeg",
+      "world": [
+        -0.08614095,
+        0.57740346,
+        0.00725661
+      ],
+      "canonical": [
+        -0.08614108,
+        -0.37327372,
+        0.00725588
+      ]
+    },
+    {
+      "name": "mixamorigRightFoot",
+      "parent": "mixamorigRightLeg",
+      "world": [
+        -0.04827662,
+        0.14482969,
+        -0.04084936
+      ],
+      "canonical": [
+        -0.04827675,
+        -0.80584752,
+        -0.0408501
+      ]
+    },
+    {
+      "name": "mixamorigRightToeBase",
+      "parent": "mixamorigRightFoot",
+      "world": [
+        -0.04827662,
+        0.03342232,
+        0.07055823
+      ],
+      "canonical": [
+        -0.04827674,
+        -0.9172549,
+        0.0705575
+      ]
+    },
+    {
+      "name": "mixamorigRightToe_End",
+      "parent": "mixamorigRightToeBase",
+      "world": [
+        -0.04827662,
+        0.02599514,
+        0.1374028
+      ],
+      "canonical": [
+        -0.04827675,
+        -0.92468207,
+        0.13740208
+      ]
+    },
+    {
+      "name": "Bone_003",
+      "parent": "mixamorigHips",
+      "world": [
+        0.00371363,
+        1.16235123,
+        0.00371358
+      ],
+      "canonical": [
+        0.00371351,
+        0.21167409,
+        0.00371285
+      ]
+    },
+    {
+      "name": "Bone_002",
+      "parent": "Bone_003",
+      "world": [
+        0.00371363,
+        1.03608943,
+        0.00371359
+      ],
+      "canonical": [
+        0.0037135,
+        0.08541228,
+        0.00371286
+      ]
+    },
+    {
+      "name": "Bone_010",
+      "parent": "Bone_002",
+      "world": [
+        -0.09283959,
+        0.99895367,
+        -0.01856791
+      ],
+      "canonical": [
+        -0.09283971,
+        0.04827651,
+        -0.01856864
+      ]
+    },
+    {
+      "name": "Bone_009",
+      "parent": "Bone_010",
+      "world": [
+        -0.07798521,
+        0.58303234,
+        -0.04084937
+      ],
+      "canonical": [
+        -0.07798534,
+        -0.36764484,
+        -0.04085011
+      ]
+    },
+    {
+      "name": "Bone_015",
+      "parent": "Bone_002",
+      "world": [
+        0.10026673,
+        0.99895358,
+        -0.01856791
+      ],
+      "canonical": [
+        0.10026661,
+        0.04827642,
+        -0.01856865
+      ]
+    },
+    {
+      "name": "Bone_014",
+      "parent": "Bone_015",
+      "world": [
+        0.08541236,
+        0.5830322,
+        -0.04084937
+      ],
+      "canonical": [
+        0.08541225,
+        -0.36764498,
+        -0.04085011
+      ]
+    },
+    {
+      "name": "Bone_013",
+      "parent": "Bone_014",
+      "world": [
+        0.05570366,
+        0.14482949,
+        -0.04084934
+      ],
+      "canonical": [
+        0.05570354,
+        -0.80584772,
+        -0.04085008
+      ]
+    },
+    {
+      "name": "Bone_012",
+      "parent": "Bone_013",
+      "world": [
+        0.05570364,
+        0.03342203,
+        0.07055813
+      ],
+      "canonical": [
+        0.05570352,
+        -0.91725519,
+        0.0705574
+      ]
+    },
+    {
+      "name": "Bone_011",
+      "parent": "Bone_012",
+      "world": [
+        0.0631308,
+        0.0185677,
+        0.14482975
+      ],
+      "canonical": [
+        0.06313069,
+        -0.93210952,
+        0.14482903
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Scene",
+      "type": "Group",
+      "parent": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "SmartRigArmature",
+      "type": "Object3D",
+      "parent": "Scene",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "Mesh_0",
+      "type": "SkinnedMesh",
+      "parent": "SmartRigArmature",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigHips",
+      "type": "Bone",
+      "parent": "SmartRigArmature",
+      "position": [
+        -0.00820326,
+        1.12541842,
+        0.01785274
+      ],
+      "quaternion": [
+        -0.01395928,
+        -0.00571454,
+        -0.00571454,
+        0.99986994
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        0.99999994
+      ],
+      "worldMatrix": [
+        0.9998693166230299,
+        -0.011268052021567141,
+        0.011587126041821438,
+        0,
+        0.011587135223829457,
+        0.9995449054709479,
+        -0.027849615866821602,
+        0,
+        -0.011268042579547282,
+        0.027980239639146903,
+        0.9995449055773895,
+        0,
+        -0.00820325966924429,
+        1.1254184246063232,
+        0.01785273663699627,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigSpine",
+      "type": "Bone",
+      "parent": "mixamorigHips",
+      "position": [
+        0,
+        0.11681443,
+        0
+      ],
+      "quaternion": [
+        -2e-8,
+        -1e-8,
+        -1e-8,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        0.9998693162168012,
+        -0.011268066036685682,
+        0.011587147466655992,
+        0,
+        0.011587150230330426,
+        0.999544904317313,
+        -0.027849651028048136,
+        0,
+        -0.011268063194750712,
+        0.027980275206602234,
+        0.9995449043493508,
+        0,
+        -0.006849712733756534,
+        1.2421796900117648,
+        0.014599498346145032,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigSpine1",
+      "type": "Bone",
+      "parent": "mixamorigSpine",
+      "position": [
+        0,
+        0.11681438,
+        0
+      ],
+      "quaternion": [
+        -0.00042283,
+        0.00506908,
+        -0.00017278,
+        0.99998707
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        0.9999280528280484,
+        -0.011900821509081299,
+        0.0014630207124259886,
+        0,
+        0.011937909483535744,
+        0.9995169314399154,
+        -0.02869269840359035,
+        0,
+        -0.0011208473823708237,
+        0.028708101155051388,
+        0.9995871495232319,
+        0,
+        -0.0054961669978528475,
+        1.3589409107463113,
+        0.011346261456140191,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigSpine2",
+      "type": "Bone",
+      "parent": "mixamorigSpine1",
+      "position": [
+        0,
+        0.11681784,
+        0
+      ],
+      "quaternion": [
+        -0.11186364,
+        0.00172661,
+        -0.00751924,
+        0.99369365
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        0.9996279740478793,
+        -0.0272721569018618,
+        0.0001542391141133141,
+        0,
+        0.02644331571039407,
+        0.967832777296919,
+        -0.2502006201973144,
+        0,
+        0.006674233052144121,
+        0.250111632567379,
+        0.9681939423232337,
+        0,
+        -0.0041016070621427165,
+        1.4757023191291432,
+        0.007994440832243958,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigNeck",
+      "type": "Bone",
+      "parent": "mixamorigSpine2",
+      "position": [
+        0,
+        0.07321525,
+        -3e-8
+      ],
+      "quaternion": [
+        -0.04521248,
+        0.00007984,
+        0.00000358,
+        0.99897736
+      ],
+      "scale": [
+        1,
+        1.00000012,
+        1.00000012
+      ],
+      "worldMatrix": [
+        0.9996268928771831,
+        -0.02731219265067582,
+        -5.001051921493555e-7,
+        0,
+        0.025717936600940773,
+        0.9412832461141333,
+        -0.3366371346312732,
+        0,
+        0.00919476931991905,
+        0.3365115401060256,
+        0.9416345159678051,
+        0,
+        -0.0021655513879607234,
+        1.5465624347874796,
+        -0.010324086489935992,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigHead",
+      "type": "Bone",
+      "parent": "mixamorigNeck",
+      "position": [
+        0,
+        0.08420577,
+        3e-8
+      ],
+      "quaternion": [
+        0.20958877,
+        -0.00490707,
+        0.00912868,
+        0.97773468
+      ],
+      "scale": [
+        0.99999994,
+        0.99999994,
+        1.00000012
+      ],
+      "worldMatrix": [
+        0.9999416898505342,
+        -0.007923068251509069,
+        0.0073214478711183355,
+        0,
+        0.007321453377913368,
+        0.9968609116060707,
+        0.0788334825665074,
+        0,
+        -0.007923069299683385,
+        -0.07877530565877278,
+        0.9968610899454837,
+        0,
+        4.7443359382174505e-8,
+        1.6258239257972038,
+        -0.038670843334582615,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigHeadTop_End",
+      "type": "Bone",
+      "parent": "mixamorigHead",
+      "position": [
+        0,
+        0.26694736,
+        1e-8
+      ],
+      "quaternion": [
+        -0.00000174,
+        0.0036714,
+        2e-8,
+        0.99999326
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        0.999972910360769,
+        -0.007344403714262525,
+        0.0000015416062876978665,
+        0,
+        0.007321432468866033,
+        0.996861186740035,
+        0.07883000532200833,
+        0,
+        -0.0005804993676531657,
+        -0.07882788203149572,
+        0.9968882507476995,
+        0,
+        0.0019544907792307014,
+        1.8919333126561735,
+        -0.01762644545063605,
+        1
+      ]
+    },
+    {
+      "name": "headfront",
+      "type": "Bone",
+      "parent": "mixamorigHead",
+      "position": [
+        0.0004932,
+        0.00531037,
+        0.06715216
+      ],
+      "quaternion": [
+        -2e-7,
+        -6e-8,
+        2e-8,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        0.9999416891898167,
+        -0.007923040719153262,
+        0.007321567903722875,
+        0,
+        0.007321419600789351,
+        0.996860942962392,
+        0.07883308919720527,
+        0,
+        -0.007923183897883393,
+        -0.07877491162883435,
+        0.996861120172137,
+        0,
+        4.698093786323788e-8,
+        1.6258237882067519,
+        0.02869277552670032,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftShoulder",
+      "type": "Bone",
+      "parent": "mixamorigSpine2",
+      "position": [
+        0.03438332,
+        0.03598867,
+        -0.02063034
+      ],
+      "quaternion": [
+        -0.44853362,
+        -0.41661566,
+        -0.52162677,
+        0.59426814
+      ],
+      "scale": [
+        1,
+        1.00000012,
+        1
+      ],
+      "worldMatrix": [
+        0.10854990115161704,
+        -0.0004011910391348017,
+        0.9940909859676194,
+        0,
+        0.9940911792493756,
+        -1.5558124883546798e-7,
+        -0.10855002683678794,
+        0,
+        0.00004357053626132456,
+        0.9999999652121178,
+        0.0003986879567182966,
+        0,
+        0.03108288523565296,
+        1.5044357429656852,
+        -0.020978810158879917,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftArm",
+      "type": "Bone",
+      "parent": "mixamorigLeftShoulder",
+      "position": [
+        0,
+        0.13378426,
+        2e-8
+      ],
+      "quaternion": [
+        -0.56230968,
+        0.29986349,
+        -0.2727336,
+        0.72076768
+      ],
+      "scale": [
+        1,
+        0.99999982,
+        0.99999994
+      ],
+      "worldMatrix": [
+        -0.6531971228020679,
+        -0.1258115719620903,
+        0.7466627748711423,
+        0,
+        0.22358320855272043,
+        -0.9741772448145839,
+        0.03144800107844897,
+        0,
+        0.7234253645248105,
+        0.1874828273232456,
+        0.6644590283976907,
+        0,
+        0.1640766422243387,
+        1.5044357414803167,
+        -0.03550109655993083,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftForeArm",
+      "type": "Bone",
+      "parent": "mixamorigLeftArm",
+      "position": [
+        -4e-8,
+        0.25684994,
+        5e-8
+      ],
+      "quaternion": [
+        0.11618604,
+        0.16056088,
+        0.04811338,
+        0.97898221
+      ],
+      "scale": [
+        0.99999994,
+        1.00000012,
+        0.99999988
+      ],
+      "worldMatrix": [
+        -0.8064269611039937,
+        -0.30370370927875306,
+        0.5073852340175916,
+        0,
+        0.4294227820985327,
+        -0.8906611433554935,
+        0.14939503412794147,
+        0,
+        0.4065362926344375,
+        0.33835869340347907,
+        0.8486702736315747,
+        0,
+        0.22150404118748995,
+        1.2542183848311481,
+        -0.027423680424908135,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHand",
+      "type": "Bone",
+      "parent": "mixamorigLeftForeArm",
+      "position": [
+        -2e-8,
+        0.25790653,
+        -1e-8
+      ],
+      "quaternion": [
+        7e-8,
+        0.02840125,
+        1.1e-7,
+        0.9995966
+      ],
+      "scale": [
+        1,
+        1.00000012,
+        1.00000012
+      ],
+      "worldMatrix": [
+        -0.8282088509629113,
+        -0.32242581787916347,
+        0.4583795750386099,
+        0,
+        0.4294230614754896,
+        -0.8906611376128587,
+        0.1493950632670253,
+        0,
+        0.3600918423273978,
+        0.32056881359378103,
+        0.8761103548089424,
+        0,
+        0.332254995742459,
+        1.0245110680468104,
+        0.011106255268444096,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandThumb1",
+      "type": "Bone",
+      "parent": "mixamorigLeftHand",
+      "position": [
+        0.03559917,
+        0.07585482,
+        0.02782122
+      ],
+      "quaternion": [
+        0.09961554,
+        0.90518475,
+        0.00024613,
+        0.41317949
+      ],
+      "scale": [
+        0.99999994,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        0.33718883004500866,
+        -0.19463649440539008,
+        -0.9210974298304911,
+        0,
+        0.30151151168982987,
+        -0.9045340187261932,
+        0.3015116589258286,
+        0,
+        -0.891849077157257,
+        -0.3793875180691062,
+        -0.2463134410825481,
+        0,
+        0.34536344929940177,
+        0.9543906563860534,
+        0.06313098621155414,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandThumb2",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandThumb1",
+      "position": [
+        -1e-8,
+        0.01611067,
+        -2e-8
+      ],
+      "quaternion": [
+        0.03244656,
+        -0.05822296,
+        -0.06671415,
+        0.99554336
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        0.19118289458354182,
+        -0.11035296236478365,
+        -0.9753314438500377,
+        0,
+        0.2771634150524083,
+        -0.9471538242757434,
+        0.16149398593814202,
+        0,
+        -0.9416102265155969,
+        -0.30120076777063554,
+        -0.15049364035192037,
+        0,
+        0.35022101329909666,
+        0.9398180174349935,
+        0.06798855930920776,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandThumb3",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandThumb2",
+      "position": [
+        -1e-8,
+        0.01591145,
+        -4e-8
+      ],
+      "quaternion": [
+        0.02591976,
+        -0.07780371,
+        -0.07924702,
+        0.99347603
+      ],
+      "scale": [
+        0.99999994,
+        1.00000012,
+        0.99999988
+      ],
+      "worldMatrix": [
+        0.000009559890774168966,
+        0.0000022184514663139976,
+        -0.9999999739296215,
+        0,
+        0.24253679918360868,
+        -0.9701424236399604,
+        2.674959469067817e-7,
+        0,
+        -0.9701422400489873,
+        -0.24253645784070088,
+        -0.000009670387770194244,
+        0,
+        0.35463112069565794,
+        0.9247474387441964,
+        0.07055817604363102,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandThumb4",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandThumb3",
+      "position": [
+        -1e-8,
+        0.01611063,
+        0
+      ],
+      "quaternion": [
+        0.00003784,
+        0.17940955,
+        0.0000069,
+        0.98377448
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        0.34247289789467605,
+        0.085590399982236,
+        -0.9356209896004004,
+        0,
+        0.2424621658713533,
+        -0.9701610789869484,
+        2.5563091699177056e-7,
+        0,
+        -0.9077028588155224,
+        -0.226852418864855,
+        -0.35300611118016717,
+        0,
+        0.35853854518213196,
+        0.9091178352652878,
+        0.07055819155408186,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandPinky1",
+      "type": "Bone",
+      "parent": "mixamorigLeftHand",
+      "position": [
+        -0.01210974,
+        0.08755731,
+        -0.03398743
+      ],
+      "quaternion": [
+        -0.19826755,
+        -0.94802183,
+        0.12393245,
+        0.21583644
+      ],
+      "scale": [
+        1,
+        1.00000012,
+        1
+      ],
+      "worldMatrix": [
+        1.0000001536091734,
+        5.655005644727984e-7,
+        -5.604547031468066e-7,
+        0,
+        8.45377223640531e-7,
+        -1.0000001395406533,
+        7.608719236329442e-7,
+        0,
+        -4.136460579062806e-7,
+        -6.451008915941969e-7,
+        -1.0000000910415958,
+        0,
+        0.36764491910113595,
+        0.9395363590951515,
+        -0.011140705950212323,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandPinky2",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandPinky1",
+      "position": [
+        -2e-8,
+        0.01907524,
+        0
+      ],
+      "quaternion": [
+        -0.13369139,
+        0.00017878,
+        -0.00002296,
+        0.991023
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        1.0000000886935327,
+        0.00009388453827200874,
+        0.0003476537450955588,
+        0,
+        -0.000001362952862020364,
+        -0.9642531895045728,
+        0.26498324273772217,
+        0,
+        0.0003603197566901146,
+        -0.2649831273291954,
+        -0.9642530493912458,
+        0,
+        0.3676449198979702,
+        0.9204611210814518,
+        -0.011140691618661155,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandPinky3",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandPinky2",
+      "position": [
+        -1e-8,
+        0.01893791,
+        1e-8
+      ],
+      "quaternion": [
+        0.01417318,
+        0.45740426,
+        0.11782426,
+        0.88130468
+      ],
+      "scale": [
+        0.99999988,
+        1,
+        0.99999994
+      ],
+      "worldMatrix": [
+        0.553507969659035,
+        0.000046436367240415555,
+        0.8328438020518175,
+        0,
+        -0.19466589212182556,
+        -0.9722928670784822,
+        0.12942945089165503,
+        0,
+        0.8097742277455956,
+        -0.23376666152592684,
+        -0.5381628264252595,
+        0,
+        0.3676448798517791,
+        0.9022001804274403,
+        -0.0061224718805129915,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandPinky4",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandPinky3",
+      "position": [
+        2e-8,
+        0.0186119,
+        -1e-8
+      ],
+      "quaternion": [
+        0.0000129,
+        -0.01430895,
+        0.00000217,
+        0.99989766
+      ],
+      "scale": [
+        1,
+        1.00000012,
+        1
+      ],
+      "worldMatrix": [
+        0.5764522092671959,
+        -0.006646667452028837,
+        0.817103756777383,
+        0,
+        -0.19464768003172395,
+        -0.9722989989903678,
+        0.12941169703050232,
+        0,
+        0.7936090486717033,
+        -0.2336471214012158,
+        -0.5617776041326727,
+        0,
+        0.3640217857048614,
+        0.8841039674674623,
+        -0.003713521797157002,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandRing1",
+      "type": "Bone",
+      "parent": "mixamorigLeftHand",
+      "position": [
+        -0.00804761,
+        0.09407559,
+        -0.0117919
+      ],
+      "quaternion": [
+        -0.01108964,
+        0.84464294,
+        -0.12556951,
+        0.52027643
+      ],
+      "scale": [
+        1,
+        1.00000024,
+        1.00000012
+      ],
+      "worldMatrix": [
+        -6.825222254591701e-7,
+        -7.245502087194211e-9,
+        -0.999999939588174,
+        0,
+        0.24253667594408912,
+        -0.9701425769097799,
+        -6.542405162068832e-8,
+        0,
+        -0.9701423858184591,
+        -0.24253628416891945,
+        8.345722063984873e-7,
+        0,
+        0.3750721562252745,
+        0.9395362359849398,
+        0.011140815825247494,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandRing2",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandRing1",
+      "position": [
+        0,
+        0.02070881,
+        7e-8
+      ],
+      "quaternion": [
+        1.9e-7,
+        0.99184376,
+        0.12745982,
+        0.00000185
+      ],
+      "scale": [
+        1,
+        1.00000012,
+        0.99999988
+      ],
+      "worldMatrix": [
+        0.00000439780485758962,
+        6.769411191797993e-8,
+        1.0000000416525243,
+        0,
+        -0.01063507964481114,
+        -0.9999437966194068,
+        2.476743759415456e-7,
+        0,
+        0.9999435714056981,
+        -0.010635479714049462,
+        -0.000004538425464618467,
+        0,
+        0.3800947382653245,
+        0.9194457173171763,
+        0.01114081396557271,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandRing3",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandRing2",
+      "position": [
+        0,
+        0.02009192,
+        2e-8
+      ],
+      "quaternion": [
+        -0.12148953,
+        0.00000102,
+        4.2e-7,
+        0.99259275
+      ],
+      "scale": [
+        1,
+        0.99999994,
+        0.99999988
+      ],
+      "worldMatrix": [
+        0.0000022735025492153282,
+        -5.043263956334267e-7,
+        1.0000000416598642,
+        0,
+        -0.25148677233372413,
+        -0.9678609279978725,
+        2.470665970322353e-7,
+        0,
+        0.9678607482383628,
+        -0.25148719991698393,
+        -0.0000024325466936007703,
+        0,
+        0.3798810812282617,
+        0.8993549289499619,
+        0.01114081934239344,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandRing4",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandRing3",
+      "position": [
+        0,
+        0.02068892,
+        -1e-8
+      ],
+      "quaternion": [
+        -0.00001828,
+        -0.02937126,
+        5.4e-7,
+        0.99956858
+      ],
+      "scale": [
+        1,
+        0.99999994,
+        0.99999994
+      ],
+      "worldMatrix": [
+        0.056831787459691356,
+        -0.014769202104628568,
+        0.9982745565212537,
+        0,
+        -0.2515221538378657,
+        -0.967851672256442,
+        2.4716461980540527e-7,
+        0,
+        0.9661814839615742,
+        -0.25108858928278055,
+        -0.058719611617083195,
+        0,
+        0.37467808244589884,
+        0.879330938515887,
+        0.011140824038490411,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandMiddle1",
+      "type": "Bone",
+      "parent": "mixamorigLeftHand",
+      "position": [
+        -0.00738989,
+        0.09948415,
+        0.00389658
+      ],
+      "quaternion": [
+        0.0012905,
+        0.8414166,
+        -0.14562753,
+        0.52039319
+      ],
+      "scale": [
+        1,
+        1.00000012,
+        1
+      ],
+      "worldMatrix": [
+        -0.0000010442030098367638,
+        -9.122799238259205e-9,
+        -1.0000000482041678,
+        0,
+        0.19611698720234413,
+        -0.9805807071269075,
+        -9.718627647092859e-8,
+        0,
+        -0.9805806228173108,
+        -0.19611665754861435,
+        0.0000011922483315607302,
+        0,
+        0.3824992778414258,
+        0.9395362173085089,
+        0.025995153836346204,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandMiddle2",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandMiddle1",
+      "position": [
+        0,
+        0.02274298,
+        6e-8
+      ],
+      "quaternion": [
+        0.0440692,
+        0.47122717,
+        0.06985302,
+        0.87813634
+      ],
+      "scale": [
+        0.99999994,
+        1.00000012,
+        1
+      ],
+      "worldMatrix": [
+        0.8376992504201305,
+        0.0000741317013193965,
+        -0.5461320098654279,
+        0,
+        0.05299208131998459,
+        -0.9952926340091641,
+        0.08114783750362879,
+        0,
+        -0.5435549297045924,
+        -0.09691785194925906,
+        -0.83375951421988,
+        0,
+        0.38695950612217944,
+        0.9172348736987176,
+        0.025995151351790716,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandMiddle3",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandMiddle2",
+      "position": [
+        -1e-8,
+        0.02211791,
+        -1e-8
+      ],
+      "quaternion": [
+        -0.09406905,
+        0.61510384,
+        0.13655588,
+        0.77081174
+      ],
+      "scale": [
+        1.00000012,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        0.7069842755926897,
+        0.00006134425967407875,
+        0.7072294075094216,
+        0,
+        -0.23570208088464362,
+        -0.9428091998790291,
+        0.23570260293936307,
+        0,
+        0.6667968058240346,
+        -0.33333363092262963,
+        -0.6665365541559614,
+        0,
+        0.38813158074161497,
+        0.8952210789419627,
+        0.027789982955882097,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandMiddle4",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandMiddle3",
+      "position": [
+        3e-8,
+        0.02274298,
+        0
+      ],
+      "quaternion": [
+        0.00001324,
+        -0.00954041,
+        0.00001376,
+        0.99995452
+      ],
+      "scale": [
+        0.99999994,
+        1,
+        0.99999988
+      ],
+      "worldMatrix": [
+        0.719571552895,
+        -0.006324368228089352,
+        0.6943895693306218,
+        0,
+        -0.2357042387172441,
+        -0.9428179398175519,
+        0.2356654822950146,
+        0,
+        0.6531924263299668,
+        -0.3332488692985659,
+        -0.6799153393542559,
+        0,
+        0.3827710339987961,
+        0.8737787888944821,
+        0.03315058315269599,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandIndex1",
+      "type": "Bone",
+      "parent": "mixamorigLeftHand",
+      "position": [
+        0.00282346,
+        0.10281284,
+        0.02341764
+      ],
+      "quaternion": [
+        0.00129046,
+        0.84141654,
+        -0.1456271,
+        0.52039343
+      ],
+      "scale": [
+        0.99999988,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        -0.0000014018354659861565,
+        -5.387311631244174e-7,
+        -0.9999999608959025,
+        0,
+        0.19611769590208933,
+        -0.9805804447624138,
+        3.520935083489718e-7,
+        0,
+        -0.9805805047064187,
+        -0.196117406032534,
+        0.0000016467849289769632,
+        0,
+        0.3824992871529864,
+        0.9395362736028562,
+        0.048276636207316204,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandIndex2",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandIndex1",
+      "position": [
+        0,
+        0.02586711,
+        -1e-8
+      ],
+      "quaternion": [
+        0.00323238,
+        0.82157433,
+        0.15920082,
+        0.54741246
+      ],
+      "scale": [
+        1,
+        0.99999976,
+        0.99999994
+      ],
+      "worldMatrix": [
+        0.9162283131679656,
+        0.00008168532973581999,
+        0.40065712901787015,
+        0,
+        -0.07380812843072826,
+        -0.9828507103607865,
+        0.16898647143407244,
+        0,
+        0.3938002583800242,
+        -0.18440188559751353,
+        -0.9005096325720653,
+        0,
+        0.3875722894532257,
+        0.9141714959102771,
+        0.04827664593186966,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandIndex3",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandIndex2",
+      "position": [
+        -4e-8,
+        0.02473479,
+        0
+      ],
+      "quaternion": [
+        -0.03767012,
+        0.55130947,
+        0.12979694,
+        0.82328105
+      ],
+      "scale": [
+        0.99999982,
+        0.99999982,
+        0.99999982
+      ],
+      "worldMatrix": [
+        -0.045641934840065845,
+        -0.000003954909991388256,
+        0.9989578327942475,
+        0,
+        -0.2730496766083429,
+        -0.9619185473728696,
+        -0.012479229987362173,
+        0,
+        0.9609167813881305,
+        -0.2733348355606426,
+        0.04390268061118158,
+        0,
+        0.3857466241710274,
+        0.8898608929885665,
+        0.05245647827788546,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftHandIndex4",
+      "type": "Bone",
+      "parent": "mixamorigLeftHandIndex3",
+      "position": [
+        0,
+        0.02492473,
+        1e-8
+      ],
+      "quaternion": [
+        -0.00001798,
+        -0.01459168,
+        9.5e-7,
+        0.99989355
+      ],
+      "scale": [
+        0.99999994,
+        1,
+        0.99999994
+      ],
+      "worldMatrix": [
+        -0.017583365190089517,
+        -0.007982258406417485,
+        0.9998134438667781,
+        0,
+        -0.2730841887080651,
+        -0.9619087118762024,
+        -0.012482177449390371,
+        0,
+        0.9618295658320439,
+        -0.27325286601727966,
+        0.014733695511478496,
+        0,
+        0.3789409400144237,
+        0.8658853285548357,
+        0.05214543668431979,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightShoulder",
+      "type": "Bone",
+      "parent": "mixamorigSpine2",
+      "position": [
+        -0.0304027,
+        0.03396928,
+        -0.01988036
+      ],
+      "quaternion": [
+        -0.4652645,
+        0.39784485,
+        0.53064269,
+        0.58623105
+      ],
+      "scale": [
+        1,
+        1.00000012,
+        1
+      ],
+      "worldMatrix": [
+        0.12048448998611978,
+        0.00040119350406722654,
+        -0.9927151497624477,
+        0,
+        -0.9927153487060272,
+        -6.739126626881253e-8,
+        -0.12048458118186549,
+        0,
+        -0.00004831863587929485,
+        0.9999999288064151,
+        0.00039818398520696796,
+        0,
+        -0.03372741977056498,
+        1.5044357425845032,
+        -0.019757428269000933,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightArm",
+      "type": "Bone",
+      "parent": "mixamorigRightShoulder",
+      "position": [
+        0,
+        0.1271739,
+        -1.6e-7
+      ],
+      "quaternion": [
+        -0.53135258,
+        -0.32984808,
+        0.28480718,
+        0.72646374
+      ],
+      "scale": [
+        1,
+        1.00000024,
+        1.00000024
+      ],
+      "worldMatrix": [
+        -0.6840551469589086,
+        0.1768280272152965,
+        -0.7076727081627092,
+        0,
+        -0.27868627952215996,
+        -0.9599285233164353,
+        0.029525594312838303,
+        0,
+        -0.6740942478036773,
+        0.21741565860479709,
+        0.7059234238882934,
+        0,
+        -0.15997490301588765,
+        1.5044355758142163,
+        -0.03507992109675334,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightForeArm",
+      "type": "Bone",
+      "parent": "mixamorigRightArm",
+      "position": [
+        7e-8,
+        0.26493555,
+        1e-8
+      ],
+      "quaternion": [
+        0.09178773,
+        -0.11482155,
+        -0.01383981,
+        0.98903966
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        -0.8036440804009984,
+        0.26743909426340573,
+        -0.5316322206166847,
+        0,
+        -0.40272498851122157,
+        -0.9021066668269082,
+        0.15497343133939134,
+        0,
+        -0.43814302911025726,
+        0.33864491914589767,
+        0.8326768390496206,
+        0,
+        -0.23380886260366746,
+        1.2501163963725683,
+        -0.02725758890383255,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHand",
+      "type": "Bone",
+      "parent": "mixamorigRightForeArm",
+      "position": [
+        0,
+        0.2546342,
+        2e-8
+      ],
+      "quaternion": [
+        4e-8,
+        -0.02840133,
+        -2e-8,
+        0.99959666
+      ],
+      "scale": [
+        1,
+        1.00000012,
+        1
+      ],
+      "worldMatrix": [
+        -0.8272252214461899,
+        0.28623585298140625,
+        -0.4834953745696409,
+        0,
+        -0.4027251009588639,
+        -0.9021067369137185,
+        0.154973500371328,
+        0,
+        -0.3918054406426754,
+        0.32291354030131475,
+        0.8615194389742893,
+        0,
+        -0.3363564274652032,
+        1.0204091925117666,
+        0.012203964103913445,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandThumb1",
+      "type": "Bone",
+      "parent": "mixamorigRightHand",
+      "position": [
+        -0.03606903,
+        0.07107538,
+        0.02608529
+      ],
+      "quaternion": [
+        0.08865781,
+        -0.91335206,
+        -0.0084063,
+        0.39731241
+      ],
+      "scale": [
+        0.99999984,
+        0.99999971,
+        0.99999974
+      ],
+      "worldMatrix": [
+        0.3371886458073227,
+        0.19463652611035454,
+        0.9210973766711454,
+        0,
+        -0.30151146985886124,
+        -0.9045340573520411,
+        0.3015115589430184,
+        0,
+        0.8918490449479815,
+        -0.3793875139113155,
+        -0.2463135129312563,
+        0,
+        -0.345363415125135,
+        0.9543906534837416,
+        0.06313095659262602,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandThumb2",
+      "type": "Bone",
+      "parent": "mixamorigRightHandThumb1",
+      "position": [
+        2e-8,
+        0.01611067,
+        -2e-8
+      ],
+      "quaternion": [
+        0.03244656,
+        0.05822296,
+        0.06671414,
+        0.99554333
+      ],
+      "scale": [
+        0.99999999,
+        0.99999999,
+        1.00000003
+      ],
+      "worldMatrix": [
+        0.1911827280644588,
+        0.11035299101863227,
+        0.9753313718171754,
+        0,
+        -0.2771633495369959,
+        -0.9471538503942071,
+        0.16149389379350743,
+        0,
+        0.9416101917837149,
+        -0.30120076956399605,
+        -0.15049372122856744,
+        0,
+        -0.35022097846826916,
+        0.9398180141339841,
+        0.06798852873290133,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandThumb3",
+      "type": "Bone",
+      "parent": "mixamorigRightHandThumb2",
+      "position": [
+        1e-8,
+        0.01591145,
+        -4e-8
+      ],
+      "quaternion": [
+        0.02591976,
+        0.07780371,
+        0.07924702,
+        0.99347605
+      ],
+      "scale": [
+        0.99999993,
+        1.0000001,
+        0.99999991
+      ],
+      "worldMatrix": [
+        0.00000940754690390011,
+        -0.0000021977653983304424,
+        0.9999998900872977,
+        0,
+        -0.242536705497386,
+        -0.9701424357531898,
+        1.7767353282724385e-7,
+        0,
+        0.9701422077608203,
+        -0.24253645980662206,
+        -0.000009753481622659654,
+        0,
+        -0.35463108502136004,
+        0.9247474352233406,
+        0.07055814480767145,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandThumb4",
+      "type": "Bone",
+      "parent": "mixamorigRightHandThumb3",
+      "position": [
+        1e-8,
+        0.01611063,
+        0
+      ],
+      "quaternion": [
+        0.00003784,
+        -0.17940955,
+        -0.0000069,
+        0.98377447
+      ],
+      "scale": [
+        1.00000006,
+        1,
+        0.99999994
+      ],
+      "worldMatrix": [
+        0.34247275585680254,
+        -0.0855903842952392,
+        0.9356209357587957,
+        0,
+        -0.24246207218817,
+        -0.9701610910957443,
+        1.6580212231800982e-7,
+        0,
+        0.907702832732603,
+        -0.2268524156003024,
+        -0.353006131932302,
+        0,
+        -0.358538508436468,
+        0.9091178316587744,
+        0.07055815978421079,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandIndex1",
+      "type": "Bone",
+      "parent": "mixamorigRightHand",
+      "position": [
+        -0.00241919,
+        0.0971291,
+        0.02304131
+      ],
+      "quaternion": [
+        -0.01073544,
+        -0.85067435,
+        0.13453667,
+        0.50807262
+      ],
+      "scale": [
+        0.99999973,
+        0.99999969,
+        0.99999981
+      ],
+      "worldMatrix": [
+        -0.0000016033643036594825,
+        5.31272465853494e-7,
+        0.9999998810967881,
+        0,
+        -0.1961176041096039,
+        -0.980580456190858,
+        2.931344380008305e-7,
+        0,
+        0.980580475583015,
+        -0.19611741417234632,
+        0.0000015370052126595368,
+        0,
+        -0.3824992511170483,
+        0.9395362711325564,
+        0.04827660658700195,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandIndex2",
+      "type": "Bone",
+      "parent": "mixamorigRightHandIndex1",
+      "position": [
+        0,
+        0.02586711,
+        -1e-8
+      ],
+      "quaternion": [
+        0.00323238,
+        -0.82157428,
+        -0.15920081,
+        0.54741242
+      ],
+      "scale": [
+        0.99999993,
+        0.99999976,
+        1.00000001
+      ],
+      "worldMatrix": [
+        0.9162281684905631,
+        -0.00008168758555646138,
+        -0.40065698043547576,
+        0,
+        0.0738081401451838,
+        -0.9828507246312399,
+        0.16898635184580757,
+        0,
+        -0.39379990091755657,
+        -0.18440189417280334,
+        -0.9005094922356692,
+        0,
+        -0.3875722518158847,
+        0.9141714932989582,
+        0.04827661517619083,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandIndex3",
+      "type": "Bone",
+      "parent": "mixamorigRightHandIndex2",
+      "position": [
+        4e-8,
+        0.02473479,
+        0
+      ],
+      "quaternion": [
+        -0.03767012,
+        -0.55130944,
+        -0.12979693,
+        0.82328101
+      ],
+      "scale": [
+        0.99999978,
+        0.9999998,
+        0.99999989
+      ],
+      "worldMatrix": [
+        -0.045641565086094404,
+        0.0000039486818800560375,
+        -0.998957529385568,
+        0,
+        0.2730496544421974,
+        -0.9619185429370323,
+        -0.012479277944961578,
+        0,
+        -0.9609165170418816,
+        -0.27333484887900994,
+        0.04390248813723108,
+        0,
+        -0.38574658642541426,
+        0.8898608902071311,
+        0.05245644570702284,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandIndex4",
+      "type": "Bone",
+      "parent": "mixamorigRightHandIndex3",
+      "position": [
+        0,
+        0.02492473,
+        1e-8
+      ],
+      "quaternion": [
+        -0.00001798,
+        0.01459168,
+        -9.5e-7,
+        0.99989354
+      ],
+      "scale": [
+        0.99999994,
+        1,
+        0.99999994
+      ],
+      "worldMatrix": [
+        -0.01758300384397988,
+        0.007982252379026956,
+        -0.9998131320315627,
+        0,
+        0.2730841665320936,
+        -0.961908707439757,
+        -0.012482225399581142,
+        0,
+        -0.961829293601156,
+        -0.27325288031176226,
+        0.014733512625773087,
+        0,
+        -0.3789409028052608,
+        0.8658853258672148,
+        0.052145404559853746,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandMiddle1",
+      "type": "Bone",
+      "parent": "mixamorigRightHand",
+      "position": [
+        0.00835378,
+        0.09367611,
+        0.00384537
+      ],
+      "quaternion": [
+        -0.01073541,
+        -0.85067442,
+        0.13453711,
+        0.50807239
+      ],
+      "scale": [
+        0.99999985,
+        0.99999981,
+        0.99999981
+      ],
+      "worldMatrix": [
+        -0.0000012276149416456938,
+        -5.38897659829729e-9,
+        1.0000000003068539,
+        0,
+        -0.19611689030633045,
+        -0.9805807205222541,
+        -1.594133455795621e-7,
+        0,
+        0.9805806230208163,
+        -0.19611667699072519,
+        0.0000010633039928542587,
+        0,
+        -0.3824992404304266,
+        0.9395362160736278,
+        0.025995125028514494,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandMiddle2",
+      "type": "Bone",
+      "parent": "mixamorigRightHandMiddle1",
+      "position": [
+        0,
+        0.02274298,
+        6e-8
+      ],
+      "quaternion": [
+        0.0440692,
+        -0.47122717,
+        -0.06985302,
+        0.87813633
+      ],
+      "scale": [
+        1.00000005,
+        1.00000012,
+        0.99999989
+      ],
+      "worldMatrix": [
+        0.8376992215271553,
+        -0.00007415340530467218,
+        0.5461319544953651,
+        0,
+        -0.0529920018169901,
+        -0.9952926476586232,
+        0.08114775270227083,
+        0,
+        0.543555025961793,
+        -0.09691784071110657,
+        -0.8337594446931521,
+        0,
+        -0.38695946718711793,
+        0.9172348722951156,
+        0.02599512147139506,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandMiddle3",
+      "type": "Bone",
+      "parent": "mixamorigRightHandMiddle2",
+      "position": [
+        1e-8,
+        0.02211791,
+        -1e-8
+      ],
+      "quaternion": [
+        -0.09406905,
+        -0.61510385,
+        -0.13655588,
+        0.77081175
+      ],
+      "scale": [
+        1.00000011,
+        1,
+        1.00000001
+      ],
+      "worldMatrix": [
+        0.706984344201377,
+        -0.00006133649035108824,
+        -0.7072293832178924,
+        0,
+        0.2357021592562882,
+        -0.9428092163173116,
+        0.23570251177855092,
+        0,
+        -0.6667967851079282,
+        -0.3333336251282742,
+        -0.6665365150009223,
+        0,
+        -0.388131540478334,
+        0.8952210773177895,
+        0.02778995191640146,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandMiddle4",
+      "type": "Bone",
+      "parent": "mixamorigRightHandMiddle3",
+      "position": [
+        -3e-8,
+        0.02274298,
+        0
+      ],
+      "quaternion": [
+        0.00001324,
+        0.00954041,
+        -0.00001376,
+        0.99995449
+      ],
+      "scale": [
+        0.99999994,
+        1,
+        0.99999988
+      ],
+      "worldMatrix": [
+        0.7195716196021582,
+        0.006324375464209997,
+        -0.6943895459755686,
+        0,
+        0.23570431709043044,
+        -0.942817956251816,
+        0.23566539113754673,
+        0,
+        -0.6531924058086689,
+        -0.33324886367444134,
+        -0.6799152995065733,
+        0,
+        -0.3827709925472608,
+        0.8737787869844263,
+        0.033150550985992594,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandRing1",
+      "type": "Bone",
+      "parent": "mixamorigRightHand",
+      "position": [
+        0.00939189,
+        0.08838298,
+        -0.01186191
+      ],
+      "quaternion": [
+        -0.02281905,
+        -0.85363433,
+        0.114262,
+        0.50767304
+      ],
+      "scale": [
+        0.99999985,
+        0.99999993,
+        0.99999992
+      ],
+      "worldMatrix": [
+        -8.042512982253669e-7,
+        -3.127973491334757e-8,
+        1.0000000003073177,
+        0,
+        -0.242536560643621,
+        -0.9701425993438866,
+        -1.3224599418326655e-7,
+        0,
+        0.9701424856892468,
+        -0.24253635057290068,
+        6.375156255677972e-7,
+        0,
+        -0.3750721178762923,
+        0.939536235632051,
+        0.011140787517964483,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandRing2",
+      "type": "Bone",
+      "parent": "mixamorigRightHandRing1",
+      "position": [
+        0,
+        0.02070881,
+        7e-8
+      ],
+      "quaternion": [
+        1.9e-7,
+        -0.99184373,
+        -0.12745982,
+        0.00000185
+      ],
+      "scale": [
+        1,
+        1.0000001,
+        0.9999999
+      ],
+      "worldMatrix": [
+        0.000004519533943073023,
+        -2.9169095901343312e-8,
+        -1.0000000002971325,
+        0,
+        0.010635203342082428,
+        -0.9999438160054412,
+        1.3319971583991604e-7,
+        0,
+        -0.9999435559194573,
+        -0.010635433162411417,
+        -0.000004364666995011744,
+        0,
+        -0.38009469825086284,
+        0.919445716680268,
+        0.011140784467449271,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandRing3",
+      "type": "Bone",
+      "parent": "mixamorigRightHandRing2",
+      "position": [
+        0,
+        0.02009192,
+        2e-8
+      ],
+      "quaternion": [
+        -0.12148953,
+        -0.00000102,
+        -4.2e-7,
+        0.99259271
+      ],
+      "scale": [
+        1,
+        0.99999993,
+        0.9999999
+      ],
+      "worldMatrix": [
+        0.0000023952317468841306,
+        5.428514724793778e-7,
+        -1.00000000030457,
+        0,
+        0.2514868662295347,
+        -0.9678609463272583,
+        9.406428022508344e-8,
+        0,
+        -0.9678607200756686,
+        -0.2514871443822132,
+        -0.000002291526663287516,
+        0,
+        -0.3798810393584112,
+        0.8993549279168516,
+        0.011140788340492909,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandRing4",
+      "type": "Bone",
+      "parent": "mixamorigRightHandRing3",
+      "position": [
+        0,
+        0.02068892,
+        -1e-8
+      ],
+      "quaternion": [
+        -0.00001828,
+        0.02937126,
+        -5.4e-7,
+        0.99956857
+      ],
+      "scale": [
+        0.99999999,
+        0.99999994,
+        0.99999995
+      ],
+      "worldMatrix": [
+        0.05683190546809375,
+        0.0147692368198618,
+        -0.9982745116345014,
+        0,
+        0.2515222477313962,
+        -0.9678516905860872,
+        9.415714948812414e-8,
+        0,
+        -0.9661814602686225,
+        -0.25108853458897434,
+        -0.05871946790131822,
+        0,
+        -0.3746780391882448,
+        0.8793309369594033,
+        0.011140791239608903,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandPinky1",
+      "type": "Bone",
+      "parent": "mixamorigRightHand",
+      "position": [
+        0.01402094,
+        0.08193869,
+        -0.03396785
+      ],
+      "quaternion": [
+        -0.18178797,
+        0.94747717,
+        -0.12609426,
+        0.23095539
+      ],
+      "scale": [
+        0.99999981,
+        0.9999998,
+        0.99999985
+      ],
+      "worldMatrix": [
+        1.0000001035901203,
+        -5.537256460574902e-7,
+        4.2645373715677337e-7,
+        0,
+        -7.816094683976704e-7,
+        -1.0000001430902654,
+        6.763912025475882e-7,
+        0,
+        5.801491965162775e-7,
+        -6.18788622896993e-7,
+        -1.0000000003072111,
+        0,
+        -0.36764487935582396,
+        0.9395363600360638,
+        -0.011140733486112664,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandPinky2",
+      "type": "Bone",
+      "parent": "mixamorigRightHandPinky1",
+      "position": [
+        2e-8,
+        0.01907524,
+        0
+      ],
+      "quaternion": [
+        -0.13369138,
+        -0.00017878,
+        0.00002296,
+        0.991023
+      ],
+      "scale": [
+        1,
+        1.00000002,
+        0.99999998
+      ],
+      "worldMatrix": [
+        1.0000000386571672,
+        -0.00009387275324874441,
+        -0.0003477877175873688,
+        0,
+        0.0000013803205940384378,
+        -0.9642532193102581,
+        0.2649831388348899,
+        0,
+        -0.00036014227820838974,
+        -0.264983094123675,
+        -0.9642529658767333,
+        0,
+        -0.36764487903950765,
+        0.920461121954655,
+        -0.011140720033435051,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandPinky3",
+      "type": "Bone",
+      "parent": "mixamorigRightHandPinky2",
+      "position": [
+        1e-8,
+        0.01893791,
+        1e-8
+      ],
+      "quaternion": [
+        0.01417318,
+        -0.45740425,
+        -0.11782425,
+        0.88130467
+      ],
+      "scale": [
+        0.99999979,
+        1,
+        1.00000004
+      ],
+      "worldMatrix": [
+        0.553508041259125,
+        -0.00004639660106003918,
+        -0.8328436833151674,
+        0,
+        0.19466591623334237,
+        -0.9722928844736503,
+        0.1294293382419576,
+        0,
+        -0.8097741395460715,
+        -0.23376667836167736,
+        -0.5381627438719941,
+        0,
+        -0.36764483818510507,
+        0.9022001809018568,
+        -0.0061225016601327426,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightHandPinky4",
+      "type": "Bone",
+      "parent": "mixamorigRightHandPinky3",
+      "position": [
+        -2e-8,
+        0.0186119,
+        -1e-8
+      ],
+      "quaternion": [
+        0.0000129,
+        0.01430895,
+        -0.00000217,
+        0.99989762
+      ],
+      "scale": [
+        1,
+        1.00000012,
+        1
+      ],
+      "worldMatrix": [
+        0.5764522751350617,
+        0.006646707168829164,
+        -0.817103639535604,
+        0,
+        0.19464770414673913,
+        -0.972299016383029,
+        0.12941158438449527,
+        0,
+        -0.7936089616911502,
+        -0.2336471376978018,
+        -0.5617775178917013,
+        0,
+        -0.3640217433922971,
+        0.8841039677884778,
+        -0.0037135526901422235,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftUpLeg",
+      "type": "Bone",
+      "parent": "mixamorigHips",
+      "position": [
+        0.06249477,
+        -0.10884319,
+        -0.00375708
+      ],
+      "quaternion": [
+        -0.99882525,
+        -0.03321837,
+        -0.02256341,
+        0.02712007
+      ],
+      "scale": [
+        1.00000834,
+        1.00000012,
+        1.00000513
+      ],
+      "worldMatrix": [
+        0.9968794512167433,
+        0.055185553165759536,
+        0.05659049668923001,
+        0,
+        0.056622769642131546,
+        -0.9981041310666829,
+        -0.024123136891254223,
+        0,
+        0.05515178358497301,
+        0.02725208089477106,
+        -0.9981109850952361,
+        0,
+        0.053064497099951285,
+        1.0158154478838495,
+        0.017852746229332903,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftLeg",
+      "type": "Bone",
+      "parent": "mixamorigLeftUpLeg",
+      "position": [
+        -1e-8,
+        0.43924442,
+        0
+      ],
+      "quaternion": [
+        0.02664469,
+        -0.05774884,
+        0.06076432,
+        0.99612391
+      ],
+      "scale": [
+        0.99999994,
+        1,
+        0.99999994
+      ],
+      "worldMatrix": [
+        0.9960729523921906,
+        -0.06012295217502737,
+        -0.06511553699577899,
+        0,
+        -0.06508282228177711,
+        -0.9949114383449031,
+        -0.07691328040125847,
+        0,
+        -0.06016044355859567,
+        0.0808482351574506,
+        -0.9949141392568082,
+        0,
+        0.0779357258702552,
+        0.5774037780647896,
+        0.0072567907218507675,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftFoot",
+      "type": "Bone",
+      "parent": "mixamorigLeftLeg",
+      "position": [
+        0,
+        0.44115096,
+        0
+      ],
+      "quaternion": [
+        -0.44285393,
+        0.06936397,
+        -0.04608966,
+        0.89271766
+      ],
+      "scale": [
+        1,
+        0.99999994,
+        0.99999994
+      ],
+      "worldMatrix": [
+        0.9966049997645654,
+        0.07699374211155541,
+        0.0294428281689144,
+        0,
+        0.029446463357853322,
+        -0.6661376215758805,
+        0.7452510585926108,
+        0,
+        0.07699194580146503,
+        -0.7418440011948353,
+        -0.6661409171677253,
+        0,
+        0.04922437203159729,
+        0.1384976386297891,
+        -0.026673573494694236,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftToeBase",
+      "type": "Bone",
+      "parent": "mixamorigLeftFoot",
+      "position": [
+        0,
+        0.14597496,
+        0
+      ],
+      "quaternion": [
+        -0.91199213,
+        -0.23273349,
+        0.04868811,
+        0.33426774
+      ],
+      "scale": [
+        1,
+        0.99999994,
+        1.00000012
+      ],
+      "worldMatrix": [
+        0.9025184706401134,
+        -0.28571499328806677,
+        0.32224443360502725,
+        0,
+        0.32225889098285077,
+        0.9444050399840433,
+        -0.0651947674113304,
+        0,
+        -0.28570264055293465,
+        0.16268304402674344,
+        0.9444141287308712,
+        0,
+        0.05352281763673929,
+        0.04125822225748502,
+        0.0821144219243441,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigLeftToe_End",
+      "type": "Bone",
+      "parent": "mixamorigLeftToeBase",
+      "position": [
+        0.03536366,
+        -0.02242128,
+        0.05279232
+      ],
+      "quaternion": [
+        0.05851621,
+        0.15611242,
+        0.15611963,
+        0.97356634
+      ],
+      "scale": [
+        0.99999181,
+        1.00000002,
+        0.99999494
+      ],
+      "worldMatrix": [
+        0.999999998042193,
+        4.4932644945039346e-7,
+        1.778557099374467e-7,
+        0,
+        4.374572200593896e-7,
+        0.9999998763656337,
+        -9.956029786706289e-8,
+        0,
+        1.717314317972729e-7,
+        -6.826373821766651e-8,
+        0.9999998785514428,
+        0,
+        0.06313081197894879,
+        0.018567940977431467,
+        0.144829728504297,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightUpLeg",
+      "type": "Bone",
+      "parent": "mixamorigHips",
+      "position": [
+        -0.05431383,
+        -0.11019685,
+        -0.0024407
+      ],
+      "quaternion": [
+        -0.9989776,
+        0.01919062,
+        0.03130893,
+        0.02636845
+      ],
+      "scale": [
+        1.00000167,
+        1.00000012,
+        1.00000298
+      ],
+      "worldMatrix": [
+        0.9974653968794674,
+        -0.04969049268135343,
+        -0.05095935668814819,
+        0,
+        -0.050970304309569586,
+        -0.9984088023420238,
+        -0.024130899499719277,
+        0,
+        -0.04967924708504481,
+        0.026667184270123035,
+        -0.9984122216789142,
+        0,
+        -0.06375935669461734,
+        1.01581544311012,
+        0.017852746546288507,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightLeg",
+      "type": "Bone",
+      "parent": "mixamorigRightUpLeg",
+      "position": [
+        1e-8,
+        0.4391107,
+        0
+      ],
+      "quaternion": [
+        0,
+        1e-8,
+        -1e-8,
+        1
+      ],
+      "scale": [
+        1,
+        1.00000012,
+        1
+      ],
+      "worldMatrix": [
+        0.9974653985851,
+        -0.049690477893812666,
+        -0.05095933772186069,
+        0,
+        -0.05097029525469016,
+        -0.9984089220478131,
+        -0.02413090594599563,
+        0,
+        -0.04967922836339459,
+        0.026667186134087587,
+        -0.998412222560685,
+        0,
+        -0.08614095341956432,
+        0.5774034582079361,
+        0.007256611864163834,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightFoot",
+      "type": "Bone",
+      "parent": "mixamorigRightLeg",
+      "position": [
+        0.06171441,
+        0.43111612,
+        0.03461278
+      ],
+      "quaternion": [
+        -0.01363194,
+        -0.91835556,
+        0.39415076,
+        0.03290009
+      ],
+      "scale": [
+        0.99999833,
+        0.99999815,
+        0.99999833
+      ],
+      "worldMatrix": [
+        -0.9999999401688825,
+        -0.0000027051378089523823,
+        -0.000002944023585499389,
+        0,
+        2.3506892599112206e-8,
+        -0.7071060755688129,
+        0.7071073682824978,
+        0,
+        -0.000004000169356532801,
+        0.7071054654009765,
+        0.7071080354894252,
+        0,
+        -0.04827661987294802,
+        0.1448296894244646,
+        -0.040849361315000846,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightToeBase",
+      "type": "Bone",
+      "parent": "mixamorigRightFoot",
+      "position": [
+        0,
+        0.15755399,
+        1e-8
+      ],
+      "quaternion": [
+        0.33100703,
+        0.00001001,
+        0.00000482,
+        0.94362831
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        -0.9999999398587214,
+        -0.000024930783971272483,
+        -0.000002920804119183094,
+        0,
+        -3.0315997586549836e-9,
+        -0.1104315914342699,
+        0.9938850096720584,
+        0,
+        -0.00002522546522231704,
+        0.9938822991059669,
+        0.11043193312338767,
+        0,
+        -0.048276618718820205,
+        0.03342231515522026,
+        0.07055822914616341,
+        1
+      ]
+    },
+    {
+      "name": "mixamorigRightToe_End",
+      "type": "Bone",
+      "parent": "mixamorigRightToeBase",
+      "position": [
+        0,
+        0.06725584,
+        0
+      ],
+      "quaternion": [
+        -9e-8,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        -0.9999999398587207,
+        -0.000024930808934462072,
+        -0.0000029208109540440904,
+        0,
+        -3.0308434517119612e-9,
+        -0.11043178026315656,
+        0.9938849886909451,
+        0,
+        -0.00002522549078821904,
+        0.9938822781249179,
+        0.11043212195278915,
+        0,
+        -0.048276621610790944,
+        0.025995143884974835,
+        0.13740279983585235,
+        1
+      ]
+    },
+    {
+      "name": "Bone_003",
+      "type": "Bone",
+      "parent": "mixamorigHips",
+      "position": [
+        0.01133534,
+        0.03744786,
+        -0.01323361
+      ],
+      "quaternion": [
+        -0.00571316,
+        0.01395924,
+        -0.99986994,
+        0.00571452
+      ],
+      "scale": [
+        1,
+        0.9999997,
+        1.00000036
+      ],
+      "worldMatrix": [
+        -1.0000000576848918,
+        7.364618915736958e-9,
+        -0.0000027496923916195404,
+        0,
+        -7.35944737480709e-9,
+        -0.9999997596709378,
+        9.370105728476186e-8,
+        0,
+        -0.000002748377155125173,
+        9.041708303944573e-8,
+        1.000000298080524,
+        0,
+        0.0037136277855476935,
+        1.1623512340137165,
+        0.0037135805452641023,
+        1
+      ]
+    },
+    {
+      "name": "Bone_002",
+      "type": "Bone",
+      "parent": "Bone_003",
+      "position": [
+        0,
+        0.12626183,
+        0
+      ],
+      "quaternion": [
+        -0.0872725,
+        0.05993849,
+        -0.56295478,
+        0.81967849
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "worldMatrix": [
+        -0.3589785921839438,
+        0.9333455909061158,
+        -7.111067121199922e-7,
+        0,
+        -0.9124213608949212,
+        -0.3509307722052937,
+        -0.21055864381666828,
+        0,
+        -0.1965242261664911,
+        -0.07558535754373345,
+        0.9775815334672067,
+        0,
+        0.0037136267414861557,
+        1.0360894340282087,
+        0.003713592251407403,
+        1
+      ]
+    },
+    {
+      "name": "Bone_010",
+      "type": "Bone",
+      "parent": "Bone_002",
+      "position": [
+        3e-8,
+        0.10582085,
+        0
+      ],
+      "quaternion": [
+        0.06451188,
+        -0.07690676,
+        0.57564455,
+        0.81151527
+      ],
+      "scale": [
+        0.99999994,
+        0.99999982,
+        1
+      ],
+      "worldMatrix": [
+        -0.9993629479796133,
+        -0.03569145102004173,
+        -0.0000030004410848383234,
+        0,
+        0.03564057434831272,
+        -0.9979333942989875,
+        -0.05346064272937491,
+        0,
+        0.0019051174357766487,
+        -0.05342669126328265,
+        0.998570257267122,
+        0,
+        -0.09283958515017847,
+        0.9989536654673024,
+        -0.018567905956602865,
+        1
+      ]
+    },
+    {
+      "name": "Bone_009",
+      "type": "Bone",
+      "parent": "Bone_010",
+      "position": [
+        0,
+        0.41678265,
+        0
+      ],
+      "quaternion": [
+        0.02673645,
+        -0.00042772,
+        0.01599059,
+        0.99951458
+      ],
+      "scale": [
+        0.99999994,
+        0.99999988,
+        1
+      ],
+      "worldMatrix": [
+        -0.997709733523309,
+        -0.06764131813419663,
+        -0.000003040446134270746,
+        0,
+        0.06764133199443476,
+        -0.9977092588147508,
+        8.413079473357232e-8,
+        0,
+        -0.000003014851355276826,
+        -1.5880081691288517e-7,
+        1.0000002996735564,
+        0,
+        -0.07798520843126577,
+        0.5830323436194369,
+        -0.0408493740327312,
+        1
+      ]
+    },
+    {
+      "name": "Bone_015",
+      "type": "Bone",
+      "parent": "Bone_002",
+      "position": [
+        -0.06932108,
+        -0.07037342,
+        -0.03795007
+      ],
+      "quaternion": [
+        0.06611353,
+        -0.07301007,
+        0.54647803,
+        0.83166116
+      ],
+      "scale": [
+        0.99999988,
+        0.99999988,
+        0.99999988
+      ],
+      "worldMatrix": [
+        -0.9993628002075529,
+        0.035691725551431595,
+        -0.0000028232766071945026,
+        0,
+        -0.035640545421214254,
+        -0.9979333773964227,
+        -0.053460637441117065,
+        0,
+        -0.0019109144020834912,
+        -0.05342645251398405,
+        0.9985701372275801,
+        0,
+        0.10026672665850345,
+        0.9989535753939568,
+        -0.01856791379826035,
+        1
+      ]
+    },
+    {
+      "name": "Bone_014",
+      "type": "Bone",
+      "parent": "Bone_015",
+      "position": [
+        0,
+        0.41678271,
+        1e-8
+      ],
+      "quaternion": [
+        0.02673653,
+        0.0004277,
+        -0.01599049,
+        0.99951458
+      ],
+      "scale": [
+        0.99999994,
+        0.99999988,
+        1
+      ],
+      "worldMatrix": [
+        -0.9977095905209109,
+        0.06764138976086323,
+        -0.0000027442163639951334,
+        0,
+        -0.06764140633171346,
+        -0.9977092340912492,
+        7.240539817710001e-8,
+        0,
+        -0.0000027275336378503826,
+        2.51565691146427e-7,
+        1.0000001795253717,
+        0,
+        0.08541236192946647,
+        0.5830322005064804,
+        -0.04084937297569967,
+        1
+      ]
+    },
+    {
+      "name": "Bone_013",
+      "type": "Bone",
+      "parent": "Bone_014",
+      "position": [
+        0,
+        0.43920884,
+        0
+      ],
+      "quaternion": [
+        0.38246399,
+        0.01295059,
+        0.03126538,
+        0.92335045
+      ],
+      "scale": [
+        1,
+        0.99999994,
+        1
+      ],
+      "worldMatrix": [
+        -0.999999893444495,
+        -0.0000026547658019633004,
+        -0.0000028348492698771414,
+        0,
+        -1.1796527812966043e-7,
+        -0.707106607064878,
+        0.7071066774213228,
+        0,
+        -0.000003882913647746211,
+        0.7071062605620915,
+        0.7071070992885753,
+        0,
+        0.0557036600403938,
+        0.14482948967449194,
+        -0.040849344944619496,
+        1
+      ]
+    },
+    {
+      "name": "Bone_012",
+      "type": "Bone",
+      "parent": "Bone_013",
+      "position": [
+        0,
+        0.15755399,
+        0
+      ],
+      "quaternion": [
+        0.27149126,
+        0.20133314,
+        0.11069407,
+        0.9346146
+      ],
+      "scale": [
+        0.99999988,
+        0.99999982,
+        0.99999982
+      ],
+      "worldMatrix": [
+        -0.8944221890206568,
+        -0.4472229538802566,
+        -0.000002571367063636254,
+        0,
+        0.09758995146647442,
+        -0.19518004369774805,
+        0.9759000359017519,
+        0,
+        -0.43644553825866916,
+        0.872866050859055,
+        0.21821804607156153,
+        0,
+        0.05570364078054185,
+        0.03342202586002502,
+        0.07055813086269225,
+        1
+      ]
+    },
+    {
+      "name": "Bone_011",
+      "type": "Bone",
+      "parent": "Bone_012",
+      "position": [
+        0,
+        0.07610577,
+        -1e-8
+      ],
+      "quaternion": [
+        7e-8,
+        2.1e-7,
+        -2e-8,
+        1
+      ],
+      "scale": [
+        1,
+        0.99999988,
+        0.99999994
+      ],
+      "worldMatrix": [
+        -0.8944220093850866,
+        -0.44722331314067143,
+        -0.0000027015903691230203,
+        0,
+        0.09758984603049242,
+        -0.19517992100571313,
+        0.9758999488306094,
+        0,
+        -0.436445901351689,
+        0.872865836993095,
+        0.2182179021852423,
+        0,
+        0.06313080331956032,
+        0.018567695294367317,
+        0.14482974941344318,
+        1
+      ]
+    }
+  ],
+  "canonicalHorizontalSlices": [
+    {
+      "canonicalY": 0.55,
+      "actorY": 1.2509890377344697,
+      "crossings": 552,
+      "bounds": {
+        "min": [
+          -0.21565164,
+          0.55,
+          -0.13166325
+        ],
+        "max": [
+          0.21745373,
+          0.55,
+          0.09673445
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07273089,
+          0.55,
+          -0.13166325
+        ],
+        "max": [
+          0.0743807,
+          0.55,
+          0.09673445
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.56,
+      "actorY": 1.2593252020569148,
+      "crossings": 538,
+      "bounds": {
+        "min": [
+          -0.21092539,
+          0.56,
+          -0.13044758
+        ],
+        "max": [
+          0.21264617,
+          0.56,
+          0.08606752
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07223226,
+          0.56,
+          -0.13044758
+        ],
+        "max": [
+          0.07422077,
+          0.56,
+          0.08606752
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.57,
+      "actorY": 1.2676613663793597,
+      "crossings": 494,
+      "bounds": {
+        "min": [
+          -0.20577202,
+          0.57,
+          -0.12895373
+        ],
+        "max": [
+          0.20783144,
+          0.57,
+          0.07629431
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.0735006,
+          0.57,
+          -0.12895373
+        ],
+        "max": [
+          0.0696556,
+          0.57,
+          0.07629431
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.58,
+      "actorY": 1.2759975307018045,
+      "crossings": 466,
+      "bounds": {
+        "min": [
+          -0.20061864,
+          0.58,
+          -0.12734702
+        ],
+        "max": [
+          0.20235762,
+          0.58,
+          0.06862186
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07216921,
+          0.58,
+          -0.12734702
+        ],
+        "max": [
+          0.06773529,
+          0.58,
+          0.06862186
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.59,
+      "actorY": 1.2843336950242494,
+      "crossings": 408,
+      "bounds": {
+        "min": [
+          -0.19522126,
+          0.59,
+          -0.12521248
+        ],
+        "max": [
+          0.1963405,
+          0.59,
+          0.06109214
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07479837,
+          0.59,
+          -0.12521248
+        ],
+        "max": [
+          0.07119619,
+          0.59,
+          0.06109214
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.6,
+      "actorY": 1.292669859346694,
+      "crossings": 364,
+      "bounds": {
+        "min": [
+          -0.18904701,
+          0.6,
+          -0.12261682
+        ],
+        "max": [
+          0.1900381,
+          0.6,
+          0.05398739
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07107793,
+          0.6,
+          -0.12261682
+        ],
+        "max": [
+          0.07391953,
+          0.6,
+          0.05398739
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.61,
+      "actorY": 1.3010060236691392,
+      "crossings": 314,
+      "bounds": {
+        "min": [
+          -0.17773933,
+          0.61,
+          -0.11981966
+        ],
+        "max": [
+          0.17941322,
+          0.61,
+          0.04696666
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07012376,
+          0.61,
+          -0.11981966
+        ],
+        "max": [
+          0.07121466,
+          0.61,
+          0.04696666
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.62,
+      "actorY": 1.309342187991584,
+      "crossings": 278,
+      "bounds": {
+        "min": [
+          -0.16662563,
+          0.62,
+          -0.11711242
+        ],
+        "max": [
+          0.16802195,
+          0.62,
+          0.03990451
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07309648,
+          0.62,
+          -0.11711242
+        ],
+        "max": [
+          0.07311339,
+          0.62,
+          0.03990451
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.63,
+      "actorY": 1.317678352314029,
+      "crossings": 256,
+      "bounds": {
+        "min": [
+          -0.14649777,
+          0.63,
+          -0.11470916
+        ],
+        "max": [
+          0.14851807,
+          0.63,
+          0.03204104
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07308766,
+          0.63,
+          -0.11470916
+        ],
+        "max": [
+          0.07020335,
+          0.63,
+          0.03204104
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.64,
+      "actorY": 1.3260145166364739,
+      "crossings": 232,
+      "bounds": {
+        "min": [
+          -0.12148402,
+          0.64,
+          -0.11273634
+        ],
+        "max": [
+          0.12559597,
+          0.64,
+          0.0229388
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07486327,
+          0.64,
+          -0.11273634
+        ],
+        "max": [
+          0.06971294,
+          0.64,
+          0.0229388
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.65,
+      "actorY": 1.3343506809589187,
+      "crossings": 250,
+      "bounds": {
+        "min": [
+          -0.10228531,
+          0.65,
+          -0.11076352
+        ],
+        "max": [
+          0.10645098,
+          0.65,
+          0.02167751
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07331706,
+          0.65,
+          -0.11076352
+        ],
+        "max": [
+          0.07195434,
+          0.65,
+          0.02167751
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.66,
+      "actorY": 1.3426868452813638,
+      "crossings": 306,
+      "bounds": {
+        "min": [
+          -0.08695969,
+          0.66,
+          -0.10848004
+        ],
+        "max": [
+          0.09099926,
+          0.66,
+          0.02370584
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07487617,
+          0.66,
+          -0.10848004
+        ],
+        "max": [
+          0.07467723,
+          0.66,
+          0.02370584
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.67,
+      "actorY": 1.3510230096038087,
+      "crossings": 234,
+      "bounds": {
+        "min": [
+          -0.07182184,
+          0.67,
+          -0.10461886
+        ],
+        "max": [
+          0.07683999,
+          0.67,
+          0.02573417
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07182184,
+          0.67,
+          -0.10461886
+        ],
+        "max": [
+          0.07475781,
+          0.67,
+          0.02573417
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.68,
+      "actorY": 1.3593591739262536,
+      "crossings": 118,
+      "bounds": {
+        "min": [
+          -0.05363914,
+          0.68,
+          -0.07278333
+        ],
+        "max": [
+          0.0536314,
+          0.68,
+          0.02946204
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.05363914,
+          0.68,
+          -0.07278333
+        ],
+        "max": [
+          0.0536314,
+          0.68,
+          0.02946204
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.69,
+      "actorY": 1.3676953382486985,
+      "crossings": 356,
+      "bounds": {
+        "min": [
+          -0.06261539,
+          0.69,
+          -0.08613577
+        ],
+        "max": [
+          0.05974429,
+          0.69,
+          0.08679373
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.06261539,
+          0.69,
+          -0.08613577
+        ],
+        "max": [
+          0.05974429,
+          0.69,
+          0.08679373
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.7,
+      "actorY": 1.3760315025711434,
+      "crossings": 468,
+      "bounds": {
+        "min": [
+          -0.07797481,
+          0.7,
+          -0.11572502
+        ],
+        "max": [
+          0.07564528,
+          0.7,
+          0.09631065
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07437578,
+          0.7,
+          -0.11572502
+        ],
+        "max": [
+          0.07404061,
+          0.7,
+          0.09631065
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.71,
+      "actorY": 1.3843676668935885,
+      "crossings": 476,
+      "bounds": {
+        "min": [
+          -0.08921067,
+          0.71,
+          -0.12136683
+        ],
+        "max": [
+          0.08272057,
+          0.71,
+          0.09616698
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07490876,
+          0.71,
+          -0.12136683
+        ],
+        "max": [
+          0.07474548,
+          0.71,
+          0.09616698
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.72,
+      "actorY": 1.3927038312160331,
+      "crossings": 514,
+      "bounds": {
+        "min": [
+          -0.09856789,
+          0.72,
+          -0.1290958
+        ],
+        "max": [
+          0.09435658,
+          0.72,
+          0.09742603
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07458511,
+          0.72,
+          -0.1290958
+        ],
+        "max": [
+          0.07456451,
+          0.72,
+          0.09742603
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.73,
+      "actorY": 1.401039995538478,
+      "crossings": 526,
+      "bounds": {
+        "min": [
+          -0.10523407,
+          0.73,
+          -0.13592613
+        ],
+        "max": [
+          0.1013267,
+          0.73,
+          0.10177864
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07115484,
+          0.73,
+          -0.13592613
+        ],
+        "max": [
+          0.07482421,
+          0.73,
+          0.10177864
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.74,
+      "actorY": 1.409376159860923,
+      "crossings": 548,
+      "bounds": {
+        "min": [
+          -0.11090771,
+          0.74,
+          -0.13987526
+        ],
+        "max": [
+          0.10799991,
+          0.74,
+          0.10759361
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07476344,
+          0.74,
+          -0.13987526
+        ],
+        "max": [
+          0.07327568,
+          0.74,
+          0.10759361
+        ]
+      }
+    },
+    {
+      "canonicalY": 0.75,
+      "actorY": 1.417712324183368,
+      "crossings": 546,
+      "bounds": {
+        "min": [
+          -0.11401234,
+          0.75,
+          -0.14276328
+        ],
+        "max": [
+          0.11235231,
+          0.75,
+          0.10644175
+        ]
+      },
+      "centralBounds": {
+        "min": [
+          -0.07298154,
+          0.75,
+          -0.14276328
+        ],
+        "max": [
+          0.07230697,
+          0.75,
+          0.10644175
+        ]
+      }
+    }
+  ],
+  "sourceMetadata": {
+    "asset": {
+      "generator": "Ricewind V5 Meshy rig/clip bundler; no geometry decimation",
+      "version": "2.0",
+      "extras": {
+        "ricewind_rig_repair": {
+          "version": 1,
+          "source": "Meshy 0d24cc40",
+          "notes": "Consolidated duplicate leg weights, reparented real right ankle, repaired missing ankle track; supplied upper-body rig retained."
+        },
+        "ricewind_right_hand_repair": {
+          "version": 1,
+          "notes": "Right wrist retained; mirrored intact left five-finger bind and local weights; supplied mesh and materials unchanged."
+        }
+      }
+    },
+    "images": [
+      {
+        "name": "Image_2",
+        "mimeType": "image/png",
+        "bytes": 4703591
+      },
+      {
+        "name": "Hinako clear original 4K base colour",
+        "mimeType": "image/jpeg",
+        "bytes": 4188215
+      }
+    ],
+    "animations": [
+      {
+        "name": "walk",
+        "duration": 1.0333333015441895,
+        "tracks": 178
+      },
+      {
+        "name": "run",
+        "duration": 0.6333333253860474,
+        "tracks": 178
+      },
+      {
+        "name": "idle",
+        "duration": 4,
+        "tracks": 178
+      }
+    ]
+  }
+}

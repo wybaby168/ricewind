@@ -1,0 +1,48 @@
+{
+  "version": "5.0.0",
+  "heroine": "阳菜子",
+  "age": 16,
+  "date": "2026-12-11",
+  "sourceTasks": {
+    "originalClearLowpoly": "5d35880b-54d2-4643-8c00-fecc068e2e67",
+    "referenceSource": "90a9ee51-9730-591b-9aab-a14d2e908d85",
+    "n1Retexture": "01a262ea-741e-7521-8054-180757aa4fe7",
+    "rigCheck": "01a262ed-3723-7697-aafa-9543d7eb5a1e",
+    "rig": "01a262f2-0151-70a5-bf68-f3ec0d24cc40",
+    "idle": "01a262f4-701e-71e1-8a69-3172cea174aa"
+  },
+  "paidOperations": [
+    {
+      "operation": "N1 reference-driven texture, 2K",
+      "credits": 10
+    },
+    {
+      "operation": "Rig check",
+      "credits": 1
+    },
+    {
+      "operation": "Biped rig, walking/running included",
+      "credits": 5
+    },
+    {
+      "operation": "Idle preset 0",
+      "credits": 3
+    }
+  ],
+  "creditsUsed": 19,
+  "localRepairs": [
+    "Leg chain and left/right weight repair",
+    "Right hand finger chain and weights",
+    "Reference-guided local facial finishing",
+    "Bicycle contact IK and ankle retarget",
+    "Secondary garment/hair motion"
+  ],
+  "runtimeAsset": "src/assets/hinako-game.glb",
+  "bodyTriangles": 28464,
+  "bones": 75,
+  "runtimeHeightMetres": 1.585,
+  "faceTextureStrategy": "Original clear 4K colour and normal map, with N1 2K complexion mixed only on protected lower-face region; no eye blending",
+  "gpuBrowserValidation": false,
+  "gpuLimitation": "Managed preview returned Error creating WebGL context",
+  "archivePolicy": "Original Meshy files preserved during processing; source task IDs retained for re-download"
+}

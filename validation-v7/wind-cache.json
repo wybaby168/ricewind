@@ -1,0 +1,63 @@
+{
+  "allPassed": true,
+  "checks": [
+    {
+      "name": "actual vertex displacement agrees with original formula",
+      "pass": true,
+      "maxPositionMetres": 0
+    },
+    {
+      "name": "actual recomputed normals agree",
+      "pass": true,
+      "maxNormalDifference": 0
+    },
+    {
+      "name": "neck remains continuous in both LODs",
+      "pass": true,
+      "highSeam": {
+        "samples": 379,
+        "maxError": 0
+      },
+      "lowSeam": {
+        "samples": 381,
+        "maxError": 0
+      }
+    },
+    {
+      "name": "phase cache applies only to separate heads",
+      "pass": true
+    }
+  ],
+  "high": {
+    "baseline": {
+      "frames": 72,
+      "meanMs": 13.5730630694443,
+      "maxMs": 60.241987999999765
+    },
+    "cached": {
+      "frames": 72,
+      "meanMs": 10.659199097222187,
+      "maxMs": 54.91000299999996
+    },
+    "windFrames": {
+      "baseline": {
+        "frames": 36,
+        "meanMs": 27.140358888888766,
+        "maxMs": 60.241987999999765
+      },
+      "cached": {
+        "frames": 36,
+        "meanMs": 21.30950666666677,
+        "maxMs": 54.91000299999996
+      }
+    }
+  },
+  "relativeMeanReduction": 0.21467991103510076,
+  "cacheBytes": 4347264,
+  "comparedVertices": 1436697,
+  "sourceHashes": {
+    "baseline": "3ea4762a0a4e87494d51b9352e7ac8fce2d68439e9365fbbda20612c951829e9",
+    "cached": "4e8cae0db7de6c1352059485be4c38367e15ed4025d4cdf5b6105b6a2ed23220"
+  },
+  "note": "Paired alternating-order CPU secondary updates of identical actual meshes and shared skeleton. Initial 24 frames excluded. Main pose/face and rendering are outside this measurement; it is not FPS."
+}

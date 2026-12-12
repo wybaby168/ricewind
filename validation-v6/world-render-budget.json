@@ -1,0 +1,391 @@
+{
+  "version": 6,
+  "scope": "Actual complete world: scene graph, resource reuse and camera-frustum draw estimate",
+  "gpuMeasured": false,
+  "checks": [
+    {
+      "name": "complete_world_below_500_meshes",
+      "passed": true,
+      "data": 210
+    },
+    {
+      "name": "ordinary_colour_draws_below_180",
+      "passed": true,
+      "data": 138
+    },
+    {
+      "name": "geometry_and_materials_are_reused",
+      "passed": true
+    },
+    {
+      "name": "all_rendered_geometry_finite",
+      "passed": true
+    },
+    {
+      "name": "field_and_interaction_contract_preserved",
+      "passed": true,
+      "data": {
+        "fields": 25,
+        "types": [
+          "seedling",
+          "cosmos",
+          "rice",
+          "vegetable",
+          "golden",
+          "sunflower"
+        ],
+        "houses": 1,
+        "spots": 10
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "route 0.005",
+      "quality": "high",
+      "renderedMeshes": 173,
+      "ordinaryDraws": 138,
+      "instanceDraws": 35,
+      "estimatedColourDraws": 177,
+      "doubleTransparentPasses": 4,
+      "estimatedColourTriangles": 2224314,
+      "shadowEligibleTriangles": 737266,
+      "frustumCulledMeshes": 26,
+      "vegetation": 1216974
+    },
+    {
+      "name": "route 0.075",
+      "quality": "high",
+      "renderedMeshes": 78,
+      "ordinaryDraws": 40,
+      "instanceDraws": 38,
+      "estimatedColourDraws": 82,
+      "doubleTransparentPasses": 4,
+      "estimatedColourTriangles": 2276297,
+      "shadowEligibleTriangles": 483152,
+      "frustumCulledMeshes": 124,
+      "vegetation": 1034040
+    },
+    {
+      "name": "route 0.23",
+      "quality": "high",
+      "renderedMeshes": 56,
+      "ordinaryDraws": 17,
+      "instanceDraws": 39,
+      "estimatedColourDraws": 57,
+      "doubleTransparentPasses": 1,
+      "estimatedColourTriangles": 2157347,
+      "shadowEligibleTriangles": 464668,
+      "frustumCulledMeshes": 147,
+      "vegetation": 1011488
+    },
+    {
+      "name": "route 0.425",
+      "quality": "high",
+      "renderedMeshes": 49,
+      "ordinaryDraws": 21,
+      "instanceDraws": 28,
+      "estimatedColourDraws": 54,
+      "doubleTransparentPasses": 5,
+      "estimatedColourTriangles": 1943632,
+      "shadowEligibleTriangles": 556732,
+      "frustumCulledMeshes": 143,
+      "vegetation": 1054822
+    },
+    {
+      "name": "route 0.58",
+      "quality": "high",
+      "renderedMeshes": 50,
+      "ordinaryDraws": 20,
+      "instanceDraws": 30,
+      "estimatedColourDraws": 55,
+      "doubleTransparentPasses": 5,
+      "estimatedColourTriangles": 1814071,
+      "shadowEligibleTriangles": 487324,
+      "frustumCulledMeshes": 144,
+      "vegetation": 971174
+    },
+    {
+      "name": "route 0.83",
+      "quality": "high",
+      "renderedMeshes": 53,
+      "ordinaryDraws": 24,
+      "instanceDraws": 29,
+      "estimatedColourDraws": 58,
+      "doubleTransparentPasses": 5,
+      "estimatedColourTriangles": 1833167,
+      "shadowEligibleTriangles": 472492,
+      "frustumCulledMeshes": 140,
+      "vegetation": 1002894
+    },
+    {
+      "name": "route 0.005",
+      "quality": "medium",
+      "renderedMeshes": 173,
+      "ordinaryDraws": 138,
+      "instanceDraws": 35,
+      "estimatedColourDraws": 177,
+      "doubleTransparentPasses": 4,
+      "estimatedColourTriangles": 1578892,
+      "shadowEligibleTriangles": 582922,
+      "frustumCulledMeshes": 26,
+      "vegetation": 816478
+    },
+    {
+      "name": "route 0.075",
+      "quality": "medium",
+      "renderedMeshes": 78,
+      "ordinaryDraws": 40,
+      "instanceDraws": 38,
+      "estimatedColourDraws": 82,
+      "doubleTransparentPasses": 4,
+      "estimatedColourTriangles": 1522426,
+      "shadowEligibleTriangles": 347408,
+      "frustumCulledMeshes": 124,
+      "vegetation": 603164
+    },
+    {
+      "name": "route 0.23",
+      "quality": "medium",
+      "renderedMeshes": 54,
+      "ordinaryDraws": 17,
+      "instanceDraws": 37,
+      "estimatedColourDraws": 55,
+      "doubleTransparentPasses": 1,
+      "estimatedColourTriangles": 1415193,
+      "shadowEligibleTriangles": 320908,
+      "frustumCulledMeshes": 147,
+      "vegetation": 562738
+    },
+    {
+      "name": "route 0.425",
+      "quality": "medium",
+      "renderedMeshes": 48,
+      "ordinaryDraws": 21,
+      "instanceDraws": 27,
+      "estimatedColourDraws": 53,
+      "doubleTransparentPasses": 5,
+      "estimatedColourTriangles": 1312545,
+      "shadowEligibleTriangles": 391876,
+      "frustumCulledMeshes": 143,
+      "vegetation": 642862
+    },
+    {
+      "name": "route 0.58",
+      "quality": "medium",
+      "renderedMeshes": 49,
+      "ordinaryDraws": 20,
+      "instanceDraws": 29,
+      "estimatedColourDraws": 54,
+      "doubleTransparentPasses": 5,
+      "estimatedColourTriangles": 1177550,
+      "shadowEligibleTriangles": 318244,
+      "frustumCulledMeshes": 144,
+      "vegetation": 538962
+    },
+    {
+      "name": "route 0.83",
+      "quality": "medium",
+      "renderedMeshes": 53,
+      "ordinaryDraws": 24,
+      "instanceDraws": 29,
+      "estimatedColourDraws": 58,
+      "doubleTransparentPasses": 5,
+      "estimatedColourTriangles": 1213953,
+      "shadowEligibleTriangles": 312412,
+      "frustumCulledMeshes": 140,
+      "vegetation": 575450
+    },
+    {
+      "name": "route 0.005",
+      "quality": "low",
+      "renderedMeshes": 168,
+      "ordinaryDraws": 138,
+      "instanceDraws": 30,
+      "estimatedColourDraws": 172,
+      "doubleTransparentPasses": 4,
+      "estimatedColourTriangles": 853724,
+      "shadowEligibleTriangles": 138082,
+      "frustumCulledMeshes": 26,
+      "vegetation": 366600
+    },
+    {
+      "name": "route 0.075",
+      "quality": "low",
+      "renderedMeshes": 69,
+      "ordinaryDraws": 40,
+      "instanceDraws": 29,
+      "estimatedColourDraws": 73,
+      "doubleTransparentPasses": 4,
+      "estimatedColourTriangles": 760985,
+      "shadowEligibleTriangles": 130688,
+      "frustumCulledMeshes": 124,
+      "vegetation": 260314
+    },
+    {
+      "name": "route 0.23",
+      "quality": "low",
+      "renderedMeshes": 47,
+      "ordinaryDraws": 17,
+      "instanceDraws": 30,
+      "estimatedColourDraws": 48,
+      "doubleTransparentPasses": 1,
+      "estimatedColourTriangles": 751637,
+      "shadowEligibleTriangles": 125620,
+      "frustumCulledMeshes": 147,
+      "vegetation": 228572
+    },
+    {
+      "name": "route 0.425",
+      "quality": "low",
+      "renderedMeshes": 44,
+      "ordinaryDraws": 21,
+      "instanceDraws": 23,
+      "estimatedColourDraws": 49,
+      "doubleTransparentPasses": 5,
+      "estimatedColourTriangles": 711117,
+      "shadowEligibleTriangles": 125860,
+      "frustumCulledMeshes": 143,
+      "vegetation": 283584
+    },
+    {
+      "name": "route 0.58",
+      "quality": "low",
+      "renderedMeshes": 41,
+      "ordinaryDraws": 20,
+      "instanceDraws": 21,
+      "estimatedColourDraws": 46,
+      "doubleTransparentPasses": 5,
+      "estimatedColourTriangles": 579684,
+      "shadowEligibleTriangles": 125860,
+      "frustumCulledMeshes": 144,
+      "vegetation": 207214
+    },
+    {
+      "name": "route 0.83",
+      "quality": "low",
+      "renderedMeshes": 44,
+      "ordinaryDraws": 24,
+      "instanceDraws": 20,
+      "estimatedColourDraws": 49,
+      "doubleTransparentPasses": 5,
+      "estimatedColourTriangles": 628591,
+      "shadowEligibleTriangles": 126628,
+      "frustumCulledMeshes": 140,
+      "vegetation": 225228
+    },
+    {
+      "name": "interior",
+      "quality": "high",
+      "renderedMeshes": 174,
+      "ordinaryDraws": 135,
+      "instanceDraws": 39,
+      "estimatedColourDraws": 187,
+      "doubleTransparentPasses": 13,
+      "estimatedColourTriangles": 2310676,
+      "shadowEligibleTriangles": 483294,
+      "frustumCulledMeshes": 29,
+      "vegetation": 1034148
+    }
+  ],
+  "inventory": {
+    "meshObjects": 210,
+    "ordinaryMeshes": 167,
+    "instancedMeshes": 43,
+    "lineObjects": 1,
+    "uniqueGeometries": 182,
+    "uniqueMaterials": 47,
+    "geometryBytes": 16559210,
+    "instanceBufferBytes": 7409644,
+    "textureObjects": 11,
+    "uniqueTextureImageSources": 5,
+    "textureImageMipBytesEstimate": 6990507,
+    "storedTemplateTriangles": 247699,
+    "sharedGeometryObjects": 34,
+    "sharedMaterialObjects": 188,
+    "topLevelOrdinaryByMaterial": [
+      {
+        "name": "MeshPhysicalMaterial",
+        "objects": 20,
+        "triangles": 498
+      },
+      {
+        "name": "MeshStandardMaterial",
+        "objects": 11,
+        "triangles": 105789
+      },
+      {
+        "name": "earth",
+        "objects": 9,
+        "triangles": 1504
+      },
+      {
+        "name": "MeshBasicMaterial",
+        "objects": 3,
+        "triangles": 240
+      },
+      {
+        "name": "wood",
+        "objects": 2,
+        "triangles": 5750
+      },
+      {
+        "name": "stone",
+        "objects": 2,
+        "triangles": 16184
+      },
+      {
+        "name": "moss",
+        "objects": 1,
+        "triangles": 21600
+      },
+      {
+        "name": "bark",
+        "objects": 1,
+        "triangles": 57152
+      },
+      {
+        "name": "plaster",
+        "objects": 1,
+        "triangles": 36
+      },
+      {
+        "name": "woodDark",
+        "objects": 1,
+        "triangles": 804
+      },
+      {
+        "name": "window",
+        "objects": 1,
+        "triangles": 144
+      },
+      {
+        "name": "roof",
+        "objects": 1,
+        "triangles": 9516
+      },
+      {
+        "name": "roof2",
+        "objects": 1,
+        "triangles": 5184
+      },
+      {
+        "name": "metal",
+        "objects": 1,
+        "triangles": 132
+      },
+      {
+        "name": "cream",
+        "objects": 1,
+        "triangles": 7920
+      }
+    ]
+  },
+  "peakEstimatedColourDraws": 187,
+  "peakEstimatedColourTriangles": 2310676,
+  "sourceSHA256": {
+    "world.js": "ccdd129076daead605b62d80808259dc30fe2b3c2d73a012e5b1630da7be0a86",
+    "vegetation.js": "860dfc02a073d991809b0bb370e2cb47df2982771fef96396eb8be3b8db99d9c"
+  },
+  "passed": true
+}

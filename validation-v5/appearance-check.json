@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "input": "src/assets/hinako-game.glb",
+  "inputSHA256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+  "sourceSHA256": "098dc90ec2a461072762a02742b84a9f71ec9ad397a5e66a5ed84289a23dc1f9",
+  "version": 1,
+  "frameHeight": 1.9013543082735338,
+  "canonicalScale": 0.9999998770374446,
+  "frameCenter": [
+    4.470348358154297e-8,
+    0.9506771587599616,
+    0
+  ],
+  "meshes": 1,
+  "tintedVertices": 304,
+  "noseVertices": 186,
+  "maxCanonicalNoseShift": 0.0028844699242470853,
+  "eyeRegionMaxBlend": 0,
+  "topologyPreserved": true,
+  "uvPreserved": true,
+  "maxOtherDelta": 0,
+  "minNormal": 0.9999999094057083,
+  "maxNormal": 1.000000117390501,
+  "unchanged": {
+    "index": "a0247f220e63d0b639b423cd480155bbf8d267a5e6b2b60fe4a4ba17ee31539a",
+    "uv": "9684a2883a15ca97540520c59e22e2bc2db290f8e9a6044b81734a8cbad95a3d",
+    "skinIndex": "c0f4c1c87bf6eebbd8b6aa5bf3a1f0ffd26171ec8f91330bd214c2c9f88fa3a8",
+    "skinWeight": "1db48fcf874b5ea2600a0de8e624d10973521c37b8fc395e5076a6894205076b"
+  },
+  "shaderPatched": true,
+  "gpuValidation": false
+}

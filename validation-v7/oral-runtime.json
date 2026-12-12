@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+  "metrics": {
+    "version": 7,
+    "source": "Meshy generated oral anatomy",
+    "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+    "upperTriangles": 4917,
+    "lowerTriangles": 7079,
+    "triangles": 11996,
+    "nativeUV": true,
+    "nativeCurvedArches": true,
+    "tongueInLowerMesh": true,
+    "jawPivot": [
+      0,
+      0.755,
+      -0.025
+    ],
+    "maximumJawAngle": 0.065,
+    "open": 0,
+    "updates": 6,
+    "neutralUpperBounds": {
+      "min": [
+        -0.03099999949336052,
+        0.7314408421516418,
+        0.033831726759672165
+      ],
+      "max": [
+        0.03099999949336052,
+        0.7542941570281982,
+        0.0943836122751236
+      ]
+    },
+    "neutralLowerBounds": {
+      "min": [
+        -0.029499998316168785,
+        0.7071941494941711,
+        0.03939555212855339
+      ],
+      "max": [
+        0.029499998316168785,
+        0.7325757741928101,
+        0.0925000011920929
+      ]
+    },
+    "visualAcceptance": false
+  },
+  "poses": [
+    {
+      "open": 0,
+      "tip": [
+        0,
+        0.731,
+        0.0925
+      ],
+      "jawAngle": 0
+    },
+    {
+      "open": 0.2,
+      "tip": [
+        0,
+        0.7294745709956589,
+        0.09217808017775483
+      ],
+      "jawAngle": 0.013000000000000001
+    },
+    {
+      "open": 0.35,
+      "tip": [
+        0,
+        0.7283333160610429,
+        0.09192364161152256
+      ],
+      "jawAngle": 0.02275
+    },
+    {
+      "open": 1,
+      "tip": [
+        0,
+        0.7234185590888018,
+        0.09069296689934309
+      ],
+      "jawAngle": 0.065
+    }
+  ],
+  "headOcclusion": {
+    "source": "/workspace/scratch/2d14e02e29a1/meshy-v7/assets/meshy-high-head.glb",
+    "checks": 96,
+    "failures": [],
+    "minimumClearance": 0.006624946431942003,
+    "method": "Actual upper/lower front-tooth vertices ray-tested against the unchanged high-detail Meshy head from front and +/-25 degree views"
+  },
+  "sourceGeometryUnchanged": true,
+  "sharedGeometryNotDisposed": true,
+  "limitations": [
+    "Geometry checks do not establish appearance quality. Final lip opening and shading require composed visual inspection."
+  ]
+}

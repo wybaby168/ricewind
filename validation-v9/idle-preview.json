@@ -1,0 +1,28 @@
+{
+  "source": "Actual evaluated production geometry, original textures and production Three r170 material shaders",
+  "render": "Surfaceless Mesa GLES software under controlled portrait lighting; not browser/WebGL game capture",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "size": [
+    480,
+    720
+  ],
+  "beforeHairTreatment": false,
+  "views": [
+    "front"
+  ],
+  "frames": 94,
+  "fps": 20,
+  "duration": 4.7,
+  "faceEvaluation": false,
+  "crop": "shoulders to soles; fixed camera; natural amplitude",
+  "title": "阳菜子 V9 待机身体动作检查",
+  "timing": "4.7 seconds at 20 fps, 94 consecutive evaluated frames, no interpolation or speed change",
+  "sourceCharacterSHA256": "3484d127b8bbbedadaa503744ffa485f5d19831cc8c8ae867b8a96d2287c979c",
+  "bodyTriangles": 24047,
+  "camera": "fixed orthographic body crop from shoulders to shoes",
+  "toneMapping": "Three r170 AgX; exposure 1.02",
+  "scope": "Production bones, skinned body, clothes and actual material shader. Face and hair intentionally omitted from this body-only review. Controlled offscreen illumination, no environment, no browser FPS claims.",
+  "shoeRegionMaxPixelChange": 4.0,
+  "upperBodyMaxMeanPixelChange": 1.3054829545454545,
+  "mp4SHA256": "828709056db43d3c9c4e18f1f86d761b568f40ba1c70aef58a2302b62f0a8ddf"
+}

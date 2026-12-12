@@ -1,0 +1,214 @@
+{
+  "allPassed": true,
+  "checks": [
+    {
+      "name": "production face and oral asset initialized",
+      "pass": true,
+      "eyeCount": 2,
+      "oral": true,
+      "skinPatches": 0
+    },
+    {
+      "name": "refined body neck retains native UV islands",
+      "pass": true,
+      "badNeckUV": 0,
+      "neckTriangles": 1008,
+      "maxNeckUVSpan": 0.027319014072418213
+    },
+    {
+      "name": "initial near visibility",
+      "pass": true,
+      "lod": "high",
+      "face": true,
+      "eyes": [
+        true,
+        true
+      ],
+      "oral": true
+    },
+    {
+      "name": "initial near closed-neutral neck",
+      "pass": true,
+      "samples": 379,
+      "maxError": 0
+    },
+    {
+      "name": "initial near finite geometry",
+      "pass": true,
+      "bad": 0,
+      "vertices": 168627
+    },
+    {
+      "name": "far visibility",
+      "pass": true,
+      "lod": "low",
+      "face": false,
+      "eyes": [
+        false,
+        false
+      ],
+      "oral": false
+    },
+    {
+      "name": "far closed-neutral neck",
+      "pass": true,
+      "samples": 381,
+      "maxError": 0
+    },
+    {
+      "name": "far finite geometry",
+      "pass": true,
+      "bad": 0,
+      "vertices": 168627
+    },
+    {
+      "name": "returned near visibility",
+      "pass": true,
+      "lod": "high",
+      "face": true,
+      "eyes": [
+        true,
+        true
+      ],
+      "oral": true
+    },
+    {
+      "name": "returned near closed-neutral neck",
+      "pass": true,
+      "samples": 379,
+      "maxError": 0
+    },
+    {
+      "name": "returned near finite geometry",
+      "pass": true,
+      "bad": 0,
+      "vertices": 168627
+    },
+    {
+      "name": "automatic near update remains finite",
+      "pass": true,
+      "bad": 0,
+      "vertices": 168627
+    },
+    {
+      "name": "automatic far update remains finite",
+      "pass": true,
+      "bad": 0,
+      "vertices": 168627
+    },
+    {
+      "name": "automatic return reactivates finite face",
+      "pass": true,
+      "bad": 0,
+      "vertices": 168627,
+      "reactivatedRecords": 1
+    },
+    {
+      "name": "final closed-neutral neck remains continuous",
+      "pass": true,
+      "samples": 379,
+      "maxError": 0
+    }
+  ],
+  "initializationMs": 6002.2821300000005,
+  "cpuUpdateTiming": {
+    "high": {
+      "frames": 36,
+      "meanMs": 38.787896000000096,
+      "medianMs": 26.035541000000194,
+      "p95Ms": 94.89849400000003,
+      "maxMs": 126.26343799999995,
+      "activeLod": "high",
+      "visibleTriangles": 238093,
+      "visibleWindVertices": 75677
+    },
+    "low": {
+      "frames": 36,
+      "meanMs": 5.249350555555541,
+      "medianMs": 4.980727000000115,
+      "p95Ms": 14.876422999999704,
+      "maxMs": 20.05804200000057,
+      "activeLod": "low",
+      "visibleTriangles": 5167,
+      "visibleWindVertices": 11027
+    }
+  },
+  "face": {
+    "version": 7,
+    "method": "Native Meshy eyelid and lip articulation",
+    "sourceHead": "Meshy 7.1",
+    "eyeCount": 2,
+    "articulatedLids": 4,
+    "teethSource": "Meshy mouth-interior asset",
+    "nativeNeutralPreserved": true,
+    "overlaidSkinPatches": 0,
+    "skullPreserved": true,
+    "blink": 0,
+    "mouthOpen": 0,
+    "gaze": [
+      0,
+      0
+    ],
+    "quality": "high",
+    "poseUpdates": 49,
+    "geometryUpdates": 16,
+    "cutEyeTriangles": 1081,
+    "cutLipTriangles": 214,
+    "triangles": 13520,
+    "drawCalls": 4,
+    "visible": true,
+    "teeth": true,
+    "tongue": true,
+    "oral": {
+      "version": 7,
+      "source": "Meshy generated oral anatomy",
+      "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+      "upperTriangles": 4917,
+      "lowerTriangles": 7079,
+      "triangles": 11996,
+      "nativeUV": true,
+      "nativeCurvedArches": true,
+      "tongue": true,
+      "tongueInLowerMesh": true,
+      "drawCalls": 2,
+      "upperDrawCalls": 1,
+      "lowerDrawCalls": 1,
+      "jawPivot": [
+        0,
+        0.755,
+        -0.025
+      ],
+      "maximumJawAngle": 0.065,
+      "open": 0,
+      "updates": 50,
+      "neutralUpperBounds": {
+        "min": [
+          -0.03099999949336052,
+          0.7314408421516418,
+          0.033831726759672165
+        ],
+        "max": [
+          0.03099999949336052,
+          0.7542941570281982,
+          0.0943836122751236
+        ]
+      },
+      "neutralLowerBounds": {
+        "min": [
+          -0.029499998316168785,
+          0.7071941494941711,
+          0.03939555212855339
+        ],
+        "max": [
+          0.029499998316168785,
+          0.7325757741928101,
+          0.0925000011920929
+        ]
+      },
+      "visualAcceptance": false
+    },
+    "nativeLidVertices": 1633,
+    "nativeJawVertices": 4291
+  },
+  "note": "Single current-production integration run; CPU timing includes pose, secondary and face updates. It is not a browser FPS or visual acceptance claim."
+}

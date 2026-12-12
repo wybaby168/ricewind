@@ -1,0 +1,14 @@
+{
+  "asset": "src/assets/mountainPanorama.webp",
+  "origin": "imagegen",
+  "purpose": "Distant Japanese satoyama forest panorama; environment lighting remains in the runtime sky",
+  "encoding": "LDR RGBA WebP, sRGB colour, transparent skyline",
+  "sourceResolution": [
+    2172,
+    724
+  ],
+  "imagegenSourceFilename": "exec-e3228fd1-e326-4067-a89b-5fb7adf60e4b.png",
+  "content": "Summer Honshu mixed broadleaf and cedar forest, irregular treetop skyline, no sky or sun baked into image",
+  "notPhotograph": true,
+  "notHDR": true
+}

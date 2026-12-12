@@ -1,0 +1,56 @@
+{
+  "project": "稻风 · 阳菜子的夏日",
+  "gameVersion": "11.0.0",
+  "exportDate": "2026-12-12",
+  "sourceCommit": "bf445b7b3e2b84d258cffbea4eada324e57def6e",
+  "sourceTrackedFiles": 586,
+  "allTrackedFilesIncluded": true,
+  "runtimeSourcesAndAssetsByteIdentical": true,
+  "changesForPortableExport": {
+    "files": [
+      "art/README.md",
+      "package-lock.json",
+      "package.json",
+      "scripts/compose-v11-review.py",
+      "tests/character-runtime.mjs",
+      "validation-v11/package.json"
+    ],
+    "purpose": [
+      "Use the pinned project-local Canvas package for model tools",
+      "Provide local preview and integrity-check commands",
+      "Allow explicit cross-platform Chinese font paths",
+      "Correct historical documentation paths",
+      "Refresh package audit after rebuilding"
+    ]
+  },
+  "newContents": [
+    "START_HERE_中文.md",
+    "docs/ASSET_GUIDE_中文.md",
+    "tools/",
+    "authoring/",
+    "third_party/",
+    "requirements-authoring.txt",
+    "standalone/ricewind.html",
+    "MANIFEST.sha256"
+  ],
+  "notIncluded": [
+    "Git object database and local credentials",
+    "node_modules; install exact dependencies with npm ci",
+    "temporary caches and discarded intermediate experiments"
+  ],
+  "verification": {
+    "packageChecks": 24,
+    "headExportChecks": 11,
+    "managedRuntimeCanvasEnvironmentRemovedDuringExport": true,
+    "headExportByteIdentical": true,
+    "offlineBytes": 30981862,
+    "offlineSHA256": "ae5cc5e1953f2efcf5f204322ff9455e9614705f050ca1648f1d4776cf0557fa",
+    "offlineMatchesPublishedV11": true,
+    "nativeBlendOrFBXPresent": false
+  },
+  "notes": [
+    "This package contains source, runtime models, stored raw head/hair resources, reference images and procedural generation code.",
+    "Static 17-part GLB is an editable inspection export; game animation and custom shading remain in the HTML runtime.",
+    "Existing historical validation snapshots are retained; some legacy scripts need their original historical inputs."
+  ]
+}

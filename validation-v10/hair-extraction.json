@@ -1,0 +1,31 @@
+{
+  "sourceTask": "01a26899-5696-71b4-8e85-4cca5de67868",
+  "sourceSHA256": "10e994eb3cf99ec28ce39cdcdd103290c236c8fc678f7f522478ae26f353137e",
+  "sourceTriangles": 12356,
+  "sourceComponents": 775,
+  "removed": {
+    "reason": "closed low-detail mannequin generated inside the independent wig reference",
+    "triangles": 1958,
+    "vertices": 981,
+    "closedManifold": true,
+    "eulerCharacteristic": 2,
+    "bounds": {
+      "min": [
+        -0.268798828125,
+        -0.448486328125,
+        -0.322509765625
+      ],
+      "max": [
+        0.267822265625,
+        0.467041015625,
+        0.417724609375
+      ]
+    }
+  },
+  "retainedTriangles": 10398,
+  "retainedVertices": 10172,
+  "retainedComponents": 774,
+  "generatedTextureUsed": false,
+  "fit": "original generator space; runtime or authoring fit is explicit",
+  "outputSHA256": "8b74bb791c0cb922a87a78d6b7e0c80a3cfdd4bdd66976052f92f5f5fffd43d1"
+}

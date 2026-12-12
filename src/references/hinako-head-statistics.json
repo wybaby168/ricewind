@@ -1,0 +1,30 @@
+{
+  "version": 4,
+  "name": "Hinako anatomical head",
+  "sourceLicense": "CC0-1.0",
+  "reference": "hinako-three-view-v4.png",
+  "landmarks": {
+    "headCenter": [
+      0,
+      1.625,
+      -0.005
+    ],
+    "eyeCenterY": 1.6270695,
+    "headTop": 1.7476829290390015,
+    "skinBounds": [
+      [
+        -0.08035077154636383,
+        1.4700297117233276,
+        -0.10091584920883179
+      ],
+      [
+        0.08035075664520264,
+        1.7476829290390015,
+        0.10535267740488052
+      ]
+    ]
+  },
+  "skinVertices": 68613,
+  "skinTriangles": 137024,
+  "eyeTriangles": 16960
+}

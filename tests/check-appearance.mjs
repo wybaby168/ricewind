@@ -1,0 +1,45 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const repoRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const input=path.resolve(process.argv[2]||path.join(repoRoot,'src/assets/hinako-game.glb'));
+const output=path.join(repoRoot,'validation-v5/appearance-check.json');
+const source=path.join(repoRoot,'src/meshy-appearance.js');
+globalThis.window=globalThis;
+vm.runInThisContext(fs.readFileSync(source,'utf8'));
+const bytes=fs.readFileSync(input),n=bytes.readUInt32LE(12),g=JSON.parse(bytes.subarray(20,20+n)),start=20+n+8;
+function attr(i){const a=g.accessors[i],v=g.bufferViews[a.bufferView],width={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type],C={5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array}[a.componentType];const data=bytes.subarray(start+(v.byteOffset||0)+(a.byteOffset||0),start+(v.byteOffset||0)+(a.byteOffset||0)+a.count*width*C.BYTES_PER_ELEMENT);return new T.BufferAttribute(new C(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength)),width);}
+const primitive=g.meshes[0].primitives[0],geometry=new T.BufferGeometry();
+for(const [name,i]of Object.entries(primitive.attributes))geometry.setAttribute({POSITION:'position',NORMAL:'normal',TEXCOORD_0:'uv',JOINTS_0:'skinIndex',WEIGHTS_0:'skinWeight'}[name],attr(i));
+geometry.setIndex(attr(primitive.indices));
+const hash=a=>crypto.createHash('sha256').update(Buffer.from(a.array.buffer,a.array.byteOffset,a.array.byteLength)).digest('hex');
+const protectedAttributes={index:hash(geometry.index),uv:hash(geometry.attributes.uv),skinIndex:hash(geometry.attributes.skinIndex),skinWeight:hash(geometry.attributes.skinWeight)};
+const originalPositions=geometry.attributes.position.array.slice();
+const material=new T.MeshStandardMaterial({map:new T.Texture(),normalMap:new T.Texture(),roughness:1,metalness:0});
+const mesh=new T.Mesh(geometry,material),root=new T.Group(),parent=new T.Group();parent.scale.setScalar(.8336);parent.rotation.y=.43;parent.add(root);root.add(mesh);
+const result=window.applyHinakoAppearance(T,{root,toneTexture:new T.Texture()});
+for(const [key,expected]of Object.entries(protectedAttributes))assert.equal(hash(key==='index'?mesh.geometry.index:mesh.geometry.attributes[key]),expected,key+' changed');
+assert(result.report.noseVertices>0&&result.report.noseVertices<500);
+assert(result.report.maxCanonicalNoseShift<=.003+1e-7);
+assert.equal(result.report.eyeRegionMaxBlend,0);
+for(const k of ['position','normal','hinakoFaceBlend'])for(const v of mesh.geometry.attributes[k].array)assert(Number.isFinite(v),k+' not finite');
+const pos=mesh.geometry.attributes.position,norm=mesh.geometry.attributes.normal;
+let maxOtherDelta=0,minNormal=2,maxNormal=0;
+for(let i=0;i<pos.count;i++){
+ const y=originalPositions[i*3+1]-.9506771564483643;
+ if(y<.737||y>.823)for(let k=0;k<3;k++)maxOtherDelta=Math.max(maxOtherDelta,Math.abs(pos.array[i*3+k]-originalPositions[i*3+k]));
+ const l=Math.hypot(norm.getX(i),norm.getY(i),norm.getZ(i));minNormal=Math.min(minNormal,l);maxNormal=Math.max(maxNormal,l);
+}
+assert.equal(maxOtherDelta,0,'Non-nasal geometry moved');
+assert(minNormal>.999&&maxNormal<1.001);
+const shader={uniforms:{},vertexShader:T.ShaderLib.standard.vertexShader,fragmentShader:T.ShaderLib.standard.fragmentShader};mesh.material.onBeforeCompile(shader,{});
+assert(shader.uniforms.hinakoToneMap);
+assert(shader.vertexShader.includes('vHinakoFaceBlend = hinakoFaceBlend;'));
+assert(shader.fragmentShader.includes('hinakoTone * diffuse'));
+assert.equal(window.applyHinakoAppearance(T,{root,toneTexture:new T.Texture()}),result,'Repeated call should not reshape the nose');
+const report={passed:true,input:path.relative(repoRoot,input),inputSHA256:crypto.createHash('sha256').update(bytes).digest('hex'),sourceSHA256:crypto.createHash('sha256').update(fs.readFileSync(source)).digest('hex'),...result.report,maxOtherDelta,minNormal,maxNormal,unchanged:protectedAttributes,shaderPatched:true,gpuValidation:false};
+fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

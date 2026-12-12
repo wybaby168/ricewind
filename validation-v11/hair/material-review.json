@@ -1,0 +1,44 @@
+{
+  "version": 11,
+  "source": "src/hair-material.js",
+  "sha256": "f4f8baa7033ad1393ed5358d84d774c88c6c623b555684cf2ef5057cef16d81c",
+  "status": "candidate visually reviewed; final runtime combined export owned by root",
+  "renderer": "actual Three r170 material shader compiled in offscreen Mesa GLES; not browser screenshot",
+  "diagnosticGeometry": "V10 geometry for isolation; current V11 head/hair candidate for final 4-view material review",
+  "variants": [
+    {
+      "name": "standard PBR, anisotropy disabled",
+      "observation": "crown black discontinuities persist; anisotropy singularity is not the cause"
+    },
+    {
+      "name": "fixed outward groom normals",
+      "observation": "crown improves; visible back-facing side sheets become too dark"
+    },
+    {
+      "name": "faceforward full normal negation",
+      "observation": "side visibility improves but upward normals flip downward and crown discontinuities return"
+    },
+    {
+      "name": "reflect only back-facing view-normal component",
+      "observation": "crown black discontinuities are visibly reduced while preserving the upward groom lobe; selected"
+    }
+  ],
+  "selectedMethod": "thin-sheet view-component normal reflection, 4-view review; shading approximation, not a physical strand BSDF",
+  "views": [
+    "front",
+    "threequarter",
+    "side",
+    "back"
+  ],
+  "previewDirectory": "/workspace/scratch/2d14e02e29a1/v11-hair-review/material-groom/renders",
+  "limitations": [
+    "Not a new strand renderer or strand physics solver",
+    "No claim of browser FPS or browser WebGL visual approval",
+    "Generated side-lock silhouette and broad hair clumps are conservatively retained"
+  ],
+  "headDependency": {
+    "status": "final head frozen and rebaked",
+    "headSHA256": "daf4cd4f72ba7a540e480f91939f0fac937c981634e6eb7456c91e6679f1e091",
+    "hairSHA256": "1e70db3abba65049839feb1771c0206239854f5a51c3814022d4472d0fbe6616"
+  }
+}

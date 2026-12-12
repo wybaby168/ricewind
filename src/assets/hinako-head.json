@@ -1,0 +1,13 @@
+{
+  "source": "/workspace/scratch/2d14e02e29a1/meshy-v7/assets/meshy-high-head.glb",
+  "output": "/workspace/scratch/2d14e02e29a1/ricewind-site/.sites-checkout/src/assets/hinako-head.glb",
+  "geometry_unchanged": true,
+  "source_bytes": 22161056,
+  "bytes": 10770020,
+  "base_colour_bytes": 3396731,
+  "base_colour_dimensions": [
+    4096,
+    4096
+  ],
+  "sha256": "d4f5c1a0b8bd7797341274baa2954c8f6d087228594ded532de663199bba7818"
+}

@@ -1,0 +1,16 @@
+{
+  "source": "Actual evaluated production geometry, original textures and production Three r170 material shaders",
+  "render": "Surfaceless Mesa GLES software under controlled portrait lighting; not browser/WebGL game capture",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "size": [
+    800,
+    880
+  ],
+  "beforeHairTreatment": false,
+  "views": [
+    "front",
+    "threequarter",
+    "side",
+    "back"
+  ]
+}

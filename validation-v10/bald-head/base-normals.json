@@ -1,0 +1,12 @@
+{
+  "vertices": 20423,
+  "triangles": 31570,
+  "coincidentGroups": 4054,
+  "maximumNormalAngleDegrees": 1.4787793334710982e-06,
+  "groupsOverOneDegree": 0,
+  "boundaryEdges": 178,
+  "nonManifoldEdgesGreaterThanTwo": 0,
+  "extraneousArraysInExtras": false,
+  "sourceSHA256": "8792ea434f526a15b53b8c7ea447685bfec8ddbfa31421d3d82ed94efcdec959",
+  "status": "Historical diagnostic for rejected 8792ea43 candidate; final geometry is documented in frozen-review.json."
+}

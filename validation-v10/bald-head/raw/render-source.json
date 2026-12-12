@@ -1,0 +1,25 @@
+{
+  "source": "/workspace/scratch/2d14e02e29a1/ricewind-site/.sites-checkout/src/assets/hinako-bald-raw-v10.glb",
+  "renderer": "Blender Cycles CPU; actual GLB mesh and material; clay disables all textures and normal maps",
+  "boundsBlenderZUp": {
+    "min": [
+      -0.2683109939098358,
+      -0.3220210075378418,
+      -0.4748539924621582
+    ],
+    "max": [
+      0.2678219974040985,
+      0.3215329945087433,
+      0.4748539924621582
+    ]
+  },
+  "views": [
+    "front",
+    "side"
+  ],
+  "modes": [
+    "material",
+    "clay"
+  ],
+  "samples": 12
+}

@@ -1,0 +1,38 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const require=createRequire(import.meta.url);
+// Resolve the pinned project dependency on ordinary developer machines.
+// Retain the managed-runtime fallback for earlier audit environments.
+let canvasModule;
+try { canvasModule=require('@napi-rs/canvas'); }
+catch(error) {
+  const runtimeModules=process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES;
+  if(!runtimeModules) throw new Error('Missing @napi-rs/canvas. Run npm ci in the project root.',{cause:error});
+  canvasModule=require(path.join(runtimeModules,'@napi-rs/canvas'));
+}
+const {createCanvas,loadImage}=canvasModule;
+export const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+globalThis.self=globalThis;
+globalThis.window={THREE};
+globalThis.document={createElement:name=>{if(name==='canvas')return createCanvas(1,1);throw new Error('Unsupported audit element '+name);}};
+globalThis.createImageBitmap=async blob=>loadImage(Buffer.from(await blob.arrayBuffer()));
+globalThis.ProgressEvent=class ProgressEvent{constructor(type,values={}){this.type=type;Object.assign(this,values);}};
+export {THREE,createCanvas,loadImage};
+export async function loadGLTF(file){const data=fs.readFileSync(file);return new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'');}
+export const sourceRoot=path.resolve(process.env.HINAKO_SOURCE_DIR||path.join(root,'src'));
+export const headAssetPath=path.resolve(process.env.HINAKO_HEAD_ASSET||path.join(sourceRoot,'assets/hinako-head-v11.glb'));
+export const hairAssetPath=path.resolve(process.env.HINAKO_HAIR_ASSET||path.join(sourceRoot,'assets/hinako-bob-v11.glb'));
+export async function createCharacter(file=path.join(sourceRoot,'assets/hinako-game.glb')){
+ for(const name of ['meshy-appearance.js','hair-material.js','hair-modules.js','meshy-head.js','facial-landmarks.js','meshy-mouth.js','eye-parts.js','facial-rig.js','secondary-motion.js','meshy-character.js','rider.js']){const modulePath=path.join(sourceRoot,name);if(fs.existsSync(modulePath))vm.runInThisContext(fs.readFileSync(modulePath,'utf8'),{filename:name});}
+ const rig=await loadGLTF(file),toneTexture=new THREE.Texture(await loadImage(path.join(sourceRoot,'assets/hinako-tone.jpg')));toneTexture.colorSpace=THREE.SRGBColorSpace;toneTexture.flipY=false;toneTexture.needsUpdate=true;
+ const clip=name=>({animations:rig.animations.filter(c=>c.name===name||c.name.startsWith(name+'_'))});
+ const headPath=headAssetPath,head=fs.existsSync(headPath)?await loadGLTF(headPath):null;
+ const hairPath=hairAssetPath,hair=fs.existsSync(hairPath)?await loadGLTF(hairPath):null;
+ const oralPath=path.join(sourceRoot,'assets/hinako-oral.glb'),oral=fs.existsSync(oralPath)?await loadGLTF(oralPath):null;
+ return window.createRider(THREE,{meshy:{rig,head,hair,oral,walk:clip('walk'),run:clip('run'),idle:clip('idle'),toneTexture}});
+}

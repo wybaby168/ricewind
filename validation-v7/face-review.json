@@ -1,0 +1,128 @@
+{
+  "conclusion": "Deliverable within reviewed neutral, half/full blink and small greeting pose range; limited native-surface expression system, not complete facial anatomy rig.",
+  "method": "Independent visual review of actual evaluated production geometry rendered with Blender Cycles CPU; no imagegen substitute and no WebGL screenshot.",
+  "snapshots": [
+    {
+      "name": "neutral",
+      "snapshot": "/workspace/scratch/2d14e02e29a1/meshy-v7/neck-uv-fixed/standing.json",
+      "snapshotSHA256": "3c5a45440da5c2a21475405653a40627e19240aab13b4d9cf64a648e3855e0b8",
+      "expression": {
+        "blink": 0,
+        "mouthOpen": 0,
+        "gaze": [
+          0.011972360363777372,
+          0.004449188241873159
+        ]
+      },
+      "images": [
+        {
+          "path": "/workspace/scratch/2d14e02e29a1/meshy-v7/neck-uv-fixed/standing-portrait-front.png",
+          "sha256": "86cdcea683b2aebcfd68d6538d2fac386503094dc25501bd32944078ea566373"
+        },
+        {
+          "path": "/workspace/scratch/2d14e02e29a1/meshy-v7/neck-uv-fixed/standing-portrait-threequarter.png",
+          "sha256": "c5f699b94e5219748df45f1cf45beff43e06b5bcef4dbbb11ebad71a13c659e8"
+        }
+      ]
+    },
+    {
+      "name": "blink",
+      "snapshot": "/workspace/scratch/2d14e02e29a1/meshy-v7/blink-final/blink.json",
+      "snapshotSHA256": "58f60d09bf5902a6917bc0a7f09e4b07e9a08109f70efb93e85083dda4bac82e",
+      "expression": {
+        "blink": 1,
+        "mouthOpen": 0,
+        "gaze": [
+          0,
+          0
+        ]
+      },
+      "images": [
+        {
+          "path": "/workspace/scratch/2d14e02e29a1/meshy-v7/blink-final/blink-portrait-front.png",
+          "sha256": "cec47bf800ffe80d9135dbe8a96f0f6efc53570e69eedc6798efe80222d62c7b"
+        },
+        {
+          "path": "/workspace/scratch/2d14e02e29a1/meshy-v7/blink-final/blink-portrait-threequarter.png",
+          "sha256": "2eaf615d21bf088271397d725d9238132a44715414e7dbe478aea936780a0894"
+        }
+      ]
+    },
+    {
+      "name": "halfblink_with_gaze",
+      "snapshot": "/workspace/scratch/2d14e02e29a1/meshy-v7/halfblink-final/halfblink.json",
+      "snapshotSHA256": "c0933f76d260e83eb2654c1efd08da773c7af918960f7f7d5316ede2b1642e06",
+      "expression": {
+        "blink": 0.5,
+        "mouthOpen": 0,
+        "gaze": [
+          0.02,
+          0.01
+        ]
+      },
+      "images": [
+        {
+          "path": "/workspace/scratch/2d14e02e29a1/meshy-v7/halfblink-final/halfblink-portrait-front.png",
+          "sha256": "ce849ddff78f4cb984fb64a17769a9c3e315c04f737e2a492c66d085048c88df"
+        },
+        {
+          "path": "/workspace/scratch/2d14e02e29a1/meshy-v7/halfblink-final/halfblink-portrait-threequarter.png",
+          "sha256": "278bf6b74c693321b75890bd1a555085324de5c249c2f321cfcfe209abe08f56"
+        }
+      ]
+    },
+    {
+      "name": "small_greeting_before_neck_uv_fix",
+      "snapshot": "/workspace/scratch/2d14e02e29a1/meshy-v7/mouth-prototype/greeting.json",
+      "snapshotSHA256": "9d741ad46e5a43f048aae95ce341f1a47c73d5f5ac5f53544106b21871815974",
+      "expression": {
+        "blink": 0,
+        "mouthOpen": 0.3,
+        "gaze": [
+          0,
+          0
+        ]
+      },
+      "images": [
+        {
+          "path": "/workspace/scratch/2d14e02e29a1/meshy-v7/mouth-prototype/greeting-portrait-front.png",
+          "sha256": "265830092ca3da91f6c07908f84f0bf26394ac22d8a35189f2a3848ba71c2da1"
+        },
+        {
+          "path": "/workspace/scratch/2d14e02e29a1/meshy-v7/mouth-prototype/greeting-portrait-threequarter.png",
+          "sha256": "143e87cb52730852c8972ed78b5eb6e5b3e4885ad62b42ef5fb2520fbd7496dc"
+        }
+      ]
+    },
+    {
+      "name": "small_greeting_final",
+      "snapshot": "/workspace/scratch/2d14e02e29a1/meshy-v7/mouth-final/greeting.json",
+      "snapshotSHA256": "b0679542cff541cb5ed92cf4e026e4611cdee65fa4b5b2b18d1424ca1ac16150",
+      "expression": {
+        "blink": 0,
+        "mouthOpen": 0.3,
+        "gaze": [
+          0,
+          0
+        ]
+      },
+      "images": [
+        {
+          "path": "/workspace/scratch/2d14e02e29a1/meshy-v7/mouth-final/greeting-portrait-front.png",
+          "sha256": "6e3bb985c32813d17d2f401b918a723debdd2b58963157dbec9bd2d0fe051612"
+        }
+      ]
+    }
+  ],
+  "codeSHA256": {
+    "src/facial-rig.js": "05bf0528c259070b0160f23df8f79701531b8b9693566a19e3292e6575a7e0d3",
+    "src/meshy-mouth.js": "f18e5cb764caad9aa19303e68b8585cb97824cd438389cd1a2d4b218e4fc19a8",
+    "src/meshy-head.js": "598c355c0c6d798672a2cac82fc695b2f8ee73bb0a6d6efb88538f5fa9df5928"
+  },
+  "oralAssetSHA256": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31",
+  "remainingLimits": [
+    "No browser GPU/temporal-flicker/FPS acceptance from these CPU stills.",
+    "Native ocular cap articulation is limited and does not supply a complete separate globe.",
+    "Hair root dark triangle and stylized strand/skin shading remain cosmetic limitations."
+  ]
+}

@@ -1,0 +1,32 @@
+// Production character export for direct Three r170 shader portrait review.
+// Evaluated real meshes; renderer is offline Mesa GLES, not a browser capture.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {THREE as T,createCharacter,root} from './character-runtime.mjs';
+import {makeExporter} from './v7-export-utils.mjs';
+import {getMaterialShaderSources} from './shader-source-r170.mjs';
+const out=path.resolve(process.argv[2]||path.join(root,'validation-v9/head-review'));
+const requested=new Set((process.argv[3]||'neutral,blink,greeting,low').split(','));
+fs.mkdirSync(out,{recursive:true});
+const sourceHashes=Object.fromEntries(['head-proportions.js','hair-modules.js','hair-material.js','meshy-head.js','meshy-mouth.js','facial-rig.js','secondary-motion.js','meshy-character.js'].map(name=>[name,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'src',name))).digest('hex')]));
+const rider=await createCharacter();rider.bike.visible=false;const exporter=makeExporter(out);
+const report={version:9,kind:'evaluated production head, hair, facial articulation and actual material shaders',browserRender:false,toneMapping:'AgX, exposure 1.02; controlled inspection illumination',sourceHashes,proportions:rider.parts.headGraft.metrics.proportions,hair:rider.parts.headGraft.metrics.hair,poses:[]};
+const shaders=new Map();
+const poses=[{name:'neutral',lod:'high',expression:{blink:0,gazeX:0,gazeY:0,mouthOpen:0}},{name:'blink',lod:'high',expression:{blink:1,gazeX:0,gazeY:0,mouthOpen:0}},{name:'greeting',lod:'high',expression:{blink:0,gazeX:.02,gazeY:0,mouthOpen:.22}},{name:'oral-open',lod:'high',expression:{blink:0,gazeX:0,gazeY:0,mouthOpen:.65}},{name:'low',lod:'low',expression:{blink:0,gazeX:0,gazeY:0,mouthOpen:0}}];
+let time=0;
+for(const pose of poses){
+ if(!requested.has(pose.name))continue;
+ for(let i=0;i<44;i++){time+=1/60;rider.updateWalk({speed:0,heading:0,windSpeed:0,windDirection:0,cameraDistance:pose.lod==='high'?2:9},1/60,time);}
+ rider.parts.face?.setExpression?.(pose.expression);
+ const directory=path.join(out,pose.name);fs.mkdirSync(directory,{recursive:true});
+ const data=await exporter.exportScene(rider.group,{poseName:pose.name,lod:pose.lod,expression:pose.expression,headFocus:rider.getHeadPosition(new T.Vector3()).add(new T.Vector3(0,.030,.012)).toArray()});
+ const byName=new Map();rider.group.traverse(mesh=>{if(mesh.isMesh)for(const material of Array.isArray(mesh.material)?mesh.material:[mesh.material])byName.set(material.name,{material,mesh});});
+ for(const material of data.materials){const source=byName.get(material.name);if(!source)throw new Error('Missing production material '+material.name);material.softwareShader=getMaterialShaderSources(source.material,{object:{geometry:source.mesh.geometry},name:material.name,shadowMapEnabled:false,numDirLightShadows:0,fog:false,useFog:false,toneMapping:T.AgXToneMapping});if(!shaders.has(material.name))shaders.set(material.name,getMaterialShaderSources(source.material,{object:source.mesh,name:material.name,toneMapping:T.AgXToneMapping}));}
+ fs.writeFileSync(path.join(directory,'scene.json'),JSON.stringify(data,(key,value)=>key==='file'&&typeof value==='string'&&value.startsWith('textures/')?'../'+value:value));
+ report.poses.push({pose:pose.name,lod:pose.lod,seam:rider.parts.headGraft.auditSeam(pose.lod),visibleMeshes:data.meshes.map(m=>({name:m.name,triangles:m.indices.length/3})),facial:{...rider.parts.face.metrics}});
+ console.log('Exported '+pose.name);
+}
+fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));
+fs.writeFileSync(path.join(out,'shaders.json'),JSON.stringify([...shaders.values()]));
+rider.dispose();console.log(JSON.stringify({output:out,poses:report.poses.length,shaders:shaders.size}));

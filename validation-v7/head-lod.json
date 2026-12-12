@@ -1,0 +1,271 @@
+{
+  "allPassed": true,
+  "checks": [
+    {
+      "name": "default remains high without a camera distance",
+      "pass": true
+    },
+    {
+      "name": "distance 4.6 / high",
+      "pass": true,
+      "distance": 4.6,
+      "quality": "high",
+      "expected": "high",
+      "actual": "high"
+    },
+    {
+      "name": "distance 5 / high",
+      "pass": true,
+      "distance": 5,
+      "quality": "high",
+      "expected": "low",
+      "actual": "low"
+    },
+    {
+      "name": "distance 4.1 / high",
+      "pass": true,
+      "distance": 4.1,
+      "quality": "high",
+      "expected": "low",
+      "actual": "low"
+    },
+    {
+      "name": "distance 3.7 / high",
+      "pass": true,
+      "distance": 3.7,
+      "quality": "high",
+      "expected": "high",
+      "actual": "high"
+    },
+    {
+      "name": "distance 3 / low",
+      "pass": true,
+      "distance": 3,
+      "quality": "low",
+      "expected": "low",
+      "actual": "low"
+    },
+    {
+      "name": "distance 2.5 / low",
+      "pass": true,
+      "distance": 2.5,
+      "quality": "low",
+      "expected": "low",
+      "actual": "low"
+    },
+    {
+      "name": "distance 1.9 / low",
+      "pass": true,
+      "distance": 1.9,
+      "quality": "low",
+      "expected": "high",
+      "actual": "high"
+    },
+    {
+      "name": "invalid distance does not switch",
+      "pass": true
+    },
+    {
+      "name": "existing low head materially reduces submitted geometry",
+      "pass": true,
+      "highTriangles": 237555,
+      "lowTriangles": 5167
+    },
+    {
+      "name": "high neck / neutral",
+      "pass": true,
+      "samples": 379,
+      "maxError": 0
+    },
+    {
+      "name": "low neck / neutral",
+      "pass": true,
+      "samples": 381,
+      "maxError": 0
+    },
+    {
+      "name": "high neck / left",
+      "pass": true,
+      "samples": 379,
+      "maxError": 0
+    },
+    {
+      "name": "low neck / left",
+      "pass": true,
+      "samples": 381,
+      "maxError": 0
+    },
+    {
+      "name": "high neck / down",
+      "pass": true,
+      "samples": 379,
+      "maxError": 0
+    },
+    {
+      "name": "low neck / down",
+      "pass": true,
+      "samples": 381,
+      "maxError": 0
+    },
+    {
+      "name": "high neck / riding",
+      "pass": true,
+      "samples": 379,
+      "maxError": 0
+    },
+    {
+      "name": "low neck / riding",
+      "pass": true,
+      "samples": 381,
+      "maxError": 0
+    },
+    {
+      "name": "hidden high geometry receives no wind writes",
+      "pass": true,
+      "beforeUpdates": 6,
+      "afterUpdates": 6
+    },
+    {
+      "name": "far view updates the low head instead",
+      "pass": true,
+      "lowUpdates": 16,
+      "visibleActiveVertices": 11027
+    },
+    {
+      "name": "low neck remains closed under wind",
+      "pass": true,
+      "samples": 381,
+      "maxError": 0
+    },
+    {
+      "name": "near reactivation immediately refreshes at current time",
+      "pass": true,
+      "highUpdates": 7,
+      "reactivatedRecords": 1
+    },
+    {
+      "name": "hidden low head is not updated during near reactivation",
+      "pass": true
+    },
+    {
+      "name": "high neck remains closed after wind reactivation",
+      "pass": true,
+      "samples": 379,
+      "maxError": 0
+    },
+    {
+      "name": "dispose restores original mesh list",
+      "pass": true
+    }
+  ],
+  "metrics": {
+    "version": 7,
+    "source": "Meshy generated head and neck",
+    "sharedSkeleton": true,
+    "cutY": 0.68,
+    "blendHeight": 0.035,
+    "skinHeight": 0.04,
+    "removedBodyTriangles": 4821,
+    "sourceTriangles": 246300,
+    "headTriangles": 237555,
+    "bodyBoundaryVertices": 59,
+    "headBoundaryVertices": 379,
+    "seamSamples": 379,
+    "maxBindSeamError": 6.938893903907228e-18,
+    "maxAnimatedSeamError": 0,
+    "fit": {
+      "matrix": [
+        1.000087857246399,
+        0,
+        0,
+        0,
+        0,
+        1.000087857246399,
+        0,
+        0,
+        0,
+        0,
+        1.000087857246399,
+        0,
+        -0.00008451190946168197,
+        -0.00025849825101786905,
+        -0.0026907378911511515,
+        1
+      ],
+      "sourceBounds": {
+        "min": [
+          -0.12085399776697159,
+          0.6562489867210388,
+          -0.1452600061893463
+        ],
+        "max": [
+          0.11886999756097794,
+          0.9508519768714905,
+          0.12778399884700775
+        ]
+      },
+      "sourceScale": [
+        1.000087857246399,
+        1.000087857246399,
+        1.000087857246399
+      ],
+      "position": [
+        -0.00008451190946168197,
+        -0.00025849825101786905,
+        -0.0026907378911511515
+      ]
+    },
+    "visualAccepted": false,
+    "triangles": 237555,
+    "lowHeadTriangles": 5167,
+    "lowHeadVertices": 3940,
+    "highHeadVertices": 133204,
+    "allocatedTriangles": 242722,
+    "activeLod": "high",
+    "visibleTriangles": 237555,
+    "lodSwitches": 6,
+    "detailDistance": 0.7,
+    "detailQuality": "high",
+    "lowMaxAnimatedSeamError": 0
+  },
+  "wind": {
+    "method": "bounded CPU garment and hair deformation",
+    "vertices": 157805,
+    "activeVertices": 77315,
+    "hairVertices": 68991,
+    "skirtVertices": 6572,
+    "collarVertices": 629,
+    "protectedFaceVertices": 44966,
+    "protectedFaceMoving": 0,
+    "crownMoving": 0,
+    "waistMoving": 0,
+    "rewrittenSkirtWeights": 6981,
+    "updates": 23,
+    "normalUpdates": 10,
+    "updatedRecords": 2,
+    "skippedHiddenRecords": 1,
+    "visibleActiveVertices": 75677,
+    "reactivatedRecords": 1,
+    "maxWindMetres": 0.014691330132615277,
+    "maxWindByRegionMetres": {
+      "hair": 0.008445916296770729,
+      "skirt": 0.014691330132615277,
+      "collar": 0.010846746927412792
+    },
+    "maxGarmentCorrectionMetres": 0.05991953903834131,
+    "normalization": {
+      "height": 1.585,
+      "sourceHeight": 1.9013540148735046,
+      "rawHeight": 1.9013543082735338
+    },
+    "quality": "high",
+    "lastWind": {
+      "x": 4.773974834370298,
+      "z": 4.636554062278363
+    },
+    "rideBlend": 0,
+    "highActiveVertices": 66288,
+    "lowActiveVertices": 1638
+  },
+  "note": "Actual mesh/state checks; no WebGL FPS claim or aesthetic acceptance."
+}

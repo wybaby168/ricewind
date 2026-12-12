@@ -1,0 +1,18 @@
+{
+  "version": 8,
+  "livePageLoaded": true,
+  "gpuRenderingVerified": false,
+  "source": "Managed cloud browser on exact Sites local preview URL",
+  "previewURL": "http://127.0.0.1:4173/",
+  "observedMessage": "Error creating WebGL context.",
+  "rendererEvidence": "GL_VENDOR = Disabled, GL_RENDERER = Disabled; BindToCurrentSequence failed.",
+  "observedAt": "2026-12-11T07:39:45Z",
+  "testedHostedSHA256": "729d683ef64b063c536ff3c2f37d4ee67e3c6a500cc0b1185235a5bd9dd796fb",
+  "extensionBrowser": "Unavailable: requires originating browser context",
+  "notVerified": [
+    "Live WebGL shading and custom shader compilation",
+    "Browser GPU frame rate",
+    "Audible browser sound"
+  ],
+  "fallback": "Evaluated production geometry and textures rendered on CPU, rig/contact/resource/package checks; these are not WebGL screenshots."
+}

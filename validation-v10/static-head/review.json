@@ -1,0 +1,10 @@
+{
+  "sourceSHA256": "4802e99c9e4ddddf990b8305eebd702e5c163cf9613530296858ba391651c130",
+  "moduleCount": 17,
+  "standardTangentsBound": true,
+  "images": [
+    "renders/static-glb-after-front.png",
+    "renders/static-glb-after-side.png"
+  ],
+  "scope": "Actual exported static GLB reloaded by GLTFLoader, with standard PBR and anisotropy tangents, under Mesa GLES controlled illumination. Not production custom shader rendering, browser capture, or animation verification."
+}

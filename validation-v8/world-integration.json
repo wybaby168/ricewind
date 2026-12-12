@@ -1,0 +1,570 @@
+{
+  "version": 8,
+  "scope": "Actual world / physics / gameplay / main syncAvatar with the supplied repaired GLB and clips",
+  "gpuValidation": false,
+  "browserValidation": false,
+  "fixtures": [
+    {
+      "label": "outside actual farmhouse entrance",
+      "x": 40.04864941832489,
+      "z": -89.12501057683872,
+      "ground": "wood",
+      "houseId": null
+    },
+    {
+      "label": "tea-table interaction approach",
+      "x": 38.898649418324894,
+      "z": -85.53501057683872,
+      "ground": "tatami",
+      "houseId": "grandma-house"
+    },
+    {
+      "label": "radio interaction approach",
+      "x": 42.748649418324895,
+      "z": -83.52501057683872,
+      "ground": "tatami",
+      "houseId": "grandma-house"
+    },
+    {
+      "label": "inside doorway exit approach",
+      "x": 40.04864941832489,
+      "z": -87.42501057683872,
+      "ground": "stone",
+      "houseId": "grandma-house"
+    },
+    {
+      "label": "return beside parked bicycle",
+      "x": 7.728294624092814,
+      "z": -109.22089363425937,
+      "ground": "road",
+      "houseId": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "real_asset_and_world_contract",
+      "passed": true,
+      "data": {
+        "textures": [
+          "bark",
+          "road",
+          "wood",
+          "roof",
+          "ground",
+          "mountainPanorama"
+        ],
+        "triangles": 280827,
+        "bones": 75,
+        "clips": [
+          "walk",
+          "idle",
+          "run"
+        ],
+        "houses": 1,
+        "interactionSpots": 10,
+        "fieldTypes": [
+          "seedling",
+          "cosmos",
+          "rice",
+          "vegetable",
+          "golden",
+          "sunflower"
+        ]
+      }
+    },
+    {
+      "name": "bike_and_character_have_independent_scene_roots",
+      "passed": true
+    },
+    {
+      "name": "head_position_riding_world_transform",
+      "passed": true
+    },
+    {
+      "name": "riding_advances_real_wheels_pedals_and_mileage",
+      "passed": true,
+      "data": {
+        "distance": 3.4683842064774324,
+        "wheelSpin": 3.6264838541845075,
+        "pedalAngle": 3.8042738855754523
+      }
+    },
+    {
+      "name": "cannot_dismount_a_moving_bicycle",
+      "passed": true,
+      "data": {
+        "ok": false,
+        "reason": "先刹稳自行车，再下车走走吧。",
+        "mode": "ride"
+      }
+    },
+    {
+      "name": "stop_then_dismount_works",
+      "passed": true,
+      "data": {
+        "ok": true,
+        "mode": "walk",
+        "actor": {
+          "x": 7.728294624092814,
+          "y": -0.14416730562565674,
+          "z": -109.22089363425937,
+          "heading": 1.5423930006288142,
+          "speed": 0,
+          "walkPhase": 0,
+          "indoorId": null,
+          "surface": "road",
+          "stamina": 1,
+          "sprinting": false,
+          "grounded": true
+        }
+      }
+    },
+    {
+      "name": "head_position_walking_away_from_bicycle",
+      "passed": true
+    },
+    {
+      "name": "walker_moves_with_actual_animation",
+      "passed": true,
+      "data": {
+        "distance": 2.439607499071465,
+        "walkPhase": 5.979498017334159
+      }
+    },
+    {
+      "name": "walking_does_not_spin_move_steer_or_add_bicycle_mileage",
+      "passed": true,
+      "data": {
+        "distanceBefore": 4.276666166173435,
+        "distanceAfter": 4.276666166173435,
+        "maxRootDelta": 0,
+        "wheelSpinBefore": 5.935860881887372,
+        "wheelSpinAfter": 5.935860881887372,
+        "pedalAngleBefore": 3.832722117485468,
+        "pedalAngleAfter": 3.832722117485468,
+        "visibleTransformsPreserved": true,
+        "parkedStatePreserved": true
+      }
+    },
+    {
+      "name": "closed_door_is_discoverable",
+      "passed": true,
+      "data": {
+        "nearest": "grandma-house-door",
+        "door": "grandma-house-door"
+      }
+    },
+    {
+      "name": "closed_door_blocks_walking_through",
+      "passed": true,
+      "data": {
+        "actorZ": -88.46501063239428,
+        "doorZ": -88.07501057683872,
+        "indoorId": null
+      }
+    },
+    {
+      "name": "door_interaction_opens_real_panels_and_collider",
+      "passed": true,
+      "data": {
+        "interaction": true,
+        "doorOpen": true,
+        "blocker": false,
+        "progress": 0.9975212478233337
+      }
+    },
+    {
+      "name": "head_position_inside_furnished_house",
+      "passed": true
+    },
+    {
+      "name": "walks_through_real_entrance_and_onto_house_floor",
+      "passed": true,
+      "data": {
+        "actor": {
+          "x": 40.04864941832489,
+          "y": 0.497841999676919,
+          "z": -85.79348285461671,
+          "heading": 0,
+          "speed": 0,
+          "walkPhase": 3.876020710204699,
+          "indoorId": "grandma-house",
+          "surface": "tatami",
+          "stamina": 1,
+          "sprinting": false,
+          "grounded": true
+        },
+        "doorZ": -88.07501057683872,
+        "interiorStepZ": -86.64501057683871
+      }
+    },
+    {
+      "name": "enter_event_is_emitted",
+      "passed": true
+    },
+    {
+      "name": "tea_interaction_restores_stamina_and_adds_memory",
+      "passed": true,
+      "data": {
+        "ok": true,
+        "stamina": 1,
+        "memories": [
+          "grandma-house-door",
+          "grandma-house-tea"
+        ]
+      }
+    },
+    {
+      "name": "repeated_interaction_does_not_duplicate_memory",
+      "passed": true
+    },
+    {
+      "name": "radio_interaction_has_persistent_toggle_state",
+      "passed": true
+    },
+    {
+      "name": "house_walking_and_interactions_leave_bicycle_parked",
+      "passed": true,
+      "data": {
+        "distanceBefore": 4.276666166173435,
+        "distanceAfter": 4.276666166173435,
+        "maxRootDelta": 0,
+        "wheelSpinBefore": 5.935860881887372,
+        "wheelSpinAfter": 5.935860881887372,
+        "pedalAngleBefore": 3.832722117485468,
+        "pedalAngleAfter": 3.832722117485468,
+        "visibleTransformsPreserved": true,
+        "parkedStatePreserved": true
+      }
+    },
+    {
+      "name": "save_restore_preserves_walk_mode_location_and_door",
+      "passed": true,
+      "data": {
+        "mode": "walk",
+        "doorOpen": true,
+        "indoorId": "grandma-house"
+      }
+    },
+    {
+      "name": "save_restore_preserves_memories_counts_and_radio_without_replaying",
+      "passed": true,
+      "data": {
+        "memories": 3,
+        "radio": true,
+        "counts": {
+          "grandma-house-door": 1,
+          "grandma-house-tea": 2,
+          "grandma-house-album": 0,
+          "grandma-house-radio": 1,
+          "grandma-house-windchime": 0,
+          "garden-pump": 0,
+          "garden-watering": 0,
+          "cosmos-keepsake": 0,
+          "shade-bench-rest": 0,
+          "pond-skipstone": 0
+        },
+        "restoreEvents": 0
+      }
+    },
+    {
+      "name": "save_envelope_preserves_total_mileage",
+      "passed": true,
+      "data": {
+        "savedTotal": 275.7766661661734,
+        "currentSessionDistance": 4.276666166173435
+      }
+    },
+    {
+      "name": "fresh_page_walk_restore_renders_saved_bicycle_phase",
+      "passed": true,
+      "data": {
+        "savedWheelSpin": 5.935860881887372,
+        "renderedWheelSpin": 5.935860881887372,
+        "savedPedalAngle": 3.832722117485468,
+        "renderedPedalAngle": 3.832722117485468,
+        "savedSteer": -2.149498639491869e-14,
+        "renderedSteer": -2.149498639491869e-14
+      }
+    },
+    {
+      "name": "restored_radio_toggles_off_on_next_interaction",
+      "passed": true
+    },
+    {
+      "name": "walks_out_of_house_and_emits_exit",
+      "passed": true,
+      "data": {
+        "actorZ": -89.66417724350507,
+        "doorZ": -88.07501057683872,
+        "indoorId": null
+      }
+    },
+    {
+      "name": "exit_and_restore_do_not_change_parked_bicycle",
+      "passed": true,
+      "data": {
+        "distanceBefore": 4.276666166173435,
+        "distanceAfter": 4.276666166173435,
+        "maxRootDelta": 3.469446951953614e-18,
+        "wheelSpinBefore": 5.935860881887372,
+        "wheelSpinAfter": 5.935860881887372,
+        "pedalAngleBefore": 3.832722117485468,
+        "pedalAngleAfter": 3.832722117485468,
+        "visibleTransformsPreserved": true,
+        "parkedStatePreserved": true
+      }
+    },
+    {
+      "name": "can_remount_after_indoor_visit_and_restore",
+      "passed": true,
+      "data": {
+        "ok": true,
+        "mode": "ride",
+        "actor": {
+          "x": 7.752718200337501,
+          "y": -0.14458914132725517,
+          "z": -110.08054675553761,
+          "heading": 1.5423930006288142,
+          "speed": 0,
+          "steer": -2.149498639491869e-14,
+          "lean": 0,
+          "pitch": -0.004846368986953272,
+          "roll": 0,
+          "wheelSpin": 5.935860881887372,
+          "pedalAngle": 3.832722117485468,
+          "pedaling": false,
+          "brake": 0,
+          "slip": 0,
+          "impact": 0,
+          "grounded": true,
+          "distance": 4.276666166173435,
+          "stamina": 1,
+          "surface": "road",
+          "grade": 0.004846406930004834,
+          "roadDistance": 0.024619922146513547,
+          "acceleration": 0,
+          "yawRate": 0,
+          "traction": 1,
+          "sprinting": false,
+          "vy": 0,
+          "walkPhase": 0,
+          "indoorId": null
+        }
+      }
+    },
+    {
+      "name": "remount_preserves_bicycle_phase_steer_and_mileage",
+      "passed": true,
+      "data": {
+        "beforeMileage": 4.276666166173435,
+        "afterMileage": 4.276666166173435,
+        "beforeWheel": 5.935860881887372,
+        "afterWheel": 5.935860881887372,
+        "beforePedal": 3.832722117485468,
+        "afterPedal": 3.832722117485468
+      }
+    },
+    {
+      "name": "head_position_remounted_after_house_visit",
+      "passed": true
+    },
+    {
+      "name": "riding_resumes_after_remount",
+      "passed": true,
+      "data": {
+        "additionalDistance": 1.0954772996920603,
+        "wheelExpected": 2.7826107166851006,
+        "actualWheel": 2.7826107166851015
+      }
+    },
+    {
+      "name": "all_bone_and_root_matrices_remain_finite",
+      "passed": true
+    },
+    {
+      "name": "ride_save_restore_preserves_phase_and_steering",
+      "passed": true,
+      "data": {
+        "savedWheelSpin": 5.935860881887372,
+        "restoredWheelSpin": 5.935860881887372,
+        "savedPedalAngle": 3.832722117485468,
+        "restoredPedalAngle": 3.832722117485468
+      }
+    }
+  ],
+  "headSamples": [
+    {
+      "label": "riding_world_transform",
+      "mode": "ride",
+      "world": [
+        6.910592133263792,
+        1.3030554888603376,
+        -110.09928550428641
+      ],
+      "actorLocal": [
+        0.0048904641631537515,
+        1.4517471356981941,
+        -0.02687616886212929
+      ],
+      "headSkinBounds": {
+        "min": [
+          6.82202039766469,
+          1.2291087693047167,
+          -110.19818311278576
+        ],
+        "max": [
+          7.056896247070514,
+          1.4657614232428022,
+          -109.9980985062864
+        ]
+      },
+      "distanceToHeadBone": 0.06500000003807319,
+      "passed": true
+    },
+    {
+      "label": "walking_away_from_bicycle",
+      "mode": "walk",
+      "world": [
+        10.080154326052673,
+        1.235743985463177,
+        -109.75088853162133
+      ],
+      "actorLocal": [
+        0.00012589244555272217,
+        1.3690526886748886,
+        -0.028745588257578447
+      ],
+      "headSkinBounds": {
+        "min": [
+          9.98443751855712,
+          1.180922036128692,
+          -109.84724008773405
+        ],
+        "max": [
+          10.214202057139266,
+          1.4002476089741662,
+          -109.64992323176165
+        ]
+      },
+      "distanceToHeadBone": 0.06499999999776149,
+      "passed": true
+    },
+    {
+      "label": "inside_furnished_house",
+      "mode": "walk",
+      "world": [
+        40.04864675828314,
+        1.9156677962852127,
+        -85.82522246121643
+      ],
+      "actorLocal": [
+        -0.000002660041751312292,
+        1.4178257966082937,
+        -0.03173960659971442
+      ],
+      "headSkinBounds": {
+        "min": [
+          39.94782003320272,
+          1.8610487190978642,
+          -85.9163670060644
+        ],
+        "max": [
+          40.14800422680911,
+          2.0803235578087196,
+          -85.68855164567054
+        ]
+      },
+      "distanceToHeadBone": 0.06500000012896238,
+      "passed": true
+    },
+    {
+      "label": "remounted_after_house_visit",
+      "mode": "ride",
+      "world": [
+        7.717739344866836,
+        1.3069956036166712,
+        -110.08603455509612
+      ],
+      "actorLocal": [
+        0.0044922038091641525,
+        1.451737904788596,
+        -0.0280852974509731
+      ],
+      "headSkinBounds": {
+        "min": [
+          7.630372596957111,
+          1.2331236084253159,
+          -110.18536061297944
+        ],
+        "max": [
+          7.86409802490698,
+          1.4699206367582707,
+          -109.98536958533789
+        ]
+      },
+      "distanceToHeadBone": 0.06500000003893666,
+      "passed": true
+    }
+  ],
+  "sourceSHA256": {
+    "vegetation.js": "c6fea72a6f180a59592da5549805da7dbe152fb9947d9cf57f8c26152b171a23",
+    "landscape.js": "8a5c370892aee426c262e47709d0ed7b9723764043e120f5aa8d646379201784",
+    "world.js": "519f97687958165bbb058c04385b949929d6e26d26013c902a0b7a127378c9ac",
+    "physics.js": "657dd57dceda40282ccebcae82847326a7f0e43564e070561d87a7171555c972",
+    "gameplay.js": "6899fd09288784e8a9cfa0b69773b3539307b184d35b201bdacc5def07601929",
+    "hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+    "meshy-character.js": "e2f277ecb423a2cbacfba373538516d3de86ceb498de55e1a456fa87eb06bc24",
+    "meshy-appearance.js": "098dc90ec2a461072762a02742b84a9f71ec9ad397a5e66a5ed84289a23dc1f9",
+    "hair-material.js": "2efe922242a49a538056a1d26d454f1ae7586332a126b303f10897c2a2ac36ba",
+    "meshy-head.js": "9f2a32c831cc0f719ecd0c42e7cad2dc6d7bc2dd3777e6078ad3968f43bd0d12",
+    "facial-rig.js": "c138b80ee86ae2a93e90108df762cc84375ee1ea9a5cc24f1e88bc7e50a8c186",
+    "secondary-motion.js": "4e8cae0db7de6c1352059485be4c38367e15ed4025d4cdf5b6105b6a2ed23220",
+    "rider.js": "1643158eb01daf04384b9e03693d06cee0d38ad58f10ef5e1edc7510b9ba8ff0",
+    "main.js": "ae07ce4b8a99968b73fd3dffdacbb524fb78a8ef48bdcc50795f45ee64847867"
+  },
+  "assets": {
+    "textures": [
+      "bark",
+      "road",
+      "wood",
+      "roof",
+      "ground",
+      "mountainPanorama"
+    ],
+    "triangles": 280827,
+    "bones": 75,
+    "clips": [
+      "walk",
+      "idle",
+      "run"
+    ],
+    "houses": 1,
+    "interactionSpots": 10,
+    "fieldTypes": [
+      "seedling",
+      "cosmos",
+      "rice",
+      "vegetable",
+      "golden",
+      "sunflower"
+    ]
+  },
+  "events": {
+    "enter": 1,
+    "exit": 1,
+    "interactions": [
+      "door",
+      "tea",
+      "tea",
+      "radio",
+      "radio"
+    ]
+  },
+  "notes": [
+    "Controller and skinning checks use actual repository assets and production functions.",
+    "Doorway and object approach fixtures set actor location directly; actual entrance, exit, collision and remount use production controls.",
+    "Browser input dispatch, visual occlusion, rendered shadows, WebGL shader compilation and frame rate require separate GPU/browser validation."
+  ],
+  "passed": true
+}

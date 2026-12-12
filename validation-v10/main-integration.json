@@ -1,0 +1,58 @@
+{
+  "result": "PASS",
+  "checks": [
+    "G greeting is accepted only after dismounting and standing still",
+    "a greeting cannot interrupt another gesture and ends on movement",
+    "unsupported Web Audio falls back to a playable silent game",
+    "audio gate mutes paused, hidden and unfocused states, including open memory book",
+    "soundscape receives actual animation contacts and the world water habitat",
+    "manual quality preserves its upper resolution and a short slowdown does not toggle it",
+    "sustained foreground frame cost lowers resolution gradually within a readable floor",
+    "background and pause cannot be mistaken for slow rendering",
+    "sustained recovered headroom restores resolution and never exceeds the chosen cap",
+    "G keyboard binding and the button call the same greeting action",
+    "actual blur/visibility handlers mute even when a memory overlay prevents pausing",
+    "all four native Meshy assets reach the character and obsolete face/card textures stay unloaded"
+  ],
+  "adaptive": {
+    "scale": 1,
+    "frameMs": 16.666666666666668,
+    "slowSeconds": 0,
+    "fastSeconds": 0,
+    "cooldown": 4,
+    "adjustments": 11,
+    "lastReason": "quality-selection"
+  },
+  "materialLoadCount": 9,
+  "soundHabitat": {
+    "waterDistance": 4,
+    "waterPan": -0.3,
+    "waterStrength": 0.28,
+    "vegetation": 0.65,
+    "mode": "ride",
+    "speed": 1.2,
+    "surface": "wood",
+    "grounded": true,
+    "indoor": false,
+    "heading": 0,
+    "walkBlend": 1,
+    "footstepSerial": 7,
+    "lastFootstepSide": -1,
+    "footContacts": [
+      {
+        "side": -1,
+        "grounded": true
+      }
+    ],
+    "walkPhase": 0.24,
+    "wind": 2.4,
+    "windDirection": 0.8,
+    "night": 1,
+    "wetness": 0,
+    "paused": false
+  },
+  "limitations": [
+    "DOM, AudioContext and renderer control logic are executed with doubles.",
+    "This is not a GPU frame-rate benchmark or a rendered visual review."
+  ]
+}

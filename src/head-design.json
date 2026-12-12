@@ -1,0 +1,23 @@
+{
+  "version": 4,
+  "heroine": "阳菜子",
+  "age": 16,
+  "reference": "assets/hinako-three-view-v4.png",
+  "goal": "自然可爱、灵动的十六岁女高中生；完整颅顶与后脑体积、可读的眉弓眼窝与颧颌转折、自然贴合的眼睑",
+  "runtimeFacePhoto": false,
+  "reference_role": "新生成的角色三视图，用于正侧背面比例、脸型、发型和表情建模对照；不作为游戏脸部照片贴图。",
+  "head_geometry_basis": "MakeHuman 官方 CC0 人体拓扑与年龄/女性/东亚形变数据，按角色设定重新塑形；实际来源和许可证见 references/makehuman。",
+  "views_required": [
+    "无头发中性材质正面",
+    "无头发中性材质真侧面",
+    "无头发后方四分之三",
+    "完整材质人物近景",
+    "闭眼状态"
+  ],
+  "portrait_camera": {
+    "distance_m": 0.9,
+    "vertical_fov_degrees": 34,
+    "centre": "rider.getHeadPosition()"
+  },
+  "imagegen_prompt": "Use case: stylized-concept. Asset type: three-view character design sheet to guide detailed anatomical 3D modeling of a game heroine, 阳菜子 / Hinako, age 16, Japanese high-school girl, warm and lively and naturally cute. Create a beautiful professional high-end game character turnaround reference, a photorealistic natural youthful face with believable human skull proportions, not a doll or flat anime mask. Same identical character in three perfectly consistent views: FRONT, TRUE 90-DEGREE SIDE PROFILE, BACK. Wide landscape presentation on a plain warm light-gray studio background. Each column shows the full standing character in a relaxed neutral A-pose; the lower portion of each column also has a large corresponding head-and-neck close-up so facial and cranial modeling details can be studied. Alignment and equal scale across the three views. Natural, non-wide-angle perspective. Head: rounded cranial dome, substantial rounded occipital/back-of-head volume behind the ear, naturally curved forehead, softly defined cheekbones and jaw, modest rounded chin, softly full youthful cheeks. Sweet but subtle closed-mouth smile; bright warm dark-brown almond eyes, clearly defined upper and lower lids without puffy eye bags, natural nose bridge and rounded petite nose tip, soft natural lips. No makeup look, no porcelain skin, subtle realistic skin tone variation. Dark chestnut-brown soft short bob ending around chin/nape, gentle wispy side-parted fringe and one small ivory hairclip; tuck the near-side hair behind the ear in the side view so the ear, jaw hinge and neck insertion are visible. Modest classic summer sailor school uniform: ivory white short-sleeved blouse, navy collar with fine white trim, small muted red neck tie, navy pleated skirt reaching the knees, dark knee socks and practical brown loafers. Normal adolescent body proportions and natural posture. Soft broad studio light makes the planes readable, delicate shadows, no glamour pose. Exquisite facial appeal and coherent anatomy, serene friendly presence, subtle lively expression. Minimal small view labels only, no charts, no annotations, no decorative props. Prioritize consistent 3D proportions and attractive natural character design over illustration effects."
+}

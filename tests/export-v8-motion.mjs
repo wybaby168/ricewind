@@ -1,0 +1,19 @@
+// Evaluated production meshes for CPU motion review. No substitute character.
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
+import {THREE as T,createCharacter,root} from './character-runtime.mjs';
+import {makeExporter} from './v7-export-utils.mjs';
+const args=process.argv.slice(2),value=(n,d)=>args.includes(n)?args[args.indexOf(n)+1]:d,out=path.resolve(value('--out',path.join(root,'validation-v8/motion-frames'))),only=value('--only',null);
+const cases=[{name:'walk',speed:1.2,start:2,period:.96/1.2,frames:20},{name:'jog',speed:2.65,start:2,period:1.46/2.65,frames:16},{name:'idle',speed:0,times:[2,5.6,6.1,6.85,8,9.4,10.6,12.6,13.1,13.8,15.5,16.8,17.4,20.3,20.9,21.5,22.3,23.1,23.8,24.2]}];
+const manifest={source:'Actual evaluated production meshes, original material maps, fixed-height camera; CPU inspection only',gpuValidated:false,sourceSHA256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'src/meshy-character.js'))).digest('hex'),sequences:[],seamChecks:[],maxHeadFrameDegrees:0};fs.mkdirSync(out,{recursive:true});
+for(const c of cases){if(only&&only!==c.name)continue;const dir=path.join(out,c.name);fs.mkdirSync(dir,{recursive:true});const r=await createCharacter(),exporter=makeExporter(dir);r.bike.visible=false;let t=0,previousHead=null;const times=c.times||Array.from({length:c.frames},(_,i)=>c.start+i*c.period/c.frames),frames=[];let shape=null;
+ for(let n=0;n<times.length;n++){
+  const target=times[n];while(t<target-1e-9){const dt=Math.min(1/60,target-t);t+=dt;r.group.position.z=0;r.character.position.z=c.speed*t;r.updateWalk({speed:c.speed,heading:0,windSpeed:0,windDirection:0,cameraDistance:.6,quality:'high'},dt,t);if(c.name==='idle'&&t>1){const q=r.parts.bones.head.getWorldQuaternion(new T.Quaternion());if(previousHead)manifest.maxHeadFrameDegrees=Math.max(manifest.maxHeadFrameDegrees,T.MathUtils.radToDeg(previousHead.angleTo(q)));previousHead=q;}}
+  r.group.position.z=-r.character.position.z;r.group.updateMatrixWorld(true);const data=await exporter.exportScene(r.group,{name:c.name,headFocus:r.getHeadPosition(new T.Vector3()).toArray()}),chunks=[],layout=[];let offset=0;
+  for(const mesh of data.meshes){const position=new Float32Array(mesh.positions),normal=new Float32Array(mesh.normals||[]);chunks.push(Buffer.from(position.buffer),Buffer.from(normal.buffer));layout.push({position:offset,normal:offset+position.length,count:position.length});offset+=position.length+normal.length;}
+  if(!shape){shape=layout;fs.writeFileSync(path.join(dir,'base.json'),JSON.stringify(data));}else if(JSON.stringify(shape)!==JSON.stringify(layout))throw new Error('Visible mesh layout changed during '+c.name);
+  const file=String(n).padStart(3,'0')+'.bin';fs.writeFileSync(path.join(dir,file),Buffer.concat(chunks));const frame={file,time:t,worldDistance:c.speed*t,phase:r.metrics.walkPhase,contacts:r.metrics.footContacts.map(v=>({...v})),headTurnDegrees:r.metrics.headTurnDegrees,hairWeight:r.metrics.hairGestureWeight,idleAction:r.metrics.idleAction};frames.push(frame);
+  if(c.name==='idle')for(const lod of ['high','low'])manifest.seamChecks.push({time:t,headTurnDegrees:r.metrics.headTurnDegrees,lod,...r.parts.headGraft.auditSeam(lod)});
+ }
+ const seq={name:c.name,speed:c.speed,period:c.period||null,fps:c.frames/c.period||null,layout:shape,frames};fs.writeFileSync(path.join(dir,'sequence.json'),JSON.stringify(seq,null,2));manifest.sequences.push({name:c.name,frames:frames.length,path:c.name+'/sequence.json'});r.dispose();console.log('EXPORTED',c.name,frames.length);
+}
+manifest.passed=manifest.maxHeadFrameDegrees<2&&manifest.seamChecks.every(s=>s.samples>300&&s.maxError<1e-6);fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2));console.log(JSON.stringify({...manifest,seamChecks:undefined,maxNeckSeamError:Math.max(0,...manifest.seamChecks.map(s=>s.maxError))},null,2));if(!manifest.passed)process.exitCode=1;

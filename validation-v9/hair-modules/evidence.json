@@ -1,0 +1,11 @@
+{
+  "sourceHashes": {
+    "src/hair-modules.js": "8ed6e7fe861a0553ab72d5e24e6dd4df5c01b4c3af54d0a0cf84bae17a0d5915",
+    "src/hair-material.js": "479b78b782fe282667542fc7571b42bacba2e219b5a695ece963e32633007a1d",
+    "src/head-proportions.js": "4279d2aebdd94b5b1f2421e155eb9458134dd3a94d03388e3bb33add3f557350",
+    "src/secondary-motion.js": "bac95a8fae560225fb067c411a3646cdd890b3721d5dde0eeeb7d3c079c9efc3",
+    "tests/v9-hair-modules.mjs": "7cddb8aed16dbbc4d6f3ead21c8d86d00a06d02002bca9091fbea1fb4f89406b"
+  },
+  "render": "Production evaluated mesh and actual Three r170 shaders, controlled lights, surfaceless Mesa GLES; not browser screenshot",
+  "review": "Actual front/profile viewed: skin/eyebrow fringe bands, gray crown facets and white triangular forelock patch removed. Exact pixel-ray inspection identified missed native forelock facets at canonical |x| .070. The barrette keeps its original 327-vertex connected component. Native flat-temple fine wisps remain."
+}

@@ -1,0 +1,15 @@
+{
+  "source": "/workspace/scratch/2d14e02e29a1/ricewind-site/.sites-checkout/src/assets/hinako-oral.glb",
+  "sourceSHA256": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31",
+  "method": "256x256 X/Z raster of native upper minimum Y and native lower maximum Y; all teeth and soft tissue included",
+  "overlapSamples": 36286,
+  "minVerticalClearance": 0.0005865654751664451,
+  "penetratingSamplesOver0_1mm": 0,
+  "minimumAtXZ": [
+    0.001882352941176474,
+    0.09227058823529413
+  ],
+  "upperY": 0.7315837742836386,
+  "lowerY": 0.7309972088084722,
+  "limits": "Discrete geometric clearance check, not an aesthetic or anatomical-quality acceptance"
+}

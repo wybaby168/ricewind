@@ -1,0 +1,42 @@
+{
+  "kind": "read-only oral visibility isolation",
+  "sourceReport": "/workspace/scratch/2d14e02e29a1/v11-review/candidate-01/report.json",
+  "sourceAssetHashes": {
+    "hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+    "hinako-head-v11.glb": "0298c9c88765dff895496426584ad092126daead80a52ffa53d0de513f39863e",
+    "hinako-bob-v10.glb": "f55d943c1b3d961f1d6ea3eb812ef19ebd5fed2b19d029889b924ff513b86149",
+    "hinako-oral.glb": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31"
+  },
+  "method": "Re-render identical evaluated production scene and GLSL; remove only both Meshy oral meshes from the diagnostic copy. Production meshes are unchanged.",
+  "dimensions": [
+    800,
+    880
+  ],
+  "views": [
+    {
+      "name": "front",
+      "differentPixels": 0,
+      "maximumChannelDifference": 0
+    },
+    {
+      "name": "threequarter",
+      "differentPixels": 3,
+      "maximumChannelDifference": 65,
+      "pixelPositions": [
+        [
+          342,
+          539
+        ],
+        [
+          335,
+          540
+        ],
+        [
+          312,
+          542
+        ]
+      ]
+    }
+  ],
+  "finding": "The pale flecks above the mouth corners in the front view are not produced by the independent oral asset. The three quarter oral change is limited to three mouth slit pixels. Investigate native skin texture/UV/cap-face shading instead."
+}

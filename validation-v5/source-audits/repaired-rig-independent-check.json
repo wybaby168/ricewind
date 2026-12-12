@@ -1,0 +1,141 @@
+{
+  "file": "meshy-source/assets/hinako-rig-fixed.glb",
+  "sha256": "d8c6f425d7c8371480c25059b6c5c1331603e6dc3f267e563a0837278c16e371",
+  "boneCount": 63,
+  "vertices": 20279,
+  "checks": {
+    "finite_normalized_weights": {
+      "passed": true,
+      "data": {
+        "maxSumError": 1.1920928955078125e-07,
+        "minimum": 0.0
+      }
+    },
+    "left_hip_knee_ankle_chain": {
+      "passed": true,
+      "data": {
+        "names": [
+          "mixamorig:LeftUpLeg",
+          "mixamorig:LeftLeg",
+          "mixamorig:LeftFoot"
+        ],
+        "positions": [
+          [
+            0.053064497099951285,
+            1.0158154478838495,
+            0.017852746229332903
+          ],
+          [
+            0.0779357258702552,
+            0.5774037780647896,
+            0.007256790721850769
+          ],
+          [
+            0.04922437203159728,
+            0.1384976386297891,
+            -0.026673573494694233
+          ]
+        ],
+        "segmentLengths": [
+          0.4392444018165715,
+          0.4411510066732843
+        ],
+        "directParentChain": true
+      }
+    },
+    "right_hip_knee_ankle_chain": {
+      "passed": true,
+      "data": {
+        "names": [
+          "mixamorig:RightUpLeg",
+          "mixamorig:RightLeg",
+          "mixamorig:RightFoot"
+        ],
+        "positions": [
+          [
+            -0.06375935669461734,
+            1.01581544311012,
+            0.017852746546288507
+          ],
+          [
+            -0.0861409534195643,
+            0.5774034582079361,
+            0.007256611864163832
+          ],
+          [
+            -0.048276619872948005,
+            0.14482968942446467,
+            -0.040849361315000846
+          ]
+        ],
+        "segmentLengths": [
+          0.4391107860757153,
+          0.43688437583642215
+        ],
+        "directParentChain": true
+      }
+    },
+    "left_lower_leg_has_no_opposite_influence": {
+      "passed": true,
+      "data": {
+        "vertices": 1119,
+        "maxOppositeWeight": 0.0,
+        "verticesAbove005": 0
+      }
+    },
+    "left_shoe_sole_is_foot_driven": {
+      "passed": true,
+      "data": {
+        "vertices": 412,
+        "minimumOwnFootWeight": 1.0
+      }
+    },
+    "right_lower_leg_has_no_opposite_influence": {
+      "passed": true,
+      "data": {
+        "vertices": 1139,
+        "maxOppositeWeight": 0.0,
+        "verticesAbove005": 0
+      }
+    },
+    "right_shoe_sole_is_foot_driven": {
+      "passed": true,
+      "data": {
+        "vertices": 430,
+        "minimumOwnFootWeight": 1.0
+      }
+    },
+    "no_foot_weight_above_ankle_region": {
+      "passed": true,
+      "data": {
+        "maxWeight": 0.0,
+        "weightSum": 0.0
+      }
+    },
+    "no_weight_on_unanimated_duplicate_chains": {
+      "passed": true,
+      "data": {
+        "maximum": 0.0,
+        "sum": 0.0
+      }
+    },
+    "shape_normals_uv_and_topology_preserved": {
+      "passed": true,
+      "data": {
+        "POSITION": true,
+        "NORMAL": true,
+        "TEXCOORD_0": true,
+        "indices": true
+      }
+    },
+    "rest_skinning_preserves_shape": {
+      "passed": true,
+      "data": {
+        "maxDistance": 1.5680708248348324e-06,
+        "rmsDistance": 4.442901176276433e-07
+      }
+    }
+  },
+  "warnings": [],
+  "passed": true
+}

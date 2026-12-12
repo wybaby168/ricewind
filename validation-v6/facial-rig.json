@@ -1,0 +1,360 @@
+{
+  "gpuValidation": false,
+  "visualReview": false,
+  "scope": "Production geometry, visible-surface ray tests, oral containment, original mesh preservation and disposal",
+  "checks": {
+    "originalShapeAndBindings": {
+      "passed": true,
+      "originalVertices": 20279,
+      "preservedOriginalAttributes": true,
+      "nonFacialTriangles": 27244,
+      "missingNonFacialTriangles": 0,
+      "missingFrontFaceTriangles": 224
+    },
+    "volumetricEyes": {
+      "passed": true,
+      "eyes": [
+        {
+          "side": -1,
+          "vertices": 1755,
+          "depthWidthRatio": 1.0004266457961413,
+          "radiusVariation": 1.8926874373326186e-9,
+          "radius": 0.01820000092795585
+        },
+        {
+          "side": 1,
+          "vertices": 1755,
+          "depthWidthRatio": 1.0004266457961413,
+          "radiusVariation": 1.8926874373326186e-9,
+          "radius": 0.01820000092795585
+        }
+      ]
+    },
+    "boundedEyeMovement": {
+      "passed": true,
+      "radians": [
+        0.2882307227847387,
+        0.2882307227847387
+      ],
+      "conjugateDifference": 0
+    },
+    "closedLidsOccludeIris": {
+      "passed": true,
+      "cases": [
+        {
+          "side": -1,
+          "gazeX": -0.24,
+          "viewAngle": -0.3490658503988659,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": 1,
+          "gazeX": -0.24,
+          "viewAngle": -0.3490658503988659,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": -1,
+          "gazeX": -0.24,
+          "viewAngle": 0,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": 1,
+          "gazeX": -0.24,
+          "viewAngle": 0,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": -1,
+          "gazeX": -0.24,
+          "viewAngle": 0.3490658503988659,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": 1,
+          "gazeX": -0.24,
+          "viewAngle": 0.3490658503988659,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": -1,
+          "gazeX": 0,
+          "viewAngle": -0.3490658503988659,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": 1,
+          "gazeX": 0,
+          "viewAngle": -0.3490658503988659,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": -1,
+          "gazeX": 0,
+          "viewAngle": 0,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": 1,
+          "gazeX": 0,
+          "viewAngle": 0,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": -1,
+          "gazeX": 0,
+          "viewAngle": 0.3490658503988659,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": 1,
+          "gazeX": 0,
+          "viewAngle": 0.3490658503988659,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": -1,
+          "gazeX": 0.24,
+          "viewAngle": -0.3490658503988659,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": 1,
+          "gazeX": 0.24,
+          "viewAngle": -0.3490658503988659,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": -1,
+          "gazeX": 0.24,
+          "viewAngle": 0,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": 1,
+          "gazeX": 0.24,
+          "viewAngle": 0,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": -1,
+          "gazeX": 0.24,
+          "viewAngle": 0.3490658503988659,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        },
+        {
+          "side": 1,
+          "gazeX": 0.24,
+          "viewAngle": 0.3490658503988659,
+          "rays": 97,
+          "eyeFirst": 0,
+          "lidFirst": 97,
+          "misses": 0
+        }
+      ],
+      "totalRays": 1746
+    },
+    "openEyesRevealPupil": {
+      "passed": true,
+      "cases": [
+        {
+          "side": -1,
+          "viewAngle": -0.3490658503988659,
+          "rays": 65,
+          "eyeFirst": 65,
+          "lidFirst": 0,
+          "misses": 0
+        },
+        {
+          "side": -1,
+          "viewAngle": 0,
+          "rays": 65,
+          "eyeFirst": 65,
+          "lidFirst": 0,
+          "misses": 0
+        },
+        {
+          "side": -1,
+          "viewAngle": 0.3490658503988659,
+          "rays": 65,
+          "eyeFirst": 65,
+          "lidFirst": 0,
+          "misses": 0
+        },
+        {
+          "side": 1,
+          "viewAngle": -0.3490658503988659,
+          "rays": 65,
+          "eyeFirst": 65,
+          "lidFirst": 0,
+          "misses": 0
+        },
+        {
+          "side": 1,
+          "viewAngle": 0,
+          "rays": 65,
+          "eyeFirst": 65,
+          "lidFirst": 0,
+          "misses": 0
+        },
+        {
+          "side": 1,
+          "viewAngle": 0.3490658503988659,
+          "rays": 65,
+          "eyeFirst": 65,
+          "lidFirst": 0,
+          "misses": 0
+        }
+      ],
+      "totalRays": 390
+    },
+    "mouthClosesAndOpens": {
+      "passed": true,
+      "closed": {
+        "area": 0.000023712051366420184,
+        "maxGap": 0.0005599856376647949,
+        "loops": 2,
+        "interiorVisible": false
+      },
+      "open": {
+        "area": 0.0006379096078199947,
+        "maxGap": 0.01425999402999878,
+        "loops": 2,
+        "interiorVisible": true
+      }
+    },
+    "teethTongueAndOralDepth": {
+      "passed": true,
+      "toothMeshes": 2,
+      "toothComponents": 16,
+      "tongueDimensions": [
+        0.0256,
+        0.007,
+        0.026
+      ],
+      "maxBoundsViolation": 0,
+      "tongueMaxZ": 0.099,
+      "toothMaxZ": 0.09869306534528738,
+      "cavityDepth": 0.017999999225139618,
+      "cavityBoundaryLoops": 1,
+      "backRays": 64,
+      "backHits": 64,
+      "toothVisibility": [
+        {
+          "name": "上牙 · 八颗独立圆角牙体",
+          "rays": 64,
+          "visible": 61
+        },
+        {
+          "name": "下牙 · 八颗独立圆角牙体",
+          "rays": 64,
+          "visible": 46
+        }
+      ]
+    },
+    "finiteRepeatableNoAllocation": {
+      "passed": true,
+      "meshes": 18,
+      "repeats": 20,
+      "maxDifference": 0,
+      "finite": true
+    },
+    "qualityActuallyThrottles": {
+      "passed": true,
+      "method": "Count real mouth vertex-buffer changes while greeting continuously, not only diagnostic counters",
+      "rates": [
+        {
+          "quality": "high",
+          "updates": 120,
+          "poseUpdates": 120,
+          "actualChangedFrames": 120,
+          "seconds": 2
+        },
+        {
+          "quality": "medium",
+          "updates": 60,
+          "poseUpdates": 60,
+          "actualChangedFrames": 60,
+          "seconds": 2
+        },
+        {
+          "quality": "low",
+          "updates": 48,
+          "poseUpdates": 48,
+          "actualChangedFrames": 48,
+          "seconds": 2
+        }
+      ]
+    },
+    "finiteResourceDisposal": {
+      "passed": true,
+      "geometries": 18,
+      "materials": 9,
+      "resourcesReleasedExactlyOnce": 27,
+      "detached": true
+    },
+    "sourceStableDuringAudit": {
+      "passed": true
+    }
+  },
+  "failures": [],
+  "sourceSHA256": {
+    "src/facial-rig.js": "d645408d4bf882fe7d652e144e6141f109c68f9f6c8cbb0cbdcd46159bbe6771",
+    "src/meshy-character.js": "d4c78a1d95473a32310502fae7aa1cd960a3f3772b762a1e6d737b001c31daa1",
+    "src/assets/faceSkin.webp": "330ed4c24ede46cec07274bc35ebbb701593cf72e7032d7f8eb0fa4bb4cdb45b",
+    "src/assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd"
+  },
+  "passed": true
+}

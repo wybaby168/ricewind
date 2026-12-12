@@ -1,0 +1,1858 @@
+{
+  "boneCount": 63,
+  "maxBindError": 6.4315603015495485e-06,
+  "bones": [
+    {
+      "jointIndex": 0,
+      "nodeId": 62,
+      "name": "mixamorig:Hips",
+      "parent": "SmartRigArmature",
+      "children": [
+        "mixamorig:Spine",
+        "mixamorig:LeftUpLeg",
+        "mixamorig:RightUpLeg",
+        "Bone_003"
+      ],
+      "position": [
+        -0.00820325966924429,
+        1.1254184246063232,
+        0.01785273663699627
+      ],
+      "weightSum": 756.4197998046875,
+      "weightedVertices": 2556,
+      "bindError": 1.626411165744912e-07,
+      "supportMin": [
+        -0.19690939784049988,
+        0.9886313080787659,
+        -0.13654182851314545
+      ],
+      "supportMax": [
+        0.18718574941158295,
+        1.4266972541809082,
+        0.1731572300195694
+      ],
+      "weightCentroid": [
+        -0.020563142374157906,
+        1.1761835813522339,
+        0.04016923904418945
+      ]
+    },
+    {
+      "jointIndex": 1,
+      "nodeId": 42,
+      "name": "mixamorig:Spine",
+      "parent": "mixamorig:Hips",
+      "children": [
+        "mixamorig:Spine1"
+      ],
+      "position": [
+        -0.006849712733756534,
+        1.2421796900117648,
+        0.014599498346145032
+      ],
+      "weightSum": 823.95263671875,
+      "weightedVertices": 2916,
+      "bindError": 1.1261110977045519e-07,
+      "supportMin": [
+        -0.20344965159893036,
+        1.1077337265014648,
+        -0.13996024429798126
+      ],
+      "supportMax": [
+        0.18417590856552124,
+        1.5259225368499756,
+        0.1731572300195694
+      ],
+      "weightCentroid": [
+        0.008051072247326374,
+        1.3084372282028198,
+        0.030935542657971382
+      ]
+    },
+    {
+      "jointIndex": 2,
+      "nodeId": 41,
+      "name": "mixamorig:Spine1",
+      "parent": "mixamorig:Spine",
+      "children": [
+        "mixamorig:Spine2"
+      ],
+      "position": [
+        -0.0054961669978528475,
+        1.3589409107463113,
+        0.011346261456140191
+      ],
+      "weightSum": 628.00390625,
+      "weightedVertices": 2128,
+      "bindError": 1.3986968960821855e-07,
+      "supportMin": [
+        -0.1826181411743164,
+        1.1704673767089844,
+        -0.13996024429798126
+      ],
+      "supportMax": [
+        0.17756696045398712,
+        1.570066213607788,
+        0.1731572300195694
+      ],
+      "weightCentroid": [
+        0.007453124038875103,
+        1.411826729774475,
+        0.05785587802529335
+      ]
+    },
+    {
+      "jointIndex": 3,
+      "nodeId": 40,
+      "name": "mixamorig:Spine2",
+      "parent": "mixamorig:Spine1",
+      "children": [
+        "mixamorig:Neck",
+        "mixamorig:LeftShoulder",
+        "mixamorig:RightShoulder"
+      ],
+      "position": [
+        -0.0041016070621427165,
+        1.4757023191291432,
+        0.007994440832243958
+      ],
+      "weightSum": 82.22213745117188,
+      "weightedVertices": 346,
+      "bindError": 1.2176821228732312e-07,
+      "supportMin": [
+        -0.09737968444824219,
+        1.4666153192520142,
+        0.006579904817044735
+      ],
+      "supportMax": [
+        0.0953267440199852,
+        1.5954481363296509,
+        0.10641833394765854
+      ],
+      "weightCentroid": [
+        0.00047084983089007437,
+        1.5228126049041748,
+        0.06416819244623184
+      ]
+    },
+    {
+      "jointIndex": 4,
+      "nodeId": 3,
+      "name": "mixamorig:Neck",
+      "parent": "mixamorig:Spine2",
+      "children": [
+        "mixamorig:Head"
+      ],
+      "position": [
+        -0.0021655513879607234,
+        1.5465624347874796,
+        -0.010324086489936
+      ],
+      "weightSum": 360.3662414550781,
+      "weightedVertices": 1283,
+      "bindError": 1.8713167193595837e-07,
+      "supportMin": [
+        -0.13956736028194427,
+        1.5067471265792847,
+        -0.12812717258930206
+      ],
+      "supportMax": [
+        0.1423170119524002,
+        1.6766886711120605,
+        0.09703991562128067
+      ],
+      "weightCentroid": [
+        0.002056504599750042,
+        1.6328389644622803,
+        -0.03897819668054581
+      ]
+    },
+    {
+      "jointIndex": 5,
+      "nodeId": 2,
+      "name": "mixamorig:Head",
+      "parent": "mixamorig:Neck",
+      "children": [
+        "mixamorig:HeadTop_End",
+        "headfront"
+      ],
+      "position": [
+        4.7443359382174505e-08,
+        1.6258239257972038,
+        -0.03867084333458263
+      ],
+      "weightSum": 3427.771240234375,
+      "weightedVertices": 3882,
+      "bindError": 3.185954815521086e-07,
+      "supportMin": [
+        -0.12034580856561661,
+        1.5530372858047485,
+        -0.14791752398014069
+      ],
+      "supportMax": [
+        0.12287796288728714,
+        1.9013543128967285,
+        0.1248900517821312
+      ],
+      "weightCentroid": [
+        0.0034895571880042553,
+        1.7474664449691772,
+        -0.013186992146074772
+      ]
+    },
+    {
+      "jointIndex": 6,
+      "nodeId": 0,
+      "name": "mixamorig:HeadTop_End",
+      "parent": "mixamorig:Head",
+      "children": [],
+      "position": [
+        0.0019544907792307005,
+        1.8919333126561735,
+        -0.017626445450636092
+      ],
+      "weightSum": 0.0,
+      "weightedVertices": 0,
+      "bindError": 2.461331043424053e-07
+    },
+    {
+      "jointIndex": 7,
+      "nodeId": 1,
+      "name": "headfront",
+      "parent": "mixamorig:Head",
+      "children": [],
+      "position": [
+        4.698093786322901e-08,
+        1.6258237882067519,
+        0.028692775526700333
+      ],
+      "weightSum": 0.0,
+      "weightedVertices": 0,
+      "bindError": 2.053936103418863e-07
+    },
+    {
+      "jointIndex": 8,
+      "nodeId": 27,
+      "name": "mixamorig:LeftShoulder",
+      "parent": "mixamorig:Spine2",
+      "children": [
+        "mixamorig:LeftArm"
+      ],
+      "position": [
+        0.03108288523565296,
+        1.5044357429656852,
+        -0.020978810158879924
+      ],
+      "weightSum": 451.40533447265625,
+      "weightedVertices": 1230,
+      "bindError": 2.0656396557822143e-07,
+      "supportMin": [
+        -0.057176172733306885,
+        1.3563165664672852,
+        -0.13996024429798126
+      ],
+      "supportMax": [
+        0.23000094294548035,
+        1.6519200801849365,
+        0.12787248194217682
+      ],
+      "weightCentroid": [
+        0.10806998610496521,
+        1.5156508684158325,
+        -0.0286529753357172
+      ]
+    },
+    {
+      "jointIndex": 9,
+      "nodeId": 26,
+      "name": "mixamorig:LeftArm",
+      "parent": "mixamorig:LeftShoulder",
+      "children": [
+        "mixamorig:LeftForeArm"
+      ],
+      "position": [
+        0.16407664222433865,
+        1.5044357414803167,
+        -0.035501096559930834
+      ],
+      "weightSum": 705.0921630859375,
+      "weightedVertices": 1291,
+      "bindError": 3.60214504543932e-07,
+      "supportMin": [
+        0.07374987751245499,
+        1.2032968997955322,
+        -0.13996024429798126
+      ],
+      "supportMax": [
+        0.27780669927597046,
+        1.5930267572402954,
+        0.10166779160499573
+      ],
+      "weightCentroid": [
+        0.18525543808937073,
+        1.3901115655899048,
+        -0.035582900047302246
+      ]
+    },
+    {
+      "jointIndex": 10,
+      "nodeId": 25,
+      "name": "mixamorig:LeftForeArm",
+      "parent": "mixamorig:LeftArm",
+      "children": [
+        "mixamorig:LeftHand"
+      ],
+      "position": [
+        0.2215040411874899,
+        1.2542183848311481,
+        -0.02742368042490813
+      ],
+      "weightSum": 229.47726440429688,
+      "weightedVertices": 340,
+      "bindError": 3.2135103629482575e-07,
+      "supportMin": [
+        0.14883317053318024,
+        0.971201479434967,
+        -0.06602472811937332
+      ],
+      "supportMax": [
+        0.3571361303329468,
+        1.298084020614624,
+        0.05529444292187691
+      ],
+      "weightCentroid": [
+        0.274135947227478,
+        1.146679401397705,
+        -0.011624230071902275
+      ]
+    },
+    {
+      "jointIndex": 11,
+      "nodeId": 24,
+      "name": "mixamorig:LeftHand",
+      "parent": "mixamorig:LeftForeArm",
+      "children": [
+        "mixamorig:LeftHandThumb1",
+        "mixamorig:LeftHandPinky1",
+        "mixamorig:LeftHandRing1",
+        "mixamorig:LeftHandMiddle1",
+        "mixamorig:LeftHandIndex1"
+      ],
+      "position": [
+        0.332254995742459,
+        1.0245110680468104,
+        0.01110625526844413
+      ],
+      "weightSum": 128.66012573242188,
+      "weightedVertices": 251,
+      "bindError": 3.6775102851827057e-07,
+      "supportMin": [
+        0.3113885521888733,
+        0.8802589178085327,
+        -0.02267608605325222
+      ],
+      "supportMax": [
+        0.39870119094848633,
+        1.044910192489624,
+        0.06754516065120697
+      ],
+      "weightCentroid": [
+        0.35385650396347046,
+        0.9646823406219482,
+        0.0225949976593256
+      ]
+    },
+    {
+      "jointIndex": 12,
+      "nodeId": 7,
+      "name": "mixamorig:LeftHandThumb1",
+      "parent": "mixamorig:LeftHand",
+      "children": [
+        "mixamorig:LeftHandThumb2"
+      ],
+      "position": [
+        0.34536344929940177,
+        0.9543906563860534,
+        0.06313098621155419
+      ],
+      "weightSum": 25.712081909179688,
+      "weightedVertices": 55,
+      "bindError": 2.980242249095433e-07,
+      "supportMin": [
+        0.3180225193500519,
+        0.9242477416992188,
+        0.03504696488380432
+      ],
+      "supportMax": [
+        0.36918696761131287,
+        0.9948272705078125,
+        0.0727606788277626
+      ],
+      "weightCentroid": [
+        0.3444049656391144,
+        0.953032374382019,
+        0.05510825663805008
+      ]
+    },
+    {
+      "jointIndex": 13,
+      "nodeId": 6,
+      "name": "mixamorig:LeftHandThumb2",
+      "parent": "mixamorig:LeftHandThumb1",
+      "children": [
+        "mixamorig:LeftHandThumb3"
+      ],
+      "position": [
+        0.35022101329909666,
+        0.9398180174349935,
+        0.06798855930920782
+      ],
+      "weightSum": 11.229438781738281,
+      "weightedVertices": 30,
+      "bindError": 3.411960012855708e-07,
+      "supportMin": [
+        0.33582767844200134,
+        0.9062903523445129,
+        0.04974306747317314
+      ],
+      "supportMax": [
+        0.36092761158943176,
+        0.9485096335411072,
+        0.0748140811920166
+      ],
+      "weightCentroid": [
+        0.34992316365242004,
+        0.9283772706985474,
+        0.06380674988031387
+      ]
+    },
+    {
+      "jointIndex": 14,
+      "nodeId": 5,
+      "name": "mixamorig:LeftHandThumb3",
+      "parent": "mixamorig:LeftHandThumb2",
+      "children": [
+        "mixamorig:LeftHandThumb4"
+      ],
+      "position": [
+        0.35463112069565794,
+        0.9247474387441964,
+        0.07055817604363107
+      ],
+      "weightSum": 27.466175079345703,
+      "weightedVertices": 38,
+      "bindError": 3.8702477811458635e-07,
+      "supportMin": [
+        0.3403394818305969,
+        0.8956411480903625,
+        0.056043755263090134
+      ],
+      "supportMax": [
+        0.36312299966812134,
+        0.9295655488967896,
+        0.0761171504855156
+      ],
+      "weightCentroid": [
+        0.3545370399951935,
+        0.9076350331306458,
+        0.0682869479060173
+      ]
+    },
+    {
+      "jointIndex": 15,
+      "nodeId": 4,
+      "name": "mixamorig:LeftHandThumb4",
+      "parent": "mixamorig:LeftHandThumb3",
+      "children": [],
+      "position": [
+        0.35853854518213196,
+        0.9091178352652878,
+        0.07055819155408191
+      ],
+      "weightSum": 0.0,
+      "weightedVertices": 0,
+      "bindError": 3.7602273156300825e-07
+    },
+    {
+      "jointIndex": 16,
+      "nodeId": 11,
+      "name": "mixamorig:LeftHandPinky1",
+      "parent": "mixamorig:LeftHand",
+      "children": [
+        "mixamorig:LeftHandPinky2"
+      ],
+      "position": [
+        0.36764491910113595,
+        0.9395363590951515,
+        -0.011140705950212288
+      ],
+      "weightSum": 34.40212631225586,
+      "weightedVertices": 74,
+      "bindError": 3.3822139788863836e-07,
+      "supportMin": [
+        0.3263026475906372,
+        0.9183390140533447,
+        -0.02267608605325222
+      ],
+      "supportMax": [
+        0.3896639049053192,
+        0.9796720743179321,
+        0.01624404266476631
+      ],
+      "weightCentroid": [
+        0.360184907913208,
+        0.9387937784194946,
+        -0.011659963987767696
+      ]
+    },
+    {
+      "jointIndex": 17,
+      "nodeId": 10,
+      "name": "mixamorig:LeftHandPinky2",
+      "parent": "mixamorig:LeftHandPinky1",
+      "children": [
+        "mixamorig:LeftHandPinky3"
+      ],
+      "position": [
+        0.3676449198979702,
+        0.9204611210814518,
+        -0.011140691618661118
+      ],
+      "weightSum": 18.96648597717285,
+      "weightedVertices": 41,
+      "bindError": 3.5975412399080753e-07,
+      "supportMin": [
+        0.35713323950767517,
+        0.8943354487419128,
+        -0.020880894735455513
+      ],
+      "supportMax": [
+        0.3826889395713806,
+        0.9300439357757568,
+        0.002640196355059743
+      ],
+      "weightCentroid": [
+        0.3678240180015564,
+        0.9117655158042908,
+        -0.009195505641400814
+      ]
+    },
+    {
+      "jointIndex": 18,
+      "nodeId": 9,
+      "name": "mixamorig:LeftHandPinky3",
+      "parent": "mixamorig:LeftHandPinky2",
+      "children": [
+        "mixamorig:LeftHandPinky4"
+      ],
+      "position": [
+        0.3676448798517791,
+        0.9022001804274403,
+        -0.006122471880512952
+      ],
+      "weightSum": 32.489322662353516,
+      "weightedVertices": 57,
+      "bindError": 3.623687596099323e-07,
+      "supportMin": [
+        0.34716230630874634,
+        0.8628138303756714,
+        -0.019879819825291634
+      ],
+      "supportMax": [
+        0.38670241832733154,
+        0.9040012955665588,
+        0.012011983431875706
+      ],
+      "weightCentroid": [
+        0.3607976734638214,
+        0.8830081820487976,
+        -0.0045020077377557755
+      ]
+    },
+    {
+      "jointIndex": 19,
+      "nodeId": 8,
+      "name": "mixamorig:LeftHandPinky4",
+      "parent": "mixamorig:LeftHandPinky3",
+      "children": [],
+      "position": [
+        0.3640217857048614,
+        0.8841039674674623,
+        -0.0037135217971569585
+      ],
+      "weightSum": 0.0,
+      "weightedVertices": 0,
+      "bindError": 3.9396190842921897e-07
+    },
+    {
+      "jointIndex": 20,
+      "nodeId": 15,
+      "name": "mixamorig:LeftHandRing1",
+      "parent": "mixamorig:LeftHand",
+      "children": [
+        "mixamorig:LeftHandRing2"
+      ],
+      "position": [
+        0.3750721562252745,
+        0.9395362359849398,
+        0.011140815825247534
+      ],
+      "weightSum": 25.17893409729004,
+      "weightedVertices": 67,
+      "bindError": 3.122345702943202e-07,
+      "supportMin": [
+        0.3404470980167389,
+        0.9159260392189026,
+        -0.021623438224196434
+      ],
+      "supportMax": [
+        0.3969089388847351,
+        0.9695116281509399,
+        0.0300016850233078
+      ],
+      "weightCentroid": [
+        0.3764464855194092,
+        0.929595410823822,
+        0.007241385523229837
+      ]
+    },
+    {
+      "jointIndex": 21,
+      "nodeId": 14,
+      "name": "mixamorig:LeftHandRing2",
+      "parent": "mixamorig:LeftHandRing1",
+      "children": [
+        "mixamorig:LeftHandRing3"
+      ],
+      "position": [
+        0.3800947382653245,
+        0.9194457173171763,
+        0.011140813965572751
+      ],
+      "weightSum": 7.192477226257324,
+      "weightedVertices": 30,
+      "bindError": 3.1056621420215424e-07,
+      "supportMin": [
+        0.36565032601356506,
+        0.8928387761116028,
+        -0.003472043201327324
+      ],
+      "supportMax": [
+        0.3889506757259369,
+        0.9252310395240784,
+        0.019279861822724342
+      ],
+      "weightCentroid": [
+        0.3791954815387726,
+        0.9094920754432678,
+        0.007917476817965508
+      ]
+    },
+    {
+      "jointIndex": 22,
+      "nodeId": 13,
+      "name": "mixamorig:LeftHandRing3",
+      "parent": "mixamorig:LeftHandRing2",
+      "children": [
+        "mixamorig:LeftHandRing4"
+      ],
+      "position": [
+        0.3798810812282617,
+        0.8993549289499619,
+        0.011140819342393483
+      ],
+      "weightSum": 50.60374069213867,
+      "weightedVertices": 98,
+      "bindError": 3.1108228310157415e-07,
+      "supportMin": [
+        0.34953686594963074,
+        0.8428759574890137,
+        -0.0032151031773537397
+      ],
+      "supportMax": [
+        0.3959224820137024,
+        0.8991703391075134,
+        0.037499234080314636
+      ],
+      "weightCentroid": [
+        0.37007245421409607,
+        0.8737470507621765,
+        0.012882998213171959
+      ]
+    },
+    {
+      "jointIndex": 23,
+      "nodeId": 12,
+      "name": "mixamorig:LeftHandRing4",
+      "parent": "mixamorig:LeftHandRing3",
+      "children": [],
+      "position": [
+        0.37467808244589884,
+        0.879330938515887,
+        0.011140824038490454
+      ],
+      "weightSum": 0.0,
+      "weightedVertices": 0,
+      "bindError": 3.11775951965243e-07
+    },
+    {
+      "jointIndex": 24,
+      "nodeId": 19,
+      "name": "mixamorig:LeftHandMiddle1",
+      "parent": "mixamorig:LeftHand",
+      "children": [
+        "mixamorig:LeftHandMiddle2"
+      ],
+      "position": [
+        0.3824992778414258,
+        0.9395362173085089,
+        0.02599515383634625
+      ],
+      "weightSum": 19.01258087158203,
+      "weightedVertices": 55,
+      "bindError": 3.0587597021902724e-07,
+      "supportMin": [
+        0.3648170530796051,
+        0.9106286764144897,
+        0.006102498155087233
+      ],
+      "supportMax": [
+        0.39767253398895264,
+        0.9727751612663269,
+        0.052174653857946396
+      ],
+      "weightCentroid": [
+        0.3894437253475189,
+        0.9337103962898254,
+        0.02754586562514305
+      ]
+    },
+    {
+      "jointIndex": 25,
+      "nodeId": 18,
+      "name": "mixamorig:LeftHandMiddle2",
+      "parent": "mixamorig:LeftHandMiddle1",
+      "children": [
+        "mixamorig:LeftHandMiddle3"
+      ],
+      "position": [
+        0.38695950612217944,
+        0.9172348736987176,
+        0.02599515135179076
+      ],
+      "weightSum": 5.488436222076416,
+      "weightedVertices": 15,
+      "bindError": 3.338213891423969e-07,
+      "supportMin": [
+        0.378852903842926,
+        0.8878729939460754,
+        0.014709992334246635
+      ],
+      "supportMax": [
+        0.3984890878200531,
+        0.9106286764144897,
+        0.03814174234867096
+      ],
+      "weightCentroid": [
+        0.38760751485824585,
+        0.9012516140937805,
+        0.02440587431192398
+      ]
+    },
+    {
+      "jointIndex": 26,
+      "nodeId": 17,
+      "name": "mixamorig:LeftHandMiddle3",
+      "parent": "mixamorig:LeftHandMiddle2",
+      "children": [
+        "mixamorig:LeftHandMiddle4"
+      ],
+      "position": [
+        0.38813158074161497,
+        0.8952210789419627,
+        0.027789982955882142
+      ],
+      "weightSum": 41.91026306152344,
+      "weightedVertices": 108,
+      "bindError": 3.689320186572864e-07,
+      "supportMin": [
+        0.3536923825740814,
+        0.8428759574890137,
+        0.005487112328410149
+      ],
+      "supportMax": [
+        0.3984890878200531,
+        0.8953456878662109,
+        0.05296479910612106
+      ],
+      "weightCentroid": [
+        0.3759024143218994,
+        0.8691211342811584,
+        0.030170908197760582
+      ]
+    },
+    {
+      "jointIndex": 27,
+      "nodeId": 16,
+      "name": "mixamorig:LeftHandMiddle4",
+      "parent": "mixamorig:LeftHandMiddle3",
+      "children": [],
+      "position": [
+        0.3827710339987961,
+        0.8737787888944821,
+        0.033150583152696034
+      ],
+      "weightSum": 0.0,
+      "weightedVertices": 0,
+      "bindError": 4.056534835816805e-07
+    },
+    {
+      "jointIndex": 28,
+      "nodeId": 23,
+      "name": "mixamorig:LeftHandIndex1",
+      "parent": "mixamorig:LeftHand",
+      "children": [
+        "mixamorig:LeftHandIndex2"
+      ],
+      "position": [
+        0.3824992871529865,
+        0.9395362736028562,
+        0.04827663620731625
+      ],
+      "weightSum": 10.262511253356934,
+      "weightedVertices": 20,
+      "bindError": 2.858650651194061e-07,
+      "supportMin": [
+        0.3648170530796051,
+        0.9123452305793762,
+        0.03638792410492897
+      ],
+      "supportMax": [
+        0.3969036042690277,
+        0.9614462852478027,
+        0.052174653857946396
+      ],
+      "weightCentroid": [
+        0.38221848011016846,
+        0.9352009296417236,
+        0.04524486884474754
+      ]
+    },
+    {
+      "jointIndex": 29,
+      "nodeId": 22,
+      "name": "mixamorig:LeftHandIndex2",
+      "parent": "mixamorig:LeftHandIndex1",
+      "children": [
+        "mixamorig:LeftHandIndex3"
+      ],
+      "position": [
+        0.38757228945322575,
+        0.9141714959102771,
+        0.048276645931869706
+      ],
+      "weightSum": 4.671657562255859,
+      "weightedVertices": 10,
+      "bindError": 3.0210182155876453e-07,
+      "supportMin": [
+        0.37818393111228943,
+        0.8944934010505676,
+        0.03814174234867096
+      ],
+      "supportMax": [
+        0.39870119094848633,
+        0.9123452305793762,
+        0.0517648346722126
+      ],
+      "weightCentroid": [
+        0.3869638442993164,
+        0.8968798518180847,
+        0.04766596853733063
+      ]
+    },
+    {
+      "jointIndex": 30,
+      "nodeId": 21,
+      "name": "mixamorig:LeftHandIndex3",
+      "parent": "mixamorig:LeftHandIndex2",
+      "children": [
+        "mixamorig:LeftHandIndex4"
+      ],
+      "position": [
+        0.38574662417102745,
+        0.8898608929885665,
+        0.05245647827788551
+      ],
+      "weightSum": 30.019947052001953,
+      "weightedVertices": 51,
+      "bindError": 3.2703328667338383e-07,
+      "supportMin": [
+        0.3598916530609131,
+        0.8428759574890137,
+        0.022959912195801735
+      ],
+      "supportMax": [
+        0.38701745867729187,
+        0.879800021648407,
+        0.05296479910612106
+      ],
+      "weightCentroid": [
+        0.37493202090263367,
+        0.8587690591812134,
+        0.04294503852725029
+      ]
+    },
+    {
+      "jointIndex": 31,
+      "nodeId": 20,
+      "name": "mixamorig:LeftHandIndex4",
+      "parent": "mixamorig:LeftHandIndex3",
+      "children": [],
+      "position": [
+        0.37894094001442374,
+        0.8658853285548357,
+        0.05214543668431983
+      ],
+      "weightSum": 0.0,
+      "weightedVertices": 0,
+      "bindError": 3.0077734010248353e-07
+    },
+    {
+      "jointIndex": 32,
+      "nodeId": 39,
+      "name": "mixamorig:RightShoulder",
+      "parent": "mixamorig:Spine2",
+      "children": [
+        "mixamorig:RightArm"
+      ],
+      "position": [
+        -0.03372741977056498,
+        1.5044357425845032,
+        -0.01975742826900094
+      ],
+      "weightSum": 435.6993408203125,
+      "weightedVertices": 1130,
+      "bindError": 2.2679700897171307e-07,
+      "supportMin": [
+        -0.22573250532150269,
+        1.3500933647155762,
+        -0.13697092235088348
+      ],
+      "supportMax": [
+        0.05321773886680603,
+        1.6425598859786987,
+        0.13352106511592865
+      ],
+      "weightCentroid": [
+        -0.1094316616654396,
+        1.5173002481460571,
+        -0.030319981276988983
+      ]
+    },
+    {
+      "jointIndex": 33,
+      "nodeId": 38,
+      "name": "mixamorig:RightArm",
+      "parent": "mixamorig:RightShoulder",
+      "children": [
+        "mixamorig:RightForeArm"
+      ],
+      "position": [
+        -0.15997490301588765,
+        1.5044355758142163,
+        -0.035079921096753355
+      ],
+      "weightSum": 601.7731323242188,
+      "weightedVertices": 1123,
+      "bindError": 4.7617300458213663e-07,
+      "supportMin": [
+        -0.2808244228363037,
+        1.1877247095108032,
+        -0.13607357442378998
+      ],
+      "supportMax": [
+        -0.07592769712209702,
+        1.5901583433151245,
+        0.10187283903360367
+      ],
+      "weightCentroid": [
+        -0.18804533779621124,
+        1.395033597946167,
+        -0.0370417982339859
+      ]
+    },
+    {
+      "jointIndex": 34,
+      "nodeId": 37,
+      "name": "mixamorig:RightForeArm",
+      "parent": "mixamorig:RightArm",
+      "children": [
+        "mixamorig:RightHand"
+      ],
+      "position": [
+        -0.23380886260366746,
+        1.2501163963725683,
+        -0.027257588903832557
+      ],
+      "weightSum": 224.37335205078125,
+      "weightedVertices": 357,
+      "bindError": 3.008856150898964e-07,
+      "supportMin": [
+        -0.37594789266586304,
+        0.9402836561203003,
+        -0.065626360476017
+      ],
+      "supportMax": [
+        -0.17583529651165009,
+        1.2902899980545044,
+        0.06724118441343307
+      ],
+      "weightCentroid": [
+        -0.2806366980075836,
+        1.131809949874878,
+        -0.008443801663815975
+      ]
+    },
+    {
+      "jointIndex": 35,
+      "nodeId": 36,
+      "name": "mixamorig:RightHand",
+      "parent": "mixamorig:RightForeArm",
+      "children": [
+        "mixamorig:RightHandMiddle1",
+        "mixamorig:RightHandThumb1"
+      ],
+      "position": [
+        -0.3363564274652032,
+        1.0204091925117666,
+        0.012203964103913452
+      ],
+      "weightSum": 217.56661987304688,
+      "weightedVertices": 438,
+      "bindError": 2.9250188826601686e-07,
+      "supportMin": [
+        -0.39870110154151917,
+        0.8580508232116699,
+        -0.022326868027448654
+      ],
+      "supportMax": [
+        -0.30769187211990356,
+        1.0466995239257812,
+        0.07611759006977081
+      ],
+      "weightCentroid": [
+        -0.3591518700122833,
+        0.9421970248222351,
+        0.020930619910359383
+      ]
+    },
+    {
+      "jointIndex": 36,
+      "nodeId": 31,
+      "name": "mixamorig:RightHandMiddle1",
+      "parent": "mixamorig:RightHand",
+      "children": [
+        "mixamorig:RightHandMiddle2"
+      ],
+      "position": [
+        -0.37507189643201977,
+        0.9395362419132486,
+        0.025995137718106763
+      ],
+      "weightSum": 46.87251281738281,
+      "weightedVertices": 150,
+      "bindError": 4.0892410543841e-07,
+      "supportMin": [
+        -0.39616304636001587,
+        0.89102703332901,
+        -0.022326868027448654
+      ],
+      "supportMax": [
+        -0.3394443988800049,
+        0.9736272096633911,
+        0.0480818897485733
+      ],
+      "weightCentroid": [
+        -0.37459245324134827,
+        0.9261336922645569,
+        0.00901783350855112
+      ]
+    },
+    {
+      "jointIndex": 37,
+      "nodeId": 30,
+      "name": "mixamorig:RightHandMiddle2",
+      "parent": "mixamorig:RightHandMiddle1",
+      "children": [
+        "mixamorig:RightHandMiddle3"
+      ],
+      "position": [
+        -0.3795321836748021,
+        0.9172349259123673,
+        0.025995143133323528
+      ],
+      "weightSum": 31.507190704345703,
+      "weightedVertices": 128,
+      "bindError": 5.648982743581515e-07,
+      "supportMin": [
+        -0.39787793159484863,
+        0.8619951605796814,
+        -0.02090969681739807
+      ],
+      "supportMax": [
+        -0.3469795286655426,
+        0.9338735938072205,
+        0.027417324483394623
+      ],
+      "weightCentroid": [
+        -0.3707134425640106,
+        0.900340735912323,
+        0.0018298320937901735
+      ]
+    },
+    {
+      "jointIndex": 38,
+      "nodeId": 29,
+      "name": "mixamorig:RightHandMiddle3",
+      "parent": "mixamorig:RightHandMiddle2",
+      "children": [
+        "mixamorig:RightHandMiddle4"
+      ],
+      "position": [
+        -0.3807042617925041,
+        0.8952211330663028,
+        0.027789994760208065
+      ],
+      "weightSum": 81.68390655517578,
+      "weightedVertices": 122,
+      "bindError": 5.137150755825183e-07,
+      "supportMin": [
+        -0.3883541524410248,
+        0.8421943783760071,
+        -0.01283247023820877
+      ],
+      "supportMax": [
+        -0.3469795286655426,
+        0.8969328999519348,
+        0.05317356064915657
+      ],
+      "weightCentroid": [
+        -0.3659837245941162,
+        0.864182710647583,
+        0.02120807021856308
+      ]
+    },
+    {
+      "jointIndex": 39,
+      "nodeId": 28,
+      "name": "mixamorig:RightHandMiddle4",
+      "parent": "mixamorig:RightHandMiddle3",
+      "children": [],
+      "position": [
+        -0.37534375483007765,
+        0.8737787941416867,
+        0.033150575476337596
+      ],
+      "weightSum": 0.0,
+      "weightedVertices": 0,
+      "bindError": 5.293159733403717e-07
+    },
+    {
+      "jointIndex": 40,
+      "nodeId": 35,
+      "name": "mixamorig:RightHandThumb1",
+      "parent": "mixamorig:RightHand",
+      "children": [
+        "mixamorig:RightHandThumb2"
+      ],
+      "position": [
+        -0.3750718797382827,
+        0.9395361672279247,
+        0.0482766321313634
+      ],
+      "weightSum": 40.51459503173828,
+      "weightedVertices": 119,
+      "bindError": 3.760208989643617e-07,
+      "supportMin": [
+        -0.3958977162837982,
+        0.8964459896087646,
+        0.025231044739484787
+      ],
+      "supportMax": [
+        -0.3209349513053894,
+        0.9862473607063293,
+        0.07611759006977081
+      ],
+      "weightCentroid": [
+        -0.3590434789657593,
+        0.9336832165718079,
+        0.054904330521821976
+      ]
+    },
+    {
+      "jointIndex": 41,
+      "nodeId": 34,
+      "name": "mixamorig:RightHandThumb2",
+      "parent": "mixamorig:RightHandThumb1",
+      "children": [
+        "mixamorig:RightHandThumb3"
+      ],
+      "position": [
+        -0.37963335593228187,
+        0.9167285285900066,
+        0.048276632590228866
+      ],
+      "weightSum": 12.720335006713867,
+      "weightedVertices": 49,
+      "bindError": 3.915692256322448e-07,
+      "supportMin": [
+        -0.39614877104759216,
+        0.8956778645515442,
+        0.045606572180986404
+      ],
+      "supportMax": [
+        -0.3383543789386749,
+        0.9291790127754211,
+        0.07611759006977081
+      ],
+      "weightCentroid": [
+        -0.3600802421569824,
+        0.9114169478416443,
+        0.06174395978450775
+      ]
+    },
+    {
+      "jointIndex": 42,
+      "nodeId": 33,
+      "name": "mixamorig:RightHandThumb3",
+      "parent": "mixamorig:RightHandThumb2",
+      "children": [
+        "mixamorig:RightHandThumb4"
+      ],
+      "position": [
+        -0.3798917613081273,
+        0.894578563869981,
+        0.050883918164862284
+      ],
+      "weightSum": 20.961153030395508,
+      "weightedVertices": 52,
+      "bindError": 3.942716301316781e-07,
+      "supportMin": [
+        -0.39614877104759216,
+        0.8453579545021057,
+        0.04051204025745392
+      ],
+      "supportMax": [
+        -0.34555235505104065,
+        0.9073711037635803,
+        0.07611759006977081
+      ],
+      "weightCentroid": [
+        -0.3705078959465027,
+        0.8765656352043152,
+        0.05333264544606209
+      ]
+    },
+    {
+      "jointIndex": 43,
+      "nodeId": 32,
+      "name": "mixamorig:RightHandThumb4",
+      "parent": "mixamorig:RightHandThumb3",
+      "children": [],
+      "position": [
+        -0.3727717378859755,
+        0.8732185080126542,
+        0.05570379754158097
+      ],
+      "weightSum": 0.0,
+      "weightedVertices": 0,
+      "bindError": 4.253562758682605e-07
+    },
+    {
+      "jointIndex": 44,
+      "nodeId": 47,
+      "name": "mixamorig:LeftUpLeg",
+      "parent": "mixamorig:Hips",
+      "children": [
+        "mixamorig:LeftLeg"
+      ],
+      "position": [
+        0.053064497099951285,
+        1.0158154478838495,
+        0.017852746229332903
+      ],
+      "weightSum": 1267.1783447265625,
+      "weightedVertices": 3201,
+      "bindError": 6.401430835987582e-06,
+      "supportMin": [
+        -0.11123761534690857,
+        0.5440161824226379,
+        -0.10584217309951782
+      ],
+      "supportMax": [
+        0.24049340188503265,
+        1.1213182210922241,
+        0.16999013721942902
+      ],
+      "weightCentroid": [
+        0.09098933637142181,
+        0.8347291946411133,
+        0.07013825327157974
+      ]
+    },
+    {
+      "jointIndex": 45,
+      "nodeId": 46,
+      "name": "mixamorig:LeftLeg",
+      "parent": "mixamorig:LeftUpLeg",
+      "children": [
+        "mixamorig:LeftFoot"
+      ],
+      "position": [
+        0.0779357258702552,
+        0.5774037780647896,
+        0.007256790721850769
+      ],
+      "weightSum": 215.0458984375,
+      "weightedVertices": 482,
+      "bindError": 6.387525052146472e-06,
+      "supportMin": [
+        0.014759225770831108,
+        0.12453614920377731,
+        -0.09813772886991501
+      ],
+      "supportMax": [
+        0.14648568630218506,
+        0.602380096912384,
+        0.04726994410157204
+      ],
+      "weightCentroid": [
+        0.07375726103782654,
+        0.3657050132751465,
+        -0.012365495786070824
+      ]
+    },
+    {
+      "jointIndex": 46,
+      "nodeId": 45,
+      "name": "mixamorig:LeftFoot",
+      "parent": "mixamorig:LeftLeg",
+      "children": [
+        "mixamorig:LeftToeBase"
+      ],
+      "position": [
+        0.04922437203159728,
+        0.1384976386297891,
+        -0.026673573494694233
+      ],
+      "weightSum": 113.57145690917969,
+      "weightedVertices": 254,
+      "bindError": 6.393087555439274e-06,
+      "supportMin": [
+        -0.01318278443068266,
+        0.03486277908086777,
+        -0.06072600185871124
+      ],
+      "supportMax": [
+        0.10058897733688354,
+        0.1728513538837433,
+        0.1093822792172432
+      ],
+      "weightCentroid": [
+        0.04050507768988609,
+        0.09968440234661102,
+        0.017431044951081276
+      ]
+    },
+    {
+      "jointIndex": 47,
+      "nodeId": 44,
+      "name": "mixamorig:LeftToeBase",
+      "parent": "mixamorig:LeftFoot",
+      "children": [
+        "mixamorig:LeftToe_End"
+      ],
+      "position": [
+        0.05352281763673928,
+        0.04125822225748503,
+        0.0821144219243441
+      ],
+      "weightSum": 234.28453063964844,
+      "weightedVertices": 701,
+      "bindError": 6.358253611432014e-06,
+      "supportMin": [
+        0.01280716061592102,
+        0.006019956897944212,
+        -0.1003638356924057
+      ],
+      "supportMax": [
+        0.24049340188503265,
+        0.8837512135505676,
+        0.1587052196264267
+      ],
+      "weightCentroid": [
+        0.16148309409618378,
+        0.5989058017730713,
+        0.04102707281708717
+      ]
+    },
+    {
+      "jointIndex": 48,
+      "nodeId": 43,
+      "name": "mixamorig:LeftToe_End",
+      "parent": "mixamorig:LeftToeBase",
+      "children": [],
+      "position": [
+        0.36764484267950887,
+        0.9618176480529421,
+        0.018565762613152542
+      ],
+      "weightSum": 0.0,
+      "weightedVertices": 0,
+      "bindError": 6.4315603015495485e-06
+    },
+    {
+      "jointIndex": 49,
+      "nodeId": 49,
+      "name": "mixamorig:RightUpLeg",
+      "parent": "mixamorig:Hips",
+      "children": [
+        "mixamorig:RightLeg"
+      ],
+      "position": [
+        -0.06375935669461734,
+        1.01581544311012,
+        0.017852746546288507
+      ],
+      "weightSum": 1508.744140625,
+      "weightedVertices": 3402,
+      "bindError": 2.198787317168222e-06,
+      "supportMin": [
+        -0.2456062138080597,
+        0.5359615087509155,
+        -0.16401933133602142
+      ],
+      "supportMax": [
+        0.11662186682224274,
+        1.1101174354553223,
+        0.16999013721942902
+      ],
+      "weightCentroid": [
+        -0.11112461984157562,
+        0.8247587084770203,
+        0.06741134077310562
+      ]
+    },
+    {
+      "jointIndex": 50,
+      "nodeId": 48,
+      "name": "mixamorig:RightLeg",
+      "parent": "mixamorig:RightUpLeg",
+      "children": [],
+      "position": [
+        -0.0861409534195643,
+        0.5774034582079361,
+        0.007256611864163832
+      ],
+      "weightSum": 301.7607116699219,
+      "weightedVertices": 722,
+      "bindError": 2.2043844804367552e-06,
+      "supportMin": [
+        -0.1456400454044342,
+        3.3040189009625465e-05,
+        -0.12379017472267151
+      ],
+      "supportMax": [
+        -0.008692067116498947,
+        0.6001220345497131,
+        0.08381807059049606
+      ],
+      "weightCentroid": [
+        -0.08606967329978943,
+        0.29170548915863037,
+        -0.021029863506555557
+      ]
+    },
+    {
+      "jointIndex": 51,
+      "nodeId": 61,
+      "name": "Bone_003",
+      "parent": "mixamorig:Hips",
+      "children": [
+        "Bone_002"
+      ],
+      "position": [
+        0.0037136277855476935,
+        1.1623512340137165,
+        0.0037135805452641005
+      ],
+      "weightSum": 670.3079833984375,
+      "weightedVertices": 2338,
+      "bindError": 3.3364272145064433e-07,
+      "supportMin": [
+        -0.17701983451843262,
+        0.9416288137435913,
+        -0.1638808697462082
+      ],
+      "supportMax": [
+        0.1966972053050995,
+        1.3044440746307373,
+        0.14671869575977325
+      ],
+      "weightCentroid": [
+        0.03365226462483406,
+        1.1150013208389282,
+        -0.03187185525894165
+      ]
+    },
+    {
+      "jointIndex": 52,
+      "nodeId": 60,
+      "name": "Bone_002",
+      "parent": "Bone_003",
+      "children": [
+        "Bone_010",
+        "Bone_015"
+      ],
+      "position": [
+        0.0037136267414861557,
+        1.0360894340282087,
+        0.0037135922514074013
+      ],
+      "weightSum": 457.81610107421875,
+      "weightedVertices": 1808,
+      "bindError": 2.7294068116745507e-07,
+      "supportMin": [
+        -0.21036970615386963,
+        0.8791357278823853,
+        -0.16924314200878143
+      ],
+      "supportMax": [
+        0.1351175308227539,
+        1.210863709449768,
+        0.12327424436807632
+      ],
+      "weightCentroid": [
+        -0.09381650388240814,
+        1.0166356563568115,
+        -0.06462429463863373
+      ]
+    },
+    {
+      "jointIndex": 53,
+      "nodeId": 54,
+      "name": "Bone_010",
+      "parent": "Bone_002",
+      "children": [
+        "Bone_009"
+      ],
+      "position": [
+        -0.09283958515017847,
+        0.9989536654673024,
+        -0.01856790595660287
+      ],
+      "weightSum": 1763.119384765625,
+      "weightedVertices": 3940,
+      "bindError": 2.33559489637436e-07,
+      "supportMin": [
+        -0.2456062138080597,
+        0.5314455628395081,
+        -0.19854101538658142
+      ],
+      "supportMax": [
+        0.1043788343667984,
+        1.127941370010376,
+        0.1562018096446991
+      ],
+      "weightCentroid": [
+        -0.12391223013401031,
+        0.82927405834198,
+        -0.06494564563035965
+      ]
+    },
+    {
+      "jointIndex": 54,
+      "nodeId": 53,
+      "name": "Bone_009",
+      "parent": "Bone_010",
+      "children": [
+        "Bone_008"
+      ],
+      "position": [
+        -0.07798520843126579,
+        0.583032343619437,
+        -0.0408493740327312
+      ],
+      "weightSum": 432.1727294921875,
+      "weightedVertices": 830,
+      "bindError": 1.0688197327191062e-07,
+      "supportMin": [
+        -0.1456400454044342,
+        0.04874530807137489,
+        -0.12424352020025253
+      ],
+      "supportMax": [
+        0.04760962352156639,
+        0.6398038864135742,
+        0.026115436106920242
+      ],
+      "weightCentroid": [
+        -0.06400947272777557,
+        0.36171281337738037,
+        -0.06656036525964737
+      ]
+    },
+    {
+      "jointIndex": 55,
+      "nodeId": 52,
+      "name": "Bone_008",
+      "parent": "Bone_009",
+      "children": [
+        "Bone_007"
+      ],
+      "position": [
+        -0.04827654021165263,
+        0.14482962185952492,
+        -0.0408493374688558
+      ],
+      "weightSum": 370.44482421875,
+      "weightedVertices": 865,
+      "bindError": 1.4655148704073727e-07,
+      "supportMin": [
+        -0.11125800758600235,
+        4.6231947159469655e-09,
+        -0.10928920656442642
+      ],
+      "supportMax": [
+        0.08842206001281738,
+        0.1952780932188034,
+        0.12829284369945526
+      ],
+      "weightCentroid": [
+        -0.03548410162329674,
+        0.07870975136756897,
+        -0.00838078185915947
+      ]
+    },
+    {
+      "jointIndex": 56,
+      "nodeId": 51,
+      "name": "Bone_007",
+      "parent": "Bone_008",
+      "children": [
+        "Bone_006"
+      ],
+      "position": [
+        -0.04827654291286699,
+        0.033422143308945704,
+        0.07055814488467099
+      ],
+      "weightSum": 130.06324768066406,
+      "weightedVertices": 329,
+      "bindError": 1.6178830082810726e-07,
+      "supportMin": [
+        -0.11125800758600235,
+        0.005667558871209621,
+        0.015281731262803078
+      ],
+      "supportMax": [
+        0.01671804115176201,
+        0.09186091274023056,
+        0.19843120872974396
+      ],
+      "weightCentroid": [
+        -0.05056549236178398,
+        0.0404917411506176,
+        0.10698048770427704
+      ]
+    },
+    {
+      "jointIndex": 57,
+      "nodeId": 50,
+      "name": "Bone_006",
+      "parent": "Bone_007",
+      "children": [],
+      "position": [
+        -0.048276549020931876,
+        0.025994966988788892,
+        0.13740264774519179
+      ],
+      "weightSum": 86.86820983886719,
+      "weightedVertices": 170,
+      "bindError": 1.5924916791308743e-07,
+      "supportMin": [
+        -0.11000669747591019,
+        0.005667558871209621,
+        0.09276893734931946
+      ],
+      "supportMax": [
+        0.027257435023784637,
+        0.060607682913541794,
+        0.19843120872974396
+      ],
+      "weightCentroid": [
+        -0.05066714808344841,
+        0.03150024637579918,
+        0.1638939082622528
+      ]
+    },
+    {
+      "jointIndex": 58,
+      "nodeId": 59,
+      "name": "Bone_015",
+      "parent": "Bone_002",
+      "children": [
+        "Bone_014"
+      ],
+      "position": [
+        0.10026672665850346,
+        0.9989535753939568,
+        -0.018567913798260356
+      ],
+      "weightSum": 2213.7021484375,
+      "weightedVertices": 4278,
+      "bindError": 1.7697753618151069e-07,
+      "supportMin": [
+        -0.1453217715024948,
+        0.5350460410118103,
+        -0.19854101538658142
+      ],
+      "supportMax": [
+        0.24049340188503265,
+        1.1761000156402588,
+        0.16205085813999176
+      ],
+      "weightCentroid": [
+        0.11961902678012848,
+        0.856397807598114,
+        -0.06301362067461014
+      ]
+    },
+    {
+      "jointIndex": 59,
+      "nodeId": 58,
+      "name": "Bone_014",
+      "parent": "Bone_015",
+      "children": [
+        "Bone_013"
+      ],
+      "position": [
+        0.08541236192946648,
+        0.5830322005064805,
+        -0.04084937297569968
+      ],
+      "weightSum": 408.0636901855469,
+      "weightedVertices": 755,
+      "bindError": 1.8082958452847464e-07,
+      "supportMin": [
+        -0.038701172918081284,
+        0.04096761718392372,
+        -0.1236271783709526
+      ],
+      "supportMax": [
+        0.14648568630218506,
+        0.6363109350204468,
+        0.01706499606370926
+      ],
+      "weightCentroid": [
+        0.07474472373723984,
+        0.3670874834060669,
+        -0.06888831406831741
+      ]
+    },
+    {
+      "jointIndex": 60,
+      "nodeId": 57,
+      "name": "Bone_013",
+      "parent": "Bone_014",
+      "children": [
+        "Bone_012"
+      ],
+      "position": [
+        0.05570366004039381,
+        0.14482948967449216,
+        -0.040849344944619524
+      ],
+      "weightSum": 295.0367431640625,
+      "weightedVertices": 676,
+      "bindError": 2.2574923885798626e-07,
+      "supportMin": [
+        -0.08452453464269638,
+        4.6231947159469655e-09,
+        -0.10928920656442642
+      ],
+      "supportMax": [
+        0.11092069000005722,
+        0.1728513538837433,
+        0.09728105366230011
+      ],
+      "weightCentroid": [
+        0.04357137531042099,
+        0.0661967545747757,
+        -0.03921321779489517
+      ]
+    },
+    {
+      "jointIndex": 61,
+      "nodeId": 56,
+      "name": "Bone_012",
+      "parent": "Bone_013",
+      "children": [
+        "Bone_011"
+      ],
+      "position": [
+        0.05570364078054185,
+        0.03342202586002525,
+        0.07055813086269222
+      ],
+      "weightSum": 85.40370178222656,
+      "weightedVertices": 248,
+      "bindError": 3.382689101050218e-07,
+      "supportMin": [
+        -0.01570100709795952,
+        0.005780435167253017,
+        0.006425079889595509
+      ],
+      "supportMax": [
+        0.11092069000005722,
+        0.07462434470653534,
+        0.1962704360485077
+      ],
+      "weightCentroid": [
+        0.05656399205327034,
+        0.0328206792473793,
+        0.1129484698176384
+      ]
+    },
+    {
+      "jointIndex": 62,
+      "nodeId": 55,
+      "name": "Bone_011",
+      "parent": "Bone_012",
+      "children": [],
+      "position": [
+        0.06313080331956032,
+        0.01856769529436756,
+        0.14482974941344312
+      ],
+      "weightSum": 73.76721954345703,
+      "weightedVertices": 131,
+      "bindError": 3.365918785913635e-07,
+      "supportMin": [
+        -0.016823802143335342,
+        0.00596867548301816,
+        0.10237346589565277
+      ],
+      "supportMax": [
+        0.10932081192731857,
+        0.05875910818576813,
+        0.19854101538658142
+      ],
+      "weightCentroid": [
+        0.05733198672533035,
+        0.029551753774285316,
+        0.17084719240665436
+      ]
+    }
+  ]
+}

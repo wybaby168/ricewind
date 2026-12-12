@@ -1,0 +1,22 @@
+{
+  "sourceSHA256": "b875a73bda98dccd37ee7d0764d33b02aafdc1a7e8aa6c9a449a329fe7e1c376",
+  "headSHA256": "1977919000c38956bb65ea8c888d96f821a01ce879cd09c701dd41afb86db8c8",
+  "high": {
+    "verticesWithUVSplits": 20422,
+    "triangles": 31568,
+    "boundaryEdges": 180,
+    "nonManifoldEdgesWithMoreThanTwoFaces": 0,
+    "inconsistentSharedEdges": 0
+  },
+  "low": {
+    "verticesWithUVSplits": 10877,
+    "triangles": 15784,
+    "boundaryEdges": 180,
+    "nonManifoldEdgesWithMoreThanTwoFaces": 0,
+    "inconsistentSharedEdges": 0
+  },
+  "unchangedSourceFacesCompared": 25275,
+  "unchangedSourceFacesReversed": 0,
+  "scope": "Winding/topology only. FrontSide rendered portraits are separately inspected.",
+  "passed": true
+}

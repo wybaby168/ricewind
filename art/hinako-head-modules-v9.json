@@ -1,0 +1,209 @@
+{
+  "file": "hinako-head-modules-v9.glb",
+  "sha256": "24b4915e30e8dd52f68c2c686f69f717525fec44d38cba374604e8ba8a734289",
+  "bytes": 15403168,
+  "kind": "Static editable authoring/inspection GLB",
+  "animatedReplacement": false,
+  "coordinateSystem": "Right-handed, Y up, +Z forward, metres. Origin and orientation use the production head bone at neutral evaluation.",
+  "sourceCharacterSHA256": "3484d127b8bbbedadaa503744ffa485f5d19831cc8c8ae867b8a96d2287c979c",
+  "sourceModuleSHA256": "8ed6e7fe861a0553ab72d5e24e6dd4df5c01b4c3af54d0a0cf84bae17a0d5915",
+  "sourceProportionsSHA256": "4279d2aebdd94b5b1f2421e155eb9458134dd3a94d03388e3bb33add3f557350",
+  "runtimeAuthority": "The playable HTML retains skinning, eyelid/jaw articulation, secondary motion, neck blending and procedural hair fibre shading. This static GLB preserves actual separated production geometry and neutral expression only.",
+  "modules": [
+    {
+      "name": "Eye_NegativeX",
+      "sourceMesh": "Meshy 原生眼表面 negativeX",
+      "vertices": 447,
+      "triangles": 729,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "name": "Eye_PositiveX",
+      "sourceMesh": "Meshy 原生眼表面 positiveX",
+      "vertices": 465,
+      "triangles": 795,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "name": "Oral_UpperArch",
+      "sourceMesh": "Hinako_Meshy_UpperArch",
+      "vertices": 3267,
+      "triangles": 4917,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "name": "Oral_LowerArch_And_Tongue",
+      "sourceMesh": "Hinako_Meshy_LowerArchAndTongue",
+      "vertices": 4815,
+      "triangles": 7079,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "name": "Skin_And_Neck",
+      "sourceMesh": "阳菜子 · 皮肤与连续头颈 · high",
+      "vertices": 32207,
+      "triangles": 52850,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "_HINAKO_CANONICAL",
+        "_HINAKO_NECK_BLEND",
+        "_HINAKO_NECK_COLOR"
+      ]
+    },
+    {
+      "name": "Hair_Fringe",
+      "sourceMesh": "阳菜子 · fringe · high",
+      "vertices": 26222,
+      "triangles": 46965,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "TANGENT",
+        "_HINAKO_CANONICAL",
+        "_HINAKO_HAIR_ROOT",
+        "_HINAKO_HAIR_TIP"
+      ]
+    },
+    {
+      "name": "Hair_SideLeft",
+      "sourceMesh": "阳菜子 · side-left · high",
+      "vertices": 11812,
+      "triangles": 20441,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "TANGENT",
+        "_HINAKO_CANONICAL",
+        "_HINAKO_HAIR_ROOT",
+        "_HINAKO_HAIR_TIP"
+      ]
+    },
+    {
+      "name": "Hair_SideRight",
+      "sourceMesh": "阳菜子 · side-right · high",
+      "vertices": 12822,
+      "triangles": 21765,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "TANGENT",
+        "_HINAKO_CANONICAL",
+        "_HINAKO_HAIR_ROOT",
+        "_HINAKO_HAIR_TIP"
+      ]
+    },
+    {
+      "name": "Hair_Rear",
+      "sourceMesh": "阳菜子 · rear · high",
+      "vertices": 54040,
+      "triangles": 95592,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "TANGENT",
+        "_HINAKO_CANONICAL",
+        "_HINAKO_HAIR_ROOT",
+        "_HINAKO_HAIR_TIP"
+      ]
+    },
+    {
+      "name": "Hair_Clip",
+      "sourceMesh": "阳菜子 · clip · high",
+      "vertices": 327,
+      "triangles": 480,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "_HINAKO_CANONICAL",
+        "_HINAKO_HAIR_ROOT",
+        "_HINAKO_HAIR_TIP"
+      ]
+    },
+    {
+      "name": "Scalp",
+      "sourceMesh": "阳菜子 · scalp · high",
+      "vertices": 2663,
+      "triangles": 4992,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "_HINAKO_CANONICAL"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "image": 0,
+      "bytes": 3396731,
+      "sha256": "34520129c0890dae5a7747f57242a951022d62e68776ae84f710c0ba19489112",
+      "originalEncodedBytesPreserved": true,
+      "roundTripSHA256": "34520129c0890dae5a7747f57242a951022d62e68776ae84f710c0ba19489112"
+    },
+    {
+      "image": 1,
+      "bytes": 960087,
+      "sha256": "161f2092ed8f02eb6a95f29dd742865ad22d02b52e5925aca27bc0af38d75b6b",
+      "originalEncodedBytesPreserved": true,
+      "roundTripSHA256": "161f2092ed8f02eb6a95f29dd742865ad22d02b52e5925aca27bc0af38d75b6b"
+    }
+  ],
+  "extensionsUsed": [
+    "KHR_materials_anisotropy",
+    "KHR_materials_specular"
+  ],
+  "checks": [
+    {
+      "name": "all 11 modules exist and have unique names",
+      "passed": true
+    },
+    {
+      "name": "separate position and index accessors for every mesh",
+      "passed": true
+    },
+    {
+      "name": "all images embedded with exact original bytes",
+      "passed": true
+    },
+    {
+      "name": "no external URIs or animation/skin substitute",
+      "passed": true
+    },
+    {
+      "name": "hair tip weights retained independently",
+      "passed": true
+    },
+    {
+      "name": "finite reparsed geometry and valid indices",
+      "passed": true
+    },
+    {
+      "name": "file remains below 25 MiB",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

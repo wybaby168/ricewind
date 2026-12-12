@@ -1,0 +1,884 @@
+{
+  "version": 6,
+  "scope": "Production world geometry, opaque leaf surfaces, shadow wind, fixed pools and distance LOD",
+  "gpuFrameRateMeasured": false,
+  "checks": [
+    {
+      "name": "twelve_fixed_lod_meshes",
+      "passed": true,
+      "data": [
+        "V6 grass / LOD 0",
+        "V6 grass / LOD 1",
+        "V6 grass / LOD 2",
+        "V6 leaves / LOD 0",
+        "V6 leaves / LOD 1",
+        "V6 leaves / LOD 2",
+        "V6 ferns / LOD 0",
+        "V6 ferns / LOD 1",
+        "V6 ferns / LOD 2",
+        "V6 forest / LOD 0",
+        "V6 forest / LOD 1",
+        "V6 forest / LOD 2"
+      ]
+    },
+    {
+      "name": "all_foliage_opaque_no_texture_cutout",
+      "passed": true
+    },
+    {
+      "name": "all_templates_have_volume",
+      "passed": true
+    },
+    {
+      "name": "all_geometry_finite",
+      "passed": true
+    },
+    {
+      "name": "all_have_per_vertex_wind_anchors",
+      "passed": true
+    },
+    {
+      "name": "shadow_and_colour_deform_identically",
+      "passed": true
+    },
+    {
+      "name": "six_field_varieties_and_enterable_house_retained",
+      "passed": true,
+      "data": {
+        "fields": 25,
+        "types": [
+          "seedling",
+          "cosmos",
+          "rice",
+          "vegetable",
+          "golden",
+          "sunflower"
+        ],
+        "houses": 1,
+        "interactionSpots": 10
+      }
+    },
+    {
+      "name": "actual_channel_and_indoor_acoustic_environment",
+      "passed": true,
+      "data": {
+        "channelSound": {
+          "waterDistance": 3.081105227585424,
+          "waterPan": 0.8499957391999171,
+          "waterKind": "canal",
+          "waterStrength": 1,
+          "vegetation": 0.48,
+          "surface": "road"
+        },
+        "insideSound": {
+          "waterDistance": 6.2528198100898775,
+          "waterPan": -0.5941420771154877,
+          "waterKind": "canal",
+          "waterStrength": 1,
+          "vegetation": 0,
+          "surface": "tatami"
+        }
+      }
+    },
+    {
+      "name": "pool_capacity_respected_high",
+      "passed": true
+    },
+    {
+      "name": "pool_capacity_respected_medium",
+      "passed": true
+    },
+    {
+      "name": "pool_capacity_respected_low",
+      "passed": true
+    },
+    {
+      "name": "quality_reduces_visible_triangles",
+      "passed": true,
+      "data": {
+        "high": 1357986,
+        "medium": 859848,
+        "low": 470340
+      }
+    },
+    {
+      "name": "bounded_vegetation_draw_calls",
+      "passed": true
+    },
+    {
+      "name": "high_detail_grass_near_spawn",
+      "passed": true,
+      "data": {
+        "grass": 1135,
+        "leaves": 1986
+      }
+    },
+    {
+      "name": "pool_geometry_and_buffers_reused",
+      "passed": true
+    },
+    {
+      "name": "stationary_camera_does_not_rebuild_instances",
+      "passed": true
+    },
+    {
+      "name": "out_of_range_all_foliage_culled",
+      "passed": true,
+      "data": 0
+    },
+    {
+      "name": "high_route_budget_below_1600k",
+      "passed": true,
+      "data": 1507928
+    }
+  ],
+  "samples": [
+    {
+      "place": "spawn",
+      "quality": "high",
+      "version": 6,
+      "technique": "Opaque curved geometry with shared fixed instance pools",
+      "billboards": 0,
+      "crossedCards": 0,
+      "alphaCutouts": 0,
+      "shadowWindMatched": true,
+      "runtimeGeometryAllocations": 0,
+      "rebuilds": 2,
+      "revision": 2,
+      "geometryTemplates": 12,
+      "sharedMaterials": 4,
+      "fixedInstanceCapacity": 59798,
+      "visibleInstances": 23163,
+      "visibleTriangles": 1357986,
+      "shadowTriangles": 760056,
+      "drawCalls": 11,
+      "kinds": {
+        "grass": {
+          "sourceInstances": 30256,
+          "culled": 22168,
+          "budgetDowngrades": 0,
+          "levels": [
+            {
+              "tier": 0,
+              "instances": 1135,
+              "capacity": 2400,
+              "trianglesPerInstance": 168,
+              "triangles": 190680,
+              "castsShadow": true
+            },
+            {
+              "tier": 1,
+              "instances": 1974,
+              "capacity": 6500,
+              "trianglesPerInstance": 40,
+              "triangles": 78960,
+              "castsShadow": false
+            },
+            {
+              "tier": 2,
+              "instances": 4979,
+              "capacity": 10000,
+              "trianglesPerInstance": 18,
+              "triangles": 89622,
+              "castsShadow": false
+            }
+          ]
+        },
+        "leaves": {
+          "sourceInstances": 24288,
+          "culled": 12433,
+          "budgetDowngrades": 0,
+          "levels": [
+            {
+              "tier": 0,
+              "instances": 1986,
+              "capacity": 2600,
+              "trianglesPerInstance": 240,
+              "triangles": 476640,
+              "castsShadow": true
+            },
+            {
+              "tier": 1,
+              "instances": 1902,
+              "capacity": 10500,
+              "trianglesPerInstance": 32,
+              "triangles": 60864,
+              "castsShadow": false
+            },
+            {
+              "tier": 2,
+              "instances": 7967,
+              "capacity": 22000,
+              "trianglesPerInstance": 12,
+              "triangles": 95604,
+              "castsShadow": false
+            }
+          ]
+        },
+        "ferns": {
+          "sourceInstances": 298,
+          "culled": 97,
+          "budgetDowngrades": 0,
+          "levels": [
+            {
+              "tier": 0,
+              "instances": 46,
+              "capacity": 100,
+              "trianglesPerInstance": 2016,
+              "triangles": 92736,
+              "castsShadow": true
+            },
+            {
+              "tier": 1,
+              "instances": 50,
+              "capacity": 220,
+              "trianglesPerInstance": 160,
+              "triangles": 8000,
+              "castsShadow": false
+            },
+            {
+              "tier": 2,
+              "instances": 105,
+              "capacity": 298,
+              "trianglesPerInstance": 96,
+              "triangles": 10080,
+              "castsShadow": false
+            }
+          ]
+        },
+        "forest": {
+          "sourceInstances": 4593,
+          "culled": 1574,
+          "budgetDowngrades": 0,
+          "levels": [
+            {
+              "tier": 0,
+              "instances": 0,
+              "capacity": 180,
+              "trianglesPerInstance": 1016,
+              "triangles": 0,
+              "castsShadow": false
+            },
+            {
+              "tier": 1,
+              "instances": 166,
+              "capacity": 1000,
+              "trianglesPerInstance": 160,
+              "triangles": 26560,
+              "castsShadow": false
+            },
+            {
+              "tier": 2,
+              "instances": 2853,
+              "capacity": 4000,
+              "trianglesPerInstance": 80,
+              "triangles": 228240,
+              "castsShadow": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "place": "spawn",
+      "quality": "medium",
+      "version": 6,
+      "technique": "Opaque curved geometry with shared fixed instance pools",
+      "billboards": 0,
+      "crossedCards": 0,
+      "alphaCutouts": 0,
+      "shadowWindMatched": true,
+      "runtimeGeometryAllocations": 0,
+      "rebuilds": 3,
+      "revision": 3,
+      "geometryTemplates": 12,
+      "sharedMaterials": 4,
+      "fixedInstanceCapacity": 59798,
+      "visibleInstances": 14307,
+      "visibleTriangles": 859848,
+      "shadowTriangles": 493656,
+      "drawCalls": 11,
+      "kinds": {
+        "grass": {
+          "sourceInstances": 30256,
+          "culled": 25364,
+          "budgetDowngrades": 0,
+          "levels": [
+            {
+              "tier": 0,
+              "instances": 671,
+              "capacity": 2400,
+              "trianglesPerInstance": 168,
+              "triangles": 112728,
+              "castsShadow": true
+            },
+            {
+              "tier": 1,
+              "instances": 1253,
+              "capacity": 6500,
+              "trianglesPerInstance": 40,
+              "triangles": 50120,
+              "castsShadow": false
+            },
+            {
+              "tier": 2,
+              "instances": 2968,
+              "capacity": 10000,
+              "trianglesPerInstance": 18,
+              "triangles": 53424,
+              "castsShadow": false
+            }
+          ]
+        },
+        "leaves": {
+          "sourceInstances": 24288,
+          "culled": 16583,
+          "budgetDowngrades": 0,
+          "levels": [
+            {
+              "tier": 0,
+              "instances": 1310,
+              "capacity": 2600,
+              "trianglesPerInstance": 240,
+              "triangles": 314400,
+              "castsShadow": true
+            },
+            {
+              "tier": 1,
+              "instances": 2201,
+              "capacity": 10500,
+              "trianglesPerInstance": 32,
+              "triangles": 70432,
+              "castsShadow": false
+            },
+            {
+              "tier": 2,
+              "instances": 4194,
+              "capacity": 22000,
+              "trianglesPerInstance": 12,
+              "triangles": 50328,
+              "castsShadow": false
+            }
+          ]
+        },
+        "ferns": {
+          "sourceInstances": 298,
+          "culled": 156,
+          "budgetDowngrades": 0,
+          "levels": [
+            {
+              "tier": 0,
+              "instances": 33,
+              "capacity": 100,
+              "trianglesPerInstance": 2016,
+              "triangles": 66528,
+              "castsShadow": true
+            },
+            {
+              "tier": 1,
+              "instances": 36,
+              "capacity": 220,
+              "trianglesPerInstance": 160,
+              "triangles": 5760,
+              "castsShadow": false
+            },
+            {
+              "tier": 2,
+              "instances": 73,
+              "capacity": 298,
+              "trianglesPerInstance": 96,
+              "triangles": 7008,
+              "castsShadow": false
+            }
+          ]
+        },
+        "forest": {
+          "sourceInstances": 4593,
+          "culled": 3025,
+          "budgetDowngrades": 0,
+          "levels": [
+            {
+              "tier": 0,
+              "instances": 0,
+              "capacity": 180,
+              "trianglesPerInstance": 1016,
+              "triangles": 0,
+              "castsShadow": false
+            },
+            {
+              "tier": 1,
+              "instances": 46,
+              "capacity": 1000,
+              "trianglesPerInstance": 160,
+              "triangles": 7360,
+              "castsShadow": false
+            },
+            {
+              "tier": 2,
+              "instances": 1522,
+              "capacity": 4000,
+              "trianglesPerInstance": 80,
+              "triangles": 121760,
+              "castsShadow": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "place": "spawn",
+      "quality": "low",
+      "version": 6,
+      "technique": "Opaque curved geometry with shared fixed instance pools",
+      "billboards": 0,
+      "crossedCards": 0,
+      "alphaCutouts": 0,
+      "shadowWindMatched": true,
+      "runtimeGeometryAllocations": 0,
+      "rebuilds": 4,
+      "revision": 4,
+      "geometryTemplates": 12,
+      "sharedMaterials": 4,
+      "fixedInstanceCapacity": 59798,
+      "visibleInstances": 7304,
+      "visibleTriangles": 470340,
+      "shadowTriangles": 0,
+      "drawCalls": 11,
+      "kinds": {
+        "grass": {
+          "sourceInstances": 30256,
+          "culled": 28076,
+          "budgetDowngrades": 0,
+          "levels": [
+            {
+              "tier": 0,
+              "instances": 287,
+              "capacity": 2400,
+              "trianglesPerInstance": 168,
+              "triangles": 48216,
+              "castsShadow": false
+            },
+            {
+              "tier": 1,
+              "instances": 551,
+              "capacity": 6500,
+              "trianglesPerInstance": 40,
+              "triangles": 22040,
+              "castsShadow": false
+            },
+            {
+              "tier": 2,
+              "instances": 1342,
+              "capacity": 10000,
+              "trianglesPerInstance": 18,
+              "triangles": 24156,
+              "castsShadow": false
+            }
+          ]
+        },
+        "leaves": {
+          "sourceInstances": 24288,
+          "culled": 19697,
+          "budgetDowngrades": 0,
+          "levels": [
+            {
+              "tier": 0,
+              "instances": 923,
+              "capacity": 2600,
+              "trianglesPerInstance": 240,
+              "triangles": 221520,
+              "castsShadow": false
+            },
+            {
+              "tier": 1,
+              "instances": 1422,
+              "capacity": 10500,
+              "trianglesPerInstance": 32,
+              "triangles": 45504,
+              "castsShadow": false
+            },
+            {
+              "tier": 2,
+              "instances": 2246,
+              "capacity": 22000,
+              "trianglesPerInstance": 12,
+              "triangles": 26952,
+              "castsShadow": false
+            }
+          ]
+        },
+        "ferns": {
+          "sourceInstances": 298,
+          "culled": 226,
+          "budgetDowngrades": 0,
+          "levels": [
+            {
+              "tier": 0,
+              "instances": 19,
+              "capacity": 100,
+              "trianglesPerInstance": 2016,
+              "triangles": 38304,
+              "castsShadow": false
+            },
+            {
+              "tier": 1,
+              "instances": 20,
+              "capacity": 220,
+              "trianglesPerInstance": 160,
+              "triangles": 3200,
+              "castsShadow": false
+            },
+            {
+              "tier": 2,
+              "instances": 33,
+              "capacity": 298,
+              "trianglesPerInstance": 96,
+              "triangles": 3168,
+              "castsShadow": false
+            }
+          ]
+        },
+        "forest": {
+          "sourceInstances": 4593,
+          "culled": 4132,
+          "budgetDowngrades": 0,
+          "levels": [
+            {
+              "tier": 0,
+              "instances": 0,
+              "capacity": 180,
+              "trianglesPerInstance": 1016,
+              "triangles": 0,
+              "castsShadow": false
+            },
+            {
+              "tier": 1,
+              "instances": 5,
+              "capacity": 1000,
+              "trianglesPerInstance": 160,
+              "triangles": 800,
+              "castsShadow": false
+            },
+            {
+              "tier": 2,
+              "instances": 456,
+              "capacity": 4000,
+              "trianglesPerInstance": 80,
+              "triangles": 36480,
+              "castsShadow": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "place": "route 0",
+      "quality": "high",
+      "visibleTriangles": 1233468,
+      "shadowTriangles": 617592,
+      "drawCalls": 11,
+      "grassHigh": 1163
+    },
+    {
+      "place": "route 1",
+      "quality": "high",
+      "visibleTriangles": 1507928,
+      "shadowTriangles": 934800,
+      "drawCalls": 11,
+      "grassHigh": 998
+    },
+    {
+      "place": "route 2",
+      "quality": "high",
+      "visibleTriangles": 1024848,
+      "shadowTriangles": 351048,
+      "drawCalls": 11,
+      "grassHigh": 1099
+    },
+    {
+      "place": "route 3",
+      "quality": "high",
+      "visibleTriangles": 1031606,
+      "shadowTriangles": 356160,
+      "drawCalls": 10,
+      "grassHigh": 1076
+    },
+    {
+      "place": "route 4",
+      "quality": "high",
+      "visibleTriangles": 1134768,
+      "shadowTriangles": 503184,
+      "drawCalls": 11,
+      "grassHigh": 1070
+    },
+    {
+      "place": "route 5",
+      "quality": "high",
+      "visibleTriangles": 1083566,
+      "shadowTriangles": 442080,
+      "drawCalls": 11,
+      "grassHigh": 1118
+    },
+    {
+      "place": "route 6",
+      "quality": "high",
+      "visibleTriangles": 1112142,
+      "shadowTriangles": 458160,
+      "drawCalls": 11,
+      "grassHigh": 1138
+    },
+    {
+      "place": "route 7",
+      "quality": "high",
+      "visibleTriangles": 951506,
+      "shadowTriangles": 279384,
+      "drawCalls": 11,
+      "grassHigh": 1139
+    },
+    {
+      "place": "route 8",
+      "quality": "high",
+      "visibleTriangles": 990332,
+      "shadowTriangles": 325704,
+      "drawCalls": 11,
+      "grassHigh": 1143
+    },
+    {
+      "place": "route 9",
+      "quality": "high",
+      "visibleTriangles": 918084,
+      "shadowTriangles": 235248,
+      "drawCalls": 10,
+      "grassHigh": 1186
+    },
+    {
+      "place": "route 10",
+      "quality": "high",
+      "visibleTriangles": 964870,
+      "shadowTriangles": 301944,
+      "drawCalls": 10,
+      "grassHigh": 1293
+    },
+    {
+      "place": "route 11",
+      "quality": "high",
+      "visibleTriangles": 934708,
+      "shadowTriangles": 292224,
+      "drawCalls": 8,
+      "grassHigh": 1298
+    },
+    {
+      "place": "route 12",
+      "quality": "high",
+      "visibleTriangles": 982138,
+      "shadowTriangles": 358200,
+      "drawCalls": 9,
+      "grassHigh": 1285
+    },
+    {
+      "place": "route 13",
+      "quality": "high",
+      "visibleTriangles": 920612,
+      "shadowTriangles": 268032,
+      "drawCalls": 9,
+      "grassHigh": 1254
+    },
+    {
+      "place": "route 14",
+      "quality": "high",
+      "visibleTriangles": 868326,
+      "shadowTriangles": 219576,
+      "drawCalls": 8,
+      "grassHigh": 1307
+    },
+    {
+      "place": "route 15",
+      "quality": "high",
+      "visibleTriangles": 1049516,
+      "shadowTriangles": 412320,
+      "drawCalls": 9,
+      "grassHigh": 1310
+    },
+    {
+      "place": "route 16",
+      "quality": "high",
+      "visibleTriangles": 885694,
+      "shadowTriangles": 230208,
+      "drawCalls": 9,
+      "grassHigh": 1246
+    },
+    {
+      "place": "route 17",
+      "quality": "high",
+      "visibleTriangles": 1000684,
+      "shadowTriangles": 358488,
+      "drawCalls": 9,
+      "grassHigh": 1281
+    },
+    {
+      "place": "route 18",
+      "quality": "high",
+      "visibleTriangles": 845722,
+      "shadowTriangles": 220416,
+      "drawCalls": 8,
+      "grassHigh": 1312
+    },
+    {
+      "place": "route 19",
+      "quality": "high",
+      "visibleTriangles": 976590,
+      "shadowTriangles": 363072,
+      "drawCalls": 9,
+      "grassHigh": 1304
+    },
+    {
+      "place": "route 20",
+      "quality": "high",
+      "visibleTriangles": 868102,
+      "shadowTriangles": 256344,
+      "drawCalls": 8,
+      "grassHigh": 1293
+    },
+    {
+      "place": "route 21",
+      "quality": "high",
+      "visibleTriangles": 969060,
+      "shadowTriangles": 358872,
+      "drawCalls": 9,
+      "grassHigh": 1279
+    },
+    {
+      "place": "route 22",
+      "quality": "high",
+      "visibleTriangles": 959052,
+      "shadowTriangles": 363000,
+      "drawCalls": 9,
+      "grassHigh": 1255
+    },
+    {
+      "place": "route 23",
+      "quality": "high",
+      "visibleTriangles": 961920,
+      "shadowTriangles": 354000,
+      "drawCalls": 8,
+      "grassHigh": 1250
+    },
+    {
+      "place": "route 24",
+      "quality": "high",
+      "visibleTriangles": 844662,
+      "shadowTriangles": 230712,
+      "drawCalls": 8,
+      "grassHigh": 1299
+    },
+    {
+      "place": "route 25",
+      "quality": "high",
+      "visibleTriangles": 964194,
+      "shadowTriangles": 359880,
+      "drawCalls": 8,
+      "grassHigh": 1285
+    },
+    {
+      "place": "route 26",
+      "quality": "high",
+      "visibleTriangles": 878690,
+      "shadowTriangles": 266064,
+      "drawCalls": 8,
+      "grassHigh": 1278
+    },
+    {
+      "place": "route 27",
+      "quality": "high",
+      "visibleTriangles": 993620,
+      "shadowTriangles": 359040,
+      "drawCalls": 8,
+      "grassHigh": 1290
+    },
+    {
+      "place": "route 28",
+      "quality": "high",
+      "visibleTriangles": 878830,
+      "shadowTriangles": 214368,
+      "drawCalls": 7,
+      "grassHigh": 1276
+    },
+    {
+      "place": "route 29",
+      "quality": "high",
+      "visibleTriangles": 1028784,
+      "shadowTriangles": 362568,
+      "drawCalls": 8,
+      "grassHigh": 1301
+    },
+    {
+      "place": "route 30",
+      "quality": "high",
+      "visibleTriangles": 920966,
+      "shadowTriangles": 251448,
+      "drawCalls": 8,
+      "grassHigh": 1311
+    },
+    {
+      "place": "route 31",
+      "quality": "high",
+      "visibleTriangles": 1011736,
+      "shadowTriangles": 359040,
+      "drawCalls": 8,
+      "grassHigh": 1280
+    },
+    {
+      "place": "route 32",
+      "quality": "high",
+      "visibleTriangles": 884132,
+      "shadowTriangles": 236640,
+      "drawCalls": 9,
+      "grassHigh": 1320
+    },
+    {
+      "place": "route 33",
+      "quality": "high",
+      "visibleTriangles": 990460,
+      "shadowTriangles": 365448,
+      "drawCalls": 9,
+      "grassHigh": 1321
+    },
+    {
+      "place": "route 34",
+      "quality": "high",
+      "visibleTriangles": 858604,
+      "shadowTriangles": 210072,
+      "drawCalls": 9,
+      "grassHigh": 1249
+    },
+    {
+      "place": "route 35",
+      "quality": "high",
+      "visibleTriangles": 1017284,
+      "shadowTriangles": 357192,
+      "drawCalls": 10,
+      "grassHigh": 1269
+    },
+    {
+      "place": "route 36",
+      "quality": "high",
+      "visibleTriangles": 1201284,
+      "shadowTriangles": 581496,
+      "drawCalls": 11,
+      "grassHigh": 1153
+    }
+  ],
+  "sourceSHA256": {
+    "src/world.js": "ccdd129076daead605b62d80808259dc30fe2b3c2d73a012e5b1630da7be0a86",
+    "src/vegetation.js": "860dfc02a073d991809b0bb370e2cb47df2982771fef96396eb8be3b8db99d9c"
+  },
+  "buildMilliseconds": 1033.2932540000002,
+  "peakVisibleTriangles": 1507928,
+  "peakShadowTriangles": 934800,
+  "lodUpdateMilliseconds": {
+    "mean": 2.312837650000006,
+    "p95": 11.619693000000098,
+    "max": 15.917087000000038
+  },
+  "passed": true
+}

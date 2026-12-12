@@ -1,0 +1,145 @@
+{
+  "source": "hinako-rig-fixed.glb",
+  "destination": "hinako-rig-hands-fixed.glb",
+  "sourceSHA256": "d8c6f425d7c8371480c25059b6c5c1331603e6dc3f267e563a0837278c16e371",
+  "oldFingerJoints": 8,
+  "newFingerJoints": 20,
+  "addedJoints": 12,
+  "meshes": [
+    {
+      "rightRegionVertices": 497,
+      "changedWeightVertices": 472,
+      "mirrorNearestPointDistance": {
+        "median": 0.0029292867984622717,
+        "p95": 0.007498367689549923,
+        "max": 0.01301033329218626
+      },
+      "outsideHandWeightsUnchanged": true,
+      "protectedAttributeSHA256": {
+        "POSITION": "22f735c1542caaa628744caa4c16736422af920e21a6a4af565e26f6e6e85a8d",
+        "NORMAL": "dcf5ddd75fe966f42414c56a7612e387e6edce6bbefa709b042c9ac48c5f8583",
+        "TEXCOORD_0": "9684a2883a15ca97540520c59e22e2bc2db290f8e9a6044b81734a8cbad95a3d"
+      },
+      "shapeNormalsUVUnchanged": true,
+      "rightFingerWeightMass": {
+        "Thumb": 67.27503967285156,
+        "Index": 44.53777313232422,
+        "Middle": 58.427215576171875,
+        "Ring": 80.17035675048828,
+        "Pinky": 82.40673065185547
+      },
+      "maxWeightSumError": 1.1920928955078125e-07,
+      "minimumWeight": 0.0
+    }
+  ],
+  "replacedAnimationChannels": 0,
+  "newAnimationChannels": 0,
+  "rightWristRestDrift": 0.0,
+  "restSkinningMaxDrift": 1.5477221281092942e-06,
+  "restSkinningRMSDrift": 4.3942677761700974e-07,
+  "boneCount": 75,
+  "rightFingerBindPositions": {
+    "mixamorig:RightHandThumb1": [
+      -0.3453634005187979,
+      0.9543907205322054,
+      0.06313088748166704
+    ],
+    "mixamorig:RightHandThumb2": [
+      -0.35022096400791813,
+      0.9398180826225649,
+      0.06798845762520114
+    ],
+    "mixamorig:RightHandThumb3": [
+      -0.3546310705515597,
+      0.9247475051825372,
+      0.070558071868458
+    ],
+    "mixamorig:RightHandThumb4": [
+      -0.3585384937826592,
+      0.9091179031228112,
+      0.07055808519907573
+    ],
+    "mixamorig:RightHandIndex1": [
+      -0.3824992322243894,
+      0.939536342949927,
+      0.048276536470249175
+    ],
+    "mixamorig:RightHandIndex2": [
+      -0.38757223273185043,
+      0.9141715674405962,
+      0.048276542417515104
+    ],
+    "mixamorig:RightHandIndex3": [
+      -0.38574656808512303,
+      0.8898609658895076,
+      0.05245637019654571
+    ],
+    "mixamorig:RightHandIndex4": [
+      -0.378940885238186,
+      0.8658854026730525,
+      0.05214532684694771
+    ],
+    "mixamorig:RightHandMiddle1": [
+      -0.3824992196101189,
+      0.9395362882388811,
+      0.02599505690331457
+    ],
+    "mixamorig:RightHandMiddle2": [
+      -0.3869594461985542,
+      0.9172349465039152,
+      0.02599505102335362
+    ],
+    "mixamorig:RightHandMiddle3": [
+      -0.38813151975215926,
+      0.8952211532154571,
+      0.02778987908939716
+    ],
+    "mixamorig:RightHandMiddle4": [
+      -0.38277097293903695,
+      0.8737788638663013,
+      0.03315047566855581
+    ],
+    "mixamorig:RightHandRing1": [
+      -0.37507209639895445,
+      0.9395363073388296,
+      0.011140720891409934
+    ],
+    "mixamorig:RightHandRing2": [
+      -0.3800946765370025,
+      0.9194457903213831,
+      0.01114071572520703
+    ],
+    "mixamorig:RightHandRing3": [
+      -0.379881017850832,
+      0.8993550030055845,
+      0.011140717603048488
+    ],
+    "mixamorig:RightHandRing4": [
+      -0.37467801830824243,
+      0.8793310130270874,
+      0.011140718628442969
+    ],
+    "mixamorig:RightHandPinky1": [
+      -0.36764485657891277,
+      0.9395364314003097,
+      -0.011140797950153988
+    ],
+    "mixamorig:RightHandPinky2": [
+      -0.36764485644129663,
+      0.9204611947122011,
+      -0.011140786396494627
+    ],
+    "mixamorig:RightHandPinky3": [
+      -0.367644816192112,
+      0.9022002549148722,
+      -0.006122570289679069
+    ],
+    "mixamorig:RightHandPinky4": [
+      -0.36402172208362366,
+      0.8841040427488852,
+      -0.003713623253169633
+    ]
+  },
+  "passed": true,
+  "destinationSHA256": "35843330218d0534f9b559d43a37410610d13384a2945d7a0a8faab32472a738"
+}

@@ -1,0 +1,207 @@
+{
+  "version": 6,
+  "result": "PASS",
+  "generatedAt": "2026-12-11T04:12:58.547Z",
+  "checks": [
+    {
+      "name": "dependency_order_is_complete_and_correct",
+      "passed": true
+    },
+    {
+      "name": "production_modules_parse",
+      "passed": true
+    },
+    {
+      "name": "facial_texture_included_and_old_card_maps_omitted",
+      "passed": true
+    },
+    {
+      "name": "production_runtime_has_no_network_clients_or_remote_imports",
+      "passed": true
+    },
+    {
+      "name": "build_embeds_engine_assets_character_and_every_game_module",
+      "passed": true
+    },
+    {
+      "name": "both_html_entry_points_are_byte_identical",
+      "passed": true
+    },
+    {
+      "name": "one_complete_inline_script_and_no_external_resource_tags",
+      "passed": true
+    },
+    {
+      "name": "actual_inline_script_parses",
+      "passed": true
+    },
+    {
+      "name": "all_nine_embedded_textures_match_current_source_bytes",
+      "passed": true
+    },
+    {
+      "name": "embedded_character_matches_current_source_and_contains_no_external_buffers_or_images",
+      "passed": true
+    },
+    {
+      "name": "every_game_module_in_the_html_matches_the_current_source_in_order",
+      "passed": true
+    },
+    {
+      "name": "html_shell_and_license_match_the_current_source",
+      "passed": true
+    },
+    {
+      "name": "embedded_three_and_addons_match_a_fresh_bundle_of_installed_dependencies",
+      "passed": true
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "dist/index.html",
+      "bytes": 17827380,
+      "sha256": "8007d61c84f4bd30b7c29640cb3c44e553d5770b1a1243cc6eccdf587ea01a8e"
+    },
+    {
+      "file": "dist/ricewind.html",
+      "bytes": 17827380,
+      "sha256": "8007d61c84f4bd30b7c29640cb3c44e553d5770b1a1243cc6eccdf587ea01a8e"
+    }
+  ],
+  "htmlMiB": 17.002,
+  "selfContained": true,
+  "externalRuntimeResources": 0,
+  "inlineScriptCount": 1,
+  "sourceModules": [
+    "vegetation.js",
+    "world.js",
+    "meshy-appearance.js",
+    "facial-rig.js",
+    "secondary-motion.js",
+    "meshy-character.js",
+    "rider.js",
+    "physics.js",
+    "gameplay.js",
+    "soundscape.js",
+    "main.js"
+  ],
+  "sourceSha256": {
+    "vegetation.js": "860dfc02a073d991809b0bb370e2cb47df2982771fef96396eb8be3b8db99d9c",
+    "world.js": "ccdd129076daead605b62d80808259dc30fe2b3c2d73a012e5b1630da7be0a86",
+    "meshy-appearance.js": "098dc90ec2a461072762a02742b84a9f71ec9ad397a5e66a5ed84289a23dc1f9",
+    "facial-rig.js": "d645408d4bf882fe7d652e144e6141f109c68f9f6c8cbb0cbdcd46159bbe6771",
+    "secondary-motion.js": "22b9dfbeef889b0eb69547dc5faf881f8c1b8acb1d15c202c7c0e69e18329a1c",
+    "meshy-character.js": "d4c78a1d95473a32310502fae7aa1cd960a3f3772b762a1e6d737b001c31daa1",
+    "rider.js": "7d4a8d3c3bc058fae70b97b72b82b09418d78f6f4fa412c1daa1541905a87543",
+    "physics.js": "657dd57dceda40282ccebcae82847326a7f0e43564e070561d87a7171555c972",
+    "gameplay.js": "6899fd09288784e8a9cfa0b69773b3539307b184d35b201bdacc5def07601929",
+    "soundscape.js": "6b2cfdbcbd1ca79dc6425f12c4defcc681dd8c01f4636d9d1be9b4cd96ed6057",
+    "main.js": "3fe3c28c47cf172a5cfff0caf35c736a8adb22f30c2f3518232079ea6995454e",
+    "ui.html": "004501477ced73916a0f1d1a14e7ad16b37289c69b4a11ae43fc8a5d5ff5db55"
+  },
+  "textures": [
+    {
+      "name": "bark",
+      "file": "src/assets/bark.webp",
+      "mime": "image/webp",
+      "bytes": 131574,
+      "sha256": "0fbc49b723d85124168371ff8c4d10c3cfb6134be7573550abb3ccf910e28205",
+      "sourceSha256": "0fbc49b723d85124168371ff8c4d10c3cfb6134be7573550abb3ccf910e28205"
+    },
+    {
+      "name": "road",
+      "file": "src/assets/road.webp",
+      "mime": "image/webp",
+      "bytes": 124134,
+      "sha256": "cc6ffdf5deec4857ecb2058037f5fdb651d5367f609074f4cb76da04ae23a09e",
+      "sourceSha256": "cc6ffdf5deec4857ecb2058037f5fdb651d5367f609074f4cb76da04ae23a09e"
+    },
+    {
+      "name": "wood",
+      "file": "src/assets/wood.webp",
+      "mime": "image/webp",
+      "bytes": 78582,
+      "sha256": "38c38818716ff3b2c83b566790375c9c48f43dca3b3603f91187529ac538f87a",
+      "sourceSha256": "38c38818716ff3b2c83b566790375c9c48f43dca3b3603f91187529ac538f87a"
+    },
+    {
+      "name": "roof",
+      "file": "src/assets/roof.webp",
+      "mime": "image/webp",
+      "bytes": 83746,
+      "sha256": "fcbaa0c579a7236fd67654efc13ec45f079477ea917810a8e4bea8eb5825b24e",
+      "sourceSha256": "fcbaa0c579a7236fd67654efc13ec45f079477ea917810a8e4bea8eb5825b24e"
+    },
+    {
+      "name": "ground",
+      "file": "src/assets/ground.webp",
+      "mime": "image/webp",
+      "bytes": 129678,
+      "sha256": "1b2eb82625a0b781794d7badff48689e0bde8a1e2ac6bf420cad57ac6b060d93",
+      "sourceSha256": "1b2eb82625a0b781794d7badff48689e0bde8a1e2ac6bf420cad57ac6b060d93"
+    },
+    {
+      "name": "fabric",
+      "file": "src/assets/fabric.webp",
+      "mime": "image/webp",
+      "bytes": 102380,
+      "sha256": "2f25d1470809942eaa6893a945c43757488f1a3f855d4f5520b64d508f5cb2e0",
+      "sourceSha256": "2f25d1470809942eaa6893a945c43757488f1a3f855d4f5520b64d508f5cb2e0"
+    },
+    {
+      "name": "hair",
+      "file": "src/assets/hair.webp",
+      "mime": "image/webp",
+      "bytes": 37178,
+      "sha256": "ce7e1dd25bda80b3a3df0774b92672694893e7aa04373e7afbec49709f41e601",
+      "sourceSha256": "ce7e1dd25bda80b3a3df0774b92672694893e7aa04373e7afbec49709f41e601"
+    },
+    {
+      "name": "faceSkin",
+      "file": "src/assets/faceSkin.webp",
+      "mime": "image/webp",
+      "bytes": 51326,
+      "sha256": "330ed4c24ede46cec07274bc35ebbb701593cf72e7032d7f8eb0fa4bb4cdb45b",
+      "sourceSha256": "330ed4c24ede46cec07274bc35ebbb701593cf72e7032d7f8eb0fa4bb4cdb45b",
+      "width": 768,
+      "height": 768
+    },
+    {
+      "name": "hinakoTone",
+      "file": "src/assets/hinako-tone.jpg",
+      "mime": "image/jpeg",
+      "bytes": 993119,
+      "sha256": "ddf64c426c7f8083756523f168142e5ced8d3e1149ebf3ab1fceba9b18e7304e",
+      "sourceSha256": "ddf64c426c7f8083756523f168142e5ced8d3e1149ebf3ab1fceba9b18e7304e"
+    }
+  ],
+  "character": {
+    "file": "src/assets/hinako-game.glb",
+    "bytes": 10825560,
+    "sha256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+    "sourceSha256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+    "embeddedImages": 2,
+    "bufferCount": 1,
+    "animations": [
+      "walk",
+      "run",
+      "idle"
+    ],
+    "extensionsRequired": []
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "esbuild": "0.24.2",
+    "bundleSha256": "5b561038f995548b53838fb783f838c9d10835d4d7f7b3fe54f09756f57e871b"
+  },
+  "resourceNotes": [
+    "Images are data URIs and the GLB stores its images in bufferViews; GLTFLoader may create local blob URLs but has no remote asset to request.",
+    "Audio is generated from cached local AudioBuffers after the start gesture; no sound files or remote fonts are required.",
+    "Vegetation pools use radial distance LOD with frustumCulled=false, so off-screen instances within the selected radius still incur vertex work.",
+    "The final facial rig caches blink/mouth/smile state: unchanged lids and lips skip geometry and normal uploads, while eyeball pose updates remain bounded to the selected 24/36/60 Hz rate."
+  ],
+  "validationLimits": [
+    "Artifact structure, hashes and JavaScript syntax are verified; this is not a GPU frame-rate benchmark.",
+    "Browser GPU context was unavailable during the parent task; no successful live WebGL rendering is claimed."
+  ]
+}

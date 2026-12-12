@@ -1,0 +1,3154 @@
+{
+  "version": 10,
+  "kind": "evaluated production head, hair, facial articulation and actual material shaders",
+  "browserRender": false,
+  "toneMapping": "AgX, exposure 1.02; controlled inspection illumination",
+  "sourceHashes": {
+    "facial-landmarks.js": "fa8bf91b6d170bf1bc3137dd092daccf39472a3c6ef269a6641f4f46ede52bbe",
+    "hair-modules.js": "fa762f0a69c09c45821a79dd7b4e8212592335895e3c6355763fb07651886725",
+    "hair-material.js": "7d31b516ccf76ebb63ab3df5ffd82f1ff6dd286397ae55a7d750aaa2cc3996ae",
+    "meshy-head.js": "641545ebdcaf94fa8ed2a4f5226d818c0288501c33024f529ddf5b4b7b238f74",
+    "meshy-mouth.js": "42d39bdf5733d63bac7ecb2fe939788da1da6d499a294feccb6aa1843c8a8a47",
+    "eye-parts.js": "50eacf0383207a2b44bc72ef5ef3c2a0b787cd153d1c7c320405aa4f7f9430fe",
+    "facial-rig.js": "5b4c2bb8f8cb85bc12269a1e30c4b0ac78ab4ade42a7cbf42ffb35f15ed0fc2e",
+    "secondary-motion.js": "2ee2dfad43f5681c6d5a9951381849d6b33b34d719b93551cc4e0a77dd8206fd",
+    "meshy-character.js": "4687874f7fb925a5cdeac577881d6814c7879d9bedf59a29de69d7f36238ce7c"
+  },
+  "assetHashes": {
+    "hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+    "hinako-head-v10.glb": "1977919000c38956bb65ea8c888d96f821a01ce879cd09c701dd41afb86db8c8",
+    "hinako-bob-v10.glb": "f55d943c1b3d961f1d6ea3eb812ef19ebd5fed2b19d029889b924ff513b86149",
+    "hinako-oral.glb": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31"
+  },
+  "proportions": {
+    "version": 10,
+    "method": "New clean Meshy head, proportions prepared offline",
+    "legacyDeformationApplied": false
+  },
+  "hair": {
+    "version": 10,
+    "method": "independent Meshy wig and bald head; exact triangle rest clearance with cached wind limits",
+    "faceAtlasUsedByHair": false,
+    "independentSourceAsset": true,
+    "syntheticScalp": false,
+    "levels": [
+      {
+        "lod": "high",
+        "sourceTriangles": 42671,
+        "hairTriangles": 42671,
+        "skinTriangles": 31568,
+        "collision": {
+          "vertices": 27526,
+          "correctedVertices": 10640,
+          "maximumCorrectionCanonical": 0.03431607414919718,
+          "minimumVertexClearanceCanonical": 0.003061000956222415,
+          "faceInteriorSamples": 780600,
+          "requestedClearanceCanonical": 0.0035,
+          "conformingSubdivisions": 28726,
+          "triangleSamples": 39030,
+          "minimumTriangleClearanceCanonical": 0.0019649440653256717,
+          "restIntersectingTriangles": 0,
+          "windReserveCanonical": 0.0008,
+          "windLimit": "65% of exact incident triangle separation after the reserve; per-corner displacement clamp",
+          "winding": {
+            "components": 776,
+            "reorientedTriangles": 15514
+          },
+          "rootCap": {
+            "vertices": 2124,
+            "correctedVertices": 791,
+            "maximumCorrectionCanonical": 0.0004543017751571116,
+            "minimumVertexClearanceCanonical": 0.0016999008366838098,
+            "faceInteriorSamples": 14564,
+            "requestedClearanceCanonical": 0.0017,
+            "triangleSamples": 3641,
+            "minimumTriangleClearanceCanonical": 0.0016120237011550947,
+            "restIntersectingTriangles": 0,
+            "windReserveCanonical": 0,
+            "windLimit": "65% of exact incident triangle separation after the reserve; per-corner displacement clamp"
+          },
+          "normalTransfer": {
+            "outwardFaceCorrections": 7065,
+            "normalWindingCorrections": 27,
+            "transferredVertices": 27526,
+            "method": "smooth groom volume normals with 18% sheet detail; final face winding aligned to authored normals"
+          }
+        },
+        "modules": [
+          {
+            "name": "fringe",
+            "vertices": 6629,
+            "triangles": 8338,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-left",
+            "vertices": 6372,
+            "triangles": 8741,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-right",
+            "vertices": 6305,
+            "triangles": 8443,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "rear",
+            "vertices": 9310,
+            "triangles": 13508,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "roots",
+            "vertices": 2124,
+            "triangles": 3641,
+            "faceAtlasUsed": false
+          }
+        ]
+      },
+      {
+        "lod": "low",
+        "sourceTriangles": 21939,
+        "hairTriangles": 21939,
+        "skinTriangles": 15784,
+        "collision": {
+          "vertices": 14826,
+          "correctedVertices": 5501,
+          "maximumCorrectionCanonical": 0.03417492254764369,
+          "minimumVertexClearanceCanonical": 0.003162556793540716,
+          "faceInteriorSamples": 428880,
+          "requestedClearanceCanonical": 0.0035,
+          "conformingSubdivisions": 13546,
+          "triangleSamples": 21444,
+          "minimumTriangleClearanceCanonical": 0.0017177321844700196,
+          "restIntersectingTriangles": 0,
+          "windReserveCanonical": 0.0008,
+          "windLimit": "65% of exact incident triangle separation after the reserve; per-corner displacement clamp",
+          "winding": {
+            "components": 981,
+            "reorientedTriangles": 9606
+          },
+          "rootCap": {
+            "vertices": 375,
+            "correctedVertices": 112,
+            "maximumCorrectionCanonical": 0.0001491085456189175,
+            "minimumVertexClearanceCanonical": 0.0016999021172523499,
+            "faceInteriorSamples": 1980,
+            "requestedClearanceCanonical": 0.0017,
+            "triangleSamples": 495,
+            "minimumTriangleClearanceCanonical": 0.0015644117588492715,
+            "restIntersectingTriangles": 0,
+            "windReserveCanonical": 0,
+            "windLimit": "65% of exact incident triangle separation after the reserve; per-corner displacement clamp"
+          },
+          "normalTransfer": {
+            "outwardFaceCorrections": 4804,
+            "normalWindingCorrections": 15,
+            "transferredVertices": 14655,
+            "method": "smooth groom volume normals with 18% sheet detail; final face winding aligned to authored normals"
+          }
+        },
+        "modules": [
+          {
+            "name": "fringe",
+            "vertices": 2932,
+            "triangles": 4147,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-left",
+            "vertices": 3474,
+            "triangles": 4743,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-right",
+            "vertices": 3410,
+            "triangles": 4602,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "rear",
+            "vertices": 5529,
+            "triangles": 7952,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "roots",
+            "vertices": 375,
+            "triangles": 495,
+            "faceAtlasUsed": false
+          }
+        ]
+      }
+    ],
+    "addedDrawCalls": 5,
+    "modules": [
+      "fringe",
+      "side-left",
+      "side-right",
+      "rear",
+      "roots"
+    ],
+    "colliderTriangles": 31568,
+    "clearanceCanonical": 0.0035,
+    "fit": {
+      "matrix": [
+        0.27999999999999997,
+        0,
+        0,
+        0,
+        0,
+        0.27999999999999997,
+        0,
+        0,
+        0,
+        0,
+        0.27999999999999997,
+        0,
+        0.0006152343749999999,
+        0.826041015625,
+        -0.025794921874999998,
+        1
+      ],
+      "sourceBounds": {
+        "min": [
+          -0.439697265625,
+          -0.457275390625,
+          -0.432861328125
+        ],
+        "max": [
+          0.435302734375,
+          0.474853515625,
+          0.431396484375
+        ]
+      }
+    },
+    "rootCap": "Conforming independent hair root mesh offset from the actual skull, not a replacement scalp.",
+    "preprocessed": true,
+    "runtimeCollisionQueries": 0
+  },
+  "poses": [
+    {
+      "pose": "bald",
+      "lod": "high",
+      "seam": {
+        "samples": 212,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 23879
+        },
+        {
+          "name": "阳菜子 · negativeX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · negativeX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · negativeX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · negativeX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · positiveX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · positiveX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · positiveX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · positiveX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · 立体眼睑内缘",
+          "triangles": 2048
+        },
+        {
+          "name": "Hinako_Meshy_UpperArch",
+          "triangles": 4917
+        },
+        {
+          "name": "Hinako_Meshy_LowerArchAndTongue",
+          "triangles": 7079
+        },
+        {
+          "name": "阳菜子 · Meshy 连续头颈",
+          "triangles": 31124
+        }
+      ],
+      "facial": {
+        "version": 10,
+        "method": "Independent complete ocular assemblies and conforming native eyelids at both LODs",
+        "eyeCount": 2,
+        "completeIndependentEyes": true,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "sourceFaceTextureUsedByEyes": false,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 0,
+        "mouthOpen": 0,
+        "gaze": [
+          0,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 47,
+        "geometryUpdates": 3,
+        "cutEyeTriangles": 2912,
+        "cutLipTriangles": 394,
+        "triangles": 30428,
+        "drawCalls": 11,
+        "visible": true,
+        "levels": [
+          {
+            "lod": "high",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 8
+          },
+          {
+            "lod": "low",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 7
+          }
+        ],
+        "eyes": {
+          "version": 10,
+          "method": "Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots",
+          "eyeCount": 2,
+          "completeGlobes": 2,
+          "sourceFaceTextureUsed": false,
+          "triangles": 2496,
+          "drawCalls": 8,
+          "eyes": [
+            {
+              "name": "negativeX",
+              "centre": [
+                -0.0323,
+                0.8037,
+                0.07640510154083593
+              ],
+              "radius": 0.018531414152729943,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "positiveX",
+              "centre": [
+                0.0326,
+                0.8049,
+                0.07437762128846315
+              ],
+              "radius": 0.018318259893112296,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            }
+          ],
+          "gaze": [
+            0,
+            0
+          ],
+          "activeLod": "low"
+        },
+        "jawPivot": [
+          0,
+          0.744,
+          0.025
+        ],
+        "lidMarginTriangles": 2048,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 10,
+          "source": "Meshy generated oral anatomy fitted to the new clean head",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "fit": {
+            "sourceAnchor": [
+              0,
+              0.733,
+              0.10106283
+            ],
+            "targetAnchor": [
+              0.002,
+              0.7342166666666667,
+              0.10478277000000001
+            ],
+            "scale": [
+              0.8516129032258064,
+              0.8,
+              0.9
+            ],
+            "legacyChinDeformationApplied": false
+          },
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.744,
+            0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 6,
+          "neutralUpperBounds": {
+            "min": [
+              -0.024399999529123306,
+              0.732969343662262,
+              0.04427477717399597
+            ],
+            "max": [
+              0.0284000001847744,
+              0.7512519955635071,
+              0.09877147525548935
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.023122578859329224,
+              0.7135719656944275,
+              0.049282219260931015
+            ],
+            "max": [
+              0.027122579514980316,
+              0.7338773012161255,
+              0.09707622230052948
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 3215,
+        "nativeJawVertices": 2833,
+        "activeLod": "high"
+      }
+    },
+    {
+      "pose": "gaze-left",
+      "lod": "high",
+      "seam": {
+        "samples": 212,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 23879
+        },
+        {
+          "name": "阳菜子 · negativeX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · negativeX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · negativeX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · negativeX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · positiveX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · positiveX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · positiveX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · positiveX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · 立体眼睑内缘",
+          "triangles": 2048
+        },
+        {
+          "name": "Hinako_Meshy_UpperArch",
+          "triangles": 4917
+        },
+        {
+          "name": "Hinako_Meshy_LowerArchAndTongue",
+          "triangles": 7079
+        },
+        {
+          "name": "阳菜子 · Meshy 连续头颈",
+          "triangles": 31124
+        },
+        {
+          "name": "阳菜子 · fringe · high",
+          "triangles": 8338
+        },
+        {
+          "name": "阳菜子 · side-left · high",
+          "triangles": 8741
+        },
+        {
+          "name": "阳菜子 · side-right · high",
+          "triangles": 8443
+        },
+        {
+          "name": "阳菜子 · rear · high",
+          "triangles": 13508
+        },
+        {
+          "name": "阳菜子 · roots · high",
+          "triangles": 3641
+        }
+      ],
+      "facial": {
+        "version": 10,
+        "method": "Independent complete ocular assemblies and conforming native eyelids at both LODs",
+        "eyeCount": 2,
+        "completeIndependentEyes": true,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "sourceFaceTextureUsedByEyes": false,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 0,
+        "mouthOpen": 0,
+        "gaze": [
+          -0.1,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 92,
+        "geometryUpdates": 3,
+        "cutEyeTriangles": 2912,
+        "cutLipTriangles": 394,
+        "triangles": 30428,
+        "drawCalls": 11,
+        "visible": true,
+        "levels": [
+          {
+            "lod": "high",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 8
+          },
+          {
+            "lod": "low",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 7
+          }
+        ],
+        "eyes": {
+          "version": 10,
+          "method": "Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots",
+          "eyeCount": 2,
+          "completeGlobes": 2,
+          "sourceFaceTextureUsed": false,
+          "triangles": 2496,
+          "drawCalls": 8,
+          "eyes": [
+            {
+              "name": "negativeX",
+              "centre": [
+                -0.0323,
+                0.8037,
+                0.07640510154083593
+              ],
+              "radius": 0.018531414152729943,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "positiveX",
+              "centre": [
+                0.0326,
+                0.8049,
+                0.07437762128846315
+              ],
+              "radius": 0.018318259893112296,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            }
+          ],
+          "gaze": [
+            0,
+            0
+          ],
+          "activeLod": "low"
+        },
+        "jawPivot": [
+          0,
+          0.744,
+          0.025
+        ],
+        "lidMarginTriangles": 2048,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 10,
+          "source": "Meshy generated oral anatomy fitted to the new clean head",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "fit": {
+            "sourceAnchor": [
+              0,
+              0.733,
+              0.10106283
+            ],
+            "targetAnchor": [
+              0.002,
+              0.7342166666666667,
+              0.10478277000000001
+            ],
+            "scale": [
+              0.8516129032258064,
+              0.8,
+              0.9
+            ],
+            "legacyChinDeformationApplied": false
+          },
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.744,
+            0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 6,
+          "neutralUpperBounds": {
+            "min": [
+              -0.024399999529123306,
+              0.732969343662262,
+              0.04427477717399597
+            ],
+            "max": [
+              0.0284000001847744,
+              0.7512519955635071,
+              0.09877147525548935
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.023122578859329224,
+              0.7135719656944275,
+              0.049282219260931015
+            ],
+            "max": [
+              0.027122579514980316,
+              0.7338773012161255,
+              0.09707622230052948
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 3215,
+        "nativeJawVertices": 2833,
+        "activeLod": "high"
+      }
+    },
+    {
+      "pose": "gaze-right",
+      "lod": "high",
+      "seam": {
+        "samples": 212,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 23879
+        },
+        {
+          "name": "阳菜子 · negativeX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · negativeX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · negativeX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · negativeX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · positiveX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · positiveX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · positiveX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · positiveX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · 立体眼睑内缘",
+          "triangles": 2048
+        },
+        {
+          "name": "Hinako_Meshy_UpperArch",
+          "triangles": 4917
+        },
+        {
+          "name": "Hinako_Meshy_LowerArchAndTongue",
+          "triangles": 7079
+        },
+        {
+          "name": "阳菜子 · Meshy 连续头颈",
+          "triangles": 31124
+        },
+        {
+          "name": "阳菜子 · fringe · high",
+          "triangles": 8338
+        },
+        {
+          "name": "阳菜子 · side-left · high",
+          "triangles": 8741
+        },
+        {
+          "name": "阳菜子 · side-right · high",
+          "triangles": 8443
+        },
+        {
+          "name": "阳菜子 · rear · high",
+          "triangles": 13508
+        },
+        {
+          "name": "阳菜子 · roots · high",
+          "triangles": 3641
+        }
+      ],
+      "facial": {
+        "version": 10,
+        "method": "Independent complete ocular assemblies and conforming native eyelids at both LODs",
+        "eyeCount": 2,
+        "completeIndependentEyes": true,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "sourceFaceTextureUsedByEyes": false,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 0,
+        "mouthOpen": 0,
+        "gaze": [
+          0.1,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 137,
+        "geometryUpdates": 3,
+        "cutEyeTriangles": 2912,
+        "cutLipTriangles": 394,
+        "triangles": 30428,
+        "drawCalls": 11,
+        "visible": true,
+        "levels": [
+          {
+            "lod": "high",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 8
+          },
+          {
+            "lod": "low",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 7
+          }
+        ],
+        "eyes": {
+          "version": 10,
+          "method": "Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots",
+          "eyeCount": 2,
+          "completeGlobes": 2,
+          "sourceFaceTextureUsed": false,
+          "triangles": 2496,
+          "drawCalls": 8,
+          "eyes": [
+            {
+              "name": "negativeX",
+              "centre": [
+                -0.0323,
+                0.8037,
+                0.07640510154083593
+              ],
+              "radius": 0.018531414152729943,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "positiveX",
+              "centre": [
+                0.0326,
+                0.8049,
+                0.07437762128846315
+              ],
+              "radius": 0.018318259893112296,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            }
+          ],
+          "gaze": [
+            0,
+            0
+          ],
+          "activeLod": "low"
+        },
+        "jawPivot": [
+          0,
+          0.744,
+          0.025
+        ],
+        "lidMarginTriangles": 2048,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 10,
+          "source": "Meshy generated oral anatomy fitted to the new clean head",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "fit": {
+            "sourceAnchor": [
+              0,
+              0.733,
+              0.10106283
+            ],
+            "targetAnchor": [
+              0.002,
+              0.7342166666666667,
+              0.10478277000000001
+            ],
+            "scale": [
+              0.8516129032258064,
+              0.8,
+              0.9
+            ],
+            "legacyChinDeformationApplied": false
+          },
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.744,
+            0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 6,
+          "neutralUpperBounds": {
+            "min": [
+              -0.024399999529123306,
+              0.732969343662262,
+              0.04427477717399597
+            ],
+            "max": [
+              0.0284000001847744,
+              0.7512519955635071,
+              0.09877147525548935
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.023122578859329224,
+              0.7135719656944275,
+              0.049282219260931015
+            ],
+            "max": [
+              0.027122579514980316,
+              0.7338773012161255,
+              0.09707622230052948
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 3215,
+        "nativeJawVertices": 2833,
+        "activeLod": "high"
+      }
+    },
+    {
+      "pose": "half-blink",
+      "lod": "high",
+      "seam": {
+        "samples": 212,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 23879
+        },
+        {
+          "name": "阳菜子 · negativeX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · negativeX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · negativeX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · negativeX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · positiveX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · positiveX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · positiveX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · positiveX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · 立体眼睑内缘",
+          "triangles": 2048
+        },
+        {
+          "name": "Hinako_Meshy_UpperArch",
+          "triangles": 4917
+        },
+        {
+          "name": "Hinako_Meshy_LowerArchAndTongue",
+          "triangles": 7079
+        },
+        {
+          "name": "阳菜子 · Meshy 连续头颈",
+          "triangles": 31124
+        },
+        {
+          "name": "阳菜子 · fringe · high",
+          "triangles": 8338
+        },
+        {
+          "name": "阳菜子 · side-left · high",
+          "triangles": 8741
+        },
+        {
+          "name": "阳菜子 · side-right · high",
+          "triangles": 8443
+        },
+        {
+          "name": "阳菜子 · rear · high",
+          "triangles": 13508
+        },
+        {
+          "name": "阳菜子 · roots · high",
+          "triangles": 3641
+        }
+      ],
+      "facial": {
+        "version": 10,
+        "method": "Independent complete ocular assemblies and conforming native eyelids at both LODs",
+        "eyeCount": 2,
+        "completeIndependentEyes": true,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "sourceFaceTextureUsedByEyes": false,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 0.5,
+        "mouthOpen": 0,
+        "gaze": [
+          0,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 182,
+        "geometryUpdates": 5,
+        "cutEyeTriangles": 2912,
+        "cutLipTriangles": 394,
+        "triangles": 30428,
+        "drawCalls": 11,
+        "visible": true,
+        "levels": [
+          {
+            "lod": "high",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 8
+          },
+          {
+            "lod": "low",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 7
+          }
+        ],
+        "eyes": {
+          "version": 10,
+          "method": "Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots",
+          "eyeCount": 2,
+          "completeGlobes": 2,
+          "sourceFaceTextureUsed": false,
+          "triangles": 2496,
+          "drawCalls": 8,
+          "eyes": [
+            {
+              "name": "negativeX",
+              "centre": [
+                -0.0323,
+                0.8037,
+                0.07640510154083593
+              ],
+              "radius": 0.018531414152729943,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "positiveX",
+              "centre": [
+                0.0326,
+                0.8049,
+                0.07437762128846315
+              ],
+              "radius": 0.018318259893112296,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            }
+          ],
+          "gaze": [
+            0,
+            0
+          ],
+          "activeLod": "low"
+        },
+        "jawPivot": [
+          0,
+          0.744,
+          0.025
+        ],
+        "lidMarginTriangles": 2048,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 10,
+          "source": "Meshy generated oral anatomy fitted to the new clean head",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "fit": {
+            "sourceAnchor": [
+              0,
+              0.733,
+              0.10106283
+            ],
+            "targetAnchor": [
+              0.002,
+              0.7342166666666667,
+              0.10478277000000001
+            ],
+            "scale": [
+              0.8516129032258064,
+              0.8,
+              0.9
+            ],
+            "legacyChinDeformationApplied": false
+          },
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.744,
+            0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 6,
+          "neutralUpperBounds": {
+            "min": [
+              -0.024399999529123306,
+              0.732969343662262,
+              0.04427477717399597
+            ],
+            "max": [
+              0.0284000001847744,
+              0.7512519955635071,
+              0.09877147525548935
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.023122578859329224,
+              0.7135719656944275,
+              0.049282219260931015
+            ],
+            "max": [
+              0.027122579514980316,
+              0.7338773012161255,
+              0.09707622230052948
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 3215,
+        "nativeJawVertices": 2833,
+        "activeLod": "high"
+      }
+    },
+    {
+      "pose": "wind",
+      "lod": "high",
+      "seam": {
+        "samples": 212,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 23879
+        },
+        {
+          "name": "阳菜子 · negativeX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · negativeX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · negativeX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · negativeX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · positiveX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · positiveX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · positiveX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · positiveX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · 立体眼睑内缘",
+          "triangles": 2048
+        },
+        {
+          "name": "Hinako_Meshy_UpperArch",
+          "triangles": 4917
+        },
+        {
+          "name": "Hinako_Meshy_LowerArchAndTongue",
+          "triangles": 7079
+        },
+        {
+          "name": "阳菜子 · Meshy 连续头颈",
+          "triangles": 31124
+        },
+        {
+          "name": "阳菜子 · fringe · high",
+          "triangles": 8338
+        },
+        {
+          "name": "阳菜子 · side-left · high",
+          "triangles": 8741
+        },
+        {
+          "name": "阳菜子 · side-right · high",
+          "triangles": 8443
+        },
+        {
+          "name": "阳菜子 · rear · high",
+          "triangles": 13508
+        },
+        {
+          "name": "阳菜子 · roots · high",
+          "triangles": 3641
+        }
+      ],
+      "facial": {
+        "version": 10,
+        "method": "Independent complete ocular assemblies and conforming native eyelids at both LODs",
+        "eyeCount": 2,
+        "completeIndependentEyes": true,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "sourceFaceTextureUsedByEyes": false,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 0,
+        "mouthOpen": 0,
+        "gaze": [
+          0,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 227,
+        "geometryUpdates": 7,
+        "cutEyeTriangles": 2912,
+        "cutLipTriangles": 394,
+        "triangles": 30428,
+        "drawCalls": 11,
+        "visible": true,
+        "levels": [
+          {
+            "lod": "high",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 8
+          },
+          {
+            "lod": "low",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 7
+          }
+        ],
+        "eyes": {
+          "version": 10,
+          "method": "Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots",
+          "eyeCount": 2,
+          "completeGlobes": 2,
+          "sourceFaceTextureUsed": false,
+          "triangles": 2496,
+          "drawCalls": 8,
+          "eyes": [
+            {
+              "name": "negativeX",
+              "centre": [
+                -0.0323,
+                0.8037,
+                0.07640510154083593
+              ],
+              "radius": 0.018531414152729943,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "positiveX",
+              "centre": [
+                0.0326,
+                0.8049,
+                0.07437762128846315
+              ],
+              "radius": 0.018318259893112296,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            }
+          ],
+          "gaze": [
+            0,
+            0
+          ],
+          "activeLod": "low"
+        },
+        "jawPivot": [
+          0,
+          0.744,
+          0.025
+        ],
+        "lidMarginTriangles": 2048,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 10,
+          "source": "Meshy generated oral anatomy fitted to the new clean head",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "fit": {
+            "sourceAnchor": [
+              0,
+              0.733,
+              0.10106283
+            ],
+            "targetAnchor": [
+              0.002,
+              0.7342166666666667,
+              0.10478277000000001
+            ],
+            "scale": [
+              0.8516129032258064,
+              0.8,
+              0.9
+            ],
+            "legacyChinDeformationApplied": false
+          },
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.744,
+            0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 6,
+          "neutralUpperBounds": {
+            "min": [
+              -0.024399999529123306,
+              0.732969343662262,
+              0.04427477717399597
+            ],
+            "max": [
+              0.0284000001847744,
+              0.7512519955635071,
+              0.09877147525548935
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.023122578859329224,
+              0.7135719656944275,
+              0.049282219260931015
+            ],
+            "max": [
+              0.027122579514980316,
+              0.7338773012161255,
+              0.09707622230052948
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 3215,
+        "nativeJawVertices": 2833,
+        "activeLod": "high"
+      }
+    },
+    {
+      "pose": "neutral",
+      "lod": "high",
+      "seam": {
+        "samples": 212,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 23879
+        },
+        {
+          "name": "阳菜子 · negativeX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · negativeX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · negativeX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · negativeX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · positiveX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · positiveX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · positiveX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · positiveX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · 立体眼睑内缘",
+          "triangles": 2048
+        },
+        {
+          "name": "Hinako_Meshy_UpperArch",
+          "triangles": 4917
+        },
+        {
+          "name": "Hinako_Meshy_LowerArchAndTongue",
+          "triangles": 7079
+        },
+        {
+          "name": "阳菜子 · Meshy 连续头颈",
+          "triangles": 31124
+        },
+        {
+          "name": "阳菜子 · fringe · high",
+          "triangles": 8338
+        },
+        {
+          "name": "阳菜子 · side-left · high",
+          "triangles": 8741
+        },
+        {
+          "name": "阳菜子 · side-right · high",
+          "triangles": 8443
+        },
+        {
+          "name": "阳菜子 · rear · high",
+          "triangles": 13508
+        },
+        {
+          "name": "阳菜子 · roots · high",
+          "triangles": 3641
+        }
+      ],
+      "facial": {
+        "version": 10,
+        "method": "Independent complete ocular assemblies and conforming native eyelids at both LODs",
+        "eyeCount": 2,
+        "completeIndependentEyes": true,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "sourceFaceTextureUsedByEyes": false,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 0,
+        "mouthOpen": 0,
+        "gaze": [
+          0,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 272,
+        "geometryUpdates": 7,
+        "cutEyeTriangles": 2912,
+        "cutLipTriangles": 394,
+        "triangles": 30428,
+        "drawCalls": 11,
+        "visible": true,
+        "levels": [
+          {
+            "lod": "high",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 8
+          },
+          {
+            "lod": "low",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 7
+          }
+        ],
+        "eyes": {
+          "version": 10,
+          "method": "Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots",
+          "eyeCount": 2,
+          "completeGlobes": 2,
+          "sourceFaceTextureUsed": false,
+          "triangles": 2496,
+          "drawCalls": 8,
+          "eyes": [
+            {
+              "name": "negativeX",
+              "centre": [
+                -0.0323,
+                0.8037,
+                0.07640510154083593
+              ],
+              "radius": 0.018531414152729943,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "positiveX",
+              "centre": [
+                0.0326,
+                0.8049,
+                0.07437762128846315
+              ],
+              "radius": 0.018318259893112296,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            }
+          ],
+          "gaze": [
+            0,
+            0
+          ],
+          "activeLod": "low"
+        },
+        "jawPivot": [
+          0,
+          0.744,
+          0.025
+        ],
+        "lidMarginTriangles": 2048,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 10,
+          "source": "Meshy generated oral anatomy fitted to the new clean head",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "fit": {
+            "sourceAnchor": [
+              0,
+              0.733,
+              0.10106283
+            ],
+            "targetAnchor": [
+              0.002,
+              0.7342166666666667,
+              0.10478277000000001
+            ],
+            "scale": [
+              0.8516129032258064,
+              0.8,
+              0.9
+            ],
+            "legacyChinDeformationApplied": false
+          },
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.744,
+            0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 6,
+          "neutralUpperBounds": {
+            "min": [
+              -0.024399999529123306,
+              0.732969343662262,
+              0.04427477717399597
+            ],
+            "max": [
+              0.0284000001847744,
+              0.7512519955635071,
+              0.09877147525548935
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.023122578859329224,
+              0.7135719656944275,
+              0.049282219260931015
+            ],
+            "max": [
+              0.027122579514980316,
+              0.7338773012161255,
+              0.09707622230052948
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 3215,
+        "nativeJawVertices": 2833,
+        "activeLod": "high"
+      }
+    },
+    {
+      "pose": "blink",
+      "lod": "high",
+      "seam": {
+        "samples": 212,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 23879
+        },
+        {
+          "name": "阳菜子 · negativeX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · negativeX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · negativeX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · negativeX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · positiveX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · positiveX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · positiveX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · positiveX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · 立体眼睑内缘",
+          "triangles": 2048
+        },
+        {
+          "name": "Hinako_Meshy_UpperArch",
+          "triangles": 4917
+        },
+        {
+          "name": "Hinako_Meshy_LowerArchAndTongue",
+          "triangles": 7079
+        },
+        {
+          "name": "阳菜子 · Meshy 连续头颈",
+          "triangles": 31124
+        },
+        {
+          "name": "阳菜子 · fringe · high",
+          "triangles": 8338
+        },
+        {
+          "name": "阳菜子 · side-left · high",
+          "triangles": 8741
+        },
+        {
+          "name": "阳菜子 · side-right · high",
+          "triangles": 8443
+        },
+        {
+          "name": "阳菜子 · rear · high",
+          "triangles": 13508
+        },
+        {
+          "name": "阳菜子 · roots · high",
+          "triangles": 3641
+        }
+      ],
+      "facial": {
+        "version": 10,
+        "method": "Independent complete ocular assemblies and conforming native eyelids at both LODs",
+        "eyeCount": 2,
+        "completeIndependentEyes": true,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "sourceFaceTextureUsedByEyes": false,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 1,
+        "mouthOpen": 0,
+        "gaze": [
+          0,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 317,
+        "geometryUpdates": 9,
+        "cutEyeTriangles": 2912,
+        "cutLipTriangles": 394,
+        "triangles": 30428,
+        "drawCalls": 11,
+        "visible": true,
+        "levels": [
+          {
+            "lod": "high",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 8
+          },
+          {
+            "lod": "low",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 7
+          }
+        ],
+        "eyes": {
+          "version": 10,
+          "method": "Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots",
+          "eyeCount": 2,
+          "completeGlobes": 2,
+          "sourceFaceTextureUsed": false,
+          "triangles": 2496,
+          "drawCalls": 8,
+          "eyes": [
+            {
+              "name": "negativeX",
+              "centre": [
+                -0.0323,
+                0.8037,
+                0.07640510154083593
+              ],
+              "radius": 0.018531414152729943,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "positiveX",
+              "centre": [
+                0.0326,
+                0.8049,
+                0.07437762128846315
+              ],
+              "radius": 0.018318259893112296,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            }
+          ],
+          "gaze": [
+            0,
+            0
+          ],
+          "activeLod": "low"
+        },
+        "jawPivot": [
+          0,
+          0.744,
+          0.025
+        ],
+        "lidMarginTriangles": 2048,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 10,
+          "source": "Meshy generated oral anatomy fitted to the new clean head",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "fit": {
+            "sourceAnchor": [
+              0,
+              0.733,
+              0.10106283
+            ],
+            "targetAnchor": [
+              0.002,
+              0.7342166666666667,
+              0.10478277000000001
+            ],
+            "scale": [
+              0.8516129032258064,
+              0.8,
+              0.9
+            ],
+            "legacyChinDeformationApplied": false
+          },
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.744,
+            0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 6,
+          "neutralUpperBounds": {
+            "min": [
+              -0.024399999529123306,
+              0.732969343662262,
+              0.04427477717399597
+            ],
+            "max": [
+              0.0284000001847744,
+              0.7512519955635071,
+              0.09877147525548935
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.023122578859329224,
+              0.7135719656944275,
+              0.049282219260931015
+            ],
+            "max": [
+              0.027122579514980316,
+              0.7338773012161255,
+              0.09707622230052948
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 3215,
+        "nativeJawVertices": 2833,
+        "activeLod": "high"
+      }
+    },
+    {
+      "pose": "greeting",
+      "lod": "high",
+      "seam": {
+        "samples": 212,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 23879
+        },
+        {
+          "name": "阳菜子 · negativeX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · negativeX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · negativeX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · negativeX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · positiveX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · positiveX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · positiveX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · positiveX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · 立体眼睑内缘",
+          "triangles": 2048
+        },
+        {
+          "name": "Hinako_Meshy_UpperArch",
+          "triangles": 4917
+        },
+        {
+          "name": "Hinako_Meshy_LowerArchAndTongue",
+          "triangles": 7079
+        },
+        {
+          "name": "阳菜子 · Meshy 连续头颈",
+          "triangles": 31124
+        },
+        {
+          "name": "阳菜子 · fringe · high",
+          "triangles": 8338
+        },
+        {
+          "name": "阳菜子 · side-left · high",
+          "triangles": 8741
+        },
+        {
+          "name": "阳菜子 · side-right · high",
+          "triangles": 8443
+        },
+        {
+          "name": "阳菜子 · rear · high",
+          "triangles": 13508
+        },
+        {
+          "name": "阳菜子 · roots · high",
+          "triangles": 3641
+        }
+      ],
+      "facial": {
+        "version": 10,
+        "method": "Independent complete ocular assemblies and conforming native eyelids at both LODs",
+        "eyeCount": 2,
+        "completeIndependentEyes": true,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "sourceFaceTextureUsedByEyes": false,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 0,
+        "mouthOpen": 0.22,
+        "gaze": [
+          0.02,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 362,
+        "geometryUpdates": 11,
+        "cutEyeTriangles": 2912,
+        "cutLipTriangles": 394,
+        "triangles": 30428,
+        "drawCalls": 11,
+        "visible": true,
+        "levels": [
+          {
+            "lod": "high",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 8
+          },
+          {
+            "lod": "low",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 7
+          }
+        ],
+        "eyes": {
+          "version": 10,
+          "method": "Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots",
+          "eyeCount": 2,
+          "completeGlobes": 2,
+          "sourceFaceTextureUsed": false,
+          "triangles": 2496,
+          "drawCalls": 8,
+          "eyes": [
+            {
+              "name": "negativeX",
+              "centre": [
+                -0.0323,
+                0.8037,
+                0.07640510154083593
+              ],
+              "radius": 0.018531414152729943,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "positiveX",
+              "centre": [
+                0.0326,
+                0.8049,
+                0.07437762128846315
+              ],
+              "radius": 0.018318259893112296,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            }
+          ],
+          "gaze": [
+            0,
+            0
+          ],
+          "activeLod": "low"
+        },
+        "jawPivot": [
+          0,
+          0.744,
+          0.025
+        ],
+        "lidMarginTriangles": 2048,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 10,
+          "source": "Meshy generated oral anatomy fitted to the new clean head",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "fit": {
+            "sourceAnchor": [
+              0,
+              0.733,
+              0.10106283
+            ],
+            "targetAnchor": [
+              0.002,
+              0.7342166666666667,
+              0.10478277000000001
+            ],
+            "scale": [
+              0.8516129032258064,
+              0.8,
+              0.9
+            ],
+            "legacyChinDeformationApplied": false
+          },
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.744,
+            0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 6,
+          "neutralUpperBounds": {
+            "min": [
+              -0.024399999529123306,
+              0.732969343662262,
+              0.04427477717399597
+            ],
+            "max": [
+              0.0284000001847744,
+              0.7512519955635071,
+              0.09877147525548935
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.023122578859329224,
+              0.7135719656944275,
+              0.049282219260931015
+            ],
+            "max": [
+              0.027122579514980316,
+              0.7338773012161255,
+              0.09707622230052948
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 3215,
+        "nativeJawVertices": 2833,
+        "activeLod": "high"
+      }
+    },
+    {
+      "pose": "oral-open",
+      "lod": "high",
+      "seam": {
+        "samples": 212,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 23879
+        },
+        {
+          "name": "阳菜子 · negativeX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · negativeX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · negativeX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · negativeX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · positiveX · 完整眼球",
+          "triangles": 4992
+        },
+        {
+          "name": "阳菜子 · positiveX · 虹膜",
+          "triangles": 1280
+        },
+        {
+          "name": "阳菜子 · positiveX · 瞳孔",
+          "triangles": 448
+        },
+        {
+          "name": "阳菜子 · positiveX · 角膜",
+          "triangles": 1472
+        },
+        {
+          "name": "阳菜子 · 立体眼睑内缘",
+          "triangles": 2048
+        },
+        {
+          "name": "Hinako_Meshy_UpperArch",
+          "triangles": 4917
+        },
+        {
+          "name": "Hinako_Meshy_LowerArchAndTongue",
+          "triangles": 7079
+        },
+        {
+          "name": "阳菜子 · Meshy 连续头颈",
+          "triangles": 31124
+        },
+        {
+          "name": "阳菜子 · fringe · high",
+          "triangles": 8338
+        },
+        {
+          "name": "阳菜子 · side-left · high",
+          "triangles": 8741
+        },
+        {
+          "name": "阳菜子 · side-right · high",
+          "triangles": 8443
+        },
+        {
+          "name": "阳菜子 · rear · high",
+          "triangles": 13508
+        },
+        {
+          "name": "阳菜子 · roots · high",
+          "triangles": 3641
+        }
+      ],
+      "facial": {
+        "version": 10,
+        "method": "Independent complete ocular assemblies and conforming native eyelids at both LODs",
+        "eyeCount": 2,
+        "completeIndependentEyes": true,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "sourceFaceTextureUsedByEyes": false,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 0,
+        "mouthOpen": 0.65,
+        "gaze": [
+          0,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 407,
+        "geometryUpdates": 13,
+        "cutEyeTriangles": 2912,
+        "cutLipTriangles": 394,
+        "triangles": 30428,
+        "drawCalls": 11,
+        "visible": true,
+        "levels": [
+          {
+            "lod": "high",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 8
+          },
+          {
+            "lod": "low",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 7
+          }
+        ],
+        "eyes": {
+          "version": 10,
+          "method": "Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots",
+          "eyeCount": 2,
+          "completeGlobes": 2,
+          "sourceFaceTextureUsed": false,
+          "triangles": 2496,
+          "drawCalls": 8,
+          "eyes": [
+            {
+              "name": "negativeX",
+              "centre": [
+                -0.0323,
+                0.8037,
+                0.07640510154083593
+              ],
+              "radius": 0.018531414152729943,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "positiveX",
+              "centre": [
+                0.0326,
+                0.8049,
+                0.07437762128846315
+              ],
+              "radius": 0.018318259893112296,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            }
+          ],
+          "gaze": [
+            0,
+            0
+          ],
+          "activeLod": "low"
+        },
+        "jawPivot": [
+          0,
+          0.744,
+          0.025
+        ],
+        "lidMarginTriangles": 2048,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 10,
+          "source": "Meshy generated oral anatomy fitted to the new clean head",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "fit": {
+            "sourceAnchor": [
+              0,
+              0.733,
+              0.10106283
+            ],
+            "targetAnchor": [
+              0.002,
+              0.7342166666666667,
+              0.10478277000000001
+            ],
+            "scale": [
+              0.8516129032258064,
+              0.8,
+              0.9
+            ],
+            "legacyChinDeformationApplied": false
+          },
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.744,
+            0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 6,
+          "neutralUpperBounds": {
+            "min": [
+              -0.024399999529123306,
+              0.732969343662262,
+              0.04427477717399597
+            ],
+            "max": [
+              0.0284000001847744,
+              0.7512519955635071,
+              0.09877147525548935
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.023122578859329224,
+              0.7135719656944275,
+              0.049282219260931015
+            ],
+            "max": [
+              0.027122579514980316,
+              0.7338773012161255,
+              0.09707622230052948
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 3215,
+        "nativeJawVertices": 2833,
+        "activeLod": "high"
+      }
+    },
+    {
+      "pose": "low",
+      "lod": "low",
+      "seam": {
+        "samples": 214,
+        "maxError": 0
+      },
+      "visibleMeshes": [
+        {
+          "name": "Mesh_0",
+          "triangles": 23879
+        },
+        {
+          "name": "阳菜子 · negativeX · 完整眼球",
+          "triangles": 720
+        },
+        {
+          "name": "阳菜子 · negativeX · 虹膜",
+          "triangles": 192
+        },
+        {
+          "name": "阳菜子 · negativeX · 瞳孔",
+          "triangles": 72
+        },
+        {
+          "name": "阳菜子 · negativeX · 角膜",
+          "triangles": 264
+        },
+        {
+          "name": "阳菜子 · positiveX · 完整眼球",
+          "triangles": 720
+        },
+        {
+          "name": "阳菜子 · positiveX · 虹膜",
+          "triangles": 192
+        },
+        {
+          "name": "阳菜子 · positiveX · 瞳孔",
+          "triangles": 72
+        },
+        {
+          "name": "阳菜子 · positiveX · 角膜",
+          "triangles": 264
+        },
+        {
+          "name": "阳菜子 · 立体眼睑内缘",
+          "triangles": 2048
+        },
+        {
+          "name": "Hinako_Meshy_UpperArch",
+          "triangles": 4917
+        },
+        {
+          "name": "Hinako_Meshy_LowerArchAndTongue",
+          "triangles": 7079
+        },
+        {
+          "name": "阳菜子 · 独立光头与头颈 · low",
+          "triangles": 15349
+        },
+        {
+          "name": "阳菜子 · fringe · low",
+          "triangles": 4147
+        },
+        {
+          "name": "阳菜子 · side-left · low",
+          "triangles": 4743
+        },
+        {
+          "name": "阳菜子 · side-right · low",
+          "triangles": 4602
+        },
+        {
+          "name": "阳菜子 · rear · low",
+          "triangles": 7952
+        },
+        {
+          "name": "阳菜子 · roots · low",
+          "triangles": 495
+        }
+      ],
+      "facial": {
+        "version": 10,
+        "method": "Independent complete ocular assemblies and conforming native eyelids at both LODs",
+        "eyeCount": 2,
+        "completeIndependentEyes": true,
+        "articulatedLids": 4,
+        "teethSource": "Meshy mouth-interior asset",
+        "sourceFaceTextureUsedByEyes": false,
+        "overlaidSkinPatches": 0,
+        "skullPreserved": true,
+        "blink": 0,
+        "mouthOpen": 0,
+        "gaze": [
+          0,
+          0
+        ],
+        "quality": "high",
+        "poseUpdates": 452,
+        "geometryUpdates": 15,
+        "cutEyeTriangles": 2912,
+        "cutLipTriangles": 394,
+        "triangles": 16540,
+        "drawCalls": 11,
+        "visible": true,
+        "levels": [
+          {
+            "lod": "high",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 8
+          },
+          {
+            "lod": "low",
+            "cutEyeTriangles": 1456,
+            "cutLipTriangles": 197,
+            "lidVertices": 3215,
+            "jawVertices": 2833,
+            "neutralLidFitMax": 0.024272636711347606,
+            "geometryUpdates": 7
+          }
+        ],
+        "eyes": {
+          "version": 10,
+          "method": "Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots",
+          "eyeCount": 2,
+          "completeGlobes": 2,
+          "sourceFaceTextureUsed": false,
+          "triangles": 2496,
+          "drawCalls": 8,
+          "eyes": [
+            {
+              "name": "negativeX",
+              "centre": [
+                -0.0323,
+                0.8037,
+                0.07640510154083593
+              ],
+              "radius": 0.018531414152729943,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            },
+            {
+              "name": "positiveX",
+              "centre": [
+                0.0326,
+                0.8049,
+                0.07437762128846315
+              ],
+              "radius": 0.018318259893112296,
+              "irisRadius": 0.007710400000000001,
+              "pupilRadius": 0.002775744,
+              "globeVertices": 2498,
+              "globeTriangles": 4992,
+              "parts": [
+                {
+                  "name": "完整眼球",
+                  "vertices": 2498,
+                  "triangles": 4992
+                },
+                {
+                  "name": "虹膜",
+                  "vertices": 715,
+                  "triangles": 1280
+                },
+                {
+                  "name": "瞳孔",
+                  "vertices": 261,
+                  "triangles": 448
+                },
+                {
+                  "name": "角膜",
+                  "vertices": 781,
+                  "triangles": 1472
+                }
+              ],
+              "closedGlobe": true,
+              "faceAtlasUsed": false
+            }
+          ],
+          "gaze": [
+            0,
+            0
+          ],
+          "activeLod": "low"
+        },
+        "jawPivot": [
+          0,
+          0.744,
+          0.025
+        ],
+        "lidMarginTriangles": 2048,
+        "teeth": true,
+        "tongue": true,
+        "oral": {
+          "version": 10,
+          "source": "Meshy generated oral anatomy fitted to the new clean head",
+          "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+          "fit": {
+            "sourceAnchor": [
+              0,
+              0.733,
+              0.10106283
+            ],
+            "targetAnchor": [
+              0.002,
+              0.7342166666666667,
+              0.10478277000000001
+            ],
+            "scale": [
+              0.8516129032258064,
+              0.8,
+              0.9
+            ],
+            "legacyChinDeformationApplied": false
+          },
+          "upperTriangles": 4917,
+          "lowerTriangles": 7079,
+          "triangles": 11996,
+          "nativeUV": true,
+          "nativeCurvedArches": true,
+          "tongue": true,
+          "tongueInLowerMesh": true,
+          "drawCalls": 2,
+          "upperDrawCalls": 1,
+          "lowerDrawCalls": 1,
+          "jawPivot": [
+            0,
+            0.744,
+            0.025
+          ],
+          "maximumJawAngle": 0.065,
+          "open": 0,
+          "updates": 6,
+          "neutralUpperBounds": {
+            "min": [
+              -0.024399999529123306,
+              0.732969343662262,
+              0.04427477717399597
+            ],
+            "max": [
+              0.0284000001847744,
+              0.7512519955635071,
+              0.09877147525548935
+            ]
+          },
+          "neutralLowerBounds": {
+            "min": [
+              -0.023122578859329224,
+              0.7135719656944275,
+              0.049282219260931015
+            ],
+            "max": [
+              0.027122579514980316,
+              0.7338773012161255,
+              0.09707622230052948
+            ]
+          },
+          "visualAcceptance": false
+        },
+        "nativeLidVertices": 3215,
+        "nativeJawVertices": 2833,
+        "activeLod": "low"
+      }
+    }
+  ]
+}

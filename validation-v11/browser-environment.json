@@ -1,0 +1,11 @@
+{
+  "version": 11,
+  "check": "Managed preview bootstrap in the available cloud browser",
+  "sourceAtCheck": "Restored V10 hosting bundle; a capability check, not final V11 visual acceptance",
+  "url": "http://127.0.0.1:4173/",
+  "httpStatus": 200,
+  "visibleError": "Error creating WebGL context.",
+  "rendererEvidence": "GL_VENDOR = Disabled, GL_RENDERER = Disabled",
+  "browserPerformanceVerified": false,
+  "followup": "Actual production geometry and Three r170 material GLSL inspected in offscreen Mesa GLES; final package/control tests do not substitute for device GPU frame-rate testing."
+}

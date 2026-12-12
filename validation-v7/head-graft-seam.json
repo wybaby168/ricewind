@@ -1,0 +1,156 @@
+{
+  "source": "src/assets/hinako-head.glb",
+  "fit": {
+    "scale": 1.000087857246399,
+    "position": [
+      -0.00008451190946168197,
+      -0.00025849825101786905,
+      -0.0026907378911511515
+    ]
+  },
+  "buildMs": 3239.5296609999996,
+  "metrics": {
+    "version": 7,
+    "source": "Meshy generated head and neck",
+    "sharedSkeleton": true,
+    "cutY": 0.68,
+    "blendHeight": 0.035,
+    "skinHeight": 0.04,
+    "removedBodyTriangles": 4821,
+    "sourceTriangles": 246300,
+    "headTriangles": 237555,
+    "bodyBoundaryVertices": 59,
+    "headBoundaryVertices": 379,
+    "seamSamples": 379,
+    "maxBindSeamError": 6.938893903907228e-18,
+    "maxAnimatedSeamError": 0,
+    "fit": {
+      "matrix": [
+        1.000087857246399,
+        0,
+        0,
+        0,
+        0,
+        1.000087857246399,
+        0,
+        0,
+        0,
+        0,
+        1.000087857246399,
+        0,
+        -0.00008451190946168197,
+        -0.00025849825101786905,
+        -0.0026907378911511515,
+        1
+      ],
+      "sourceBounds": {
+        "min": [
+          -0.12085399776697159,
+          0.6562489867210388,
+          -0.1452600061893463
+        ],
+        "max": [
+          0.11886999756097794,
+          0.9508519768714905,
+          0.12778399884700775
+        ]
+      },
+      "sourceScale": [
+        1.000087857246399,
+        1.000087857246399,
+        1.000087857246399
+      ],
+      "position": [
+        -0.00008451190946168197,
+        -0.00025849825101786905,
+        -0.0026907378911511515
+      ]
+    },
+    "visualAccepted": false,
+    "triangles": 237555
+  },
+  "checks": [
+    {
+      "name": "neutral",
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "neck": [
+        0,
+        0,
+        0
+      ],
+      "samples": 379,
+      "maxError": 0,
+      "pass": true
+    },
+    {
+      "name": "look-left",
+      "head": [
+        0.02,
+        0.3,
+        0
+      ],
+      "neck": [
+        0,
+        0.1,
+        0
+      ],
+      "samples": 379,
+      "maxError": 0,
+      "pass": true
+    },
+    {
+      "name": "look-right",
+      "head": [
+        -0.04,
+        -0.3,
+        0.02
+      ],
+      "neck": [
+        0.02,
+        -0.1,
+        0
+      ],
+      "samples": 379,
+      "maxError": 0,
+      "pass": true
+    },
+    {
+      "name": "look-down",
+      "head": [
+        0.3,
+        0,
+        0
+      ],
+      "neck": [
+        0.14,
+        0,
+        0
+      ],
+      "samples": 379,
+      "maxError": 0,
+      "pass": true
+    },
+    {
+      "name": "ride-look",
+      "head": [
+        -0.3,
+        0.22,
+        0
+      ],
+      "neck": [
+        -0.22,
+        0,
+        0
+      ],
+      "samples": 379,
+      "maxError": 0,
+      "pass": true
+    }
+  ],
+  "allPassed": true,
+  "note": "Seam agreement only; does not establish anatomical or aesthetic acceptance."
+}

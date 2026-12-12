@@ -1,0 +1,372 @@
+{
+  "result": "PASS",
+  "checks": [
+    "41 shared buffers are created once at 22.05 kHz",
+    "every buffer contains finite, bounded, non-silent samples",
+    "loop seams have ordinary sample changes instead of a click",
+    "initial standing and repeated unchanged updates do not create a footstep",
+    "one rising animation contact serial produces one footstep",
+    "all eight ground materials choose their own reusable sample bank",
+    "ride mode, airborne state and zero-speed contacts produce no footsteps",
+    "pause and mute suppress transient scheduling, then resume without backlog",
+    "water ambience fades to silence away from water and is sheltered indoors",
+    "night/rain/indoors change insect activity instead of leaving constant noise",
+    "sustained locomotion respects the eight-voice cap and releases ended nodes",
+    "late background events do not leak overdue source nodes",
+    "a second module on the same context reuses all 41 AudioBuffers",
+    "disposing stops and disconnects every owned node and is idempotent",
+    "foot-contact fallback triggers only a false-to-true grounding transition"
+  ],
+  "bufferCount": 41,
+  "bufferBytes": 5761144,
+  "bufferMiB": 5.494,
+  "voiceCapacity": 8,
+  "peakVoices": 3,
+  "footstepsPlayed": 236,
+  "insectCalls": 17,
+  "droppedVoices": 0,
+  "reusableMaterialBanks": [
+    "gravel",
+    "soil",
+    "mud",
+    "grass",
+    "stone",
+    "wood",
+    "tatami",
+    "water"
+  ],
+  "stats": [
+    {
+      "buffer": 0,
+      "duration": 0.3400453514739229,
+      "channels": 1,
+      "rms": 0.11667,
+      "peak": 0.75748,
+      "checksum": -237.82128
+    },
+    {
+      "buffer": 1,
+      "duration": 0.3510204081632653,
+      "channels": 1,
+      "rms": 0.12879,
+      "peak": 0.76,
+      "checksum": 53.16434
+    },
+    {
+      "buffer": 2,
+      "duration": 0.3620408163265306,
+      "channels": 1,
+      "rms": 0.10699,
+      "peak": 0.74674,
+      "checksum": 2301.17597
+    },
+    {
+      "buffer": 3,
+      "duration": 0.373015873015873,
+      "channels": 1,
+      "rms": 0.11522,
+      "peak": 0.75522,
+      "checksum": 2558.27039
+    },
+    {
+      "buffer": 4,
+      "duration": 0.31002267573696146,
+      "channels": 1,
+      "rms": 0.13245,
+      "peak": 0.76,
+      "checksum": 6256.81474
+    },
+    {
+      "buffer": 5,
+      "duration": 0.32104308390022673,
+      "channels": 1,
+      "rms": 0.09941,
+      "peak": 0.74862,
+      "checksum": -2517.82877
+    },
+    {
+      "buffer": 6,
+      "duration": 0.3320181405895692,
+      "channels": 1,
+      "rms": 0.12172,
+      "peak": 0.75309,
+      "checksum": 5588.07109
+    },
+    {
+      "buffer": 7,
+      "duration": 0.34303854875283446,
+      "channels": 1,
+      "rms": 0.12802,
+      "peak": 0.74009,
+      "checksum": -5200.14409
+    },
+    {
+      "buffer": 8,
+      "duration": 0.43002267573696146,
+      "channels": 1,
+      "rms": 0.18152,
+      "peak": 0.75774,
+      "checksum": -4040.87615
+    },
+    {
+      "buffer": 9,
+      "duration": 0.4410430839002268,
+      "channels": 1,
+      "rms": 0.15481,
+      "peak": 0.76,
+      "checksum": -513.36106
+    },
+    {
+      "buffer": 10,
+      "duration": 0.4520181405895692,
+      "channels": 1,
+      "rms": 0.13201,
+      "peak": 0.74241,
+      "checksum": 13870.69307
+    },
+    {
+      "buffer": 11,
+      "duration": 0.46303854875283446,
+      "channels": 1,
+      "rms": 0.16433,
+      "peak": 0.73969,
+      "checksum": 9826.40462
+    },
+    {
+      "buffer": 12,
+      "duration": 0.42,
+      "channels": 1,
+      "rms": 0.13287,
+      "peak": 0.76,
+      "checksum": 4637.02913
+    },
+    {
+      "buffer": 13,
+      "duration": 0.4310204081632653,
+      "channels": 1,
+      "rms": 0.12471,
+      "peak": 0.75757,
+      "checksum": 2378.56682
+    },
+    {
+      "buffer": 14,
+      "duration": 0.44204081632653064,
+      "channels": 1,
+      "rms": 0.12731,
+      "peak": 0.75852,
+      "checksum": -1656.9705
+    },
+    {
+      "buffer": 15,
+      "duration": 0.45301587301587304,
+      "channels": 1,
+      "rms": 0.12903,
+      "peak": 0.75312,
+      "checksum": 2457.87825
+    },
+    {
+      "buffer": 16,
+      "duration": 0.29002267573696144,
+      "channels": 1,
+      "rms": 0.09973,
+      "peak": 0.75971,
+      "checksum": -1654.83416
+    },
+    {
+      "buffer": 17,
+      "duration": 0.30104308390022677,
+      "channels": 1,
+      "rms": 0.11308,
+      "peak": 0.76,
+      "checksum": 1753.30406
+    },
+    {
+      "buffer": 18,
+      "duration": 0.31201814058956917,
+      "channels": 1,
+      "rms": 0.11179,
+      "peak": 0.74509,
+      "checksum": 408.62997
+    },
+    {
+      "buffer": 19,
+      "duration": 0.32303854875283444,
+      "channels": 1,
+      "rms": 0.10056,
+      "peak": 0.7514,
+      "checksum": -1885.19907
+    },
+    {
+      "buffer": 20,
+      "duration": 0.3900226757369615,
+      "channels": 1,
+      "rms": 0.13516,
+      "peak": 0.76,
+      "checksum": 1643.68463
+    },
+    {
+      "buffer": 21,
+      "duration": 0.40104308390022675,
+      "channels": 1,
+      "rms": 0.13673,
+      "peak": 0.75309,
+      "checksum": 4317.77898
+    },
+    {
+      "buffer": 22,
+      "duration": 0.41201814058956915,
+      "channels": 1,
+      "rms": 0.12124,
+      "peak": 0.75802,
+      "checksum": -206.53914
+    },
+    {
+      "buffer": 23,
+      "duration": 0.4230385487528345,
+      "channels": 1,
+      "rms": 0.11782,
+      "peak": 0.76,
+      "checksum": 1066.36859
+    },
+    {
+      "buffer": 24,
+      "duration": 0.3,
+      "channels": 1,
+      "rms": 0.11012,
+      "peak": 0.49,
+      "checksum": 2157.00734
+    },
+    {
+      "buffer": 25,
+      "duration": 0.3110204081632653,
+      "channels": 1,
+      "rms": 0.10874,
+      "peak": 0.48444,
+      "checksum": 2710.69935
+    },
+    {
+      "buffer": 26,
+      "duration": 0.3220408163265306,
+      "channels": 1,
+      "rms": 0.0976,
+      "peak": 0.48146,
+      "checksum": -2866.82299
+    },
+    {
+      "buffer": 27,
+      "duration": 0.33301587301587304,
+      "channels": 1,
+      "rms": 0.08427,
+      "peak": 0.48033,
+      "checksum": -2279.87237
+    },
+    {
+      "buffer": 28,
+      "duration": 0.58,
+      "channels": 1,
+      "rms": 0.14868,
+      "peak": 0.76,
+      "checksum": 11178.05159
+    },
+    {
+      "buffer": 29,
+      "duration": 0.5910204081632653,
+      "channels": 1,
+      "rms": 0.13129,
+      "peak": 0.75205,
+      "checksum": -30.54503
+    },
+    {
+      "buffer": 30,
+      "duration": 0.6020408163265306,
+      "channels": 1,
+      "rms": 0.14151,
+      "peak": 0.75927,
+      "checksum": 6193.20275
+    },
+    {
+      "buffer": 31,
+      "duration": 0.613015873015873,
+      "channels": 1,
+      "rms": 0.12396,
+      "peak": 0.76,
+      "checksum": -8147.09698
+    },
+    {
+      "buffer": 32,
+      "duration": 0.31002267573696146,
+      "channels": 1,
+      "rms": 0.09827,
+      "peak": 0.47,
+      "checksum": 504.52607
+    },
+    {
+      "buffer": 33,
+      "duration": 0.3840362811791383,
+      "channels": 1,
+      "rms": 0.11148,
+      "peak": 0.46995,
+      "checksum": 385.51268
+    },
+    {
+      "buffer": 34,
+      "duration": 0.4580045351473923,
+      "channels": 1,
+      "rms": 0.1134,
+      "peak": 0.4699,
+      "checksum": -437.72455
+    },
+    {
+      "buffer": 35,
+      "duration": 0.5320181405895692,
+      "channels": 1,
+      "rms": 0.08797,
+      "peak": 0.47,
+      "checksum": 250.1696
+    },
+    {
+      "buffer": 36,
+      "duration": 0.606031746031746,
+      "channels": 1,
+      "rms": 0.09299,
+      "peak": 0.47,
+      "checksum": 2412.3229
+    },
+    {
+      "buffer": 37,
+      "duration": 0.68,
+      "channels": 1,
+      "rms": 0.10513,
+      "peak": 0.46987,
+      "checksum": 7359.1688
+    },
+    {
+      "buffer": 38,
+      "duration": 7.170022675736962,
+      "channels": 2,
+      "rms": 0.13857,
+      "peak": 0.61,
+      "checksum": 2271936.88203
+    },
+    {
+      "buffer": 39,
+      "duration": 8.390022675736962,
+      "channels": 2,
+      "rms": 0.15575,
+      "peak": 0.61,
+      "checksum": -596860.57787
+    },
+    {
+      "buffer": 40,
+      "duration": 9.230022675736961,
+      "channels": 2,
+      "rms": 0.05258,
+      "peak": 0.35,
+      "checksum": 476695.76472
+    }
+  ],
+  "limits": [
+    "Web Audio graph tested with a clocked mock, not a browser speaker/headphone listening session.",
+    "Sounds are procedurally synthesized; no field recordings or network audio are included."
+  ]
+}

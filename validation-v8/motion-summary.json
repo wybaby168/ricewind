@@ -1,0 +1,434 @@
+{
+  "version": 8,
+  "scope": "Actual production skeleton, skinned shoe vertices, forearm cross-sections and high/low head-neck seam sampling. CPU frame review; not WebGL performance or artistic certification.",
+  "before": {
+    "sourceSHA256": "13d396b8b76a73c1537c2fdffd118c94863724232efccf75ffbeda70ffe1ed2d",
+    "gaits": [
+      {
+        "name": "slow-walk",
+        "speed": 0.65,
+        "hipRangeMm": 38.782,
+        "headRangeMm": 38.78,
+        "maxHipStepMm": 7.667,
+        "contactEvents": 8,
+        "actualSoleMinMm": 0,
+        "actualFlightFraction": 0,
+        "maxReachCorrectionMm": null,
+        "maxHorizontalContactSlipPerFrameMm": 0.33,
+        "maxRollingMarkerTravel3DPerFrameMm": 2.198,
+        "airborneFraction": 0,
+        "maxFootClearanceMm": 43,
+        "kneeRangeDeg": [
+          12.559220551406469,
+          49.29562586333512
+        ],
+        "finite": true
+      },
+      {
+        "name": "walk",
+        "speed": 1.2,
+        "hipRangeMm": 38.524,
+        "headRangeMm": 38.521,
+        "maxHipStepMm": 11.997,
+        "contactEvents": 15,
+        "actualSoleMinMm": 0,
+        "actualFlightFraction": 0,
+        "maxReachCorrectionMm": null,
+        "maxHorizontalContactSlipPerFrameMm": 0.597,
+        "maxRollingMarkerTravel3DPerFrameMm": 4.058,
+        "airborneFraction": 0,
+        "maxFootClearanceMm": 42.991,
+        "kneeRangeDeg": [
+          12.559220551589508,
+          49.29593366233565
+        ],
+        "finite": true
+      },
+      {
+        "name": "jog",
+        "speed": 2.65,
+        "hipRangeMm": 36.647,
+        "headRangeMm": 36.65,
+        "maxHipStepMm": 26.958,
+        "contactEvents": 23,
+        "actualSoleMinMm": 0,
+        "actualFlightFraction": 0,
+        "maxReachCorrectionMm": null,
+        "maxHorizontalContactSlipPerFrameMm": 1.192,
+        "maxRollingMarkerTravel3DPerFrameMm": 8.067,
+        "airborneFraction": 0.15,
+        "maxFootClearanceMm": 105,
+        "kneeRangeDeg": [
+          12.559218915655027,
+          74.31691953925649
+        ],
+        "finite": true
+      }
+    ],
+    "idle": {
+      "maxHeadTurnDegrees": 7.786339894033318,
+      "maxFootDriftMm": 0,
+      "hairEntries": 1,
+      "actions": [
+        "standing",
+        "looking",
+        "hair-tuck"
+      ]
+    },
+    "note": "Baseline exposes no reachCorrection metric; its missing values are null. Before/after comparisons use evaluated hip and shoe coordinates."
+  },
+  "after": {
+    "sourceSHA256": "e2f277ecb423a2cbacfba373538516d3de86ceb498de55e1a456fa87eb06bc24",
+    "gaits": [
+      {
+        "name": "slow-walk",
+        "speed": 0.65,
+        "hipRangeMm": 4,
+        "headRangeMm": 4.065,
+        "maxHipStepMm": 0.283,
+        "contactEvents": 8,
+        "actualSoleMinMm": 0,
+        "actualFlightFraction": 0,
+        "maxReachCorrectionMm": 0,
+        "maxHorizontalContactSlipPerFrameMm": 0.343,
+        "maxRollingMarkerTravel3DPerFrameMm": 2.29,
+        "airborneFraction": 0,
+        "maxFootClearanceMm": 34.998,
+        "kneeRangeDeg": [
+          14.706172244910325,
+          57.78614609157381
+        ],
+        "finite": true
+      },
+      {
+        "name": "walk",
+        "speed": 1.2,
+        "hipRangeMm": 4,
+        "headRangeMm": 4.065,
+        "maxHipStepMm": 0.518,
+        "contactEvents": 15,
+        "actualSoleMinMm": 0,
+        "actualFlightFraction": 0,
+        "maxReachCorrectionMm": 0,
+        "maxHorizontalContactSlipPerFrameMm": 0.627,
+        "maxRollingMarkerTravel3DPerFrameMm": 4.224,
+        "airborneFraction": 0,
+        "maxFootClearanceMm": 34.98,
+        "kneeRangeDeg": [
+          14.706172244910425,
+          57.76198135121887
+        ],
+        "finite": true
+      },
+      {
+        "name": "jog",
+        "speed": 2.65,
+        "hipRangeMm": 13.999,
+        "headRangeMm": 14.06,
+        "maxHipStepMm": 2.645,
+        "contactEvents": 22,
+        "actualSoleMinMm": 0,
+        "actualFlightFraction": 0.18,
+        "maxReachCorrectionMm": 0,
+        "maxHorizontalContactSlipPerFrameMm": 1.225,
+        "maxRollingMarkerTravel3DPerFrameMm": 8.421,
+        "airborneFraction": 0.19666666666666666,
+        "maxFootClearanceMm": 84.999,
+        "kneeRangeDeg": [
+          15.984499343692677,
+          80.08329730208163
+        ],
+        "finite": true
+      },
+      {
+        "name": "road-walk",
+        "speed": 1.55,
+        "hipRangeMm": 4,
+        "headRangeMm": 4.065,
+        "maxHipStepMm": 0.673,
+        "contactEvents": 19,
+        "actualSoleMinMm": 0,
+        "actualFlightFraction": 0,
+        "maxReachCorrectionMm": 0,
+        "maxHorizontalContactSlipPerFrameMm": 0.812,
+        "maxRollingMarkerTravel3DPerFrameMm": 5.459,
+        "airborneFraction": 0,
+        "maxFootClearanceMm": 35,
+        "kneeRangeDeg": [
+          14.715570669453308,
+          57.78668887500064
+        ],
+        "finite": true
+      },
+      {
+        "name": "run-maximum",
+        "speed": 3.05,
+        "hipRangeMm": 14,
+        "headRangeMm": 14.066,
+        "maxHipStepMm": 3.038,
+        "contactEvents": 25,
+        "actualSoleMinMm": 0,
+        "actualFlightFraction": 0.18,
+        "maxReachCorrectionMm": 0,
+        "maxHorizontalContactSlipPerFrameMm": 1.433,
+        "maxRollingMarkerTravel3DPerFrameMm": 9.704,
+        "airborneFraction": 0.19666666666666666,
+        "maxFootClearanceMm": 84.999,
+        "kneeRangeDeg": [
+          15.986288023088488,
+          80.08370181961796
+        ],
+        "finite": true
+      }
+    ],
+    "idle": {
+      "maxHeadTurnDegrees": 28.014123430860625,
+      "maxFootDriftMm": 0,
+      "hairEntries": 1,
+      "actions": [
+        "standing",
+        "looking",
+        "hair-tuck"
+      ]
+    },
+    "checks": [
+      {
+        "name": "slow-walk finite skin and sole",
+        "passed": true
+      },
+      {
+        "name": "walk finite skin and sole",
+        "passed": true
+      },
+      {
+        "name": "jog finite skin and sole",
+        "passed": true
+      },
+      {
+        "name": "road-walk finite skin and sole",
+        "passed": true
+      },
+      {
+        "name": "run-maximum finite skin and sole",
+        "passed": true
+      },
+      {
+        "name": "walk pelvis excursion below 12 mm",
+        "passed": true
+      },
+      {
+        "name": "walk pelvis has no frame pop",
+        "passed": true
+      },
+      {
+        "name": "jog pelvis has no frame pop",
+        "passed": true
+      },
+      {
+        "name": "steady locomotion never requires a reach drop",
+        "passed": true
+      },
+      {
+        "name": "walk has continuous ground support",
+        "passed": true
+      },
+      {
+        "name": "jog has a real short flight phase",
+        "passed": true
+      },
+      {
+        "name": "game speed ceilings remain continuous",
+        "passed": true
+      },
+      {
+        "name": "actual skinned running shoes both leave ground",
+        "passed": true
+      },
+      {
+        "name": "idle head turns are clearly visible",
+        "passed": true
+      },
+      {
+        "name": "idle remains foot planted",
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "headContinuity": {
+    "maxFrameDegrees": 0.5599786055158233,
+    "seamPoses": 40,
+    "maxHighLowNeckSeamErrorMetres": 0,
+    "passed": true
+  },
+  "arms": {
+    "sourceSHA256": "e2f277ecb423a2cbacfba373538516d3de86ceb498de55e1a456fa87eb06bc24",
+    "passed": true,
+    "cases": [
+      {
+        "name": "standing",
+        "speed": 0,
+        "seconds": 4,
+        "yaw": 0,
+        "samples": 180,
+        "crossSections": 6,
+        "maxElbowOutward": 0.02140009148020805,
+        "maxWristOutward": 0.045000004929629106,
+        "minElbowFlexion": 13.84179025412363,
+        "maxElbowFlexion": 13.978637658624102,
+        "maxWristBend": 8.235906842215401,
+        "maxFrameRotation": 0.005728223875972216,
+        "minSurfaceRadiusRatio": 0.9918297154548539,
+        "maxSurfaceRadiusRatio": 1.0001283733666295,
+        "maxHandContactError": 0,
+        "finite": true,
+        "maxRotationAt": {
+          "time": 3.683333333333333,
+          "bone": "mixamorigRightHand"
+        },
+        "passed": true
+      },
+      {
+        "name": "walking",
+        "speed": 1.2,
+        "seconds": 4,
+        "yaw": 0.83,
+        "samples": 180,
+        "crossSections": 6,
+        "maxElbowOutward": 0.021400098852055516,
+        "maxWristOutward": 0.04500001578616286,
+        "minElbowFlexion": 13.841763564910897,
+        "maxElbowFlexion": 13.978627656096572,
+        "maxWristBend": 9.761759913097798,
+        "maxFrameRotation": 0.9092649368242052,
+        "minSurfaceRadiusRatio": 0.9905405949572529,
+        "maxSurfaceRadiusRatio": 1.000173151808059,
+        "maxHandContactError": 0,
+        "finite": true,
+        "maxRotationAt": {
+          "time": 3.55,
+          "bone": "mixamorigLeftArm"
+        },
+        "passed": true
+      },
+      {
+        "name": "slow-walking",
+        "speed": 0.5,
+        "seconds": 4,
+        "yaw": -1.1,
+        "samples": 180,
+        "crossSections": 6,
+        "maxElbowOutward": 0.021400090388697057,
+        "maxWristOutward": 0.04500000376967361,
+        "minElbowFlexion": 13.841763815606516,
+        "maxElbowFlexion": 13.97862629219896,
+        "maxWristBend": 9.761675645845928,
+        "maxFrameRotation": 0.37982475283923506,
+        "minSurfaceRadiusRatio": 0.9904752860651433,
+        "maxSurfaceRadiusRatio": 1.0001739032932282,
+        "maxHandContactError": 0,
+        "finite": true,
+        "maxRotationAt": {
+          "time": 2.75,
+          "bone": "mixamorigLeftArm"
+        },
+        "passed": true
+      },
+      {
+        "name": "running",
+        "speed": 2.65,
+        "seconds": 4,
+        "yaw": -0.73,
+        "samples": 180,
+        "crossSections": 6,
+        "maxElbowOutward": 0.019705768613368146,
+        "maxWristOutward": 0.03500001801513486,
+        "minElbowFlexion": 55.22688283513861,
+        "maxElbowFlexion": 55.243659471695814,
+        "maxWristBend": 4.081012414631668,
+        "maxFrameRotation": 2.3374625253541432,
+        "minSurfaceRadiusRatio": 0.9838711653287544,
+        "maxSurfaceRadiusRatio": 1.0000001195618229,
+        "maxHandContactError": 0,
+        "finite": true,
+        "maxRotationAt": {
+          "time": 1.0333333333333334,
+          "bone": "mixamorigLeftForeArm"
+        },
+        "passed": true
+      },
+      {
+        "name": "hair-tuck",
+        "speed": 0,
+        "seconds": 23,
+        "yaw": 0.2,
+        "samples": 1320,
+        "crossSections": 6,
+        "maxElbowOutward": 0.039043165441538685,
+        "maxWristOutward": 0.04500000001368992,
+        "minElbowFlexion": 13.841790031307244,
+        "maxElbowFlexion": 142.841681099295,
+        "maxWristBend": 32.00000270802763,
+        "maxFrameRotation": 7.384273285315283,
+        "minSurfaceRadiusRatio": 0.9717498869336463,
+        "maxSurfaceRadiusRatio": 1.0001283014620694,
+        "maxHandContactError": 0,
+        "finite": true,
+        "maxRotationAt": {
+          "time": 21.1,
+          "bone": "mixamorigLeftHand"
+        },
+        "passed": true
+      },
+      {
+        "name": "riding",
+        "speed": 3,
+        "seconds": 8,
+        "yaw": 0.52,
+        "ride": true,
+        "samples": 420,
+        "crossSections": 6,
+        "maxElbowOutward": 0.1815691599284538,
+        "maxWristOutward": 0.1786770352734524,
+        "minElbowFlexion": 58.83812024415672,
+        "maxElbowFlexion": 112.10451346442298,
+        "maxWristBend": 38.529974966367725,
+        "maxFrameRotation": 3.236399798283925,
+        "minSurfaceRadiusRatio": 0.8210193173025989,
+        "maxSurfaceRadiusRatio": 1.0031868881028827,
+        "maxHandContactError": 6.371583096503896e-08,
+        "finite": true,
+        "maxRotationAt": {
+          "time": 2.1,
+          "bone": "mixamorigRightForeArm"
+        },
+        "passed": true
+      }
+    ]
+  },
+  "playback": {
+    "walk": {
+      "frames": 20,
+      "fps": 25,
+      "cycleSeconds": 0.8,
+      "speedMetresPerSecond": 1.2,
+      "repeats": 8
+    },
+    "jog": {
+      "frames": 16,
+      "fps": 29.041095890410958,
+      "cycleSeconds": 0.5509433962264151,
+      "speedMetresPerSecond": 2.65,
+      "repeats": 8
+    },
+    "idle": "20 nonuniform time samples; keyframe inspection only, not a real-time video.",
+    "camera": "Fixed height following camera; world-grid motion represents travel.",
+    "render": "Blender Cycles CPU, 32 samples, production mesh positions / normals / material maps"
+  },
+  "limitations": [
+    "Flat-ground support measurements do not establish arbitrary terrain foot placement.",
+    "High/low seam tests verify closed skin geometry, not subjective attractiveness.",
+    "Motion evidence excludes browser FPS, GPU shader compilation and live input latency."
+  ],
+  "passed": true
+}

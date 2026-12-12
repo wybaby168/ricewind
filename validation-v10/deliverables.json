@@ -1,0 +1,28 @@
+{
+  "version": "10.0.0",
+  "date": "2026-12-12",
+  "browserWebGLVerified": false,
+  "offscreenProductionShaderVerified": true,
+  "files": [
+    {
+      "name": "hinako-v10-review.md",
+      "bytes": 5348,
+      "sha256": "3397c705d020c4c04e369abf97c3b46c1b4f4d4f27916303be41e52b3b1f5230"
+    },
+    {
+      "name": "hinako-head-modules-v10.glb",
+      "bytes": 7959356,
+      "sha256": "4802e99c9e4ddddf990b8305eebd702e5c163cf9613530296858ba391651c130"
+    },
+    {
+      "name": "hinako-v10-preview.png",
+      "bytes": 377838,
+      "sha256": "5b6f90958e2fd4f91215f5aeeaaf2e6de57a9e19495d0ab935cdfef497371fb1"
+    },
+    {
+      "name": "ricewind.html",
+      "bytes": 30107926,
+      "sha256": "434bdaf28d1e71bf184a8fd7e31fda3a18b9ffdce2bd166db1679c9a7864022e"
+    }
+  ]
+}

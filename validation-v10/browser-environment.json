@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-12",
+  "purpose": "Browser graphics availability check before V10 runtime integration",
+  "testedPage": "http://127.0.0.1:4173/",
+  "testedBuild": "Retained V9 dist bootstrap; this is an environment check, not V10 visual acceptance",
+  "extensionBrowser": "Unavailable: Browser access requires the originating browser context",
+  "cloudBrowser": {
+    "httpStatus": 200,
+    "visibleMessage": "Error creating WebGL context.",
+    "consoleRenderer": "GL_VENDOR = Disabled, GL_RENDERER = Disabled",
+    "webglAvailable": false,
+    "browsingIssueId": "f26e93cd-17cd-4a6a-b9c2-999ba101b58a"
+  },
+  "browserGameValidation": false,
+  "fpsMeasured": false,
+  "fallback": "Evaluate production meshes and material shaders with the existing offscreen GLES inspection pipeline; report separately from browser rendering."
+}

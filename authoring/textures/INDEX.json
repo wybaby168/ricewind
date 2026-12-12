@@ -1,0 +1,90 @@
+{
+  "version": 11,
+  "method": "Exact bytes copied from embedded GLB image bufferViews; no image editing.",
+  "usage": "For editing and inspection. The game reads the original embedded GLB images.",
+  "models": [
+    {
+      "sourceGLB": "src/assets/hinako-game.glb",
+      "sourceSHA256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+      "images": [
+        {
+          "imageIndex": 0,
+          "file": "hinako-game/image-00.png",
+          "mimeType": "image/png",
+          "bytes": 4703591,
+          "sha256": "30ee31564fb9299d89fbb9ef83c9e2235ce1ac92dd3799225d00971e736b2028",
+          "materialUsage": [
+            "Material_0/normalTexture"
+          ]
+        },
+        {
+          "imageIndex": 1,
+          "file": "hinako-game/image-01.jpg",
+          "mimeType": "image/jpeg",
+          "bytes": 4188215,
+          "sha256": "e3cd3d9e89afb0c2470b49584fcf3b4042cca29e9f072c906401a6d37038089e",
+          "materialUsage": [
+            "Material_0/pbrMetallicRoughness/baseColorTexture"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceGLB": "src/assets/hinako-head-v11.glb",
+      "sourceSHA256": "daf4cd4f72ba7a540e480f91939f0fac937c981634e6eb7456c91e6679f1e091",
+      "images": [
+        {
+          "imageIndex": 0,
+          "file": "hinako-head-v11/image-00.png",
+          "mimeType": "image/png",
+          "bytes": 2075743,
+          "sha256": "d6e94457d1df6c0acbe7ce13e8ddadcfc1af1b4ff751673f6b34540006d5d6cd",
+          "materialUsage": [
+            "Hinako_V11_Refined_Skin_PBR/pbrMetallicRoughness/baseColorTexture"
+          ]
+        },
+        {
+          "imageIndex": 1,
+          "file": "hinako-head-v11/image-01.png",
+          "mimeType": "image/png",
+          "bytes": 158047,
+          "sha256": "e41349f0e5eb201c8eb71d6a6d47ee4c383a4bdbc7bc49ba9e49a92246d63342",
+          "materialUsage": [
+            "Hinako_V11_Refined_Skin_PBR/pbrMetallicRoughness/metallicRoughnessTexture"
+          ]
+        },
+        {
+          "imageIndex": 2,
+          "file": "hinako-head-v11/image-02.png",
+          "mimeType": "image/png",
+          "bytes": 495611,
+          "sha256": "a61c5d161971bcfa6264a78c281e6a5684bf231ccbe6831f9d95cbe120504a82",
+          "materialUsage": [
+            "Hinako_V11_Refined_Skin_PBR/normalTexture"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceGLB": "src/assets/hinako-bob-v11.glb",
+      "sourceSHA256": "1e70db3abba65049839feb1771c0206239854f5a51c3814022d4472d0fbe6616",
+      "images": []
+    },
+    {
+      "sourceGLB": "src/assets/hinako-oral.glb",
+      "sourceSHA256": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31",
+      "images": [
+        {
+          "imageIndex": 0,
+          "file": "hinako-oral/image-00.jpg",
+          "mimeType": "image/jpeg",
+          "bytes": 960087,
+          "sha256": "161f2092ed8f02eb6a95f29dd742865ad22d02b52e5925aca27bc0af38d75b6b",
+          "materialUsage": [
+            "material-0/pbrMetallicRoughness/baseColorTexture"
+          ]
+        }
+      ]
+    }
+  ]
+}

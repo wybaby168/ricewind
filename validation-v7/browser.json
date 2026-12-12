@@ -1,0 +1,20 @@
+{
+  "version": 7,
+  "result": "UNVERIFIED_WEBGL",
+  "pageLoaded": true,
+  "httpStatus": 200,
+  "observedMessage": "Error creating WebGL context.",
+  "source": "Managed cloud browser, live local preview",
+  "previewURL": "http://127.0.0.1:4173/",
+  "checksCompleted": [
+    "HTML page delivered",
+    "Chinese startup and failure UI visible"
+  ],
+  "notVerified": [
+    "Live WebGL shading",
+    "GPU frame rate",
+    "Audible browser audio",
+    "Live gameplay interactions"
+  ],
+  "note": "CPU geometry inspection and renderer-control tests are separate evidence, not substitutes for these observations."
+}

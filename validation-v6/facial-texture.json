@@ -1,0 +1,15 @@
+{
+  "source": "Exact shipped GLB base map plus existing N1 lower-face mix",
+  "method": "Orthographic surface UV reprojection; original skull and original texture unchanged",
+  "dimensions": [
+    768,
+    768
+  ],
+  "bounds": {
+    "minX": -0.082,
+    "maxX": 0.082,
+    "minY": 0.695,
+    "maxY": 0.839
+  },
+  "bytes": 51326
+}

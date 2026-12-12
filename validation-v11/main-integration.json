@@ -1,0 +1,8 @@
+{
+  "version": 11,
+  "result": "PASS",
+  "checksPassed": 12,
+  "mainSourceSHA256": "20bcdb9c6b7da9a4680d9bfb327219b00fc9bbf91df13a48da9c230b1b957031",
+  "command": "node tests/main-v11-integration.mjs",
+  "scope": "Production main closure executed using DOM/audio/renderer doubles; greeting, input, pause/audio gates, adaptive resolution and all four model loading paths. No GPU FPS or audible listening assertion."
+}

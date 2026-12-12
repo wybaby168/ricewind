@@ -1,0 +1,388 @@
+/* Ricewind 8 · Hinako: unhurried movement beneath the wooded satoyama. */
+(function(){'use strict';
+const $=id=>document.getElementById(id),T=window.THREE;
+const avatarHeadTarget=new T.Vector3();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+let renderer,scene,camera,world,rider,physics,play,sun,ambient,fillLight,sky,rain,headlamp,lampTarget;
+let composer,reflectionGenerator,reflectionTarget;
+let memoryOpen=false,savedGameplay=null,walkingViewYaw=0,lastAvatarMode="ride",gesture="",gestureUntil=0,radioOn=false;
+let weatherBlendRate=.5;
+let modelAssets={};
+let started=false,paused=false,settings=false,finished=false,clockHours=15.5,autoTime=true,autoWeather=true;
+let weather='clear',wetness=0,cloudCover=.28,fogLevel=0,weatherElapsed=0,quality='high',audioEnabled=true,showGuide=true,clean=false;
+let cameraMode=0,orbit=0,orbitHeight=0,zoom=1,drag=null,gameTime=0,totalDistance=0,baselineDistance=0,saveAt=0,frameCount=0,fps=60;
+let visited=[],toastTimer=0,lastSurface='',accumulator=0,lastFrame=0,uiTimer=0,envTimer=0;
+let pageFocused=true;
+const adaptive={scale:1,frameMs:1000/60,slowSeconds:0,fastSeconds:0,cooldown:4,adjustments:0,lastReason:'initial'};
+const keys=new Set(),touch={throttle:0,brake:0,steer:0},held={};
+const weatherNames={clear:'晴空',cloudy:'薄云',rain:'阵雨',fog:'晨雾'};
+const weatherSettings={clear:{wet:0,cloud:.28,fog:0,wind:2.4},cloudy:{wet:0,cloud:.78,fog:.12,wind:3.5},rain:{wet:1,cloud:.95,fog:.48,wind:5.2},fog:{wet:.28,cloud:.62,fog:1,wind:1.1}};
+const surfaces={road:'田间小路',grass:'草地',mud:'湿软泥地',water:'浅水田',bridge:'木桥'};
+const env={wetness:0,wind:2.4,windDirection:.8,night:0,daylight:1,cloudCover:.28,fogLevel:0,fogDensity:.00067,horizonColor:new T.Color('#dbe0ce'),sunDirection:new T.Vector3(.5,.7,.4),playerPosition:new T.Vector3(),cameraPosition:new T.Vector3()};
+const tempV=new T.Vector3(),camTarget=new T.Vector3(),desiredCam=new T.Vector3(),lookAt=new T.Vector3();
+const markers=[],birds=[];let particles,particleData,fireflies,mapCtx=$('map').getContext('2d'),audioSys=null;
+try{const saved=JSON.parse(localStorage.getItem('ricewind-v3')||localStorage.getItem('ricewind-v2')||'null');if(saved){visited=Array.isArray(saved.visited)?saved.visited:[];baselineDistance=Number(saved.distance)||0;savedGameplay=saved.gameplay||null;}}catch(e){}
+function fatal(e){$('loading').style.display='none';$('fatal').style.display='flex';$('fatalDetail').textContent=e&&e.message?e.message:String(e);console.error(e)}
+window.addEventListener('error',e=>fatal(e.error||e.message));window.addEventListener('unhandledrejection',e=>fatal(e.reason));
+function toast(text,title=''){clearTimeout(toastTimer);$('toast').replaceChildren();if(title){const b=document.createElement('b');b.textContent=title;$('toast').append(b)}$('toast').append(document.createTextNode(text));$('toast').classList.add('show');toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4000)}
+function persist(){try{localStorage.setItem('ricewind-v3',JSON.stringify({visited,distance:baselineDistance+(physics?physics.state.distance:0),gameplay:play?play.serialize():null}))}catch(e){}}
+function clearInputs(){drag=null;keys.clear();for(const k of Object.keys(held))delete held[k];touch.throttle=touch.brake=touch.steer=0;document.querySelectorAll('.touchbtn.held').forEach(b=>b.classList.remove('held'));if(play)play.clearMotion()}
+function updateSwitch(id,v){$(id).classList.toggle('on',v);$(id).setAttribute('aria-checked',String(v))}
+function toggleSettings(force){settings=force===undefined?!settings:force;document.body.classList.toggle('settings-open',settings);$('settings').inert=!settings;$('settings').setAttribute('aria-hidden',String(!settings));$('settingsBtn').classList.toggle('active',settings);if(settings){clearInputs()}}
+function setPause(v){if(!started||$('finishOverlay').classList.contains('visible')||memoryOpen)return;paused=v;syncAudioGate();if(!v)resumeAudio();$('pauseOverlay').classList.toggle('visible',paused);clearInputs();accumulator=0;resetPerformanceWindow();lastFrame=performance.now()}
+function start(){if(started)return;started=true;document.body.classList.add('playing');$('intro').classList.add('hidden');if(audioEnabled)ensureAudio();toast('阳菜子，欢迎回家。空格停车，F 下车，站定后按 G 打个招呼。');resetPerformanceWindow();lastFrame=performance.now()}
+function setWeather(v,manual=true){weather=v;weatherBlendRate=manual?.75:.14;if(manual){autoWeather=false;updateSwitch('autoWeather',false)}for(const b of $('weatherChoices').children)b.classList.toggle('active',b.dataset.weather===v);$('weatherLabel').textContent=weatherNames[v];const source=$('weatherChoices').querySelector('[data-weather="'+v+'"] svg');$('weatherIcon').innerHTML=source.innerHTML;if(manual&&started)toast(v==='rain'?'雨会打湿小路。提前减速，缓缓转弯。':'天空换了一个心情：'+weatherNames[v]);weatherElapsed=0}
+function setTime(v){clockHours=(Number(v)+24)%24;updateClock()}
+function updateClock(){const hours=Math.floor(clockHours),minutes=Math.floor((clockHours-hours)*60);const text=String(hours).padStart(2,'0')+':'+String(minutes).padStart(2,'0');$('clock').textContent=$('settingClock').textContent=text;if(document.activeElement!==$('timeSlider'))$('timeSlider').value=clockHours}
+function cycleCamera(){if(activeActor().indoorId){toast('老屋使用全景镜头，方便在房间里走动。出门后可以继续切换。');return}cameraMode=(cameraMode+1)%4;orbit=0;orbitHeight=0;zoom=1;const s=['跟随镜头','风景镜头','侧拍镜头','人物特写'][cameraMode];$('cameraLabel').textContent=s+' · 拖动可环顾';toast(s+' · 滚轮可拉近或拉远')}
+function pixelRatioLimit(){return quality==='high'?Math.min(window.devicePixelRatio||1,2):quality==='medium'?Math.min(window.devicePixelRatio||1,1.1):.8}
+function minimumRenderScale(){return Math.min(1,Math.max(.60,.72/pixelRatioLimit()))}
+function applyRenderResolution(){
+ const ratio=pixelRatioLimit()*adaptive.scale;
+ renderer.setPixelRatio(ratio);renderer.setSize(innerWidth,innerHeight);
+ if(composer){composer.setPixelRatio(ratio);composer.setSize(innerWidth,innerHeight)}
+}
+function resetPerformanceWindow(){adaptive.slowSeconds=0;adaptive.fastSeconds=0;adaptive.cooldown=4;}
+function updateAdaptiveResolution(raw){
+ // Background throttling, overlays and a resumed tab are not GPU measurements.
+ if(!started||paused||document.hidden||!pageFocused||settings||memoryOpen||!(raw>0)||raw>.5){adaptive.slowSeconds=adaptive.fastSeconds=0;return;}
+ const dt=Math.min(raw,.12),sample=Math.min(raw*1000,120);
+ adaptive.frameMs=lerp(adaptive.frameMs,sample,1-Math.exp(-dt/2.2));fps=1000/adaptive.frameMs;
+ adaptive.cooldown=Math.max(0,adaptive.cooldown-dt);
+ adaptive.slowSeconds=adaptive.frameMs>31?adaptive.slowSeconds+dt:Math.max(0,adaptive.slowSeconds-dt*2);
+ adaptive.fastSeconds=adaptive.frameMs<19?adaptive.fastSeconds+dt:0;
+ if(adaptive.cooldown>0)return;
+ let target=adaptive.scale,reason='';
+ if(adaptive.slowSeconds>3.5&&target>minimumRenderScale()+.005){target=Math.max(minimumRenderScale(),Math.round((target-.08)*100)/100);reason='sustained-frame-cost';}
+ else if(adaptive.fastSeconds>12&&target<.995){target=Math.min(1,Math.round((target+.04)*100)/100);reason='recovered-headroom';}
+ if(target!==adaptive.scale){adaptive.scale=target;adaptive.adjustments++;adaptive.lastReason=reason;adaptive.cooldown=reason==='recovered-headroom'?10:4;adaptive.slowSeconds=adaptive.fastSeconds=0;applyRenderResolution();}
+}
+function setQuality(q,notice=true){
+ quality=q;
+ adaptive.scale=1;adaptive.frameMs=1000/60;adaptive.lastReason='quality-selection';resetPerformanceWindow();applyRenderResolution();
+ const resolution=q==='high'?4096:q==='medium'?2048:1024;
+ sun.shadow.mapSize.set(resolution,resolution);
+ if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+ renderer.shadowMap.enabled=q!=='low';
+ if(world&&world.setQuality)world.setQuality(q);
+ if(rider&&rider.setQuality)rider.setQuality(q);
+ for(const b of $('qualityChoices').children)b.classList.toggle('active',b.dataset.quality===q);
+ if(notice)toast('画面已调整为'+({high:'细腻',medium:'均衡',low:'轻盈'})[q]);
+}
+function reset(){if(!play)return;play.recoverToRoad();clearInputs();walkingViewYaw=physics.state.heading;gesture='';toast('阳菜子扶好自行车，回到了附近的小路。');processGameplayEvents();syncAvatar(0);updateUI();}
+const soundPath='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="M16 8a7 7 0 0 1 0 8m3-11a11 11 0 0 1 0 14"/></svg>';
+const mutePath='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm13 1 5 5m0-5-5 5"/></svg>';
+function syncSound(){$('soundBtn').innerHTML=audioEnabled?soundPath:mutePath;$('soundBtn').setAttribute('aria-pressed',String(audioEnabled));updateSwitch('audioSwitch',audioEnabled)}
+function syncAudioGate(){
+ if(!audioSys)return false;const audible=!!(audioEnabled&&started&&!paused&&!document.hidden&&pageFocused);
+ if(audible!==audioSys.audible){audioSys.audible=audible;audioSys.master.gain.setTargetAtTime(audible?.28:0,audioSys.ctx.currentTime,.045);audioSys.soundscape?.setEnabled(audible);if(!audible)audioSys.nextRadio=0;}
+ return audible;
+}
+function resumeAudio(){if(!audioSys||!audioEnabled||paused||document.hidden||!pageFocused)return;try{const request=audioSys.ctx.resume();if(request&&typeof request.catch==='function')request.catch(()=>{});}catch(_){}syncAudioGate();}
+function toggleSound(){audioEnabled=!audioEnabled;syncSound();if(audioEnabled&&started)ensureAudio();syncAudioGate();}
+function ensureAudio(){
+ if(audioSys){resumeAudio();return;}const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass){audioEnabled=false;syncSound();return;}let candidate=null;
+ try{
+  const ctx=candidate=new AudioContextClass(),master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+  const size=ctx.sampleRate*3,buffer=ctx.createBuffer(1,size,ctx.sampleRate),d=buffer.getChannelData(0);for(let i=0;i<size;i++)d[i]=Math.random()*2-1;
+  function noise(type,freq){const n=ctx.createBufferSource();n.buffer=buffer;n.loop=true;const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;const g=ctx.createGain();g.gain.value=0;n.connect(f);f.connect(g);g.connect(master);n.start();return{gain:g,filter:f};}
+  const radioGain=ctx.createGain(),radioFilter=ctx.createBiquadFilter();radioGain.gain.value=0;radioFilter.type='lowpass';radioFilter.frequency.value=2100;radioGain.connect(radioFilter);radioFilter.connect(master);
+  audioSys={ctx,master,radioGain,radioStep:0,nextRadio:0,wind:noise('lowpass',420),rain:noise('highpass',1300),gravel:noise('bandpass',900),nextBird:0,audible:null,nextHabitat:0,habitat:{waterDistance:1000,waterPan:0,waterStrength:1,vegetation:.5}};
+  if(window.createRicewindSoundscape)audioSys.soundscape=window.createRicewindSoundscape({ctx,output:master});
+  syncAudioGate();resumeAudio();
+ }catch(_){audioSys=null;audioEnabled=false;syncSound();try{const closing=candidate?.close();if(closing&&typeof closing.catch==='function')closing.catch(()=>{});}catch(_){} }
+}
+function releaseTone(oscillator,gain){oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();};}
+function bell(){if(!started)start();if(paused||document.hidden||!pageFocused)return;ensureAudio();if(!audioSys||!audioEnabled)return;const {ctx,master}=audioSys;for(const [freq,delay,gain] of [[1710,0,.38],[2840,.035,.18],[1710,.23,.28],[3420,.25,.08]]){const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay;o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g);g.connect(master);releaseTone(o,g);o.start(t);o.stop(t+1.15)}}
+function updateAudio(dt){
+ if(!audioSys)return;const {ctx,wind,rain,gravel,master,radioGain}=audioSys,s=activeActor(),sp=Math.abs(s.speed||0),indoor=!!s.indoorId;
+ const audible=syncAudioGate();if(!audible)return;
+ wind.gain.gain.setTargetAtTime((.018+sp*.013)*(indoor?.18:1),ctx.currentTime,.25);wind.filter.frequency.setTargetAtTime(260+sp*65,ctx.currentTime,.3);
+ rain.gain.gain.setTargetAtTime(weather==='rain'?wetness*.24*(indoor?.25:1):0,ctx.currentTime,.3);
+ const rolling=play.mode==='ride'?(physics.state.surface==='road'?.016:.03)*Math.min(sp,6):0;
+ gravel.gain.gain.setTargetAtTime(rolling,ctx.currentTime,.08);
+ if(ctx.currentTime>=audioSys.nextHabitat){audioSys.nextHabitat=ctx.currentTime+.05;audioSys.habitat=world.getSoundEnvironment?.(s.x,s.z,s.heading)||audioSys.habitat;}
+ const motion=rider.metrics||{};audioSys.soundscape?.update(dt,{...audioSys.habitat,mode:play.mode,speed:sp,surface:s.surface,grounded:s.grounded!==false&&!rider.transitioning,indoor,heading:s.heading,walkBlend:motion.walkBlend,footstepSerial:motion.footstepSerial,lastFootstepSide:motion.lastFootstepSide,footContacts:motion.footContacts,walkPhase:motion.walkPhase,wind:env.wind,windDirection:env.windDirection,night:env.night,wetness,paused:false});
+ const radio=world.interactionSpots.find(p=>p.kind==='radio'),range=radio?Math.hypot(s.x-radio.x,s.z-radio.z):100;
+ const radioAudible=radioOn&&range<16,level=radioAudible?Math.pow(1-clamp(range/16,0,1),2)*(indoor?.18:.09):0;
+ radioGain.gain.setTargetAtTime(level,ctx.currentTime,.35);
+ if(radioAudible){
+  const notes=[72,76,79,81,79,76,74,72,69,72,74,76,74,72,67,0,72,74,76,79,81,79,76,74,72,69,67,69,72,0,0,0];
+  if(audioSys.nextRadio<ctx.currentTime-.1)audioSys.nextRadio=ctx.currentTime+.03;
+  while(audioSys.nextRadio<ctx.currentTime+.13){const n=notes[audioSys.radioStep%notes.length],t=audioSys.nextRadio;
+   if(n){for(const [pitch,volume]of[[n,.42],[n-12,.10]]){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=440*Math.pow(2,(pitch-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(volume,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.66);o.connect(g);g.connect(radioGain);releaseTone(o,g);o.start(t);o.stop(t+.70)}}
+   audioSys.radioStep++;audioSys.nextRadio+=.44;
+  }
+ }else audioSys.nextRadio=0;
+ if(gameTime>audioSys.nextBird&&env.daylight>.3&&wetness<.6){audioSys.nextBird=gameTime+5+Math.random()*9;for(let j=0;j<3;j++){const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*.17;o.frequency.setValueAtTime(1700+Math.random()*700,t);o.frequency.exponentialRampToValueAtTime(3400,t+.08);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(indoor?.010:.035,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.15);o.connect(g);g.connect(master);releaseTone(o,g);o.start(t);o.stop(t+.16)}}
+}
+function downloadGame(){
+ const copy=document.documentElement.cloneNode(true),details=copy.querySelector('#hinako-details');
+ if(details?.hasAttribute('src')){
+  if(typeof window.RICEWIND_HEAD_GLB!=='string'||typeof window.RICEWIND_HAIR_GLB!=='string'||typeof window.RICEWIND_ORAL_GLB!=='string'){toast('角色资源尚未准备好，请加载完成后再下载。');return}
+  details.removeAttribute('src');
+  details.textContent='\nwindow.RICEWIND_HEAD_GLB='+JSON.stringify(window.RICEWIND_HEAD_GLB).replace(/<\/script/gi,'<\\/script')+';\nwindow.RICEWIND_HAIR_GLB='+JSON.stringify(window.RICEWIND_HAIR_GLB).replace(/<\/script/gi,'<\\/script')+';\nwindow.RICEWIND_ORAL_GLB='+JSON.stringify(window.RICEWIND_ORAL_GLB).replace(/<\/script/gi,'<\\/script')+';\n';
+ }
+ const body=copy.querySelector('body');body.className='';for(const a of [...body.attributes])if(a.name.startsWith('data-'))body.removeAttribute(a.name);copy.querySelector('#scene').replaceChildren();for(const id of ['loading','fatal'])copy.querySelector('#'+id).removeAttribute('style');copy.querySelector('#intro').classList.remove('hidden');copy.querySelector('#settings').setAttribute('aria-hidden','true');copy.querySelectorAll('.overlay').forEach(e=>e.classList.remove('visible'));copy.querySelector('#toast').classList.remove('show');copy.querySelector('#surface-note').classList.remove('visible');copy.querySelector('#interactionHint').classList.remove('visible');
+ const blob=new Blob(['<!doctype html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ricewind.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);toast('离线版本已准备好，保存后直接打开即可。')
+}
+function buildSky(){const uniforms={sunDir:{value:env.sunDirection},topColor:{value:new T.Color('#649fc3')},horizonColor:{value:new T.Color('#e9dfb8')},night:{value:0},time:{value:0},cloud:{value:.28},sunColor:{value:new T.Color('#fff4cc')}};const mat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,toneMapped:false,uniforms,vertexShader:'varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:`precision highp float;varying vec3 vDir;uniform vec3 sunDir,topColor,horizonColor,sunColor;uniform float night,time,cloud;float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.07+13.2;a*=.5;}return s;}void main(){vec3 d=normalize(vDir);float y=max(0.,d.y);vec3 col=mix(horizonColor,topColor,pow(y,.52));float sd=max(dot(d,sunDir),0.);col+=sunColor*pow(sd,18.)*.14*(1.-night);col+=sunColor*pow(sd,220.)*.25*(1.-night);float disc=smoothstep(.9996,.99984,sd);col+=sunColor*disc*2.*(1.-cloud*.6)*(1.-night);float md=max(dot(d,-sunDir),0.);col+=vec3(.75,.83,.90)*smoothstep(.99955,.9998,md)*night*(1.-cloud*.65);col+=vec3(.22,.31,.48)*pow(md,160.)*night*.25;if(d.y>.01){vec2 p=d.xz/(d.y+.25)*2.4+vec2(time*.0025,time*.0008);float f=fbm(p);float density=smoothstep(.67-cloud*.28,.84-cloud*.22,f)*smoothstep(.01,.16,d.y);vec3 shade=mix(vec3(.65,.72,.70),vec3(1.,.97,.88),smoothstep(.4,.75,fbm(p-vec2(.14,.12))));shade=mix(shade,vec3(.075,.13,.19),night);col=mix(col,shade,density*(.7+cloud*.28));vec2 st=d.xz/(d.y+.4)*420.;vec2 cell=floor(st);float h=hash(cell);float star=smoothstep(.997,1.,h)*pow(max(0.,1.-length(fract(st)-.5)*2.),7.);col+=vec3(.8,.9,1.)*star*night*(1.-density)*(.65+.35*sin(time*1.3+h*60.));}if(d.y<-.02){vec3 ground=mix(vec3(.11,.145,.075),vec3(.012,.02,.026),night);col=mix(ground,horizonColor,smoothstep(-.32,.0,d.y)*.65);}gl_FragColor=vec4(col,1.);
+#include <colorspace_fragment>
+}`});const mesh=new T.Mesh(new T.SphereGeometry(1300,32,20),mat);mesh.renderOrder=-100;scene.add(mesh);return mesh}
+function buildRain(){const count=1600,pos=new Float32Array(count*6),seeds=new Float32Array(count*3);for(let i=0;i<count;i++){seeds[i*3]=Math.random()*70-35;seeds[i*3+1]=Math.random()*27;seeds[i*3+2]=Math.random()*70-35}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));const m=new T.LineBasicMaterial({color:'#dce8e4',transparent:true,opacity:.32,depthWrite:false});const obj=new T.LineSegments(geo,m);obj.frustumCulled=false;scene.add(obj);return{obj,seeds,pos}}
+function buildParticles(){
+ function pointMaterial(color,size,maxPixels,isFirefly=false){return new T.ShaderMaterial({
+  transparent:true,depthWrite:false,depthTest:true,blending:T.NormalBlending,toneMapped:true,
+  uniforms:{tint:{value:new T.Color(color)},pointSize:{value:size},maxPixels:{value:maxPixels},opacity:{value:0},clock:{value:0},pixelRatio:{value:renderer.getPixelRatio()},player:{value:env.playerPosition},isFirefly:{value:isFirefly?1:0}},
+  vertexShader:`uniform float pointSize,maxPixels,pixelRatio,clock,isFirefly;uniform vec3 player;attribute float aLife;attribute float aPhase;varying float vAlpha;varying float vDepth;void main(){vec4 wp=modelMatrix*vec4(position,1.);vec4 mv=viewMatrix*wp;vDepth=-mv.z;float safeDistance=length(wp.xz-player.xz);vAlpha=aLife*(isFirefly>.5?smoothstep(4.5,7.,safeDistance)*(.78+.22*sin(clock*.7+aPhase)):1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(pointSize*480./max(1.,-mv.z),.6,maxPixels)*pixelRatio;}`,
+  fragmentShader:`uniform vec3 tint;uniform float opacity;varying float vAlpha,vDepth;void main(){vec2 p=gl_PointCoord-vec2(.5);float r2=dot(p,p);if(r2>.245||vAlpha<.002)discard;float soft=(1.-smoothstep(.015,.245,r2))*exp(-r2*7.);float a=opacity*vAlpha*soft*(1.-smoothstep(32.,85.,vDepth));if(a<.003)discard;gl_FragColor=vec4(tint,a);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`
+ });}
+ const count=100,geo=new T.BufferGeometry(),pos=new Float32Array(count*3),life=new Float32Array(count),phase=new Float32Array(count);
+ particleData=Array.from({length:count},()=>({age:10,life:1,x:0,y:-200,z:0,vx:0,vy:0,vz:0}));
+ for(let i=0;i<count;i++){pos[i*3+1]=-200;phase[i]=i*.73}
+ geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('aLife',new T.BufferAttribute(life,1));geo.setAttribute('aPhase',new T.BufferAttribute(phase,1));
+ particles=new T.Points(geo,pointMaterial('#b9ae8e',.20,6));particles.frustumCulled=false;particles.name='Soft circular tyre dust';scene.add(particles);
+ const n=180,fg=new T.BufferGeometry(),fp=new Float32Array(n*3),fl=new Float32Array(n).fill(1),ph=new Float32Array(n);
+ for(let i=0;i<n;i++){const p=world.pathSamples[(i*43+107)%world.pathSamples.length],angle=i*2.399,offset=4.5+(i%7)*1.1;const x=p.x+Math.cos(angle)*offset,z=p.z+Math.sin(angle)*offset;fp[i*3]=x;fp[i*3+1]=world.sampleGround(x,z).height+.50+(i%5)*.17;fp[i*3+2]=z;ph[i]=i*1.717}
+ fg.setAttribute('position',new T.BufferAttribute(fp,3));fg.setAttribute('aLife',new T.BufferAttribute(fl,1));fg.setAttribute('aPhase',new T.BufferAttribute(ph,1));
+ fireflies=new T.Points(fg,pointMaterial('#b7cf6f',.043,3.1,true));fireflies.name='Distant small summer fireflies';scene.add(fireflies);
+}
+function buildBirds(){const mat=new T.MeshBasicMaterial({color:'#39453c',side:T.DoubleSide});for(let i=0;i<8;i++){const group=new T.Group(),verts=new Float32Array([0,0,0,-.75,.06,-.15,-.4,0,.12,0,0,0,.75,.06,-.15,.4,0,.12]);const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(verts,3));geo.computeVertexNormals();const mesh=new T.Mesh(geo,mat);group.add(mesh);scene.add(group);birds.push({group,mesh,angle:i*.24,seed:i})}}
+function makeMarkers(){world.landmarks.forEach((p,i)=>{const g=new T.Group();const m=new T.MeshBasicMaterial({color:visited.includes(i)?'#9eb974':'#eed58e',transparent:true,opacity:.82,depthWrite:false});const ring=new T.Mesh(new T.TorusGeometry(.67,.035,6,48),m);ring.rotation.x=Math.PI/2;g.add(ring);const inner=new T.Mesh(new T.CylinderGeometry(.06,.06,.35,8),m);inner.position.y=.25;g.add(inner);g.position.set(p.x,world.sampleGround(p.x,p.z).height+.09,p.z);scene.add(g);markers.push({group:g,mat:m,index:i})})}
+function drawMap(){
+ if(!world)return;const c=mapCtx,W=c.canvas.width,H=c.canvas.height;c.clearRect(0,0,W,H);let minx=Infinity,maxx=-Infinity,minz=Infinity,maxz=-Infinity;
+ for(const p of world.pathSamples){minx=Math.min(minx,p.x);maxx=Math.max(maxx,p.x);minz=Math.min(minz,p.z);maxz=Math.max(maxz,p.z)}
+ const scale=Math.min((W-45)/(maxx-minx),(H-36)/(maxz-minz)),mx=(minx+maxx)/2,mz=(minz+maxz)/2,X=x=>W/2-(x-mx)*scale,Y=z=>H/2-(z-mz)*scale,night=env.night>.6;
+ const fieldColors={seedling:'#8da6a05e',rice:'#91a36e44',golden:'#c5ad635e',cosmos:'#c38b9d88',sunflower:'#dbb84c88',vegetable:'#789c685e'};
+ for(const f of world.fields||[]){c.fillStyle=fieldColors[f.crop]||'#91a36e44';c.fillRect(X(f.x+f.w/2),Y(f.z+f.d/2),f.w*scale,f.d*scale)}
+ c.strokeStyle=night?'#74826855':'#a8b68a33';c.lineWidth=1;for(let j=-150;j<=150;j+=30){c.beginPath();c.moveTo(8,Y(j));c.lineTo(W-8,Y(j));c.stroke();c.beginPath();c.moveTo(X(j),10);c.lineTo(X(j),H-10);c.stroke()}
+ c.lineJoin='round';c.lineCap='round';c.beginPath();world.pathSamples.forEach((p,i)=>i?c.lineTo(X(p.x),Y(p.z)):c.moveTo(X(p.x),Y(p.z)));c.closePath();c.strokeStyle=night?'#d6d3ad77':'#fefdf3';c.lineWidth=10;c.stroke();c.strokeStyle=night?'#8eaa66':'#98aa77';c.lineWidth=3;c.stroke();
+ world.landmarks.forEach((p,i)=>{c.beginPath();c.arc(X(p.x),Y(p.z),6,0,Math.PI*2);c.fillStyle=visited.includes(i)?'#678d53':'#d7ae66';c.fill();c.strokeStyle=night?'#2b4033':'#f9f7e8';c.lineWidth=2;c.stroke()});
+ for(const h of world.houses||[]){const x=X(h.door.x),y=Y(h.door.z);c.fillStyle=night?'#e2c899':'#705b41';c.strokeStyle=night?'#253d34':'#f9f7e8';c.lineWidth=2.5;c.beginPath();c.moveTo(x-7,y);c.lineTo(x,y-6);c.lineTo(x+7,y);c.lineTo(x+5,y);c.lineTo(x+5,y+7);c.lineTo(x-5,y+7);c.lineTo(x-5,y);c.closePath();c.stroke();c.fill();c.font='11px sans-serif';c.textAlign='center';c.fillText('家',x,y+19)}
+ if(play.mode==='walk'){const b=play.bikePark,x=X(b.x),y=Y(b.z);c.strokeStyle=night?'#d5e7dc':'#44635b';c.fillStyle=night?'#173e37':'#f6f5e9';c.lineWidth=1.6;c.beginPath();c.arc(x,y,6,0,Math.PI*2);c.fill();c.stroke();c.fillStyle=night?'#ecf4e4':'#44635b';c.font='9px sans-serif';c.textAlign='center';c.fillText('车',x,y+3)}
+ const s=activeActor();c.save();c.translate(X(s.x),Y(s.z));c.rotate(-s.heading);c.beginPath();c.moveTo(0,-9);c.lineTo(6,6);c.lineTo(0,3);c.lineTo(-6,6);c.closePath();c.fillStyle=night?'#eff2dc':'#355a43';c.fill();c.strokeStyle=night?'#344e3a':'#fcfbec';c.lineWidth=2;c.stroke();c.restore();
+}
+function visitLandmarks(){if(!started||finished)return;const s=activeActor();world.landmarks.forEach((p,i)=>{if(!visited.includes(i)&&Math.hypot(s.x-p.x,s.z-p.z)<11){visited.push(i);markers[i].mat.color.set('#9eb974');toast(p.description||'把这一刻的风景，留在旅途里。','收到了明信片 · '+p.name);persist();if(visited.length>=world.landmarks.length){finished=true;setTimeout(()=>{if(!started)return;$('finishText').textContent='五张明信片，'+((baselineDistance+physics.state.distance)/1000).toFixed(2)+' 公里的乡间风景。路还在这里，你可以继续慢慢骑。';$('finishOverlay').classList.add('visible');paused=true;syncAudioGate();clearInputs()},2100)}}})}
+function updateUI(){
+ const s=activeActor(),walking=play.mode==='walk';$('speed').textContent=(Math.abs(s.speed||0)*(walking?1:3.6)).toFixed(1);$('speedUnit').textContent=walking?'m/s':'km/h';
+ const indoor=world.houses?.find(h=>h.id===s.indoorId);$('surface').textContent=indoor?indoor.name:walking?'阳菜子 · 散步':surfaces[s.surface]||'田野';
+ $('grade').textContent=walking?(indoor?'屋里坐坐':'听听田野的声音'):(((s.grade||0)*100>=0?'+':'')+Math.round((s.grade||0)*100)+'% 坡度');
+ $('staminaFill').style.width=(s.stamina*100)+'%';totalDistance=baselineDistance+physics.state.distance;$('distance').textContent=(totalDistance/1000).toFixed(2)+' km';
+ $('stampCount').textContent=visited.length+' / '+world.landmarks.length;[...$('pips').children].forEach((p,i)=>p.classList.toggle('done',visited.includes(i)));
+ let next=null,d=1e10;world.landmarks.forEach((p,i)=>{const dd=Math.hypot(s.x-p.x,s.z-p.z);if(!visited.includes(i)&&dd<d){d=dd;next=p}});
+ if(indoor){$('nextPlace').textContent=indoor.name;$('nextDistance').textContent='茶、旧相册和窗外的风 · 靠近物件按 E'}
+ else if(next){$('nextPlace').textContent=next.name;$('nextDistance').textContent='距这里约 '+Math.round(d)+' 米 · 停下来，也有好风景'}
+ else{$('nextPlace').textContent='慢慢走，慢慢发现。';$('nextDistance').textContent='去老屋坐坐，或者沿花田散步。'}
+ const bikeDistance=Math.hypot(s.x-play.bikePark.x,s.z-play.bikePark.z);$('mapfooter').textContent=walking?'自行车在 '+Math.round(bikeDistance)+' m 外':next?'下一处风景，'+Math.round(d)+' m':'好风景，不止这五处';
+ let note='';if(!walking){if(s.slip>.22&&s.speed>2)note='轮胎正在打滑 · 松开加速，缓缓回正';else if(s.surface==='water')note='浅水田阻力较大 · 按 R 可回到小路';else if(s.surface==='mud'||s.surface==='grass')note='草地与泥地更费力 · 可以停车后按 F 下车';else if(s.stamina<.15)note='松一松脚踏，让体力恢复'}
+ $('surface-note').textContent=note;$('surface-note').classList.toggle('visible',!!note&&started);
+ $('windlabel').textContent='东南风 '+env.wind.toFixed(1)+' m/s';$('modeBadge').textContent=walking?'散步中':'骑行中';$('memoryCount').textContent=play.progress.collected;
+ $('cameraLabel').textContent=indoor?'老屋全景 · WASD 散步':['跟随镜头','风景镜头','侧拍镜头','人物特写'][cameraMode]+' · 拖动可环顾';
+ $('mountBtn').textContent=walking?'F · 回到车上':Math.abs(s.speed)>.6?'F · 停稳后下车':'F · 下车走走';
+ $('greetBtn').disabled=!walking||Math.abs(s.speed||0)>.12||rider.transitioning||gameTime<gestureUntil;$('greetBtn').title=walking?'站定后，和阳菜子打个招呼 · G':'停稳下车后可以打招呼 · G';
+ const spot=walking?play.nearestInteraction():null;const ready=spot&&spot.kind!=='mount';$('interactBtn').disabled=walking&&!ready;$('interactBtn').textContent=walking?'E · '+(ready?(spot.actionLabel||({door:'开关木门',tea:'喝杯麦茶',album:'翻看相册',radio:'听收音机',waterflowers:'给花浇水',pump:'压一压水泵',skipstone:'打水漂',windchime:'听听风铃',rest:'歇一会儿',rice:'闻闻稻香'})[spot.kind]||'互动'):'看看四周'):'E · 车铃';
+ $('interactionHint').classList.toggle('visible',!!spot&&started&&!memoryOpen&&!paused);$('hintKey').textContent=spot?.kind==='mount'?'F':'E';$('hintTitle').textContent=spot?.title||'';$('hintText').textContent=spot?.kind==='door'?(world.houses.find(h=>h.id===spot.houseId)?.door.open?'木门开着 · 走进去看看，或按 E 关门':'按 E 推开木门，再沿门前台阶走进去'):spot?.prompt||'';
+ $('touchGas').textContent=walking?'前进':'踩踏';$('touchBrake').textContent=walking?'后退':'刹车';document.body.classList.toggle('walking',walking);document.body.classList.toggle('indoors',!!indoor);
+ updateClock();drawMap();visitLandmarks();document.body.dataset.ready='true';document.body.dataset.playing=String(started);document.body.dataset.mode=play.mode;document.body.dataset.speed=String(s.speed||0);document.body.dataset.distance=physics.state.distance.toFixed(1);document.body.dataset.weather=weather;document.body.dataset.time=clockHours.toFixed(2);document.body.dataset.memories=String(play.progress.collected);
+}
+function updateEnvironment(dt){
+ const w=weatherSettings[weather],blend=1-Math.exp(-dt*weatherBlendRate);
+ wetness=lerp(wetness,w.wet,blend);cloudCover=lerp(cloudCover,w.cloud,blend);fogLevel=lerp(fogLevel,w.fog,blend);env.wind=lerp(env.wind,w.wind,blend);env.wetness=wetness;
+ const a=(clockHours-6)/24*Math.PI*2,height=Math.sin(a);env.daylight=smooth(-.16,.24,height);env.night=1-env.daylight;
+ env.sunDirection.set(Math.cos(a)*.82,height,Math.cos(a)*.36+.25).normalize();
+ const dusk=(1-smooth(.07,.57,Math.max(0,height)))*env.daylight,day=env.daylight;
+ const top=new T.Color('#7ba6bf').lerp(new T.Color('#a3adb0'),cloudCover*.65).lerp(new T.Color('#192e48'),env.night);
+ const horizon=new T.Color('#dbe0ce').lerp(new T.Color('#e8c4a5'),dusk*(1-cloudCover*.65)).lerp(new T.Color('#b8c4be'),fogLevel*.7).lerp(new T.Color('#435c74'),env.night);
+ env.cloudCover=cloudCover;env.fogLevel=fogLevel;env.horizonColor.copy(horizon);
+ sky.material.uniforms.topColor.value.copy(top);sky.material.uniforms.horizonColor.value.copy(horizon);sky.material.uniforms.time.value=gameTime;sky.material.uniforms.night.value=env.night;sky.material.uniforms.cloud.value=cloudCover;
+ sky.material.uniforms.sunColor.value.set('#fff2d7').lerp(new T.Color('#f7bd8e'),dusk);
+ scene.fog.color.copy(horizon);scene.fog.density=.00058+cloudCover*.00032+fogLevel*.008;env.fogDensity=scene.fog.density;
+ ambient.color.set('#d8e8ef').lerp(new T.Color('#c6ced0'),cloudCover).lerp(new T.Color('#b6cee9'),env.night);ambient.groundColor.set('#7c8963').lerp(new T.Color('#52647d'),env.night);ambient.intensity=.48+day*.47;
+ sun.color.set('#fff2dd').lerp(new T.Color('#ffd1a0'),dusk*.75).lerp(new T.Color('#bfd0ed'),env.night);
+ sun.intensity=day*(2.9-cloudCover*2.1)*(1-fogLevel*.48)+env.night*.62*(1-cloudCover*.4);
+ scene.environmentIntensity=.10+day*.49;renderer.toneMappingExposure=1.02+env.night*.14;
+ fillLight.color.set('#d0e3ee').lerp(new T.Color('#a7bbd8'),env.night);fillLight.intensity=.09+day*.12;
+ const s=activeActor(),lightDir=env.night>.8?tempV.set(-.4,.7,-.2).normalize():tempV.copy(env.sunDirection);lightDir.y=Math.max(lightDir.y,.1);lightDir.normalize();
+ const closePortrait=started&&cameraMode===3&&!s.indoorId,shadowExtent=closePortrait?6:22;if(sun.shadow.camera.right!==shadowExtent){Object.assign(sun.shadow.camera,{left:-shadowExtent,right:shadowExtent,top:shadowExtent,bottom:-shadowExtent});sun.shadow.camera.updateProjectionMatrix()}sun.shadow.normalBias=closePortrait?.0008:.006;sun.shadow.bias=closePortrait?-.000002:-.000025;
+ const target=new T.Vector3(s.x,s.y,s.z),right=new T.Vector3().crossVectors(new T.Vector3(0,1,0),lightDir).normalize(),up=new T.Vector3().crossVectors(lightDir,right).normalize(),texel=2*shadowExtent/sun.shadow.mapSize.x;
+ const tx=target.dot(right),ty=target.dot(up);target.addScaledVector(right,Math.round(tx/texel)*texel-tx).addScaledVector(up,Math.round(ty/texel)*texel-ty);
+ sun.position.copy(target).addScaledVector(lightDir,160);sun.target.position.copy(target);sun.target.updateMatrixWorld();fillLight.position.set(s.x-lightDir.x*60,s.y+30,s.z-lightDir.z*60);fillLight.target.position.set(s.x,s.y+1,s.z);fillLight.target.updateMatrixWorld();
+ headlamp.intensity=env.night*15+fogLevel*2;headlamp.visible=env.night>.2||fogLevel>.6;if(rider.headlight)rider.headlight.emissiveIntensity=.12+env.night*.4;
+ document.body.classList.toggle('night',env.night>.6);rain.obj.visible=weather==='rain'&&wetness>.03&&!s.indoorId;rain.obj.material.opacity=.20*wetness;
+ env.cameraPosition.copy(camera.position);env.playerPosition.set(s.x,s.y,s.z);env.indoorId=s.indoorId||null;
+ fireflies.material.uniforms.opacity.value=env.night*(1-wetness)*.48*(s.indoorId?0:1);fireflies.material.uniforms.clock.value=gameTime;
+ fireflies.material.uniforms.pixelRatio.value=renderer.getPixelRatio();
+ for(const m of markers){m.group.visible=showGuide&&started&&!s.indoorId;m.mat.opacity=visited.includes(m.index)?.22:.42}
+ world.update(gameTime,dt,env);
+}
+function updateFX(dt){
+ const s=activeActor();if(rain.obj.visible){const p=rain.pos,seeds=rain.seeds;for(let i=0;i<seeds.length/3;i++){const x=seeds[i*3],y=((seeds[i*3+1]-gameTime*15)%27+27)%27,z=seeds[i*3+2],j=i*6;p[j]=s.x+x+y*.09;p[j+1]=s.y+y-2;p[j+2]=s.z+z;p[j+3]=p[j]-.12;p[j+4]=p[j+1]+.85;p[j+5]=p[j+2]-.035}rain.obj.geometry.attributes.position.needsUpdate=true}
+ const arr=particles.geometry.attributes.position.array,alpha=particles.geometry.attributes.aLife.array;let spawned=0;const wet=wetness>.45,u=particles.material.uniforms;
+ u.tint.value.set(wet?'#b9c6ce':'#b7aa8b');u.pointSize.value=wet?.055:.18;u.opacity.value=wet?.36:.18;u.pixelRatio.value=renderer.getPixelRatio();
+ for(let i=0;i<particleData.length;i++){const p=particleData[i];p.age+=dt;if(p.age>p.life&&play.mode==='ride'&&s.speed>2&&spawned<2&&Math.random()<dt*12){p.age=0;p.life=wet?.45:1.2;p.x=s.x-Math.sin(s.heading)*.68;p.z=s.z-Math.cos(s.heading)*.68;p.y=s.y+.07;p.vx=(Math.random()-.5)*.45;p.vz=(Math.random()-.5)*.45;p.vy=wet?Math.random()*.9:.15+Math.random()*.12;spawned++}
+  if(p.age<=p.life){p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(wet)p.vy-=3*dt;arr[i*3]=p.x;arr[i*3+1]=p.y;arr[i*3+2]=p.z;alpha[i]=Math.sin(Math.PI*p.age/p.life)*.8}else{arr[i*3+1]=-200;alpha[i]=0}
+ }
+ particles.geometry.attributes.position.needsUpdate=true;particles.geometry.attributes.aLife.needsUpdate=true;
+ for(const b of birds){const a=gameTime*.023+b.angle;b.group.position.set(Math.cos(a)*120,38+Math.sin(gameTime*.2+b.seed)*2+b.seed*.7,Math.sin(a)*110);b.group.rotation.y=-a;b.group.visible=env.daylight>.25&&!s.indoorId;const attr=b.mesh.geometry.attributes.position;attr.setY(1,Math.sin(gameTime*4+b.seed)*.28);attr.setY(4,Math.sin(gameTime*4+b.seed)*.28);attr.needsUpdate=true}
+}
+function updateCamera(dt){
+ const s=activeActor(),walking=play&&play.mode==='walk',inside=s.indoorId&&world.houses?.find(h=>h.id===s.indoorId);
+ let angle=(walking?walkingViewYaw:s.heading)+orbit,dist=(walking?4.5:5.8)*zoom,height=(walking?2.15:2.3)+orbitHeight,forward=walking?.25:1.5,targetHeight=walking?1.25:1.20;
+ if(!started){angle=s.heading+Math.PI*.86;dist=4.25*zoom;height=2.0;forward=.05;targetHeight=1.05}
+ else if(cameraMode===1){dist=(walking?7.6:8.8)*zoom;height=2.8+orbitHeight;forward=1.5;targetHeight=1.65}
+ else if(cameraMode===2){angle+=Math.PI*.46;dist=4.5*zoom;height=2.0+orbitHeight;forward=.45;targetHeight=1.15}
+ else if(cameraMode===3){angle=s.heading+orbit+Math.PI*.92;dist=.90*zoom;height=1.65;forward=0}
+ desiredCam.set(s.x-Math.sin(angle)*dist,s.y+height,s.z-Math.cos(angle)*dist);
+ camTarget.set(s.x+Math.sin(walking?walkingViewYaw:s.heading)*forward,s.y+(cameraMode===3?1.3:targetHeight),s.z+Math.cos(walking?walkingViewYaw:s.heading)*forward);
+ if(started&&cameraMode===3&&rider.getHeadPosition&&!inside){rider.getHeadPosition(camTarget);camTarget.y-=.012;const elevation=clamp(.045+orbitHeight*.32,-.20,1.05),horizontal=dist*Math.cos(elevation);desiredCam.set(camTarget.x-Math.sin(angle)*horizontal,camTarget.y+dist*Math.sin(elevation),camTarget.z-Math.cos(angle)*horizontal)}
+ if(inside){const b=inside.bounds,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2;desiredCam.set(cx+4.4,inside.floorY+7.3,cz-7.1);camTarget.set(cx,inside.floorY+.75,cz+.05)}
+ else{const ground=world.sampleGround(desiredCam.x,desiredCam.z).height;desiredCam.y=Math.max(desiredCam.y,ground+.55)}
+ camera.position.lerp(desiredCam,1-Math.exp(-dt*(started?5:1.6)));lookAt.lerp(camTarget,1-Math.exp(-dt*6));camera.lookAt(lookAt);
+ const targetFov=inside?48:!started?44:cameraMode===3?34:cameraMode===1?53:49;
+ camera.fov=lerp(camera.fov,targetFov+(!walking&&started?Math.min(s.speed*.5,4):0),1-Math.exp(-dt*3));camera.filmOffset=started?0:-5.2;camera.updateProjectionMatrix();sky.position.copy(camera.position);
+ if(!drag&&started&&!walking)orbit*=Math.exp(-dt*.10);
+}
+function frame(now){
+ requestAnimationFrame(frame);const raw=Math.max(0,(now-lastFrame)/1000),dt=Math.min(raw||1/60,.08);lastFrame=now;
+ if(document.hidden){accumulator=0;return;}frameCount++;updateAdaptiveResolution(raw);
+ if(!paused){gameTime+=dt;if(started&&autoTime)clockHours=(clockHours+dt/180)%24;
+  if(started&&autoWeather){weatherElapsed+=dt;if(weatherElapsed>240){const a=['clear','cloudy','rain','fog'];setWeather(a[(a.indexOf(weather)+1)%a.length],false)}}
+  const blocked=settings||memoryOpen,forward=blocked?0:clamp(touch.throttle+(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(touch.brake||keys.has('KeyS')||keys.has('ArrowDown')?1:0),-1,1),right=blocked?0:clamp(touch.steer+(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0),-1,1),sprint=keys.has('ShiftLeft')||keys.has('ShiftRight');
+  const input={throttle:blocked?0:Math.max(touch.throttle,keys.has('KeyW')||keys.has('ArrowUp')?1:0),brake:blocked?1:Math.max(touch.brake,keys.has('KeyS')||keys.has('ArrowDown')||keys.has('Space')?1:0),steer:right,sprint};
+  if(started){accumulator=Math.min(accumulator+dt,.1);while(accumulator>=1/120){if(play.mode==='ride')physics.step(1/120,input,env);else play.step(1/120,{forward,right,cameraYaw:Math.atan2(lookAt.x-camera.position.x,lookAt.z-camera.position.z),sprint:!blocked&&sprint},env);accumulator-=1/120}}
+  syncAvatar(dt);updateEnvironment(dt);updateFX(dt);processGameplayEvents();if(started)updateAudio(dt);
+  uiTimer+=dt;if(uiTimer>.12){updateUI();uiTimer=0}saveAt+=dt;if(saveAt>5&&started){persist();saveAt=0}
+ }
+ updateCamera(dt);renderer.info.reset();if(composer)composer.render(dt);else renderer.render(scene,camera);
+ if(frameCount===3){$('loading').style.opacity='0';setTimeout(()=>$('loading').style.display='none',650)}
+}
+function bind(){
+ $('settings').inert=true;$('settingsBtn').classList.remove('active');setWeather(weather,false);updateSwitch('autoTime',autoTime);updateSwitch('autoWeather',autoWeather);updateSwitch('guideSwitch',showGuide);setQuality(quality,false);syncSound();
+ $('startBtn').onclick=start;$('settingsBtn').onclick=()=>toggleSettings();$('weatherBadge').onclick=()=>toggleSettings();$('closeSettings').onclick=()=>toggleSettings(false);$('soundBtn').onclick=toggleSound;$('audioSwitch').onclick=toggleSound;$('cameraBtn').onclick=cycleCamera;$('resetBtn').onclick=reset;$('downloadBtn').onclick=downloadGame;
+ $('resumeBtn').onclick=()=>setPause(false);$('pauseSettings').onclick=()=>{setPause(false);toggleSettings(true)};$('mountBtn').onclick=toggleMount;$('interactBtn').onclick=doInteract;$('greetBtn').onclick=greet;$('bookBtn').onclick=()=>openMemoryBook();$('closeMemory').onclick=closeMemoryBook;
+ $('autoWeather').onclick=()=>{autoWeather=!autoWeather;updateSwitch('autoWeather',autoWeather)};$('autoTime').onclick=()=>{autoTime=!autoTime;updateSwitch('autoTime',autoTime)};$('guideSwitch').onclick=()=>{showGuide=!showGuide;updateSwitch('guideSwitch',showGuide)};
+ $('weatherChoices').onclick=e=>{const b=e.target.closest('[data-weather]');if(b)setWeather(b.dataset.weather)};$('qualityChoices').onclick=e=>{const b=e.target.closest('[data-quality]');if(b)setQuality(b.dataset.quality)};$('timeSlider').oninput=e=>setTime(e.target.value);document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>setTime(b.dataset.time));
+ $('finishContinue').onclick=()=>{$('finishOverlay').classList.remove('visible');paused=false;syncAudioGate();resumeAudio();resetPerformanceWindow();lastFrame=performance.now();};$('newJourney').onclick=()=>{visited=[];finished=false;$('finishOverlay').classList.remove('visible');paused=false;syncAudioGate();resumeAudio();resetPerformanceWindow();lastFrame=performance.now();markers.forEach(m=>m.mat.color.set('#eed58e'));persist();toast('五处风景，等你重新发现。')};
+ window.addEventListener('keydown',e=>{
+  if(e.target instanceof HTMLInputElement)return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyF','KeyE','KeyB','KeyG'].includes(e.code))e.preventDefault();
+  if(memoryOpen&&!['Escape','KeyP','KeyB'].includes(e.code))return;
+  if(e.repeat){if(!memoryOpen)keys.add(e.code);return}
+  if(e.code==='Escape'){if(memoryOpen)closeMemoryBook();else if(settings)toggleSettings(false);else setPause(!paused)}
+  else if(e.code==='KeyP'){if(memoryOpen)closeMemoryBook();else setPause(!paused)}
+  else if(e.code==='Enter'&&!started)start();else if(e.code==='KeyC')cycleCamera();else if(e.code==='KeyR')reset();else if(e.code==='KeyF')toggleMount();else if(e.code==='KeyE')doInteract();else if(e.code==='KeyG')greet();
+  else if(e.code==='KeyB'){if(memoryOpen)closeMemoryBook();else if(started)openMemoryBook()}
+  else if(e.code==='KeyT')setTime((clockHours+3)%24);else if(e.code==='KeyV'){const a=Object.keys(weatherNames);setWeather(a[(a.indexOf(weather)+1)%a.length])}
+  else if(e.code==='KeyH'){clean=!clean;document.body.classList.toggle('clean',clean)}keys.add(e.code);
+ });
+ window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{pageFocused=false;clearInputs();if(started&&!paused&&!memoryOpen)setPause(true);syncAudioGate();resetPerformanceWindow();});window.addEventListener('focus',()=>{pageFocused=true;syncAudioGate();resetPerformanceWindow();lastFrame=performance.now();});document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInputs();if(started&&!memoryOpen)setPause(true);persist();}syncAudioGate();resetPerformanceWindow();accumulator=0;lastFrame=performance.now();});
+ window.addEventListener('resize',()=>{adaptive.scale=Math.max(minimumRenderScale(),adaptive.scale);applyRenderResolution();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();resetPerformanceWindow();});
+ const canvas=renderer.domElement;canvas.addEventListener('pointerdown',e=>{if(memoryOpen||paused)return;drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;orbit-=(e.clientX-drag.x)*.006;orbitHeight=clamp(orbitHeight+(e.clientY-drag.y)*.012,-.7,4);drag={x:e.clientX,y:e.clientY}});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);canvas.addEventListener('lostpointercapture',()=>drag=null);canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom+e.deltaY*.0007,.65,2.1)},{passive:false});
+ function recompute(){touch.steer=(held.right?1:0)-(held.left?1:0);touch.throttle=held.gas?1:0;touch.brake=held.brake?1:0}
+ for(const[id,key]of[['touchLeft','left'],['touchRight','right'],['touchGas','gas'],['touchBrake','brake']]){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);held[key]=true;b.classList.add('held');recompute()});const up=()=>{held[key]=false;b.classList.remove('held');recompute()};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)}$('touchBell').onclick=doInteract;window.addEventListener('pagehide',()=>{pageFocused=false;syncAudioGate();persist();});
+}
+async function loadModelAssets(){
+ const manifest=window.RICEWIND_ASSET_DATA;
+ if(!manifest||['bark','road','wood','roof','ground','fabric'].some(name=>!manifest[name]))throw new Error('完整材质未加载，请重新下载新版 HTML。');
+ const loader=new T.TextureLoader(),assets={},entries=Object.entries(manifest).filter(([name])=>!['faceSkin','leaf','grass','forest'].includes(name));let loaded=0;
+ await Promise.all(entries.map(async([name,uri])=>{
+  const map=await loader.loadAsync(uri);map.name='Ricewind '+name;map.colorSpace=/(Normal|Roughness)$/.test(name)?T.NoColorSpace:T.SRGBColorSpace;map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());assets[name]=map;loaded++;
+  $('loadDetail').textContent='正在展开田野 · 材质 '+loaded+' / '+entries.length;
+ }));
+ assets.navy=assets.fabric.clone();assets.navy.needsUpdate=true;assets.canvas=assets.fabric.clone();assets.canvas.needsUpdate=true;
+ $('loadDetail').textContent='正在为阳菜子整理衣领与鞋带…';
+ const encoded=window.RICEWIND_CHARACTER_GLB,Loader=window.RICEWIND_LOADERS?.GLTFLoader;
+ if(!encoded||!Loader)throw new Error('阳菜子的完整角色资源缺失，请重新下载新版 HTML。');
+ const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+ const rig=await new Loader().parseAsync(bytes.buffer,'');
+ const encodedHead=window.RICEWIND_HEAD_GLB;
+ if(!encodedHead)throw new Error('阳菜子的新版头部资源缺失，请重新下载新版 HTML。');
+ const headBytes=Uint8Array.from(atob(encodedHead),c=>c.charCodeAt(0));
+ const head=await new Loader().parseAsync(headBytes.buffer,'');
+ const encodedHair=window.RICEWIND_HAIR_GLB;
+ if(!encodedHair)throw new Error('阳菜子的独立发型资源缺失，请重新下载新版 HTML。');
+ const hairBytes=Uint8Array.from(atob(encodedHair),c=>c.charCodeAt(0));
+ const hair=await new Loader().parseAsync(hairBytes.buffer,'');
+ const encodedOral=window.RICEWIND_ORAL_GLB;
+ if(!encodedOral)throw new Error('阳菜子的面部组件缺失，请重新下载新版 HTML。');
+ const oralBytes=Uint8Array.from(atob(encodedOral),c=>c.charCodeAt(0));
+ const oral=await new Loader().parseAsync(oralBytes.buffer,'');
+ const clips=name=>({animations:rig.animations.filter(c=>c.name===name||c.name.startsWith(name+'_'))});
+ assets.meshy={rig,head,hair,oral,walk:clips('walk'),run:clips('run'),idle:clips('idle'),toneTexture:assets.hinakoTone};
+ if(!assets.meshy.walk.animations.length||!assets.meshy.idle.animations.length)throw new Error('角色动作未完整载入，请重新下载新版 HTML。');
+ $('loadDetail').textContent='阳菜子准备好了，正在展开田野…';
+ await new Promise(resolve=>requestAnimationFrame(resolve));
+ return assets;
+}
+function setupPostProcessing(){
+ const fx=window.RICEWIND_FX;if(!fx)return;
+ const target=new T.WebGLRenderTarget(innerWidth,innerHeight,{type:T.HalfFloatType,samples:Math.min(4,renderer.capabilities.maxSamples||0)});
+ composer=new fx.EffectComposer(renderer,target);composer.setPixelRatio(renderer.getPixelRatio());composer.addPass(new fx.RenderPass(scene,camera));composer.addPass(new fx.OutputPass());
+}
+function buildStableReflections(){
+ // A broad, low-contrast sky probe has no moving bright texels or periodic replacement.
+ const w=512,h=256,data=new Float32Array(w*h*4),top=new T.Color('#9dbbcb'),horizon=new T.Color('#e0e0d0'),ground=new T.Color('#67754f'),c=new T.Color();
+ for(let y=0;y<h;y++){const elevation=Math.cos(y/(h-1)*Math.PI);c.copy(elevation>=0?horizon:ground);if(elevation>=0)c.lerp(top,Math.pow(elevation,.45));else c.lerp(horizon,Math.exp(elevation*8)*.32);for(let x=0;x<w;x++){const i=(y*w+x)*4;data[i]=c.r*.72;data[i+1]=c.g*.72;data[i+2]=c.b*.72;data[i+3]=1}}
+ const texture=new T.DataTexture(data,w,h,T.RGBAFormat,T.FloatType);texture.mapping=T.EquirectangularReflectionMapping;texture.colorSpace=T.LinearSRGBColorSpace;texture.minFilter=texture.magFilter=T.LinearFilter;texture.needsUpdate=true;
+ reflectionGenerator=new T.PMREMGenerator(renderer);reflectionTarget=reflectionGenerator.fromEquirectangular(texture);scene.environment=reflectionTarget.texture;texture.dispose();reflectionGenerator.dispose();
+}
+function activeActor(){return play?play.actor:physics.state}
+function syncAvatar(dt){
+ const mode=play.mode,s=play.actor,b=mode==='ride'?physics.state:play.bikePark;
+ if(mode!==lastAvatarMode){rider.setMode(mode);if(mode==='walk')walkingViewYaw=b.heading;lastAvatarMode=mode;orbit=0;orbitHeight=0;gesture='';}
+ rider.bike.position.set(b.x,b.y,b.z);rider.bike.rotation.order='YXZ';rider.bike.rotation.set(b.pitch||0,b.heading,mode==='ride'?(b.lean||0):0);
+ rider.character.position.set(s.x,s.y,s.z);rider.character.rotation.order='YXZ';rider.character.rotation.set(mode==='ride'?(s.pitch||0):0,s.heading,mode==='ride'?(s.lean||0):0);
+ if(gesture==='greet'&&Math.abs(s.speed||0)>.14){gesture='';gestureUntil=0;}
+ const cameraDistance=camera&&rider.getHeadPosition?camera.position.distanceTo(rider.getHeadPosition(avatarHeadTarget)):1;
+ const motionState={...s,windDirection:env.windDirection,windSpeed:s.indoorId?env.wind*.12:env.wind,quality,cameraDistance};
+ if(mode==='ride')rider.update(motionState,dt,gameTime);else{rider.updateBike?.(b);rider.updateWalk({...motionState,gesture:gameTime<gestureUntil?gesture:''},dt,gameTime);}
+}
+function toggleMount(){if(!started)start();if(paused||settings||memoryOpen)return;const result=play.toggleMount();if(result.ok)clearInputs();processGameplayEvents();syncAvatar(0);updateUI();persist()}
+function greet(){
+ if(!started||paused||settings||memoryOpen)return;
+ if(play.mode!=='walk'){toast('先停稳下车，再和阳菜子打个招呼吧。');return;}
+ if(Math.abs(play.actor.speed||0)>.12||rider.transitioning){toast('站定一下，再轻轻打个招呼。');return;}
+ if(gameTime<gestureUntil)return;clearInputs();gesture='greet';gestureUntil=gameTime+3.8;
+ toast('你好呀。今天的风，很舒服呢。','阳菜子');syncAvatar(0);updateUI();
+}
+function doInteract(){if(!started)start();if(paused||settings||memoryOpen)return;if(play.mode==='ride'){bell();return}clearInputs();const spot=play.nearestInteraction(),result=play.interact(spot?.id);if(result.ok&&spot?.lookAt&&play.mode==='walk'){const dx=spot.lookAt.x-play.actor.x,dz=spot.lookAt.z-play.actor.z;if(Math.hypot(dx,dz)>.05)play.actor.heading=Math.atan2(dx,dz)}processGameplayEvents();syncAvatar(0);updateUI();persist()}
+function processGameplayEvents(){if(!play)return;for(const e of play.drainEvents()){
+ if(e.kind==='radio')radioOn=e.active===undefined?!radioOn:!!e.active;
+ if(['mode','mounted','dismounted','mount','dismount','recover','hint','enter','exit'].includes(e.type)){if(e.text)toast(e.text,e.title||'');continue;}
+ if(e.kind){gesture=({tea:'drink',flowers:'look',flower:'look',watering:'water',waterflowers:'water',pump:'pump',stone:'throw',skipstone:'throw',bench:'rest',rest:'rest',door:'reach',windchime:'reach',album:'look'})[e.kind]||'look';gestureUntil=gameTime+2.4;}
+ if(e.modal||e.kind==='album')openMemoryBook(e.memory||{title:e.title||'夏日的一页',text:e.text||''});
+ else if(e.text||e.title)toast(e.text||'',e.isNewMemory?'收进夏日手帖 · '+e.title:(e.title||''));
+ interactionSound(e.kind);
+ }}
+function interactionSound(kind){if(!audioEnabled||paused||document.hidden||!pageFocused)return;ensureAudio();if(!audioSys)return;const {ctx,master}=audioSys;const tones=kind==='windchime'?[1568,2093,2637]:kind==='pump'||kind==='water'||kind==='waterflowers'?[390,520]:kind==='stone'||kind==='skipstone'?[520,440,330]:[659,784,988];tones.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.14;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.8);o.connect(g);g.connect(master);releaseTone(o,g);o.start(t);o.stop(t+.85)})}
+function openMemoryBook(focus){memoryOpen=true;clearInputs();$('memoryOverlay').classList.add('visible');$('memoryList').replaceChildren();const entries=play?play.memories:[];$('bookProgress').textContent=(play?play.progress.collected:0)+' / '+(play?play.progress.total:0)+' 段夏日记忆';
+ if(focus){$('memoryFocus').hidden=false;$('memoryFocusTitle').textContent=focus.title;$('memoryFocusText').textContent=focus.text}else $('memoryFocus').hidden=true;
+ if(!entries.length){const p=document.createElement('p');p.className='empty-memory';p.textContent='先把自行车停稳，去老屋坐坐，或者沿着花田走一会儿。小时候喜欢的小事，都可以慢慢找回来。';$('memoryList').append(p)}
+ entries.forEach((entry,i)=>{const article=document.createElement('article'),num=document.createElement('small'),h=document.createElement('h3'),p=document.createElement('p');num.textContent=String(i+1).padStart(2,'0')+' / 夏日片段';h.textContent=entry.title;p.textContent=entry.text;article.append(num,h,p);$('memoryList').append(article)});
+}
+function closeMemoryBook(){memoryOpen=false;$('memoryOverlay').classList.remove('visible');clearInputs();lastFrame=performance.now()}
+
+async function init(){try{
+ renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.AgXToneMapping;renderer.toneMappingExposure=1.02;renderer.info.autoReset=false;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.domElement.setAttribute('aria-label','阳菜子的三维乡间世界，可拖动环顾');$('scene').append(renderer.domElement);
+ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();fatal(new Error('图形上下文暂时丢失，请关闭占用显卡的页面后重新打开。'))});modelAssets=await loadModelAssets();
+ scene=new T.Scene();scene.fog=new T.FogExp2('#dbe0ce',.00067);camera=new T.PerspectiveCamera(49,innerWidth/innerHeight,.06,1500);
+ ambient=new T.HemisphereLight('#d8e8ef','#7c8963',.95);scene.add(ambient);sun=new T.DirectionalLight('#fff0db',2.3);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);
+ Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:390});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.000025;sun.shadow.normalBias=.006;sun.shadow.radius=2;
+ fillLight=new T.DirectionalLight('#d0e3ee',.2);scene.add(sun,sun.target,fillLight,fillLight.target);
+ world=window.createWorld(T,modelAssets);scene.add(world.group);physics=new window.BicyclePhysics(world);play=window.createCountrysideGameplay(T,world,physics);if(savedGameplay)play.restore(savedGameplay);radioOn=world.interactionSpots.filter(s=>s.kind==='radio').some(s=>play.serialize().interactionStates[s.id]);
+ rider=window.createRider(T,modelAssets);scene.add(rider.bike,rider.character);walkingViewYaw=physics.state.heading;
+ scene.traverse(o=>{if(!o.isMesh)return;for(const m of(Array.isArray(o.material)?o.material:[o.material])){if(m.alphaTest>0)m.alphaToCoverage=true;if(m.isMeshStandardMaterial)m.envMapIntensity=Math.min(m.metalness>.4?.8:.45,m.envMapIntensity??1);}});
+ headlamp=new T.SpotLight('#fff0d0',0,26,.51,.75,2);headlamp.position.set(0,.09,.448);lampTarget=new T.Object3D();lampTarget.position.set(0,-.5,14);rider.parts.steering.add(headlamp,lampTarget);headlamp.target=lampTarget;
+ sky=buildSky();rain=buildRain();buildParticles();buildBirds();makeMarkers();buildStableReflections();setupPostProcessing();
+ visited=visited.filter(i=>i>=0&&i<world.landmarks.length);finished=visited.length>=world.landmarks.length;const s=activeActor();camera.position.set(s.x-3,s.y+2.1,s.z+4);lookAt.set(s.x,s.y+1.05,s.z);
+ syncAvatar(0);updateEnvironment(1);updateUI();bind();lastFrame=performance.now();requestAnimationFrame(frame);
+ window.Ricewind={version:'11.0.0',heroine:'阳菜子',age:16,getState:()=>({...activeActor(),mode:play.mode,bikePark:{...play.bikePark},weather,clockHours,visited:[...visited],memories:play.memories,progress:play.progress,fps,quality,character:'meshy-refined-head-independent-eyes-pbr-lod',characterDiagnostics:rider.getDiagnostics?.(),face:rider.parts.face?.metrics||null,soundscape:audioSys?.soundscape?.metrics||null,vegetation:world.getVegetationDiagnostics?.(),landscape:world.getLandscapeDiagnostics?.(),embeddedTextures:Object.keys(window.RICEWIND_ASSET_DATA).length,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,render:{...renderer.info.render,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,pixelRatio:renderer.getPixelRatio(),width:renderer.domElement.width,height:renderer.domElement.height,resolutionScale:adaptive.scale,smoothedFrameMs:adaptive.frameMs,adaptiveAdjustments:adaptive.adjustments,adaptiveReason:adaptive.lastReason},gesture:gameTime<gestureUntil?gesture:'',audioAudible:!!audioSys?.audible})};
+ }catch(e){fatal(e)}
+}
+requestAnimationFrame(init);
+})();

@@ -1,0 +1,8 @@
+# Optional geometric refinement / PBR bake / image review tools.
+# The browser game and npm build do not require Python.
+# Tested package snapshot; use Python 3.11 or newer.
+numpy==2.3.5
+scipy==1.17.0
+Pillow==13.0.0
+# bpy scripts run inside Blender's bundled Python, not ordinary pip Python.
+# The optional GLES review scripts need a Linux EGL/GLES driver, not PyOpenGL.

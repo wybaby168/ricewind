@@ -1,0 +1,48 @@
+{
+  "scope": "Repeated zero-time production adapter updates",
+  "gpuValidation": false,
+  "cases": [
+    {
+      "mode": "ride",
+      "repeats": 20,
+      "bones": 75,
+      "maxMatrixDelta": 0,
+      "headDisplacement": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "mode": "idle",
+      "repeats": 20,
+      "bones": 75,
+      "maxMatrixDelta": 0,
+      "headDisplacement": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "mode": "walk",
+      "repeats": 20,
+      "bones": 75,
+      "maxMatrixDelta": 0,
+      "headDisplacement": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "mode": "run",
+      "repeats": 20,
+      "bones": 75,
+      "maxMatrixDelta": 0,
+      "headDisplacement": 0,
+      "finite": true,
+      "passed": true
+    }
+  ],
+  "sourceSHA": {
+    "src/meshy-character.js": "47f71b68f89179817c528a97c2b829e9963093475f7828ee5cc7bcb4397cc8e9",
+    "src/secondary-motion.js": "22b9dfbeef889b0eb69547dc5faf881f8c1b8acb1d15c202c7c0e69e18329a1c",
+    "src/assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd"
+  },
+  "passed": true
+}

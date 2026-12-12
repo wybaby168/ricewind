@@ -1,0 +1,34 @@
+{
+  "bytes": 10825560,
+  "sha256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+  "skins": 1,
+  "jointCounts": [
+    75
+  ],
+  "clips": [
+    {
+      "name": "walk",
+      "channels": 178,
+      "targetNodes": 60
+    },
+    {
+      "name": "run",
+      "channels": 178,
+      "targetNodes": 60
+    },
+    {
+      "name": "idle",
+      "channels": 178,
+      "targetNodes": 60
+    }
+  ],
+  "clearColourSize": [
+    4096,
+    4096
+  ],
+  "toneSize": [
+    2048,
+    2048
+  ],
+  "toneBytes": 993119
+}
