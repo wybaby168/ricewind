@@ -17,7 +17,7 @@ args = parser.parse_args()
 output = args.out.resolve()
 output.mkdir(parents=True, exist_ok=True)
 records = []
-for name in ['hinako-game.glb', 'hinako-head-v11.glb', 'hinako-bob-v11.glb', 'hinako-oral.glb']:
+for name in ['hinako-game.glb', 'hinako-head-v12.glb', 'hinako-bob-v12.glb', 'hinako-oral.glb']:
     source = root / 'src/assets' / name
     blob = source.read_bytes()
     magic, version, length = struct.unpack_from('<III', blob)
@@ -68,7 +68,7 @@ for name in ['hinako-game.glb', 'hinako-head-v11.glb', 'hinako-bob-v11.glb', 'hi
                        'bytes':len(data), 'sha256':hashlib.sha256(data).hexdigest(),
                        'materialUsage':usages.get(i, [])})
     records.append({'sourceGLB':'src/assets/' + name, 'sourceSHA256':hashlib.sha256(blob).hexdigest(), 'images':images})
-index = {'version':11, 'method':'Exact bytes copied from embedded GLB image bufferViews; no image editing.',
+index = {'version':12, 'method':'Exact bytes copied from embedded GLB image bufferViews; no image editing.',
          'usage':'For editing and inspection. The game reads the original embedded GLB images.', 'models':records}
 (output / 'INDEX.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
 print(json.dumps({'models':len(records), 'images':sum(len(r['images']) for r in records), 'output':str(output)}))

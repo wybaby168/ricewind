@@ -1,117 +1,67 @@
-# 稻风 · 阳菜子的夏日 — V11 完整工程交接
+# 稻风 V12 · 开发与模型制作
 
-这是当前可玩 V11 的源码与资源快照，基线提交为 `bf445b7b3e2b84d258cffbea4eada324e57def6e`。角色是阳菜子，16 岁，水手服；游戏包含骑行、下车步行、老屋互动、田地、天气与时间变化。
+游玩入口和按键见 [README](README.md)。构建后的文件已随项目提供。改动网页源码时需要重新构建，游戏本身无需安装 Blender、Python 或连接 Meshy。
 
-本次导出增加了本地预览、常规依赖支持和交接指南，保留 V11 的游戏画面及交互逻辑。你可以在这个目录继续修改代码、加工模型和替换资源；无需访问原开发环境才能构建。
+## 快速定位
 
-## 先玩，再修改
+| 目标 | 文件 |
+| --- | --- |
+| 游戏装配、相机、画质、触控、下载 | `src/main.js`、`src/ui.html` |
+| 山林、田地、植被与老屋 | `src/landscape.js`、`src/vegetation.js`、`src/world.js` |
+| 骑行、步行、互动、环境声 | `src/physics.js`、`src/gameplay.js`、`src/soundscape.js` |
+| 车体、动作与身体 | `src/rider.js`、`src/meshy-character.js`、`src/secondary-motion.js` |
+| 头颈接合与肤色 | `src/meshy-head.js`、`src/meshy-appearance.js` |
+| 表情、眼睛、睫毛、口腔 | `src/facial-landmarks.js`、`src/facial-rig.js`、`src/eye-parts.js`、`src/meshy-mouth.js` |
+| 刘海、发根、发夹与发丝受光 | `src/hair-modules.js`、`src/hair-material.js` |
+| 全分辨率模型与参考 | `src/assets/`、`src/references/` |
+| 资源压缩与网页输出 | `scripts/pack-character.mjs`、`build.mjs` |
 
-**直接游玩：** 打开 `standalone/ricewind.html`。这是完整离线版，内含引擎、运行资源与合成音效代码，不需要另行下载模型或贴图。浏览器需要支持 WebGL 2；声音在点击开始后启用。
+## 构建和检查
 
-**本地开发：** 安装 Node.js 20 或以上版本，在本目录执行：
+推荐 Node.js 22。首次安装依赖需联网。只检查下载的项目时，先运行 `npm run verify:files` 核对快照。它会检测有意编辑的文件以及重新产生的测试记录。
 
 ```sh
 npm ci
 npm run build
+npm run verify:package
+npm run verify:character
 npm run preview
 ```
 
-然后打开 `http://127.0.0.1:4173/`。预览工具服务于构建后的 `dist/`；修改 `src/` 后重新执行 `npm run build`，再刷新浏览器。用 `Ctrl+C` 停止服务。
-
-`npm ci` 首次安装依赖需要联网。ZIP 不包含 `node_modules`、Git 历史和开发缓存；锁文件已经保留。游戏运行与已经生成的离线 HTML 不需要联网取素材。
-
-解压后可先运行 `node tools/verify-files.mjs` 检查交付文件的完整性。该检查针对导出时的快照；你有意修改资源后，文件哈希变化属于正常现象。离线 HTML 与已发布 V11 的 SHA-256 一致：`ae5cc5e1953f2efcf5f204322ff9455e9614705f050ca1648f1d4776cf0557fa`。
-
-## 工程里有什么
-
-| 路径 | 用途 |
-| --- | --- |
-| `src/` | 实际游戏源码：角色、脸部、头发、世界、植物、物理、交互、声音、界面 |
-| `src/assets/` | 当前生产模型与贴图，也保留原始光头／发型及部分历史加工资源 |
-| `src/references/` | 角色与场景参考、生成记录、历史模型参考及原有许可说明 |
-| `art/` | 17 部件头部静态 GLB、配套清单、精修对照图和编辑说明 |
-| `authoring/` | 从生产 GLB 原样提取的 6 张图片与材质通道清单，便于单独修图 |
-| `scripts/` | 头部曲面处理、皮肤贴图烘焙、头发贴合、模型导出等制作脚本 |
-| `tests/` | 运行时装配、眼睛、闭眼遮挡、口腔、头发、包完整性等检查脚本 |
-| `validation-v11/` | 当前版本的验收资料、实际模型检查图、材质与结构报告 |
-| `validation-v5/` 至 `validation-v10/` | 早期迭代记录，供追溯；不能当成当前 V11 的统一验收结论 |
-| `dist/` | 可部署的静态网页版：HTML 与本地模型数据脚本 |
-| `standalone/ricewind.html` | 全部运行内容内嵌的单文件离线版 |
-| `build.mjs`、`package.json`、`package-lock.json` | 构建方式与固定依赖版本 |
-| `docs/ASSET_GUIDE_中文.md` | 模型、动作、贴图、场景的加工入口和注意事项 |
-
-`EXPORT_INFO.json` 记录源码基线和本地可移植性调整；`MANIFEST.sha256` 对整个导出快照逐文件记录校验值。GitHub 公共快照已移除原站点部署配置和历史 Meshy 账户余额，并更新这份清单。游戏源码、素材和离线文件均保留原始字节。
-
-资源清单与深度加工方法见 [素材与加工指南](docs/ASSET_GUIDE_中文.md)。当前游戏说明见 [README](README.md)，最近一次美术与结构验收见 [V11 验收报告](validation-v11/FINAL_REVIEW.md)。
-
-## 常用操作
-
-| 操作 | 按键 |
-| --- | --- |
-| 骑行／步行与方向 | W、A、S、D 或方向键 |
-| 骑行制动 | 空格、S 或向下键 |
-| 加速／跑步 | Shift |
-| 上下自行车 | F |
-| 互动／车铃 | E |
-| 站立问候 | G |
-| 切换相机，查看角色近景 | C |
-| 环顾／缩放 | 鼠标拖动／滚轮 |
-| 夏日手帖 | B |
-| 时间／天气切换 | T / V |
-| 暂停／隐藏界面 | P 或 Escape / H |
-| 回到附近道路 | R |
-
-老屋附近停车、按 F 下车，再接近门口按 E，可以进入房屋。身体的轻微呼吸、站定后的环顾与整理头发由待机逻辑调度。
-
-## 修改后怎么检查
-
-普通代码或资源替换后，先完成构建与包检查：
+在第二个终端执行以下两项检查。第一项使用本机 Chrome 的触控模拟，第二项在固定机位和布光下渲染游戏使用的角色。
 
 ```sh
+npm run verify:mobile
+node tests/portrait-v12.cjs work/portraits front,turn,side,blink,low
+```
+
+新版资源体积按 `dist/index.html` 实际选择的文件计算。网页使用同源资源，文件名带内容哈希。移动端选择小尺寸贴图。整个原始几何、动画和骨骼缓冲区逐项与源文件校对。离线版内嵌桌面资源，运行时仍按设备限制渲染负载。HTML 内已包含 Three.js、解压代码和本地资源，无需 CDN。
+
+## 在 Blender 中继续加工
+
+打开 [art/hinako-v12.blend](art/hinako-v12.blend)。工程在 Blender 5.2.1 LTS 下制作，贴图已打包。可以按 F12 检查 Cycles 灯光下的中性头部。游戏自定义的眼睛、皮肤与发丝着色以 WebGL 实际画面为准。
+
+- 集合 01 是游戏中性姿态导出的 18 个独立部件。可以单独选中 `Hair_Clip`、`Hair_Fringe`、`Skin_And_Neck`、左右眼等。
+- 集合 02 默认隐藏。隐藏集合 01，再启用 02，单独查看高模或低模并聚焦所选对象。两级模型各有四个造型用形态键和一个保护极窄三角面的修正键。集合 02 使用角色原始坐标，集合 01 使用头骨局部坐标。
+- 集合 03 是相机与人像灯光。静态模型不含骑行骨骼、眨眼或风动。角色运动由游戏代码与 `hinako-game.glb` 共同驱动。
+
+造型参数在 `scripts/sculpt-v12.py`，Blender 专用的发丝节点与棚灯在 `scripts/finish-v12-studio.py`。要让模型改动进入游戏，更新制作参数，或将手工编辑的模型按原节点名、两级 LOD、坐标、UV 与材质约定导回 `src/assets/hinako-head-v12.glb`。只保存 .blend 不会自动改写游戏。若直接导回手工编辑的 GLB，跳过下面会重生成头模的第一步，保留自己的 Blender 母版。最后的 `--assemble` 会检查脚本生成的头模与当前资产一致，仅适用于脚本重建流程。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P scripts/sculpt-v12.py
+npm run bake:hair
+npm run export:head
+blender -b --factory-startup --python-exit-code 1 -P scripts/sculpt-v12.py -- --assemble
+npm run verify:character
 npm run build
 npm run verify:package
 ```
 
-修改头部、眼睛、头发或骨骼接合后，再运行针对性检查：
+头模脚本从完整保留的 V11 资产开始，通过 Blender 求值获得两级网格。离线贴合脚本重新计算发根、发梢和风动预算。导出脚本将游戏实际装配写到 [18 部件静态 GLB](art/hinako-head-modules-v12.glb)，并在[配套清单](art/hinako-head-modules-v12.json)中记录文件、材质和结构校验。
 
-```sh
-node tests/v11-assembly.mjs
-node tests/v11-face-oral-integration.mjs
-node tests/v11-eyes.mjs
-node tests/v11-eye-depth-integrity.mjs
-node tests/v11-eye-occlusion.mjs
-node tests/v11-hair-collision.mjs
-node tests/v11-hair-motion.mjs
-```
+## 版本与交付
 
-这些程序会生成／更新相应的检查报告。几何采样通过只能说明测试范围内的装配关系成立，仍需要在实际浏览器里观察连续动作、光照、表情和性能。
-
-重新导出当前装配的头部静态模型：
-
-```sh
-npm run export:head
-```
-
-默认输出会替换 `art/hinako-head-modules-v11.glb` 及其 JSON 清单。若要保留交付版本，可以指定新路径：
-
-```sh
-node -e "require('fs').mkdirSync('work',{recursive:true})"
-npm run export:head -- work/hinako-head-review.glb
-```
-
-历史测试中有专门针对旧模型、旧临时路径或旧行为的断言；不要把 `tests/` 下所有脚本一次性作为 V11 回归运行。优先使用上面的 V11 入口。
-
-## 继续制作所需的软件
-
-- 游戏构建与 Node 检查：Node.js 20+、npm；`npm ci` 安装 Three.js、esbuild 和本地测试使用的 `@napi-rs/canvas`。
-- Python 几何与贴图脚本：Python 3.11+，执行 `python -m pip install -r requirements-authoring.txt`。
-- Blender：可选。用于导入 GLB 编辑，以及运行使用 `bpy` 的原始头模准备或 CPU 检查渲染脚本。
-- EGL / GLES 离屏检查：可选 Linux 工具链。现有脚本直接依赖 `libEGL.so.1` 与 `libGLESv2.so.2`；它不是 Windows/macOS 上运行游戏或构建工程的前提。
-
-## 交接边界
-
-当前素材以 GLB、图片、OBJ 参考与生成／处理代码保存，没有原生 `.blend` 或 `.fbx` 雕刻工程。GLB 可以导入 Blender 等支持 glTF 的 DCC 工具继续加工。头部 17 部件 GLB 是中性表情的静态装配快照；完整身体骨骼、基础动作和运行时表情／风动分别在生产 GLB 与源码中，不能用这个静态快照直接替换整个人物。
-
-生产头模与发型文件同时包含两级 LOD，导入 DCC 后请只显示／编辑目标层，避免高低模重叠造成闪烁或误判穿模。手工改变头形后，需要重新检查眼睑、口腔、颈缝与发型间隙。
-
-本轮导出没有新增 Meshy 生成或改变在线游戏。已有参考资源的许可文件按原文保留；本说明不额外授予或推断第三方素材授权。V11 尚保留部分发片轮廓、简化虹膜及生成三角网格的局限，具体见验收报告。此前的检查图为实际网格与材质离屏渲染，未据此宣称实机帧率已验收。
+- `main` 包含游戏、模型、开发工具和测试数据。`gh-pages` 只发布 `dist/` 的内容。
+- [验收说明](validation-v12/README.md)记录了本地实机、浏览器仿真和在线验证各自覆盖的范围。[对照页](validation-v12/review.html)可在本地打开并切换正面与转侧视角。
+- `EXPORT_INFO.json`、[素材指南](docs/ASSET_GUIDE_中文.md)和 `validation-v5/` 至 `validation-v11/` 为历史资料。历史脚本可能依赖旧装配方式。V12 的角色检查通过 `tests/verify-character.mjs` 将既有几何断言显式应用到当前两级模型。
+- [V11 公共快照](https://github.com/wybaby168/ricewind/tree/v11.0.0)保留原游戏和离线文件，已移除旧站点配置及历史账户余额。

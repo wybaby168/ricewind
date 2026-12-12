@@ -1,5 +1,6 @@
 // Regression for V10's inner orbital surfaces being pulled through the eye.
 // This inspects production evaluated geometry rather than assuming a record count.
+import {artVersion, validationDir} from './character-runtime.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -26,5 +27,5 @@ for(const blink of[.25,.5,.75,1,0]){
 check('blinking leaves inner orbital surfaces in their original position',maximumHiddenMotion<1e-7,{maximumHiddenMotion,poses:5});
 check('corneal reflection is non-emissive and leaves depth untouched',face.eyes.every(e=>e.cornea.material.emissive.getHex()===0&&e.cornea.material.depthWrite===false&&e.cornea.material.color.getHex()===0));
 const headPath=headAssetPath;
-const report={version:11,passed:checks.every(c=>c.passed),checks,headAsset:path.basename(headPath),hairAsset:path.basename(hairAssetPath),hairSHA256:crypto.createHash('sha256').update(fs.readFileSync(hairAssetPath)).digest('hex'),headSHA256:crypto.createHash('sha256').update(fs.readFileSync(headPath)).digest('hex'),sourceHashes:Object.fromEntries(['eye-parts.js','facial-rig.js'].map(name=>[name,crypto.createHash('sha256').update(fs.readFileSync(path.join(sourceRoot,name))).digest('hex')])),limits:['Finite geometry regression for the previously observed inner-layer extrusion; separate ray occlusion and rendered review remain required.']};
-const output=path.resolve(process.argv[2]||path.join(root,'validation-v11/eyes/depth-integrity.json'));fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');rider.dispose();console.log(JSON.stringify({output,passed:report.passed,checks:checks.length,maximumNeutralFit,maximumHiddenMotion}));
+const report={version:artVersion,passed:checks.every(c=>c.passed),checks,headAsset:path.basename(headPath),hairAsset:path.basename(hairAssetPath),hairSHA256:crypto.createHash('sha256').update(fs.readFileSync(hairAssetPath)).digest('hex'),headSHA256:crypto.createHash('sha256').update(fs.readFileSync(headPath)).digest('hex'),sourceHashes:Object.fromEntries(['eye-parts.js','facial-rig.js'].map(name=>[name,crypto.createHash('sha256').update(fs.readFileSync(path.join(sourceRoot,name))).digest('hex')])),limits:['Finite geometry regression for the previously observed inner-layer extrusion; separate ray occlusion and rendered review remain required.']};
+const output=path.resolve(process.argv[2]||path.join(root,validationDir+'/eyes/depth-integrity.json'));fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');rider.dispose();console.log(JSON.stringify({output,passed:report.passed,checks:checks.length,maximumNeutralFit,maximumHiddenMotion}));

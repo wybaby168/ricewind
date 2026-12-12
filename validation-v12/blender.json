@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "version": "5.2.1 LTS",
+  "sha256": "ba2032600b4696a8876f71d609bff5bef2274c2dd9b04999604a8b2f63bfeda0",
+  "assemblySHA256": "67aa2e9ad906d8102950bdd1b671bc047e16699e9f65cc8035c156f665646f8b",
+  "parts": 18,
+  "studies": [
+    {
+      "name": "Hinako_Head_High_Sculpt",
+      "shapeKeys": [
+        "Basis | V11",
+        "01  Nasal bridge and alae",
+        "02  Malar arc and orbit",
+        "03  Smile and philtrum",
+        "04  Oval jaw and chin",
+        "05  Triangle guards"
+      ]
+    },
+    {
+      "name": "Hinako_Head_Low_Sculpt",
+      "shapeKeys": [
+        "Basis | V11",
+        "01  Nasal bridge and alae",
+        "02  Malar arc and orbit",
+        "03  Smile and philtrum",
+        "04  Oval jaw and chin",
+        "05  Triangle guards"
+      ]
+    }
+  ],
+  "packedTextures": [
+    {
+      "name": "Hinako_V11_Fine_Skin_Normal_Linear",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "a61c5d161971bcfa6264a78c281e6a5684bf231ccbe6831f9d95cbe120504a82"
+    },
+    {
+      "name": "Hinako_V11_Fine_Skin_Normal_Linear.001",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "a61c5d161971bcfa6264a78c281e6a5684bf231ccbe6831f9d95cbe120504a82"
+    },
+    {
+      "name": "Hinako_V11_Regional_Roughness_Linear",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "e41349f0e5eb201c8eb71d6a6d47ee4c383a4bdbc7bc49ba9e49a92246d63342"
+    },
+    {
+      "name": "Hinako_V11_Regional_Roughness_Linear.001",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "e41349f0e5eb201c8eb71d6a6d47ee4c383a4bdbc7bc49ba9e49a92246d63342"
+    },
+    {
+      "name": "Image_0",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "d6e94457d1df6c0acbe7ce13e8ddadcfc1af1b4ff751673f6b34540006d5d6cd"
+    },
+    {
+      "name": "Image_0.001",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "d6e94457d1df6c0acbe7ce13e8ddadcfc1af1b4ff751673f6b34540006d5d6cd"
+    },
+    {
+      "name": "Original Meshy N1 colour map",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "161f2092ed8f02eb6a95f29dd742865ad22d02b52e5925aca27bc0af38d75b6b"
+    }
+  ],
+  "packedBytesMatchSources": true
+}

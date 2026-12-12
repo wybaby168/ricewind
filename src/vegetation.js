@@ -1,7 +1,7 @@
 /* V8 vegetation: actual curved leaf surfaces, fixed instance pools and distance LOD.
  * No billboard, crossed-card, alpha-cutout or per-frame geometry allocation.
  */
-window.createCountrysideVegetation = function(T,{group,wind}) {
+window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
   const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),tmp=new T.Object3D(),colour=new T.Color();
   const kinds=['grass','leaves','ferns','forest','cedar'],pending=Object.fromEntries(kinds.map(k=>[k,[]]));
   const pools=[],geometries=[],materials=[];let forestTexture=null;let quality='high',sealed=false,revision=0,lastX=Infinity,lastZ=Infinity,lastUpdate=-Infinity,force=true;
@@ -32,7 +32,7 @@ window.createCountrysideVegetation = function(T,{group,wind}) {
   // a lobed continuous surface; cedars have tapered, draped needle tiers.
   // Near LOD adds physical leaf/needle sprays along the outer silhouette.
   function irregularCanopy(b,tier){
-    const rings=tier===0?13:9,sides=tier===0?28:18,p=[],ix=[];
+    const rings=tier===0?13:mobile&&tier===2?5:9,sides=tier===0?28:mobile&&tier===2?9:18,p=[],ix=[];
     for(let j=0;j<=rings;j++){
       const phi=j/rings*Math.PI,t=j/rings;
       for(let i=0;i<=sides;i++){
@@ -60,7 +60,7 @@ window.createCountrysideVegetation = function(T,{group,wind}) {
     return b.finish('Satoyama broadleaf / '+['continuous lobed crown, internal forks and rim leaves','irregular closed leafy crown','full leafy silhouette with low forks'][tier]);
   }
   function cedarGeometry(tier){
-    const b=builder(),whorls=tier===0?15:tier===1?11:6,sides=tier===0?18:tier===1?12:8,p=[],ix=[];
+    const b=builder(),whorls=tier===0?15:tier===1?11:mobile?3:6,sides=tier===0?18:tier===1?12:mobile?6:8,p=[],ix=[];
     twig(b,V(0,-.25,0),V(.02,10.55,-.02),.21,0x65533e,tier===0?8:5);
     // A closed evergreen crown surrounds its trunk from 1.4m upwards. Each
     // paired radial row creates a drooping bough skirt with a serrated rim.
@@ -91,12 +91,30 @@ window.createCountrysideVegetation = function(T,{group,wind}) {
       transformed.z+=(.52*vegWave+.19*sin(vegTime*.83+vegPhase))*vegAmount;
     `);}
   function makeMaterial(name,amp){const m=new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,side:T.DoubleSide,roughness:.88,metalness:0});m.name=name;
-    if(forestTexture&&(/forest|cedar/.test(name))){m.map=forestTexture.clone();m.map.repeat.set(.10,.13);m.map.needsUpdate=true;m.bumpMap=m.map;m.bumpScale=.13;m.userData.forestLuminanceDetail=true;}
-    m.onBeforeCompile=s=>{windShader(s,amp);if(m.map)s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
-      vec4 canopySample=texture2D(map,vMapUv);
-      float canopyValue=dot(canopySample.rgb,vec3(.2126,.7152,.0722));
-      diffuseColor.rgb*=clamp(.54+canopyValue*5.5,.58,1.35);
-      #endif`);};m.customProgramCacheKey=()=>`ricewind-v8-${name}-${amp}`;materials.push(m);const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide}),distance=new T.MeshDistanceMaterial({side:T.DoubleSide});for(const d of [depth,distance]){d.onBeforeCompile=s=>windShader(s,amp);d.customProgramCacheKey=()=>`ricewind-v8-shadow-${name}-${amp}-${d.type}`;}return{m,depth,distance};}
+    if(forestTexture&&(/forest|cedar/.test(name))){
+      m.map=forestTexture;m.userData.forestLuminanceDetail=true;
+    }
+    m.onBeforeCompile=s=>{
+      windShader(s,amp);
+      if(!m.map)return;
+      // Two crossed projections keep foliage detail on the sides of each crown.
+      // The offset is constant per tree and anchored to its local position.
+      s.vertexShader='varying vec3 vCrown;\n'+s.vertexShader;
+      s.vertexShader=s.vertexShader.replace('#include <project_vertex>',`
+        vCrown=position + vec3(vegPhase,0.,vegPhase*.73);
+        #include <project_vertex>`);
+      s.fragmentShader='varying vec3 vCrown;\n'+s.fragmentShader;
+      s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
+        vec2 leafUV=vCrown.xz*vec2(.032,.081)+vCrown.y*vec2(.023,-.068);
+        vec2 canopyUV=vCrown.zx*vec2(.012,.029)+vCrown.y*vec2(-.010,.038);
+        vec3 leafGrain=texture2D(map,leafUV).rgb;
+        vec3 lightPatch=texture2D(map,canopyUV).rgb;
+        float value=dot(.55*leafGrain+.45*lightPatch,vec3(.2126,.7152,.0722));
+        diffuseColor.rgb*=clamp(.72+value*4.2,.76,1.54);
+        diffuseColor.rgb*=mix(vec3(.80,.88,.94),vec3(1.14,1.12,1.06),smoothstep(1.,6.7,vCrown.y));
+        #endif`);
+    };
+    m.customProgramCacheKey=()=>`ricewind-v8-${name}-${amp}`;materials.push(m);const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide}),distance=new T.MeshDistanceMaterial({side:T.DoubleSide});for(const d of [depth,distance]){d.onBeforeCompile=s=>windShader(s,amp);d.customProgramCacheKey=()=>`ricewind-v8-shadow-${name}-${amp}-${d.type}`;}return{m,depth,distance};}
   const config={grass:{build:grassGeometry,amp:.055,capacity:[2400,6500,10000],radii:[19,43,92],density:[1,.83,.56],shadow:true},leaves:{build:leafGeometry,amp:.022,capacity:[2600,10500,22000],radii:[16,50,175],density:[1,.9,.7],shadow:true},ferns:{build:fernGeometry,amp:.028,capacity:[100,220,320],radii:[17,38,75],density:[1,.85,.65],shadow:true},forest:{build:forestGeometry,amp:.015,capacity:[60,320,2200],radii:[44,105,510],density:[1,.84,.63],shadow:false},cedar:{build:cedarGeometry,amp:.011,capacity:[60,320,2400],radii:[44,105,620],density:[1,.86,.65],shadow:false}};
   function makePool(kind,entries){const conf=config[kind],n=entries.length,mat=makeMaterial('V8 '+kind,conf.amp),matrix=new Float32Array(n*16),colors=new Float32Array(n*3),positions=new Float32Array(n*2),rank=new Float32Array(n),prior=new Int8Array(n).fill(-1),cellMap=new Map();
     for(let i=0;i<n;i++){const p=entries[i];tmp.position.set(p.x,p.y,p.z);tmp.rotation.set(p.rx||0,p.ry||0,p.rz||0);tmp.scale.set(p.sx??1,p.sy??1,p.sz??1);tmp.updateMatrix();for(let a=0;a<16;a++)matrix[i*16+a]=tmp.matrix.elements[a];colour.set(p.color??0xffffff);colors[i*3]=colour.r;colors[i*3+1]=colour.g;colors[i*3+2]=colour.b;positions[i*2]=p.x;positions[i*2+1]=p.z;rank[i]=hash(i);const cx=Math.floor(p.x/14),cz=Math.floor(p.z/14),key=cx+','+cz;if(!cellMap.has(key))cellMap.set(key,{x:cx*14+7,z:cz*14+7,indices:[],d:0});cellMap.get(key).indices.push(i);}
@@ -105,10 +123,65 @@ window.createCountrysideVegetation = function(T,{group,wind}) {
     pools.push({kind,n,conf,matrix,colors,positions,rank,prior,cells,levels,culled:0,downgraded:0});
   }
   function seal(){if(sealed)return;for(const kind of kinds)makePool(kind,pending[kind]);for(const k of kinds)pending[k].length=0;sealed=true;}
-  function update(time,env={}){if(!sealed)seal();const eye=env.cameraPosition||env.playerPosition;if(!eye)return;const dx=eye.x-lastX,dz=eye.z-lastZ;if(!force&&(time-lastUpdate<.32||dx*dx+dz*dz<.64))return;lastX=eye.x;lastZ=eye.z;lastUpdate=time;const qi=quality==='high'?0:quality==='medium'?1:2,qscale=qi===0?1:qi===1?.79:.58;
-    for(const pool of pools){const{conf,positions,prior,rank,matrix,colors,levels,cells}=pool,rs=conf.radii,outer=rs[2]*qscale,threshold=conf.density[qi];for(const l of levels)l.active=0;pool.culled=0;pool.downgraded=0;for(const c of cells)c.d=(c.x-eye.x)**2+(c.z-eye.z)**2;cells.sort((a,b)=>a.d-b.d);
-      for(const cell of cells){if(cell.d>(outer+20)**2){pool.culled+=cell.indices.length;continue;}for(const i of cell.indices){const x=positions[i*2]-eye.x,z=positions[i*2+1]-eye.z,d=Math.sqrt(x*x+z*z),jitter=.94+rank[i]*.12;let tier=d<rs[0]*qscale*jitter?0:d<rs[1]*qscale*jitter?1:d<outer*jitter?2:-1;if(tier<0||rank[i]>threshold){prior[i]=-1;pool.culled++;continue;}const old=prior[i];if(!force&&old>=0&&old!==tier&&Math.abs(d-rs[Math.min(old,tier)]*qscale*jitter)<1.2)tier=old;prior[i]=tier;const preferred=tier;while(tier<3&&levels[tier].active>=levels[tier].capacity)tier++;if(tier===3){pool.culled++;continue;}if(tier!==preferred)pool.downgraded++;const level=levels[tier],j=level.active++,ma=level.mesh.instanceMatrix.array,ca=level.mesh.instanceColor.array;for(let a=0;a<16;a++)ma[j*16+a]=matrix[i*16+a];ca[j*3]=colors[i*3];ca[j*3+1]=colors[i*3+1];ca[j*3+2]=colors[i*3+2];}}
-      for(const level of levels){const mesh=level.mesh;mesh.count=level.active;mesh.visible=level.active>0;mesh.castShadow=conf.shadow&&mesh===levels[0].mesh&&quality!=='low';mesh.instanceMatrix.clearUpdateRanges();mesh.instanceMatrix.addUpdateRange(0,level.active*16);mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor.clearUpdateRanges();mesh.instanceColor.addUpdateRange(0,level.active*3);mesh.instanceColor.needsUpdate=true;}}
+  // Keep the original 15 pools. Compact visible instances in place; changing
+  // the view, even at a standstill, must refresh the selection before drawing.
+  let lastDirX=0,lastDirZ=0,lastCone=-1;
+  function update(time,env={}){
+    if(!sealed)seal();
+    const eye=env.cameraPosition||env.playerPosition;if(!eye)return;
+    const dx=eye.x-lastX,dz=eye.z-lastZ,view=env.cameraDirection;
+    // Horizontal cone padded for pitch, camera movement, off-centre lenses,
+    // crown width and wind. Keep shadow casters near the player on every side.
+    const length=view?Math.hypot(view.x,view.z):0;
+    const dirX=length?view.x/length:0,dirZ=length?view.z/length:0;
+    const cone=length>.72&&Number.isFinite(env.halfViewAngle)
+      ?Math.cos(Math.min(Math.PI/2,env.halfViewAngle+.22+.55*(1-length))):-1;
+    const turn=(dirX-lastDirX)**2+(dirZ-lastDirZ)**2;
+    const changed=turn>.012||Math.abs(cone-lastCone)>.028;
+    if(!force&&!changed&&(dx*dx+dz*dz<.64||(time-lastUpdate<.22&&dx*dx+dz*dz<12)))return;
+    lastX=eye.x;lastZ=eye.z;lastDirX=dirX;lastDirZ=dirZ;lastCone=cone;lastUpdate=time;
+    const qi=quality==='high'?0:quality==='medium'?1:2;
+    const qscale=mobile?[.78,.60,.46][qi]:[1,.79,.58][qi];
+    for(const pool of pools){
+      const {kind,conf,positions,prior,rank,matrix,colors,levels,cells}=pool;
+      const canopy=kind==='forest'||kind==='cedar';
+      const rs=conf.radii,outer=rs[2]*qscale,threshold=conf.density[qi]*(mobile?[.91,.76,.60][qi]:1);
+      const pad=canopy?13:kind==='leaves'?6:3;
+      const shadow=conf.shadow&&(mobile?qi===0:qi!==2);
+      const keep=shadow?Math.max(14,rs[0]*qscale+3):0;
+      const nearest=mobile&&qi>0?.42:1;
+      for(const l of levels)l.active=0;
+      pool.culled=pool.downgraded=0;
+      for(const c of cells)c.d=(c.x-eye.x)**2+(c.z-eye.z)**2;
+      cells.sort((a,b)=>a.d-b.d);
+      for(const cell of cells){
+        if(cell.d>(outer*1.06+10)**2){pool.culled+=cell.indices.length;continue;}
+        for(const i of cell.indices){
+          const x=positions[i*2]-eye.x,z=positions[i*2+1]-eye.z,d=Math.sqrt(x*x+z*z),jitter=.94+rank[i]*.12;
+          if(rank[i]>threshold||d>=outer*jitter||(cone>=0&&d>keep&&x*dirX+z*dirZ<d*cone-pad)){
+            prior[i]=-1;pool.culled++;continue;
+          }
+          const close=rs[0]*qscale*jitter*nearest,mid=rs[1]*qscale*jitter;
+          let tier=d<close?0:d<mid?1:2;
+          const old=prior[i];
+          if(!force&&old>=0&&Math.abs(old-tier)===1&&Math.abs(d-(Math.min(old,tier)===0?close:mid))<1.2)tier=old;
+          prior[i]=tier;
+          const preferred=tier;
+          while(tier<3&&levels[tier].active>=levels[tier].capacity)tier++;
+          if(tier===3){pool.culled++;continue;}
+          if(tier!==preferred)pool.downgraded++;
+          const level=levels[tier],j=level.active++,ma=level.mesh.instanceMatrix.array,ca=level.mesh.instanceColor.array;
+          for(let a=0;a<16;a++)ma[j*16+a]=matrix[i*16+a];
+          ca[j*3]=colors[i*3];ca[j*3+1]=colors[i*3+1];ca[j*3+2]=colors[i*3+2];
+        }
+      }
+      for(const level of levels){
+        const mesh=level.mesh;mesh.count=level.active;mesh.visible=level.active>0;mesh.castShadow=shadow&&mesh===levels[0].mesh;
+        if(!mesh.visible)continue;
+        mesh.instanceMatrix.clearUpdateRanges();mesh.instanceMatrix.addUpdateRange(0,level.active*16);mesh.instanceMatrix.needsUpdate=true;
+        mesh.instanceColor.clearUpdateRanges();mesh.instanceColor.addUpdateRange(0,level.active*3);mesh.instanceColor.needsUpdate=true;
+      }
+    }
     force=false;revision++;stats.rebuilds++;
   }
   function diagnostics(){let triangles=0,drawCalls=0,capacity=0,active=0,shadowTriangles=0;const detail={};for(const p of pools){detail[p.kind]={sourceInstances:p.n,culled:p.culled,budgetDowngrades:p.downgraded,levels:p.levels.map((l,tier)=>{const tris=l.active*l.triangles;triangles+=tris;capacity+=l.capacity;active+=l.active;if(l.active)drawCalls++;if(l.mesh.castShadow)shadowTriangles+=tris;return{tier,instances:l.active,capacity:l.capacity,trianglesPerInstance:l.triangles,triangles:tris,castsShadow:l.mesh.castShadow};})};}return{...stats,quality,revision,geometryTemplates:geometries.length,sharedMaterials:materials.length,fixedInstanceCapacity:capacity,visibleInstances:active,visibleTriangles:triangles,shadowTriangles,drawCalls,kinds:detail};}

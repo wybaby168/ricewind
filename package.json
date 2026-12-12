@@ -1,20 +1,24 @@
 {
   "name": "ricewind-cycling",
-  "version": "11.0.0",
+  "version": "12.0.0",
   "private": true,
   "type": "module",
   "dependencies": {
-    "three": "0.170.0",
-    "esbuild": "0.24.2"
+    "esbuild": "0.24.2",
+    "three": "0.170.0"
   },
   "scripts": {
     "build": "node build.mjs",
     "preview": "node tools/serve.mjs",
-    "verify:package": "node tests/package-audit-v11.mjs",
-    "export:head": "node scripts/export-v11-modular-head.mjs",
-    "verify:files": "node tools/verify-files.mjs"
+    "verify:package": "node tests/package-audit-v12.mjs",
+    "export:head": "node scripts/export-v12-modular-head.mjs",
+    "verify:character": "node tests/verify-character.mjs",
+    "bake:hair": "node scripts/fit-v12-hair.mjs",
+    "verify:files": "node tools/verify-files.mjs",
+    "verify:mobile": "node tests/mobile-browser.mjs"
   },
   "devDependencies": {
-    "@napi-rs/canvas": "0.1.100"
+    "@napi-rs/canvas": "0.1.100",
+    "playwright-core": "1.57.0"
   }
 }

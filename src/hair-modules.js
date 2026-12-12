@@ -98,6 +98,183 @@ function makeRootCap(T,head,collider,clearance){
  g.dispose();const p=new Float32Array(positions),fit=fitRestSurface(T,p,indices,collider,clearance);return{positions:p,indices,distances:fit.distances,metrics:fit.metrics};
 }
 
+// Conservative lower bound in canonical coordinates for the finished areas.
+// Confirmed on both LODs by the full triangle-to-triangle clearance audit.
+const finishClearance=.001;
+
+/* V12 finishing pass for the prepared, canonical bob. The cap remains the
+ * fitted root surface. Raising its upper volume fills the see-through crown
+ * while preserving the overlying flyaways and the original hairline fit. */
+function liftCrown(T,g){
+ const normal=new T.Vector3(),flow=new T.Vector3();
+ const p=g.attributes.hinakoCanonical,f=g.attributes.hinakoHairData;
+ for(let i=0;i<p.count;i++){
+  const x=p.getX(i),y=p.getY(i),z=p.getZ(i),w=smooth(.875,.941,y),rear=1-smooth(-.010,.055,z);
+  // Break up the straight front rim along the part and the temple sweep.
+  const front=smooth(.040,.085,z)*(1-smooth(.858,.893,y));
+  const part=Math.exp(-Math.pow((x-.030)/.014,2));
+  const offset=front*(.001+.005*part+.0024*Math.sin(x*254)+.0016*Math.cos(x*417))*smooth(-.026,.02,x);
+  const lift=w*w*(.26+.74*rear);
+  const back=w*(1-smooth(-.035,-.006,z)),crest=back*(.0038+.002*smooth(0,.05,x));
+  p.setXYZ(i,x*(1+.23*lift+.044*back),y+.0140*lift+offset+crest,z+(z+.025)*.14*lift-.17*offset-.008*back);
+  normal.set(p.getX(i)/.12,(p.getY(i)-.830)/.14*(p.getY(i)>.84?1.35:.24),(p.getZ(i)+.025)/.13).normalize();
+  g.attributes.normal.setXYZ(i,normal.x,normal.y,normal.z);
+  if(lift||offset)g.attributes.hinakoHairRestClearance.setX(i,finishClearance);
+  flow.set(p.getX(i)*.10,-1,(p.getZ(i)+.025)*.38);
+  flow.addScaledVector(normal,-flow.dot(normal)).normalize();
+  f.setXYZW(i,.94+.05*w,flow.x,flow.y,flow.z);
+ }
+}
+
+// Fine overlapping tapered locks soften the sharp edge of the generated
+// fringe. Authoring guides are in millimetres in the same canonical frame as
+// the skull. The new ribbons share the fringe material, draw and wind path.
+function featherFringe(T,g,lod){
+ const guides=[
+  // root x, tip x/y, arch, half width, lift
+  [-30,-63,800,-3,.36,1],[-29,-60,807,0,.85,1],[-25,-55,815,3,1.40,2],
+  [-21,-49,818,3,.75,1],[-19,-45,821,4,.39,3],[-15,-41,819,6,.48,2],
+  [-12,-32,818,6,1.27,3],[-9,-31,824,7,.36,2],[-7,-24,819,8,.63,2],
+  [-4,-21,823,7,.33,3],[-2,-15,822,7,.36,3],[0,-12,822,8,.25,4],
+  [2,-10,817,8,1.07,3],[4,-8,815,7,.33,3],[5,-4,820,7,.24,2],
+  [8,2,819,6,.50,3],[11,6,817,6,.66,3],[13,11,824,6,.35,2],
+  [15,15,819,6,1.6,2],[17,18,825,4,.59,3],[18,19,827,4,.44,2],
+  [20,22,820,3,.53,2],[24,44,825,-4,1.66,1],[26,50,813,-4,.68,1],
+  [29,56,809,-5,.34,1],[33,61,801,-3,.74,1]
+ ];
+ // Minor sister strands stay within the lock, breaking up uniform tips.
+ const guideCount=guides.length;
+ guides.push(...guides.filter((_,i)=>i%2===0).map(([a,b,h,bow],i)=>[a-1.3,b+1.4,h+1.1*Math.sin(i),bow+.22,.25,2.1]));
+ const near=lod==='high',steps=near?13:8;
+ const profile=[[790,117],[810,120],[828,120],[840,119],[855,115.5],[870,109.5],[885,101],[900,89],[910,78]];
+ function point(t,guide){
+  const [a,b,h,arc,,lift]=guide,y=901+(h-901)*t,x=a+(b-a)*t+6.75*t*t*(1-t)*arc;
+  const k=profile.findIndex(row=>row[0]>=y),[p,z0]=profile[k-1],[q,z1]=profile[k];
+  const r=89-8*smooth(870,901,y),sag=(122-14*smooth(870,901,y))*(1-Math.sqrt(1-(x/r)**2));
+  const z=z0+(z1-z0)*(y-p)/(q-p)-sag+lift+smooth(.68,1,t)*1.8;
+  return new T.Vector3(x,y,z).multiplyScalar(.001);
+ }
+ const base=g.attributes.hinakoCanonical.count,indices=Array.from(g.index.array);
+ const values={position:[],hinakoCanonical:[],normal:[],uv:[],hinakoHairData:[],hinakoHairRootWeight:[],hinakoHairTipWeight:[],hinakoHairRestClearance:[],hinakoHairCollisionBudget:[]};
+ for(const [i,guide] of guides.entries()){
+  if(!near&&(i%2||i>=guideCount))continue;
+  const start=base+values.position.length/3;
+  for(let k=0;k<=steps;k++){
+   const t=k/steps,v=point(t,guide),next=point(Math.min(1,t+.002),guide),prev=point(Math.max(0,t-.002),guide);
+   const tangent=next.sub(prev).normalize(),outward=new T.Vector3(v.x*1.6,Math.max(.002,v.y-.822)*1.25,v.z+.018).normalize();
+   const width=new T.Vector3().crossVectors(outward,tangent).normalize(),normal=new T.Vector3().crossVectors(tangent,width).normalize();
+   const span=.001*guide[4]*(near?1:1.38)*(.055+.945*(1-smooth(.56,1,t)))*(.085+.915*smooth(.0,.24,t));
+   const weight=.46*smooth(.06,1,t);
+   for(const side of [-1,1]){
+    const p=v.clone().addScaledVector(width,span*side);
+    values.hinakoCanonical.push(...p.toArray());values.position.push(...p.toArray());
+    values.normal.push(...normal.clone().addScaledVector(width,side*.09).normalize().toArray());
+    values.hinakoHairData.push(1+t*(-.06+.32*Math.sin(i*1.71)),...tangent.toArray());
+    values.hinakoHairTipWeight.push(weight);values.hinakoHairRootWeight.push(1-weight);
+    values.hinakoHairCollisionBudget.push(.00125*weight);values.hinakoHairRestClearance.push(finishClearance);
+    values.uv.push(.5+Math.atan2(p.x,p.z+.025)/(2*Math.PI)+.018*Math.sin((p.y-.80)*7),(p.y-.710)/.250);
+   }
+   if(k>0){const b=start+k*2;indices.push(b-2,b,b-1,b,b+1,b-1);}
+  }
+ }
+ // The temple underlayer fans into soft points above the ears. Overlapping
+ // locks close gaps between the original sheets without covering the eyes.
+ for(const side of [-1,1]){
+  const count=near?40:22,rows=near?9:6;
+  for(let i=0;i<count;i++){
+   const s=i/(count-1),centre=.204+s*1.50,seed=Math.sin(i*13.4+side);
+   const temple=smooth(.208,.86,centre),ear=smooth(.91,1.44,centre);
+   const end=.850-.072*temple+.026*ear+.003*seed-.003*Math.cos(2.75*i)-.010*Math.exp(-Math.pow((centre-.61)/.14,2))+(side>0?.016:.002)*(1-smooth(.26,.62,centre));
+   const start=base+values.position.length/3;
+   for(let k=0;k<=rows;k++){
+    const t=k/rows,top=.871+.005*Math.sin(i*2.32+side);
+    const y=top+(end-top)*t;
+    const curve=centre+(.088+.021*seed)*t*t-.087*(1-t);
+    const half=1.58/(count-1)*(1-.97*smooth(.61,1,t))*(.035+.965*smooth(0,.30,t));
+    for(const edge of [-1,1]){
+     const ang=curve+edge*half,sin=Math.sin(ang),cos=Math.cos(ang);
+     const tuck=(.0036*(1-smooth(.38,.82,ang))+.00046)*(1-smooth(0,.47,t));
+     const r=1/Math.hypot(sin/.095,cos/.143)-tuck+.012*smooth(1.09,1.45,ang)-.007*smooth(.832,.878,y)+.00068*seed+.0010;
+     const x=side*sin*r,z=cos*r-.025;
+     const n=new T.Vector3(x/.12,(y-.83)/.14*(.24+1.11*smooth(.823,.85,y)),(z+.025)/.13).normalize();
+     const tangent=new T.Vector3(x*.10+t*side*cos*.13,-1,(z+.025)*.38-t*sin*.13);
+     tangent.addScaledVector(n,-tangent.dot(n)).normalize();
+     values.hinakoCanonical.push(x,y,z);values.position.push(x,y,z);
+     values.normal.push(...n.toArray());values.hinakoHairData.push(1+t*(-.09+.13*seed),...tangent.toArray());
+     const weight=.21*smooth(.20,1,t);
+     values.hinakoHairTipWeight.push(weight);values.hinakoHairRootWeight.push(1-weight);
+     values.hinakoHairCollisionBudget.push(.0015*weight);values.hinakoHairRestClearance.push(finishClearance);
+     values.uv.push(.5+side*ang/(2*Math.PI)+.018*Math.sin((y-.80)*7),(y-.710)/.250);
+    }
+    if(k>0){
+     const b=start+k*2;
+     if(side>0)indices.push(b-2,b,b-1,b,b+1,b-1);
+     else indices.push(b-2,b-1,b,b,b-1,b+1);
+    }
+   }
+  }
+ }
+ for(const [name,data]of Object.entries(values)){
+  const original=g.attributes[name],joined=new Float32Array(original.array.length+data.length);
+  joined.set(original.array);joined.set(data,original.array.length);g.setAttribute(name,new T.BufferAttribute(joined,original.itemSize));
+ }
+ g.setIndex(indices);
+}
+
+// Restrain just the hair caught by the clasp. Wind in loose locks on either
+// side is unchanged. The falloff is identical across module seams and LODs.
+function holdTemple(g){
+ const a=g.attributes,p=a.hinakoCanonical;
+ for(let i=0;i<p.count;i++){
+  const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+  if(x<.041||z<-.005||y<.801||y>.89)continue;
+  const d=(Math.atan2(x,z+.025)-.876)*.110,h=y-.845;
+  const u=d*.882+h*.472,v=-d*.472+h*.882;
+  const weight=smooth(.008,.023,Math.hypot(Math.max(0,Math.abs(u)-.019),v));
+  if(weight>=1)continue;
+  const tip=weight*a.hinakoHairTipWeight.getX(i);
+  const shade=.83+.17*weight;
+  a.hinakoHairData.setX(i,a.hinakoHairData.getX(i)*shade);
+  a.hinakoHairTipWeight.setX(i,tip);a.hinakoHairRootWeight.setX(i,1-tip);
+  a.hinakoHairCollisionBudget.setX(i,a.hinakoHairCollisionBudget.getX(i)*weight);
+ }
+}
+
+// Rigid, open-centred enamel clasp. Sweep the bevel around a tapered oval
+// and bend it around the temple. The lining and edge share one draw call.
+function makeTempleClip(T,head,toMesh){
+ const positions=[],colours=[],indices=[],steps=32;
+ // interpolation toward the inner profile, section height, edge tint
+ const rings=[[0,0,.78],[.07,.45,.96],[.18,.64,1],[.80,.64,1],[.94,.47,.96],[1,.06,.80],[1,-.47,.61],[.89,-.72,.56],[.11,-.72,.55],[0,-.46,.67]];
+ for(let j=0;j<rings.length;j++){
+  const [mix,height,tint]=rings[j];
+  for(let i=0;i<steps;i++){
+   const t=i*Math.PI*2/steps,c=Math.cos(t),s=Math.sin(t);
+   const u=(17.3*c*(1-mix)+(2.4+11.8*c)*mix)*.001;
+   const v=(4.40*(1-.39*c)*(1-mix)+1.86*(1-.42*c)*mix)*s*.001;
+   const angle=.876+(.882*u-.472*v)/.110,y=.845+.472*u+.882*v;
+   const r=.1140+.0010*(1-(u/.0173)**2)+.001*height;
+   positions.push(Math.sin(angle)*r,y,Math.cos(angle)*r-.025);
+   colours.push(tint,tint*(.94+.034*tint),tint*(.82+.10*tint));
+   const a=j*steps+i,b=j*steps+(i+1)%steps,c0=((j+1)%rings.length)*steps;
+   indices.push(a,b,c0+i,c0+i,b,c0+(i+1)%steps);
+  }
+ }
+ const g=new T.BufferGeometry(),p=new T.Float32BufferAttribute(positions,3);
+ g.setAttribute('hinakoCanonical',p.clone());g.setAttribute('position',p);g.setIndex(indices);
+ g.setAttribute('color',new T.Float32BufferAttribute(colours,3));g.computeVertexNormals();g.applyMatrix4(toMesh);
+ const joint=head.skeleton.bones.findIndex(b=>/head$/i.test(b.name)),ids=new Uint16Array(p.count*4),weights=new Float32Array(p.count*4);
+ for(let i=0;i<p.count;i++){ids[i*4]=joint;weights[i*4]=1;}
+ g.setAttribute('skinIndex',new T.BufferAttribute(ids,4));g.setAttribute('skinWeight',new T.BufferAttribute(weights,4));
+ const material=new T.MeshStandardMaterial({color:0xfff4df,metalness:.04,roughness:.28,vertexColors:true});
+ material.name='阳菜子 · 象牙白珐琅';const mesh=new T.SkinnedMesh(g,material);
+ mesh.name='阳菜子 · 镂空发夹';mesh.position.copy(head.position);mesh.quaternion.copy(head.quaternion);mesh.scale.copy(head.scale);
+ mesh.bindMode=head.bindMode;mesh.castShadow=false;mesh.receiveShadow=true;mesh.frustumCulled=false;
+ head.parent.add(mesh);mesh.bind(head.skeleton,head.bindMatrix.clone());
+ Object.assign(mesh.userData,{hinakoHairModule:'clip',hinakoHairClip:true,hinakoHairRootsPinned:true});
+ return mesh;
+}
+
 function buildPrepared(T,options,asset,sourceRoot){
  const heads=options.meshes||[],toMesh=options.canonicalToMesh||new T.Matrix4(),normalMatrix=new T.Matrix3().getNormalMatrix(toMesh),direction=new T.Matrix3().setFromMatrix4(toMesh),meshes=[],geometries=[],materials=[],levels=[],states=new Map(),point=new T.Vector3(),normal=new T.Vector3(),flow=new T.Vector3();
  const metadata=asset.userData?.hinakoPreparedWig||sourceRoot.userData?.hinakoPreparedWig,report={...JSON.parse(JSON.stringify(metadata.metrics)),preprocessed:true,runtimeCollisionQueries:0};
@@ -106,7 +283,13 @@ function buildPrepared(T,options,asset,sourceRoot){
  const minimumScale=Math.min(point.set(1,0,0).applyMatrix3(direction).length(),point.set(0,1,0).applyMatrix3(direction).length(),point.set(0,0,1).applyMatrix3(direction).length());
  for(const head of heads){const lod=head.userData.hinakoHeadLod||'high',material=window.createHinakoIndependentHairMaterial(T,{lod}),headIndex=head.skeleton.bones.findIndex(b=>/head$/i.test(b.name)),level={lod,skin:head,modules:[]};if(headIndex<0)throw new Error('Prepared hair requires the Head joint.');materials.push(material);
   for(const source of sourceParts.filter(m=>m.userData.hinakoHeadLod===lod)){
-   const g=source.geometry.clone();for(const [from,to]of Object.entries(aliases))if(g.attributes[from]){g.setAttribute(to,g.attributes[from]);g.deleteAttribute(from);}const c=g.attributes.hinakoCanonical||g.attributes.position.clone();g.setAttribute('hinakoCanonical',c);const p=g.attributes.position,n=g.attributes.normal,f=g.attributes.hinakoHairData,budget=g.attributes.hinakoHairCollisionBudget,skinI=new Uint16Array(p.count*4),skinW=new Float32Array(p.count*4);
+   const g=source.geometry.clone();for(const [from,to]of Object.entries(aliases))if(g.attributes[from]){g.setAttribute(to,g.attributes[from]);g.deleteAttribute(from);}
+   const part=source.userData.hinakoHairModule;
+   if(!g.attributes.hinakoCanonical)g.setAttribute('hinakoCanonical',g.attributes.position.clone());
+   if(part==='roots')liftCrown(T,g);
+   if(part==='fringe')featherFringe(T,g,lod);
+   if(part==='fringe'||part==='side-right')holdTemple(g);
+   const c=g.attributes.hinakoCanonical,p=g.attributes.position,n=g.attributes.normal,f=g.attributes.hinakoHairData,budget=g.attributes.hinakoHairCollisionBudget,skinI=new Uint16Array(p.count*4),skinW=new Float32Array(p.count*4);
    if(!f||!budget||!g.attributes.hinakoHairTipWeight)throw new Error('Prepared wig lost its strand weights or clearance bounds.');
    for(let i=0;i<p.count;i++){point.fromBufferAttribute(c,i).applyMatrix4(toMesh);p.setXYZ(i,point.x,point.y,point.z);normal.fromBufferAttribute(n,i).applyMatrix3(normalMatrix).normalize();n.setXYZ(i,normal.x,normal.y,normal.z);flow.set(f.getY(i),f.getZ(i),f.getW(i)).applyMatrix3(direction).normalize();f.setY(i,flow.x);f.setZ(i,flow.y);f.setW(i,flow.z);budget.setX(i,budget.getX(i)*minimumScale);skinI[i*4]=headIndex;skinW[i*4]=1;}
    g.setAttribute('skinIndex',new T.BufferAttribute(skinI,4));g.setAttribute('skinWeight',new T.BufferAttribute(skinW,4));g.computeBoundingBox();g.computeBoundingSphere();const m=new T.SkinnedMesh(g,material);m.name='阳菜子 · '+source.userData.hinakoHairModule+' · '+lod;m.position.copy(head.position);m.quaternion.copy(head.quaternion);m.scale.copy(head.scale);m.bindMode=head.bindMode;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;head.parent.add(m);m.bind(head.skeleton,head.bindMatrix.clone());Object.assign(m.userData,{hinakoHeadLod:lod,hinakoMeshyHead:true,hinakoHairModule:source.userData.hinakoHairModule,hinakoHairMaterial:true,hinakoHairRootsPinned:true,hinakoIndependentWig:true});meshes.push(m);geometries.push(g);level.modules.push(m);
@@ -114,8 +297,21 @@ function buildPrepared(T,options,asset,sourceRoot){
   head.userData.hinakoSkinOnly=true;head.userData.hinakoHairMaterial=false;level.hairTriangles=level.modules.reduce((s,m)=>s+m.geometry.index.count/3,0);level.skinTriangles=head.geometry.index.count/3;levels.push(level);
  }
  if(levels.some(l=>l.modules.length!==5))throw new Error('Prepared wig must contain a root cap and four strand modules at each head LOD.');
- let active='high';function setDetail(lod){active=lod;for(const level of levels)for(const mesh of level.modules)mesh.visible=level.lod===active&&(states.get(mesh.userData.hinakoHairModule)??true);return active;}function setModuleVisible(name,visible){states.set(name,!!visible);setDetail(active);return meshes.filter(m=>m.userData.hinakoHairModule===name).length;}
- setDetail('high');return{meshes,materials,geometries,levels,metrics:report,setDetail,setModuleVisible,dispose(){for(const m of meshes)m.removeFromParent();for(const g of geometries)g.dispose();for(const m of materials)m.dispose();}};
+ const clip=makeTempleClip(T,heads[0],toMesh);
+ materials.push(clip.material);geometries.push(clip.geometry);
+ report.clasp={material:clip.material.name,triangles:clip.geometry.index.count/3,sharedBetweenLevels:true};
+ report.finishedLevels=levels.map(level=>({lod:level.lod,hairTriangles:level.hairTriangles,totalWithClasp:level.hairTriangles+report.clasp.triangles}));
+ report.addedDrawCalls=Math.max(...levels.map(l=>l.modules.length))+1;
+ let active='high';
+ function setDetail(lod){
+  active=lod;
+  for(const level of levels)for(const mesh of level.modules)mesh.visible=level.lod===active&&(states.get(mesh.userData.hinakoHairModule)??true);
+  clip.visible=(states.get('side-right')??true)&&(states.get('clip')??true);
+  return active;
+ }
+ function setModuleVisible(name,visible){states.set(name,!!visible);setDetail(active);return name==='clip'?1:meshes.filter(m=>m.userData.hinakoHairModule===name).length;}
+ setDetail('high');
+ return{meshes,clip,materials,geometries,levels,metrics:report,setDetail,setModuleVisible,dispose(){clip.removeFromParent();for(const m of meshes)m.removeFromParent();for(const g of geometries)g.dispose();for(const m of materials)m.dispose();}};
 }
 
 window.buildHinakoHairModules=function(T,options={}){

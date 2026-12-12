@@ -1,9 +1,10 @@
 // Exact triangle tests of the delivered independent wig against its bald head.
 // This validates geometry and bounded wind, not subjective likeness or FPS.
+import {artVersion, validationDir} from './character-runtime.mjs';
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import vm from 'node:vm';
-import {THREE as T,loadGLTF,root} from './character-runtime.mjs';
+import {THREE as T,loadGLTF,root,headAssetPath,hairAssetPath} from './character-runtime.mjs';
 for(const name of ['hair-material.js','hair-modules.js'])vm.runInThisContext(fs.readFileSync(path.join(root,'src',name),'utf8'),{filename:name});
-const headPath=path.join(root,'src/assets/hinako-head-v11.glb'),hairPath=path.join(root,'src/assets/hinako-bob-v11.glb'),sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const headPath=headAssetPath,hairPath=hairAssetPath,sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const[head,hair]=await Promise.all([loadGLTF(headPath),loadGLTF(hairPath)]),metadata=hair.userData.hinakoPreparedWig,checks=[],results=[],check=(name,passed,detail={})=>checks.push({name,passed,...detail});
 check('baked clearance belongs to the delivered head',metadata?.headSHA256===sha(headPath),{headSHA256:sha(headPath),bakedAgainst:metadata?.headSHA256});
 const group=new T.Group(),joint=new T.Bone();joint.name='Head';group.add(joint);const skeleton=new T.Skeleton([joint]),heads=[];head.scene.updateMatrixWorld(true);
@@ -22,4 +23,4 @@ for(const name of ['fringe','side-left','side-right','rear','roots'])built.setMo
 for(const lod of ['low','high']){built.setDetail(lod);check('all hair hidden leaves complete '+lod+' bald head intact',built.meshes.every(m=>!m.visible)&&heads.every((m,i)=>Buffer.from(m.geometry.attributes.position.array.buffer).toString('base64')===headBytes[i]));}
 for(const name of ['fringe','side-left','side-right','rear','roots'])built.setModuleVisible(name,true);
 for(const lod of ['low','high']){built.setDetail(lod);check(lod+' restores all modules together',built.meshes.every(m=>m.visible===(m.userData.hinakoHeadLod===lod)));}
-const report={version:11,passed:checks.every(c=>c.passed),headSHA256:sha(headPath),hairSHA256:sha(hairPath),checks,levels:results,method:'Exact triangle-to-triangle minimum distances through a balanced BVH. Per-corner displacement limits also bound every barycentric interior point. Facial expression geometry is tested separately in hair-motion.json.'};fs.mkdirSync(path.join(root,'validation-v11'),{recursive:true});fs.writeFileSync(path.join(root,'validation-v11/hair-collision.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:report.passed,failed:checks.filter(c=>!c.passed),levels:results},null,2));if(!report.passed)process.exitCode=1;
+const report={version:artVersion,passed:checks.every(c=>c.passed),headSHA256:sha(headPath),hairSHA256:sha(hairPath),checks,levels:results,method:'Exact triangle-to-triangle minimum distances through a balanced BVH. Per-corner displacement limits also bound every barycentric interior point. Facial expression geometry is tested separately in hair-motion.json.'};fs.mkdirSync(path.join(root,validationDir),{recursive:true});fs.writeFileSync(path.join(root,validationDir+'/hair-collision.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:report.passed,failed:checks.filter(c=>!c.passed),levels:results},null,2));if(!report.passed)process.exitCode=1;

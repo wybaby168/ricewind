@@ -1,54 +1,74 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import {Script} from 'node:vm';
 import {build} from 'esbuild';
+import {packModel} from './scripts/pack-character.mjs';
+
 const root=process.cwd();
 const source=process.env.RICEWIND_SOURCE_DIR||path.join(root,'src');
-const three=await build({stdin:{contents:`import * as THREE from "three";
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-window.THREE=THREE;
-window.RICEWIND_FX={EffectComposer,RenderPass,OutputPass};
-window.RICEWIND_LOADERS={GLTFLoader};`,resolveDir:root},bundle:true,format:'iife',minify:true,write:false,target:['es2020'],legalComments:'inline'});
+const dist=path.join(root,'dist');
+const version=JSON.parse(fs.readFileSync('package.json')).version;
+const sha=data=>crypto.createHash('sha256').update(data).digest('hex');
+const read=file=>fs.readFileSync(path.join(source,file));
 const parts=['vegetation.js','landscape.js','world.js','meshy-appearance.js','hair-material.js','hair-modules.js','meshy-head.js','facial-landmarks.js','meshy-mouth.js','eye-parts.js','facial-rig.js','secondary-motion.js','meshy-character.js','rider.js','physics.js','gameplay.js','soundscape.js','main.js'];
 const assetNames=['bark','road','wood','roof','ground','fabric','hair','mountainPanorama'];
-const assets=Object.fromEntries(assetNames.map(name=>[name,'data:image/webp;base64,'+fs.readFileSync(path.join(source,'assets',name+'.webp')).toString('base64')]));
-assets.hinakoTone='data:image/jpeg;base64,'+fs.readFileSync(path.join(source,'assets','hinako-tone.jpg')).toString('base64');
-const character=fs.readFileSync(path.join(source,'assets','hinako-game.glb')).toString('base64');
-const head=fs.readFileSync(path.join(source,'assets','hinako-head-v11.glb')).toString('base64');
-const hair=fs.readFileSync(path.join(source,'assets','hinako-bob-v11.glb')).toString('base64');
-const oral=fs.readFileSync(path.join(source,'assets','hinako-oral.glb')).toString('base64');
-const details='window.RICEWIND_HEAD_GLB='+JSON.stringify(head)+';\nwindow.RICEWIND_HAIR_GLB='+JSON.stringify(hair)+';\nwindow.RICEWIND_ORAL_GLB='+JSON.stringify(oral)+';\n';
-const content=three.outputFiles[0].text+'\nwindow.RICEWIND_ASSET_DATA='+JSON.stringify(assets)+';\nwindow.RICEWIND_CHARACTER_GLB='+JSON.stringify(character)+';\n'+parts.map(p=>fs.readFileSync(path.join(source,p),'utf8')).join('\n');
-const license=fs.readFileSync(path.join(root,'node_modules/three/LICENSE'),'utf8');
-const ui=fs.readFileSync(path.join(source,'ui.html'),'utf8');
-const safeScript=text=>text.replace(/<\/script/gi,'<\\/script');
-const mainScript='<script>\n'+safeScript(content)+'\n</script>';
-const detailsInline='<script id="hinako-details">\n'+safeScript(details)+'</script>\n';
-const detailsExternal='<script id="hinako-details" src="./hinako-details.js"></script>\n';
-const shell=detailsScript=>ui.replace('<!-- ENGINE_AND_GAME -->',()=>'<!--\nThree.js license:\n'+license+'\n-->\n'+detailsScript+mainScript);
-const standalone= shell(detailsInline),html=shell(detailsExternal);
-// The normal classic script blocks the following game script until its two
-// model assignments are ready. The downloadable edition inlines those same bytes.
-new Script(safeScript(details),{filename:'hinako-details.js'});
-new Script(safeScript(content),{filename:'ricewind.html:inline-script'});
-const hostedLimit=25*1024*1024;
-for(const [name,data]of [['index.html',html],['ricewind.html',html],['hinako-details.js',details]]){
-  if(Buffer.byteLength(data)>=hostedLimit)throw new Error(name+' exceeds the 25 MiB hosted-file limit.');
+const models={rig:'hinako-game.glb',head:'hinako-head-v12.glb',hair:'hinako-bob-v12.glb',oral:'hinako-oral.glb'};
+const engine=await build({stdin:{contents:`import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {gunzipSync} from 'three/addons/libs/fflate.module.js';
+window.THREE=THREE;
+window.RICEWIND_FX={EffectComposer,RenderPass,OutputPass};
+window.RICEWIND_LOADERS={GLTFLoader,gunzipSync};`,resolveDir:root},bundle:true,format:'iife',minify:true,write:false,target:['es2020'],legalComments:'inline'});
+const main=engine.outputFiles[0].text+'\n'+parts.map(p=>read(p).toString()).join('\n');
+new Script(main,{filename:'ricewind.js'});
+const files=new Map();
+function resource(key,extension,bytes) {
+  const name='assets/'+key+'-'+sha(bytes).slice(0,12)+'.'+extension;
+  files.set(name,bytes);
+  return './'+name;
 }
-fs.mkdirSync('dist',{recursive:true});
-fs.writeFileSync('dist/index.html',html);
-fs.writeFileSync('dist/ricewind.html',html);
-fs.writeFileSync('dist/hinako-details.js',details);
-fs.copyFileSync('art/hinako-head-modules-v11.glb','dist/hinako-head-modules-v11.glb');
+const textures={},embeddedTextures={},desktop={},mobile={},embedded={};
+for(const key of assetNames){
+  const bytes=read('assets/'+key+'.webp');
+  textures[key]=resource(key,'webp',bytes);
+  embeddedTextures[key]='data:image/webp;base64,'+bytes.toString('base64');
+}
+for(const [key,file] of Object.entries(models)){
+  const raw=read('assets/'+file);
+  const full=await packModel(key,raw,'desktop');
+  const light=['rig','head'].includes(key)?await packModel(key,raw,'mobile'):full;
+  desktop[key]=resource(key,'bin',full);
+  mobile[key]=resource(key,'bin',light);
+  embedded[key]=full.toString('base64');
+}
+const game=resource('ricewind','js',Buffer.from(main));
+const safe=s=>s.replace(/<\/script/gi,'<\\/script');
+const license=fs.readFileSync('node_modules/three/LICENSE','utf8');
+const ui=read('ui.html').toString().replace('</head>','<link rel="icon" href="data:,">\n</head>');
+function shell(manifest,script) {
+  const data='<script id="ricewind-assets" type="application/json">'+safe(JSON.stringify({version,...manifest}))+'</script>';
+  return Buffer.from(ui.replace('<!-- ENGINE_AND_GAME -->',()=>'<!--\nThree.js license:\n'+license+'\n-->\n'+data+'\n'+script));
+}
+const hosted=shell({textures,desktop,mobile},
+  `<script>if(location.protocol==='file:')location.replace('./ricewind.html');</script>
+<script src="${game}" defer onerror="document.getElementById('loading').style.display='none';document.getElementById('fatal').style.display='flex';document.getElementById('fatalDetail').textContent='游戏程序未能下载，请检查网络后重试。'"></script>`);
+const offline=shell({textures:embeddedTextures,embedded},'<script>\n'+safe(main)+'\n</script>');
+if(offline.length>=25*1024*1024)throw Error('Offline build exceeds 25 MiB');
+fs.mkdirSync(path.join(dist,'assets'),{recursive:true});
 fs.mkdirSync('standalone',{recursive:true});
-fs.writeFileSync('standalone/ricewind.html',standalone);
-fs.mkdirSync('src',{recursive:true});
-if(path.resolve(source)!==path.join(root,'src')){
-  for(const p of [...parts,'ui.html','head-design.json'])fs.copyFileSync(path.join(source,p),path.join(root,'src',p));
-  fs.cpSync(path.join(source,'assets'),path.join(root,'src','assets'),{recursive:true});
-  if(fs.existsSync(path.join(source,'references')))fs.cpSync(path.join(source,'references'),path.join(root,'src','references'),{recursive:true,filter:p=>!/^audit-(head|map)-/.test(path.basename(p))&&!p.includes('__pycache__')});
+for(const [filename,data] of files)fs.writeFileSync(path.join(dist,filename),data);
+fs.writeFileSync(path.join(dist,'ricewind.html'),offline);
+fs.writeFileSync('standalone/ricewind.html',offline);
+fs.writeFileSync(path.join(dist,'index.html'),hosted);
+// Only prune content-addressed files created by this build.
+for(const file of fs.readdirSync(path.join(dist,'assets'))){
+  if(/^[A-Za-z]+-[a-f0-9]{12}\.(bin|webp|js)$/.test(file)&&!files.has('assets/'+file))fs.unlinkSync(path.join(dist,'assets',file));
 }
-console.log(JSON.stringify({hostedBytes:Buffer.byteLength(html),detailsBytes:Buffer.byteLength(details),standaloneBytes:Buffer.byteLength(standalone),standaloneSelfContained:true,embeddedTextures:Object.keys(assets).length,characterGLB:true,output:'dist/index.html',offlineOutput:'standalone/ricewind.html'}));
+function bytesFor(profile) {
+  return [game,...Object.values(textures),...Object.values(profile)].reduce((n,file)=>n+files.get(file.slice(2)).length,hosted.length);
+}
+console.log({version,shell:hosted.length,desktop:bytesFor(desktop),mobile:bytesFor(mobile),offline:offline.length});

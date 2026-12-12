@@ -117,19 +117,20 @@ window.applyHinakoHairMaterial=function(T,options){
 window.HinakoHairFinish={hairMask,finishColour};
 })();
 
-/* V11 independent strand material. No face atlas or raster repaint is involved. */
+/* V12 chestnut bob. Angular waves are band-limited in screen space so
+ * the fine strands subside into the lock colour as the camera pulls back. */
 (function(){
 'use strict';
 window.createHinakoIndependentHairMaterial=function(T,{lod='high'}={}){
- const material=new T.MeshPhysicalMaterial({color:0x352218,roughness:.64,metalness:0,anisotropy:.55,clearcoat:0,specularIntensity:.46,side:T.DoubleSide});
+ const material=new T.MeshPhysicalMaterial({color:0x30241f,roughness:.54,metalness:0,anisotropy:.55,clearcoat:0,specularIntensity:.46,side:T.DoubleSide});
  material.name='阳菜子 · 独立棕发纤维 · '+lod;material.anisotropyRotation=0;
- const settings={gain:1,roughness:.64,anisotropy:.55,normalStrength:1,specular:[.015,.0135,.012],specularF90:.38};
+ const settings={gain:1,roughness:.54,anisotropy:.55,normalStrength:1,specular:[.019,.0175,.016],specularF90:.42};
  material.onBeforeCompile=function(shader){
-  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 hinakoHairData;\nvarying vec3 vHinakoIndependentFlow;\nvarying vec2 vHinakoFibreUV;')
+  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 hinakoHairData; attribute vec3 hinakoCanonical;\nvarying vec4 vHinakoIndependentFlow;\nvarying vec3 vHinakoFibreUV;')
    .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvec3 hinakoFibreDirection=hinakoHairData.yzw;')
    .replace('#include <skinnormal_vertex>','#include <skinnormal_vertex>\n#ifdef USE_SKINNING\nhinakoFibreDirection=(skinMatrix*vec4(hinakoFibreDirection,0.0)).xyz;\n#endif')
-   .replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\nvHinakoIndependentFlow=normalize((modelViewMatrix*vec4(hinakoFibreDirection,0.0)).xyz);\nvHinakoFibreUV=uv;');
-  shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vHinakoIndependentFlow;\nvarying vec2 vHinakoFibreUV;')
+   .replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\nvHinakoIndependentFlow=vec4(normalize((modelViewMatrix*vec4(hinakoFibreDirection,0.0)).xyz),hinakoHairData.x);\nvHinakoFibreUV=hinakoCanonical;');
+  shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vHinakoIndependentFlow;\nvarying vec3 vHinakoFibreUV;')
    // These open sheets already carry outward groom-volume normals. Applying
    // Three's per-sheet backface flip breaks that field into dark slivers where
    // a thin generated lock folds over. Reflect only a back-facing view
@@ -141,22 +142,47 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high'}={}){
     .replace('tbn[0] *= faceDirection;','tbn[0] *= 1.0;')
     .replace('tbn[1] *= faceDirection;','tbn[1] *= 1.0;'))
    .replace('#include <color_fragment>',`#include <color_fragment>
-    float fibrePhase=vHinakoFibreUV.x*1850.0+sin(vHinakoFibreUV.y*9.0)*0.38;
-    float fibreAA=1.0-smoothstep(0.6,3.0,fwidth(fibrePhase));
-    float fibreFine=sin(fibrePhase)*fibreAA;
-    float fibreGroup=sin(vHinakoFibreUV.x*317.0+sin(vHinakoFibreUV.y*4.2)*0.35);
-    float fibreVariation=0.88+0.085*fibreFine+0.07*fibreGroup;
-    diffuseColor.rgb*=fibreVariation*vec3(1.0,0.99,0.97);`)
-   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+fibreFine*0.025+fibreGroup*0.025,0.57,0.73);')
+    // Use the bind surface so neighbouring sheets agree even at the UV
+    // seam. Integer angular frequencies also meet at the back of the bob.
+    vec3 groom=vHinakoFibreUV;
+    float ang=atan(groom.x,groom.z+0.025);
+    float lengthwise=(groom.y-0.82)*23.0;
+    float turn=ang-0.044*sin(ang*3.0+lengthwise);
+    float along=turn+0.016*sin(12.0*turn+lengthwise)+0.011*sin(17.0*turn-lengthwise);
+    vec4 phase=along*vec4(39.0,102.0,283.0,473.0);
+    vec4 wave=sin(phase)*(1.0-smoothstep(vec4(1.1),vec4(3.65),fwidth(phase)));
+    float bundle=wave.x+0.85*wave.y;
+    float fibre=wave.z+0.87*wave.w;
+    float tint=vHinakoIndependentFlow.w;
+    float lift=clamp(0.95+0.069*bundle+0.163*fibre,0.55,1.47);
+    diffuseColor.rgb*=lift*tint;`)
+   .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+    roughnessFactor=clamp(roughnessFactor-0.03*bundle-0.055*fibre,0.41,0.68);`)
+   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+    vec3 across=cross(normal,vHinakoIndependentFlow.xyz);
+    normal=normalize(normal+across*(0.037*bundle+0.065*fibre));`)
    .replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
-    material.specularColor=vec3(0.015,0.0135,0.012);
-    material.specularF90=0.38;
+    material.specularColor=vec3(0.019,0.0175,0.016);
+    material.specularF90=0.42;
     #ifdef USE_ANISOTROPY
-     vec3 fibreT=vHinakoIndependentFlow-normal*dot(normal,vHinakoIndependentFlow);
+     vec3 flow=vHinakoIndependentFlow.xyz;
+     vec3 fibreT=flow-normal*dot(normal,flow);
      fibreT=length(fibreT)>0.0001?normalize(fibreT):tbn[0];
      material.anisotropyT=fibreT;material.anisotropyB=normalize(cross(normal,fibreT));
+    #endif`)
+   // Shifted longitudinal sheen follows the sun. The incoming diffuse term
+   // already contains shadow visibility, attenuation and the light colour.
+   .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+    #if NUM_DIR_LIGHTS > 0 && defined(USE_ANISOTROPY)
+     vec3 halfLight=directionalLights[0].direction+geometryViewDir;
+     halfLight*=inversesqrt(max(0.0001,dot(halfLight,halfLight)));
+     float incidence=dot(fibreT,halfLight)+0.024*bundle+0.027*fibre;
+     float mainGlint=exp2(-78.0*pow2(incidence+0.026));
+     float warmGlint=exp2(-27.0*pow2(incidence-0.18));
+     vec3 sheen=(mainGlint*vec3(0.87,1.03,1.20)+warmGlint*vec3(0.56,0.44,0.37));
+     reflectedLight.directSpecular+=reflectedLight.directDiffuse*sheen*lift;
     #endif`);
  };
- material.customProgramCacheKey=()=> 'hinako-independent-fibre-v11';material.userData.hinakoHair={...settings,lod,attribute:'hinakoHairData',version:11,independentMesh:true,faceAtlasUsed:false,proceduralStrandUV:true,groomVolumeNormalTwoSided:true};return material;
+ material.customProgramCacheKey=()=> 'hinako-independent-fibre-v12';material.userData.hinakoHair={...settings,lod,attribute:'hinakoHairData',version:12,independentMesh:true,faceAtlasUsed:false,proceduralStrandUV:true,groomVolumeNormalTwoSided:true};return material;
 };
 })();

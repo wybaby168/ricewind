@@ -1,9 +1,10 @@
 // Actual transformed head, eyelids and oral parts: seam and containment check.
+import {artVersion, validationDir} from './character-runtime.mjs';
 import fs from 'node:fs';import path from 'node:path';
 import {createCharacter,THREE as T,root} from './character-runtime.mjs';
 const rider=await createCharacter(),graft=rider.parts.headGraft,checks=[];
 const assert=(name,passed,detail={})=>checks.push({name,passed,detail});
-const out=path.join(root,'validation-v11/face-oral-integration.json');
+const out=path.join(root,validationDir+'/face-oral-integration.json');
 let maxSeam=0,maxLowSeam=0;
 for(const state of [{speed:0,time:0},{speed:0,time:7.9},{speed:0,time:14.8},{speed:0,time:21.9},{speed:1.2,time:1},{speed:2.65,time:1}]){
  for(let i=0;i<45;i++)rider.updateWalk({speed:state.speed,heading:0,windSpeed:0,cameraDistance:2},1/60,state.time+i/60);
@@ -37,5 +38,5 @@ for(const open of [0,1]){
 const neutral=oralClearance.filter(v=>v.mouthOpen===0),underside=oralClearance.filter(v=>v.direction[1]===-1);
 assert('closed lips conceal the original oral geometry in front/profile/under-chin probes',neutral.every(v=>v.visible===0),neutral);
 assert('opening the mouth does not expose oral geometry beneath the mandible',underside.every(v=>v.visible===0),underside);
-const report={version:11,scope:'Actual evaluated independent head and oral fit; sampled geometric containment, not visual acceptance',oralFit:rider.parts.face.oral.metrics,oralClearance,checks,passed:checks.every(c=>c.passed)};
+const report={version:artVersion,scope:'Actual evaluated independent head and oral fit; sampled geometric containment, not visual acceptance',oralFit:rider.parts.face.oral.metrics,oralClearance,checks,passed:checks.every(c=>c.passed)};
 fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));rider.dispose();if(!report.passed)process.exitCode=1;

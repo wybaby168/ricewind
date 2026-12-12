@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阳菜子 · 头部造型对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2eb;color:#223c32;font:16px/1.5 system-ui,"PingFang SC",sans-serif}
+main{margin:auto;padding:32px 3.2vw 26px;max-width:1740px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-top:2px solid #2f4739;padding:18px 0 24px}
+h1{font-size:30px;margin:0;font-weight:600;letter-spacing:.05em}
+small{letter-spacing:.18em;font-size:11px;font-weight:600}
+nav{gap:4px}
+button{font:inherit;cursor:pointer;color:#3e584a;border:0;padding:8px 20px;background:none;border-radius:36px}
+button[aria-pressed=true]{background:#2a4737;color:#fcf9e9}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+figure{margin:0}
+img{display:block;width:100%;aspect-ratio:1000/1050;object-fit:cover;object-position:center 50%}
+figure:first-child img{object-position:center 15%}
+figcaption{display:flex;align-items:baseline;gap:14px;padding:14px 0}
+b{font-weight:600;font-size:19px}
+i{color:#65786b;font-size:14px;font-style:normal}
+footer{border-top:1px solid #c4c9bf;padding-top:16px;color:#536459;font-size:13px}
+a{color:inherit;text-underline-offset:3px}
+@media(max-width:780px){main{padding:20px}section{grid-template-columns:1fr;gap:8px}h1{font-size:23px}img{max-height:66vh}button{font-size:14px;padding:6px 15px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>稻风　<span style="font-weight:400">阳菜子 · 头部造型对照</span></h1>
+<nav aria-label="查看角度"><button aria-pressed="true" data-view="front">正面</button><button aria-pressed="false" data-view="turn">转侧</button></nav>
+</header>
+<section>
+<figure><a href="../src/references/hinako-head-reference-v7.png"><img src="../src/references/hinako-head-reference-v7.png" alt="头部参考原画"></a><figcaption><b>原画</b><i>角色设定参考</i></figcaption></figure>
+<figure><a href="portraits/v11-front.png"><img src="portraits/v11-front.png" alt="原版头部模型"></a><figcaption><b>V11</b><i>原版模型</i></figcaption></figure>
+<figure><a href="portraits/v12-front.png"><img src="portraits/v12-front.png" alt="新版头部模型"></a><figcaption><b>V12</b><i>精修脸部、眼睑与短发，增加发夹</i></figcaption></figure>
+</section>
+<footer><span>两版均使用游戏网格与材质，在相同机位和布光下用 WebGL 渲染。点击图片查看原图。</span><a href="../standalone/ricewind.html"><small>RICEWIND　/　12</small></a></footer>
+</main>
+<script>
+const buttons=document.querySelectorAll('button');
+for(const button of buttons)button.onclick=()=>{
+ for(const b of buttons)b.setAttribute('aria-pressed',String(button===b));
+ for(const key of ['v11','v12']){
+  const link=document.querySelector('a[href*="portraits/'+key+'"]');
+  link.href=link.firstElementChild.src='portraits/'+key+'-'+button.dataset.view+'.png';
+ }
+}
+</script>
+</body>
+</html>

@@ -2,6 +2,9 @@
 (function () {
   'use strict';
   const handles = new WeakMap();
+  // Match the cooler body atlas to the separate head. The graft reuses the
+  // very same linear multiplier at its seam, before blending into facial skin.
+  const neckTint = [1.19, .95, .925];
   const CANONICAL_HEIGHT = 1.9013540744781494;
   const clamp01 = x => Math.max(0, Math.min(1, x));
   const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -123,18 +126,34 @@
         clonedMaterials.push(material);
         if (options.originalTexture) material.map = options.originalTexture;
         if (material.map) { material.map.colorSpace = T.SRGBColorSpace; material.map.flipY = false; material.map.needsUpdate = true; }
+        const toCanonical = new T.Matrix4().makeScale(canonicalScale, canonicalScale, canonicalScale)
+          .multiply(new T.Matrix4().makeTranslation(-center.x, -center.y, -center.z)).multiply(toFrame);
+        material.userData.hinakoNeckTint = neckTint;
         const preceding = original.onBeforeCompile;
         const precedingKey = original.customProgramCacheKey.bind(original);
         material.onBeforeCompile = function (shader, renderer) {
           if (preceding) preceding.call(this, shader, renderer);
-          if (!toneTexture || !this.map) return;
+          if (!this.map) return;
+          // Use the unskinned rest position so the colour stays on the neck
+          // when the rider turns or leans. Fade out before the shoulders.
+          shader.uniforms.hinakoBodyFrame = { value: toCanonical };
+          shader.uniforms.hinakoNeckTint = { value: new T.Vector3(...neckTint) };
+          shader.vertexShader = 'uniform mat4 hinakoBodyFrame;\nvarying float vHinakoThroat;\n' +
+            shader.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>
+              vec3 throat=(hinakoBodyFrame*vec4(position,1.0)).xyz;
+              vHinakoThroat=smoothstep(.485,.645,throat.y)*(1.0-smoothstep(.70,.74,throat.y))
+                *(1.0-smoothstep(.065,.115,abs(throat.x)));`);
+          shader.fragmentShader = 'uniform vec3 hinakoNeckTint;\nvarying float vHinakoThroat;\n' +
+            shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+              diffuseColor.rgb*=mix(vec3(1.0),hinakoNeckTint,vHinakoThroat);`);
+          if (!toneTexture) return;
           shader.uniforms.hinakoToneMap = { value: toneTexture };
           shader.vertexShader = 'attribute float hinakoFaceBlend;\nvarying float vHinakoFaceBlend;\n' + shader.vertexShader;
           shader.vertexShader = shader.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\nvHinakoFaceBlend = hinakoFaceBlend;');
           shader.fragmentShader = 'uniform sampler2D hinakoToneMap;\nvarying float vHinakoFaceBlend;\n' + shader.fragmentShader;
           shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n#ifdef USE_MAP\nvec3 hinakoTone = texture2D(hinakoToneMap, vMapUv).rgb;\ndiffuseColor.rgb = mix(diffuseColor.rgb, hinakoTone * diffuse, clamp(vHinakoFaceBlend, 0.0, 1.0));\n#endif');
         };
-        material.customProgramCacheKey = () => precedingKey() + '|hinako-appearance-v1-' + (toneTexture ? 'tone' : 'clear');
+        material.customProgramCacheKey = () => precedingKey() + '|hinako-appearance-v12-' + (toneTexture ? 'tone' : 'clear');
         material.needsUpdate = true;
         return material;
       });

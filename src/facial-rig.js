@@ -1,4 +1,4 @@
-/* Hinako V11: independent complete eyes with fitted native eyelid and lip skin.
+/* Hinako V12: independent complete eyes with fitted native eyelid and lip skin.
  * Both near and far heads have real apertures. A far LOD never restores painted
  * eyeballs; only the independent ocular geometry changes detail.
  */
@@ -10,7 +10,7 @@ window.createHinakoFacialRig=function(T,options={}){
  if(!window.createHinakoEyeParts)throw new Error('Load the independent ocular module before the facial rig.');
  const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp;
  const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
- const report={version:11,method:'Independent complete ocular assemblies and conforming native eyelids at both LODs',eyeCount:2,completeIndependentEyes:true,articulatedLids:4,teethSource:'Meshy mouth-interior asset',sourceFaceTextureUsedByEyes:false,overlaidSkinPatches:0,skullPreserved:true,blink:0,mouthOpen:0,gaze:[0,0],quality:'high',poseUpdates:0,geometryUpdates:0,cutEyeTriangles:0,cutLipTriangles:0,triangles:0,drawCalls:0,visible:true,levels:[]};
+ const report={version:12,method:'Independent complete ocular assemblies and conforming native eyelids at both LODs',eyeCount:2,completeIndependentEyes:true,articulatedLids:4,teethSource:'Meshy mouth-interior asset',sourceFaceTextureUsedByEyes:false,overlaidSkinPatches:0,skullPreserved:true,blink:0,mouthOpen:0,gaze:[0,0],quality:'high',poseUpdates:0,geometryUpdates:0,cutEyeTriangles:0,cutLipTriangles:0,triangles:0,drawCalls:0,visible:true,levels:[]};
  const root=new T.Group();root.name='阳菜子 · 独立眼球与面部动作';bones.head.add(root);root.matrixAutoUpdate=false;
  head.updateWorldMatrix(true,false);bones.head.updateWorldMatrix(true,false);
  root.matrix.copy(bones.head.matrixWorld).invert().multiply(head.matrixWorld).multiply(graft.canonicalToMesh);
@@ -105,24 +105,94 @@ window.createHinakoFacialRig=function(T,options={}){
  // bridges its front skin to the globe-facing palpebral surface, including
  // the shared closed crease. This is actual moving geometry at the rim.
  function createLidMargins(){
-  const regions=regionSpecs().filter(r=>r.kind==='eye'),steps=64,positions=[],indices=[],samples=[],lining=[];
-  for(const r of regions)for(const upper of[true,false]){const offset=positions.length/3;for(let j=0;j<=steps;j++){const u=j/steps,x=r.xmin+(r.xmax-r.xmin)*u,[y,z]=curveAt(upper?r.upper:r.lower,x),closed=curveAt(r.closedCurve,x),envelope=eyeAssemblies.envelopeDepth(r,x,y);samples.push({x,y,z:Math.max(z,envelope+.00055),closedY:closed[0],closedZ:closed[1],upper,width:.00022*Math.sin(Math.PI*u)**.65});positions.push(x,y,z,x,y,z);}for(let j=0;j<steps;j++){const a=offset+j*2,b=a+1,c=a+2,d=a+3;if(upper)indices.push(a,b,c,c,b,d);else indices.push(a,c,b,c,d,b);}}
+  const regions=regionSpecs().filter(r=>r.kind==='eye'),steps=64;
+  const positions=[],indices=[],samples=[],lining=[],lashes=[],colours=[];
+  const rimTop=new T.Color(0x4a322a),rimBottom=new T.Color(0xbe8474);
+  const lashBase=new T.Color(0x341f1a),lashTip=new T.Color(0x6e4b38);
+  for(const r of regions)for(const upper of[true,false]){
+   const offset=positions.length/3;
+   for(let j=0;j<=steps;j++){
+    const u=j/steps,x=r.xmin+(r.xmax-r.xmin)*u,[y,z]=curveAt(upper?r.upper:r.lower,x);
+    const closed=curveAt(r.closedCurve,x),envelope=eyeAssemblies.envelopeDepth(r,x,y);
+    const span=Math.sin(Math.PI*u)**.65,side=Math.sign(r.xmin);
+    samples.push({x,y,z:Math.max(z,envelope+.00055),closedY:closed[0],closedZ:closed[1],upper,
+     width:(upper?.00044:.00028)*span,side,outer:side<0?1-u:u});
+    positions.push(x,y,z,x,y,z);
+    for(let k=0;k<2;k++)(upper?rimTop:rimBottom).toArray(colours,colours.length);
+   }
+   for(let j=0;j<steps;j++){
+    const a=offset+j*2,b=a+1,c=a+2,d=a+3;
+    if(upper)indices.push(a,b,c,c,b,d);else indices.push(a,c,b,c,d,b);
+   }
+  }
   // Model the inner palpebral surface behind each moving lid. Its spherical
   // contour gives the native outer skin thickness, rather than relying on an
   // infinitely thin closing edge. At rest it is concealed behind the skin rim.
   const liningSteps=32,liningRows=6;
   for(const r of regions)for(const upper of[true,false]){const offset=positions.length/3;for(let j=0;j<=liningSteps;j++){const u=j/liningSteps,x=r.xmin+(r.xmax-r.xmin)*u,[y,z]=curveAt(upper?r.upper:r.lower,x),closed=curveAt(r.closedCurve,x);for(let k=0;k<=liningRows;k++){lining.push({index:positions.length/3,r,x,y,z,closedY:closed[0],u,t:k/liningRows,upper});positions.push(x,y,z);}}for(let j=0;j<liningSteps;j++)for(let k=0;k<liningRows;k++){const a=offset+j*(liningRows+1)+k,b=a+1,c=a+liningRows+1,d=c+1;if(upper)indices.push(a,b,c,c,b,d);else indices.push(a,c,b,c,d,b);}}
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setIndex(indices);
-  const material=new T.MeshStandardMaterial({name:'阳菜子 · 眼睑内缘',color:0xcda69b,roughness:.32,metalness:0,envMapIntensity:.28,side:T.DoubleSide}),mesh=new T.Mesh(g,material);mesh.name='阳菜子 · 立体眼睑内缘';mesh.frustumCulled=false;mesh.castShadow=mesh.receiveShadow=true;mesh.userData.hinakoEyelidMargin=true;root.add(mesh);
-  function update(blink){const p=g.attributes.position;for(let i=0;i<samples.length;i++){const r=samples[i],y=r.y+(r.closedY-r.y)*blink,z=r.z+(r.closedZ-r.z)*blink,insideY=y+(r.upper?-1:1)*r.width; p.setXYZ(i*2,r.x,y,z);p.setXYZ(i*2+1,r.x,insideY,z-.00012);}for(const sample of lining){const s=Math.sin(Math.PI*sample.u)**.65,outward=sample.upper?1:-1,currentY=sample.y+(sample.closedY-sample.y)*blink,outerY=sample.y+outward*.0052*s,innerY=currentY-outward*.00038*s,y=outerY+(innerY-outerY)*sample.t,envelope=eyeAssemblies.envelopeDepth(sample.r,sample.x,y),z=Number.isFinite(envelope)?envelope+.00018:sample.z-.00015;p.setXYZ(sample.index,sample.x,y,z);}p.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();}
-  update(0);return{mesh,triangles:g.index.count/3,update,dispose(){mesh.removeFromParent();g.dispose();material.dispose();}};
+  for(const sample of lining)(sample.upper?rimTop:rimBottom).toArray(colours,colours.length);
+  // Softly curled, tapered strips share the inner rim's material and buffers.
+  // Their roots use the actual moving upper margin. No separate skin decals,
+  // transparent cards or extra draw calls are required.
+  const rimIndexCount=indices.length;
+  for(let i=0;i<samples.length;i++){
+   const s=samples[i];
+   if(!s.upper||s.outer<.18||s.outer>.97||i%3===1)continue;
+   const variation=.86+.14*Math.sin(2.31*i);
+   const length=(.0016+.0029*Math.sin(Math.PI*(s.outer-.14)))*variation;
+   const base=positions.length/3;
+   lashes.push({base,root:i*2,length,dx:s.side*length*(s.outer*.66+.085*Math.cos(i*1.72)),width:.000112*variation});
+   for(let j=0;j<5;j++){
+    positions.push(s.x,s.y,s.z);
+    (j===4?lashTip:lashBase).toArray(colours,colours.length);
+   }
+   indices.push(base,base+1,base+2,base+1,base+3,base+2,base+2,base+3,base+4);
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(colours,3));
+  g.setIndex(indices);
+  const material=new T.MeshStandardMaterial({name:'阳菜子 · 眼睑内缘与睫毛',vertexColors:true,roughness:.57,metalness:0,envMapIntensity:.22,side:T.DoubleSide});
+  const mesh=new T.Mesh(g,material);mesh.name='阳菜子 · 立体眼睑内缘';
+  mesh.frustumCulled=false;mesh.castShadow=mesh.receiveShadow=true;mesh.userData.hinakoEyelidMargin=true;root.add(mesh);
+  report.upperLashes=lashes.length;
+  function update(blink){
+   eyeAssemblies.setBlink(blink);
+   const p=g.attributes.position;
+   for(let i=0;i<samples.length;i++){
+    const r=samples[i],y=r.y+(r.closedY-r.y)*blink,z=r.z+(r.closedZ-r.z)*blink;
+    const insideY=y+(r.upper?-1:1)*r.width;
+    p.setXYZ(i*2,r.x,y,z);p.setXYZ(i*2+1,r.x,insideY,z-.00012);
+   }
+   for(const sample of lining){
+    const s=Math.sin(Math.PI*sample.u)**.65,outward=sample.upper?1:-1;
+    const currentY=sample.y+(sample.closedY-sample.y)*blink,outerY=sample.y+outward*.0052*s,innerY=currentY-outward*.00038*s;
+    const y=outerY+(innerY-outerY)*sample.t,envelope=eyeAssemblies.envelopeDepth(sample.r,sample.x,y);
+    const z=Number.isFinite(envelope)?envelope+.00018:sample.z-.00015;
+    p.setXYZ(sample.index,sample.x,y,z);
+   }
+   for(const {base,root,length,dx,width} of lashes){
+    const x=p.getX(root),y=p.getY(root),z=p.getZ(root)+.00006;
+    const rise=length*(.32-.84*blink),reach=length*(1-.16*blink);
+    const midX=x+dx*.48,midY=y+rise*.38-.00013,midZ=z+reach*.58;
+    p.setXYZ(base,x-width,y,z);p.setXYZ(base+1,x+width,y,z);
+    p.setXYZ(base+2,midX-width*.66,midY,midZ);p.setXYZ(base+3,midX+width*.66,midY,midZ);
+    p.setXYZ(base+4,x+dx,y+rise,z+reach);
+   }
+   p.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();
+  }
+  function setDetail(lod){
+   const count=lod==='low'?rimIndexCount:indices.length;
+   if(g.drawRange.count!==count)g.setDrawRange(0,count);
+  }
+  update(0);return{mesh,get triangles(){return Math.min(g.drawRange.count,g.index.count)/3;},setDetail,update,dispose(){mesh.removeFromParent();g.dispose();material.dispose();}};
  }
  const lidMargins=createLidMargins();report.lidMarginTriangles=lidMargins.triangles;
  const oral=window.createHinakoOralParts&&options.oralAsset?window.createHinakoOralParts(T,{asset:options.oralAsset,parent:root,jawPivot:jawPivot.toArray(),landmarks:data}):null;
  if(oral){report.teeth=true;report.tongue=!!oral.metrics?.tongueInLowerMesh;report.oral=oral.metrics;}else{report.teeth=false;report.tongue=false;}
  report.drawCalls=eyeAssemblies.metrics.drawCalls+1+(oral?(oral.metrics?.drawCalls||2):0);report.nativeLidVertices=levels[0].metrics.lidVertices;report.nativeJawVertices=levels[0].metrics.jawVertices;
  let manual=null,quality='high',accumulator=1,disposed=false,lastBlink=-1,lastOpen=-1,lastGazeX=-9,lastGazeY=-9;
- function syncLod(){const lod=head.visible!==false?'high':'low';root.visible=levels.some(level=>level.mesh.visible!==false);eyeAssemblies.setDetail(lod);report.activeLod=lod;report.visible=root.visible;report.triangles=eyeAssemblies.metrics.triangles+lidMargins.triangles+(oral?.metrics?.triangles||0);return lod;}
+ function syncLod(){const lod=head.visible!==false?'high':'low';root.visible=levels.some(level=>level.mesh.visible!==false);eyeAssemblies.setDetail(lod);lidMargins.setDetail(lod);report.lidMarginTriangles=lidMargins.triangles;report.activeLod=lod;report.visible=root.visible;report.triangles=eyeAssemblies.metrics.triangles+lidMargins.triangles+(oral?.metrics?.triangles||0);return lod;}
  function expression(blink,open,gazeX,gazeY){blink=clamp(blink,0,1);open=clamp(open,0,1);const lod=syncLod();for(const level of levels)if(level.lod===lod||manual)level.deform(blink,open);if(Math.abs(blink-lastBlink)>1e-5)lidMargins.update(blink);if(Math.abs(gazeX-lastGazeX)>1e-5||Math.abs(gazeY-lastGazeY)>1e-5){eyeAssemblies.setGaze(gazeX,gazeY);lastGazeX=gazeX;lastGazeY=gazeY;}if(Math.abs(open-lastOpen)>1e-5)oral?.update(open);lastBlink=blink;lastOpen=open;report.blink=blink;report.mouthOpen=open;report.gaze=[gazeX,gazeY];report.poseUpdates++;}
  function blinkAt(t){const cycle=31.7,s=t%cycle;let value=0;for(const at of[3.9,9.4,15.8,21.2,21.58,28.4]){const p=(s-at)/.23;if(p>=0&&p<=1)value=Math.max(value,p<.35?smooth(0,.35,p):1-smooth(.35,1,p));}return value;}
  function update(dt=0,time=0,state={}){if(disposed)return;syncLod();if(!root.visible)return;accumulator+=Math.max(0,dt);const interval=quality==='low'?1/24:quality==='medium'?1/30:1/60;if(dt>0&&accumulator<interval&&!manual)return;accumulator=0;let blink=manual?.blink??blinkAt(time),open=manual?.mouthOpen??0;const moving=(state.speed||0)>.1;

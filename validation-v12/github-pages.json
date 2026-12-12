@@ -1,0 +1,197 @@
+{
+  "url": "https://wybaby168.github.io/ricewind/",
+  "commit": "49a44b4782da45f92df099ad322d512530f34cf5",
+  "runs": [
+    {
+      "profile": "mobile",
+      "assets": [
+        {
+          "name": "index.html",
+          "status": 200,
+          "bytes": 42036,
+          "match": true
+        },
+        {
+          "name": "assets/ricewind-2f2b9f0ed78c.js",
+          "status": 200,
+          "bytes": 1221812,
+          "match": true
+        },
+        {
+          "name": "assets/oral-2423e8b4df55.bin",
+          "status": 200,
+          "bytes": 359022,
+          "match": true
+        },
+        {
+          "name": "assets/road-cc6ffdf5deec.webp",
+          "status": 200,
+          "bytes": 124134,
+          "match": true
+        },
+        {
+          "name": "assets/bark-0fbc49b723d8.webp",
+          "status": 200,
+          "bytes": 131574,
+          "match": true
+        },
+        {
+          "name": "assets/ground-1b2eb82625a0.webp",
+          "status": 200,
+          "bytes": 129678,
+          "match": true
+        },
+        {
+          "name": "assets/roof-fcbaa0c579a7.webp",
+          "status": 200,
+          "bytes": 83746,
+          "match": true
+        },
+        {
+          "name": "assets/hair-ce7e1dd25bda.webp",
+          "status": 200,
+          "bytes": 37178,
+          "match": true
+        },
+        {
+          "name": "assets/wood-38c38818716f.webp",
+          "status": 200,
+          "bytes": 78582,
+          "match": true
+        },
+        {
+          "name": "assets/fabric-2f25d1470809.webp",
+          "status": 200,
+          "bytes": 102380,
+          "match": true
+        },
+        {
+          "name": "assets/mountainPanorama-ecb0c8407143.webp",
+          "status": 200,
+          "bytes": 488586,
+          "match": true
+        },
+        {
+          "name": "assets/rig-a1cea00d94b0.bin",
+          "status": 200,
+          "bytes": 2441572,
+          "match": true
+        },
+        {
+          "name": "assets/hair-b54503629dd0.bin",
+          "status": 200,
+          "bytes": 2918541,
+          "match": true
+        },
+        {
+          "name": "assets/head-76e8c16816ce.bin",
+          "status": 200,
+          "bytes": 1815692,
+          "match": true
+        }
+      ],
+      "errors": [],
+      "moving": true,
+      "quality": "medium"
+    },
+    {
+      "profile": "desktop",
+      "assets": [
+        {
+          "name": "index.html",
+          "status": 200,
+          "bytes": 42036,
+          "match": true
+        },
+        {
+          "name": "assets/ricewind-2f2b9f0ed78c.js",
+          "status": 200,
+          "bytes": 1221812,
+          "match": true
+        },
+        {
+          "name": "assets/road-cc6ffdf5deec.webp",
+          "status": 200,
+          "bytes": 124134,
+          "match": true
+        },
+        {
+          "name": "assets/roof-fcbaa0c579a7.webp",
+          "status": 200,
+          "bytes": 83746,
+          "match": true
+        },
+        {
+          "name": "assets/ground-1b2eb82625a0.webp",
+          "status": 200,
+          "bytes": 129678,
+          "match": true
+        },
+        {
+          "name": "assets/bark-0fbc49b723d8.webp",
+          "status": 200,
+          "bytes": 131574,
+          "match": true
+        },
+        {
+          "name": "assets/wood-38c38818716f.webp",
+          "status": 200,
+          "bytes": 78582,
+          "match": true
+        },
+        {
+          "name": "assets/oral-2423e8b4df55.bin",
+          "status": 200,
+          "bytes": 359022,
+          "match": true
+        },
+        {
+          "name": "assets/fabric-2f25d1470809.webp",
+          "status": 200,
+          "bytes": 102380,
+          "match": true
+        },
+        {
+          "name": "assets/hair-ce7e1dd25bda.webp",
+          "status": 200,
+          "bytes": 37178,
+          "match": true
+        },
+        {
+          "name": "assets/mountainPanorama-ecb0c8407143.webp",
+          "status": 200,
+          "bytes": 488586,
+          "match": true
+        },
+        {
+          "name": "assets/hair-b54503629dd0.bin",
+          "status": 200,
+          "bytes": 2918541,
+          "match": true
+        },
+        {
+          "name": "assets/rig-70b43f9f0dc7.bin",
+          "status": 200,
+          "bytes": 3424486,
+          "match": true
+        },
+        {
+          "name": "assets/head-5bc37f4c52d3.bin",
+          "status": 200,
+          "bytes": 3697158,
+          "match": true
+        }
+      ],
+      "errors": [],
+      "moving": true,
+      "quality": "high",
+      "download": {
+        "filename": "ricewind.html",
+        "bytes": 16696552,
+        "sha256": "892e0621c9e3564e485e0ed45b1a39c93430fa61527389e6d15eb7ef2d30cdb7",
+        "match": true
+      }
+    }
+  ],
+  "passed": true
+}

@@ -103,7 +103,7 @@ function createCountrysideGameplay(T,world,physics){
  function setIndoor(id,quiet=false){
   id=id||null;walker.indoorId=id;if(id===lastIndoor)return;
   const prior=lastIndoor;lastIndoor=id;if(typeof world.setIndoor==='function')world.setIndoor(id);
-  if(!quiet){if(id){const h=(world.houses||[]).find(h=>h.id===id);emit({type:'enter',kind:'enter',houseId:id,title:h?.name||'走进老屋',text:'屋里安静下来。走近物件，按 E 看看那些被时光留下的小事。'});}else if(prior)emit({type:'exit',kind:'exit',houseId:prior,title:'又回到田野里',text:'屋外的风，还是刚才那一阵。'});}
+  if(!quiet){if(id){const h=(world.houses||[]).find(h=>h.id===id);emit({type:'enter',kind:'enter',houseId:id,title:h?.name||'走进老屋',text:'屋里安静下来。走近物件，看看那些被时光留下的小事。'});}else if(prior)emit({type:'exit',kind:'exit',houseId:prior,title:'又回到田野里',text:'屋外的风，还是刚才那一阵。'});}
  }
  function findDismount(p){
   const right={x:-Math.cos(p.heading),z:Math.sin(p.heading)},forward={x:Math.sin(p.heading),z:Math.cos(p.heading)};
@@ -115,14 +115,14 @@ function createCountrysideGameplay(T,world,physics){
   if(mode==='ride'){
    if(Math.abs(number(physics.state.speed))>=.6)return fail('先刹稳自行车，再下车走走吧。','brake-first');
    const parked=pose(physics.state),spot=findDismount(parked);
-   if(!spot)return fail('这里没有安全的落脚处。把车挪到宽一点的路边，或按 R 回到小路。','no-dismount-space');
+   if(!spot)return fail('这里不好落脚。把车挪到宽一点的路边，或从设置回到小路。','no-dismount-space');
    bikePark=parked;physics.state.speed=0;physics.state.brake=0;physics.state.pedaling=false;
    walker=walkState({...physics.state,...spot});walker.surface=spot.ground.surface;vx=vz=0;mode='walk';setIndoor(spot.ground.houseId);
-   emit({type:'dismount',kind:'dismount',title:'把自行车停在这里',text:'WASD 自由走动。走近物件按 E，回到自行车旁按 F 上车。',mode});
+   emit({type:'dismount',kind:'dismount',title:'把自行车停在这里',text:'沿着田埂走走，靠近物件可以互动。回到自行车旁就能上车。',mode});
    return{ok:true,mode,actor:walker};
   }
   const distance=Math.hypot(walker.x-bikePark.x,walker.z-bikePark.z);
-  if(distance>1.95)return fail('自行车还停在原处。走近一点，再按 F 上车。','bike-too-far');
+  if(distance>1.95)return fail('自行车还停在原处。走近一点，再上车。','bike-too-far');
   if(Math.abs(walker.y-bikePark.y)>.65||!clearSegment(walker.x,walker.z,bikePark.x,bikePark.z,false,null,true))return fail('先从门口或小路绕到自行车旁边吧。','bike-obstructed');
   const distanceRidden=physics.state.distance,stamina=walker.stamina;
   physics.reset(bikePark);Object.assign(physics.state,{distance:distanceRidden,stamina,wheelSpin:bikePark.wheelSpin,pedalAngle:bikePark.pedalAngle,steer:bikePark.steer,walkPhase:0,indoorId:null});

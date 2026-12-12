@@ -5,3 +5,8 @@
 - @napi-rs/canvas 0.1.100：本地模型导出与检查使用的 Canvas 实现；许可原文为 `napi-canvas-LICENSE.txt`。
 
 依赖代码通过根目录 `package-lock.json` 安装，`node_modules` 不随压缩包重复提供。模型、设定图和参考资料的来源说明保留在 `README.md`、`art/README.md` 与 `src/references/` 中；现有参考资源的许可文件按原文保留。
+
+## V12 新增使用的模块
+
+- Three.js 随附的 fflate 0.8.2 用于在浏览器解压模型，原文见 [fflate-LICENSE.txt](fflate-LICENSE.txt)。
+- playwright-core 1.57.0 仅用于开发时的 Chrome 触控与人物渲染检查，原文见 [playwright-core-LICENSE.txt](playwright-core-LICENSE.txt)。

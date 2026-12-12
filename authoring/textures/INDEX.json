@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "method": "Exact bytes copied from embedded GLB image bufferViews; no image editing.",
   "usage": "For editing and inspection. The game reads the original embedded GLB images.",
   "models": [
@@ -30,12 +30,12 @@
       ]
     },
     {
-      "sourceGLB": "src/assets/hinako-head-v11.glb",
-      "sourceSHA256": "daf4cd4f72ba7a540e480f91939f0fac937c981634e6eb7456c91e6679f1e091",
+      "sourceGLB": "src/assets/hinako-head-v12.glb",
+      "sourceSHA256": "0bea6eacc769f309e3c66653819f945609121f30255513639101308506e3fcd9",
       "images": [
         {
           "imageIndex": 0,
-          "file": "hinako-head-v11/image-00.png",
+          "file": "hinako-head-v12/image-00.png",
           "mimeType": "image/png",
           "bytes": 2075743,
           "sha256": "d6e94457d1df6c0acbe7ce13e8ddadcfc1af1b4ff751673f6b34540006d5d6cd",
@@ -45,7 +45,7 @@
         },
         {
           "imageIndex": 1,
-          "file": "hinako-head-v11/image-01.png",
+          "file": "hinako-head-v12/image-01.png",
           "mimeType": "image/png",
           "bytes": 158047,
           "sha256": "e41349f0e5eb201c8eb71d6a6d47ee4c383a4bdbc7bc49ba9e49a92246d63342",
@@ -55,7 +55,7 @@
         },
         {
           "imageIndex": 2,
-          "file": "hinako-head-v11/image-02.png",
+          "file": "hinako-head-v12/image-02.png",
           "mimeType": "image/png",
           "bytes": 495611,
           "sha256": "a61c5d161971bcfa6264a78c281e6a5684bf231ccbe6831f9d95cbe120504a82",
@@ -66,8 +66,8 @@
       ]
     },
     {
-      "sourceGLB": "src/assets/hinako-bob-v11.glb",
-      "sourceSHA256": "1e70db3abba65049839feb1771c0206239854f5a51c3814022d4472d0fbe6616",
+      "sourceGLB": "src/assets/hinako-bob-v12.glb",
+      "sourceSHA256": "d39c4ced83307e7408f007d5a3ecf707ce29c7a22d8fe938d936254ac4355938",
       "images": []
     },
     {

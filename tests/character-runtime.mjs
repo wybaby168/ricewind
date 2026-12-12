@@ -25,11 +25,13 @@ globalThis.ProgressEvent=class ProgressEvent{constructor(type,values={}){this.ty
 export {THREE,createCanvas,loadImage};
 export async function loadGLTF(file){const data=fs.readFileSync(file);return new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'');}
 export const sourceRoot=path.resolve(process.env.HINAKO_SOURCE_DIR||path.join(root,'src'));
-export const headAssetPath=path.resolve(process.env.HINAKO_HEAD_ASSET||path.join(sourceRoot,'assets/hinako-head-v11.glb'));
-export const hairAssetPath=path.resolve(process.env.HINAKO_HAIR_ASSET||path.join(sourceRoot,'assets/hinako-bob-v11.glb'));
+export const artVersion=process.env.RICEWIND_ART_VERSION==='12'?12:11;
+export const validationDir='validation-v'+artVersion;
+export const headAssetPath=path.resolve(process.env.HINAKO_HEAD_ASSET||path.join(sourceRoot,'assets/hinako-head-v'+artVersion+'.glb'));
+export const hairAssetPath=path.resolve(process.env.HINAKO_HAIR_ASSET||path.join(sourceRoot,'assets/hinako-bob-v'+artVersion+'.glb'));
 export async function createCharacter(file=path.join(sourceRoot,'assets/hinako-game.glb')){
  for(const name of ['meshy-appearance.js','hair-material.js','hair-modules.js','meshy-head.js','facial-landmarks.js','meshy-mouth.js','eye-parts.js','facial-rig.js','secondary-motion.js','meshy-character.js','rider.js']){const modulePath=path.join(sourceRoot,name);if(fs.existsSync(modulePath))vm.runInThisContext(fs.readFileSync(modulePath,'utf8'),{filename:name});}
- const rig=await loadGLTF(file),toneTexture=new THREE.Texture(await loadImage(path.join(sourceRoot,'assets/hinako-tone.jpg')));toneTexture.colorSpace=THREE.SRGBColorSpace;toneTexture.flipY=false;toneTexture.needsUpdate=true;
+ const rig=await loadGLTF(file),toneTexture=artVersion===12?null:new THREE.Texture(await loadImage(path.join(sourceRoot,'assets/hinako-tone.jpg')));if(toneTexture){toneTexture.colorSpace=THREE.SRGBColorSpace;toneTexture.flipY=false;toneTexture.needsUpdate=true;}
  const clip=name=>({animations:rig.animations.filter(c=>c.name===name||c.name.startsWith(name+'_'))});
  const headPath=headAssetPath,head=fs.existsSync(headPath)?await loadGLTF(headPath):null;
  const hairPath=hairAssetPath,hair=fs.existsSync(hairPath)?await loadGLTF(hairPath):null;

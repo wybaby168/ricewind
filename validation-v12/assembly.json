@@ -1,0 +1,157 @@
+{
+  "version": 12,
+  "passed": true,
+  "checks": [
+    {
+      "name": "head and hair are real independent meshes",
+      "passed": true,
+      "modules": [
+        "fringe",
+        "side-left",
+        "side-right",
+        "rear",
+        "roots"
+      ],
+      "meshCount": 10
+    },
+    {
+      "name": "temple barrette has its own mesh and stays attached to the head skeleton",
+      "passed": true
+    },
+    {
+      "name": "single barrette is visible at 8m",
+      "passed": true
+    },
+    {
+      "name": "single barrette is visible at 1m",
+      "passed": true
+    },
+    {
+      "name": "hair does not read the facial texture atlas",
+      "passed": true
+    },
+    {
+      "name": "skin keeps its original independent material",
+      "passed": true
+    },
+    {
+      "name": "parts share the production skeleton and bind matrix",
+      "passed": true
+    },
+    {
+      "name": "head and hairstyle use separate newly generated assets",
+      "passed": true
+    },
+    {
+      "name": "high and low bald head have distinct geometry",
+      "passed": true,
+      "high": 31155,
+      "low": 15380
+    },
+    {
+      "name": "both eyes have complete independent assemblies",
+      "passed": true
+    },
+    {
+      "name": "all skinning and vertex buffers are finite and normalized",
+      "passed": true,
+      "invalid": 0
+    },
+    {
+      "name": "anterior chin retains head attachment and is not painted as neck",
+      "passed": true,
+      "regions": [
+        {
+          "lod": "high",
+          "samples": 63,
+          "maxNeckColour": 0,
+          "minHeadWeight": 1
+        },
+        {
+          "lod": "low",
+          "samples": 63,
+          "maxNeckColour": 0,
+          "minHeadWeight": 1
+        }
+      ]
+    },
+    {
+      "name": "LOD 1m keeps head and all attached parts together",
+      "passed": true
+    },
+    {
+      "name": "LOD 8m keeps head and all attached parts together",
+      "passed": true
+    },
+    {
+      "name": "LOD 4.2m keeps head and all attached parts together",
+      "passed": true
+    },
+    {
+      "name": "LOD 1m keeps head and all attached parts together",
+      "passed": true
+    },
+    {
+      "name": "module hiding survives LOD changes",
+      "passed": true
+    },
+    {
+      "name": "near and far necks stay closed through head turns",
+      "passed": true,
+      "samples": 18,
+      "coverage": [
+        {
+          "lod": "high",
+          "boundaryVertices": 212,
+          "seamPairs": 212,
+          "uncovered": 0
+        },
+        {
+          "lod": "low",
+          "boundaryVertices": 214,
+          "seamPairs": 214,
+          "uncovered": 0
+        }
+      ],
+      "maximumError": 0
+    },
+    {
+      "name": "wind leaves facial skin, scalp and authored roots fixed",
+      "passed": true,
+      "skinChange": 0,
+      "rootChange": 0
+    },
+    {
+      "name": "wind moves independent strand tips within a bounded range",
+      "passed": true,
+      "tipChange": 0.010815118340766379,
+      "maximumHairChange": 0.010815118340766379,
+      "worldMotion": {
+        "hair": 0.009162794893473318,
+        "skirt": 0.015521951338108457,
+        "collar": 0.011055979287002289
+      }
+    },
+    {
+      "name": "independent hair sections retain position and smooth lighting under wind",
+      "passed": true,
+      "sharedBoundaryVertices": 1086,
+      "maximumGap": 0,
+      "maximumNormalAngleDegrees": 0
+    },
+    {
+      "name": "wind preserves the authored eyelid and jaw expression normals",
+      "passed": true
+    },
+    {
+      "name": "hidden near hair receives no wind updates",
+      "passed": true
+    },
+    {
+      "name": "dispose restores original body mesh list",
+      "passed": true,
+      "remaining": 1
+    }
+  ],
+  "note": "Actual production meshes, skeleton and motion; not browser frame-rate or visual acceptance."
+}

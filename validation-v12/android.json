@@ -1,0 +1,76 @@
+{
+  "platform": "Android 15",
+  "browser": "Kiwi 137.0.7337.0",
+  "viewportCss": [
+    412,
+    804
+  ],
+  "network": "local HTTP via USB port forwarding",
+  "input": "Browser touch events from a fresh same-origin game state. Press start, then hold pedal for 2850 ms. Sample free rolling for approximately four seconds. Brake for 1900 ms and dismount.",
+  "measurement": "Count requestAnimationFrame callbacks and read Three.js triangles per callback. The two builds use their default quality profiles. Desktop postprocessing increments renderer frame count more than once per animation frame.",
+  "v11": {
+    "ms": 4005.7999999523163,
+    "frames": 80,
+    "rafFPS": 19.971041989353512,
+    "triangles": 4702872,
+    "trajectory": [
+      {
+        "mode": "ride",
+        "speed": 0.0,
+        "x": 3.4766837549385223,
+        "z": -110.12896369390704,
+        "quality": "high"
+      },
+      {
+        "mode": "ride",
+        "speed": 2.92432706426305,
+        "x": 7.8621256235747,
+        "z": -110.19026625311284,
+        "quality": "high"
+      },
+      {
+        "mode": "ride",
+        "speed": 0.0,
+        "x": 19.79676046639121,
+        "z": -110.35709634252392,
+        "quality": "high"
+      }
+    ]
+  },
+  "v12": {
+    "ms": 4011.100000023842,
+    "frames": 194,
+    "rafFPS": 48.36578494648522,
+    "triangles": 818062,
+    "trajectory": [
+      {
+        "mode": "ride",
+        "speed": 0.0,
+        "x": 3.4766837549385223,
+        "z": -110.12896369390704,
+        "quality": "medium"
+      },
+      {
+        "mode": "ride",
+        "speed": 3.0130347398096364,
+        "x": 8.259088631038813,
+        "z": -110.19581526025887,
+        "quality": "medium"
+      },
+      {
+        "mode": "ride",
+        "speed": 0.0,
+        "x": 20.143298392399384,
+        "z": -110.36194047507905,
+        "quality": "medium"
+      }
+    ]
+  },
+  "controlsAlsoChecked": [
+    "portrait camera",
+    "standing greeting",
+    "memory book",
+    "pause and resume"
+  ],
+  "limits": "One physical phone, one short sample per build. No sustained thermal, iOS hardware or public-network latency claim."
+}

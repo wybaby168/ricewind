@@ -1,4 +1,4 @@
-// Verify the original export. Editing an included file intentionally changes its hash.
+// Verify the published project snapshot. Editing an included file intentionally changes its hash.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

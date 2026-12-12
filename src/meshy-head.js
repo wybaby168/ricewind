@@ -151,11 +151,69 @@ window.graftHinakoMeshyHead=function(T,options){
  }
  const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(attrs.position,3));geometry.setAttribute('normal',new T.Float32BufferAttribute(attrs.normal,3));geometry.setAttribute('hinakoCanonical',new T.Float32BufferAttribute(canonicals,3));geometry.setAttribute('hinakoNeckUV',new T.Float32BufferAttribute(attrs.hinakoNeckUV,2));geometry.setAttribute('hinakoNeckColor',new T.Float32BufferAttribute(attrs.hinakoNeckColor,3));geometry.setAttribute('hinakoNeckBlend',new T.Float32BufferAttribute(attrs.hinakoNeckBlend,1));if(sourceHasUV)geometry.setAttribute('uv',new T.Float32BufferAttribute(attrs.uv,2));geometry.setAttribute('skinIndex',new T.Uint16BufferAttribute(attrs.skinIndex,4));geometry.setAttribute('skinWeight',new T.Float32BufferAttribute(attrs.skinWeight,4));geometry.setIndex(resultIndices);geometry.computeBoundingBox();geometry.computeBoundingSphere();allocated.push(geometry);
  const sourceMaterial=Array.isArray(source.material)?source.material[0]:source.material,material=sourceMaterial.clone();material.name='阳菜子 · Meshy 头颈原生材质';material.roughness=Math.max(.68,material.roughness??1);material.metalness=0;material.envMapIntensity=.38;materials.push(material);
- if(bodyMaterial.map){
-  material.userData.hinakoNeckVertexColour=true;
+ // Broad albedo and roughness masks evaluated on the rest mesh keep the
+ // smoothing around the orbital trough intact through blinks and LOD changes.
+ // No screen-space buffers or secondary skin texture reads are needed.
+ {
   const previousCompile=material.onBeforeCompile,previousKey=material.customProgramCacheKey.bind(material);
-  material.onBeforeCompile=function(shader,renderer){previousCompile.call(this,shader,renderer);shader.vertexShader='attribute vec3 hinakoNeckColor;\nattribute float hinakoNeckBlend;\nvarying vec3 vHinakoNeckColor;\nvarying float vHinakoNeckBlend;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvHinakoNeckColor=hinakoNeckColor;vHinakoNeckBlend=hinakoNeckBlend;');shader.fragmentShader='varying vec3 vHinakoNeckColor;\nvarying float vHinakoNeckBlend;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vHinakoNeckColor,clamp(vHinakoNeckBlend,0.0,1.0));');shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>','vec3 hinakoNeckGeometricNormal=normal;\n#include <normal_fragment_maps>\nnormal=normalize(mix(normal,hinakoNeckGeometricNormal,clamp(vHinakoNeckBlend,0.0,1.0)));');};
-  material.customProgramCacheKey=()=>previousKey()+'|hinako-neck-material-continuity-v7';material.needsUpdate=true;
+  const neckTint=new T.Vector3(...(bodyMaterial.userData.hinakoNeckTint||[1,1,1]));
+  material.userData.hinakoNeckVertexColour=!!bodyMaterial.map;
+  material.userData.hinakoComplexion={version:12,neckTint:neckTint.toArray(),restSpace:true};
+  material.onBeforeCompile=function(shader,renderer){
+   previousCompile.call(this,shader,renderer);
+   shader.uniforms.hinakoNeckTint={value:neckTint};
+   const varyings=`varying vec3 vHinakoNeckColor;
+    varying float vHinakoNeckBlend;
+    varying vec4 vHinakoComplexion;
+    varying vec2 vHinakoSkinUV;\n`;
+   shader.vertexShader=varyings+`attribute vec3 hinakoNeckColor;
+    attribute float hinakoNeckBlend;
+    attribute vec3 hinakoCanonical;
+    uniform vec3 hinakoNeckTint;
+    float hinakoRegion(vec2 delta, vec2 radius) {
+     vec2 p=delta/radius;
+     return exp2(-dot(p,p));
+    }\n`+shader.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
+    vHinakoNeckColor=hinakoNeckColor*hinakoNeckTint;
+    vHinakoNeckBlend=hinakoNeckBlend;
+    vec2 face=vec2(abs(hinakoCanonical.x),hinakoCanonical.y);
+    float front=smoothstep(.039,.083,hinakoCanonical.z);
+    float trough=hinakoRegion(face-vec2(.032,.7900),vec2(.016,.0065));
+    float cheek=hinakoRegion(face-vec2(.046,.769),vec2(.025,.019));
+    float lips=hinakoRegion(face-vec2(.0,.733),vec2(.026,.008));
+    // Use the depth behind the alar rims to shade the actual recesses.
+    // Smooth the two lip margins in rest space so opening the mouth will
+    // carry their contact tone with the moving skin.
+    float inset=1.0-smoothstep(.108,.114,hinakoCanonical.z);
+    float nostril=hinakoRegion(face-vec2(.0084,.7587),vec2(.00375,.0043))*inset;
+    float smile=.73365+4.38*face.x*face.x;
+    float crease=(1.0-smoothstep(.00015,.0019,abs(face.y-smile)))*(1.0-smoothstep(.025,.032,face.x));
+    vHinakoComplexion=front*vec4(trough,cheek,lips,.83*nostril+.33*crease);
+    vHinakoSkinUV=hinakoCanonical.xy+vec2(.38,.17)*hinakoCanonical.z;`);
+   shader.fragmentShader=varyings+shader.fragmentShader;
+   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+    float trough=vHinakoComplexion.x;
+    float cheek=vHinakoComplexion.y;
+    float lips=vHinakoComplexion.z;
+    vec3 warmth=vec3(1.11,1.078,1.13)+vec3(.105,-.017,.015)*cheek;
+    warmth+=vec3(.39,.52,.53)*trough+vec3(.075,.022,.060)*lips;
+    // Subtle, band-limited grain in facial rest space. Fade it out well
+    // before a cell becomes a subpixel, especially during camera motion.
+    vec2 cell=vHinakoSkinUV*1440.0;
+    float area=1.0-smoothstep(.29,.84,max(fwidth(cell.x),fwidth(cell.y)));
+    vec3 h=fract(floor(cell).xyx*vec3(.1031,.1030,.0973));
+    h+=dot(h,h.yzx+33.33);
+    float pore=(fract((h.x+h.y)*h.z)-.5)*area;
+    warmth+=pore*.084*(cheek+trough*.3);
+    warmth*=vec3(1.0)-vHinakoComplexion.w*vec3(.95,1.05,1.03);
+    float seam=clamp(vHinakoNeckBlend,.0,1.0);
+    diffuseColor.rgb=mix(diffuseColor.rgb*warmth,vHinakoNeckColor,seam);`);
+   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+    roughnessFactor=mix(clamp(roughnessFactor*(.925-.13*lips)+pore*.048*cheek,.36,.95),roughnessFactor,seam);`);
+   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',
+    'vec3 hinakoNeckGeometricNormal=normal;\n#include <normal_fragment_maps>\nnormal=normalize(mix(normal,hinakoNeckGeometricNormal,seam));');
+  };
+  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v12';material.needsUpdate=true;
  }
 
  // Local diffusion approximation for skin under a directional sun. The

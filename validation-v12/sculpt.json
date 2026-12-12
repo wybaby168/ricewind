@@ -1,0 +1,41 @@
+{
+  "blender": "5.2.1 LTS",
+  "base": "daf4cd4f72ba7a540e480f91939f0fac937c981634e6eb7456c91e6679f1e091",
+  "output": "0bea6eacc769f309e3c66653819f945609121f30255513639101308506e3fcd9",
+  "lod": [
+    {
+      "mesh": "Hinako_Head_High_Geometry",
+      "vertices": 20422,
+      "triangles": 31568,
+      "shapeKeys": [
+        "01  Nasal bridge and alae",
+        "02  Malar arc and orbit",
+        "03  Smile and philtrum",
+        "04  Oval jaw and chin",
+        "05  Triangle guards"
+      ],
+      "moved": 5611,
+      "maxDelta": 0.0038631640559844914,
+      "inverted": 0,
+      "protectedNeckAndCrown": 4202,
+      "protectedMaxDelta": 0.0
+    },
+    {
+      "mesh": "Hinako_Head_Low_Geometry",
+      "vertices": 10877,
+      "triangles": 15784,
+      "shapeKeys": [
+        "01  Nasal bridge and alae",
+        "02  Malar arc and orbit",
+        "03  Smile and philtrum",
+        "04  Oval jaw and chin",
+        "05  Triangle guards"
+      ],
+      "moved": 5558,
+      "maxDelta": 0.0038631640559844914,
+      "inverted": 0,
+      "protectedNeckAndCrown": 2487,
+      "protectedMaxDelta": 0.0
+    }
+  ]
+}

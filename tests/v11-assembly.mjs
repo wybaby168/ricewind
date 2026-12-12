@@ -1,5 +1,6 @@
 // V11 production assembly checks: independent hair, shared skinning, LOD and wind.
 // Geometry diagnostics are not a claim about browser FPS or subjective likeness.
+import {artVersion, validationDir} from './character-runtime.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createCharacter,root,THREE as T} from './character-runtime.mjs';
@@ -7,6 +8,12 @@ const rider=await createCharacter(),{headGraft:graft,face,secondary,meshes,bones
 const checks=[],check=(name,passed,detail={})=>checks.push({name,passed,...detail});
 const modules=graft.hairModules;
 check('head and hair are real independent meshes',!!modules&&modules.meshes.length>=10,{modules:modules?.metrics.modules,meshCount:modules?.meshes.length});
+if(artVersion===12){
+ const clip=modules.clip;
+ check('temple barrette has its own mesh and stays attached to the head skeleton',
+    clip?.isSkinnedMesh&&clip.geometry.index.count>=60&&clip.skeleton===graft.root.skeleton&&clip.bindMatrix.equals(graft.root.bindMatrix));
+ for(const d of [8,1]){graft.setDetail(d);check('single barrette is visible at '+d+'m',clip.visible&&!!clip.parent);}
+}
 const hair=modules.meshes.filter(m=>m.userData.hinakoHairMaterial),skins=[graft.root,graft.lowRoot,...modules.meshes.filter(m=>m.userData.hinakoSkinOnly)];
 check('hair does not read the facial texture atlas',hair.every(m=>m.material.map===null&&m.material.userData.hinakoHair.faceAtlasUsed===false));
 check('skin keeps its original independent material',skins.every(m=>!m.material.isMeshPhysicalMaterial&&m.userData.hinakoSkinOnly));
@@ -53,7 +60,7 @@ for(let i=0;i<10;i++)secondary.update(1/30,3+i/30,{mode:'walk',windSpeed:7,windD
 check('wind preserves the authored eyelid and jaw expression normals',expressionNormal.every((v,i)=>v===graft.root.geometry.attributes.normal.array[i]));
 const hiddenRecord=secondary.records.find(r=>r.mesh===hair.find(m=>m.userData.hinakoHeadLod==='high'));const before=hiddenRecord.updates;graft.setDetail(8);for(let i=0;i<20;i++)secondary.update(1/60,2+i/60,{mode:'walk',windSpeed:7});
 check('hidden near hair receives no wind updates',hiddenRecord.updates===before);
-const report={version:11,passed:checks.every(c=>c.passed),checks,note:'Actual production meshes, skeleton and motion; not browser frame-rate or visual acceptance.'};
-fs.mkdirSync(path.join(root,'validation-v11'),{recursive:true});fs.writeFileSync(path.join(root,'validation-v11/assembly.json'),JSON.stringify(report,null,2));
-rider.dispose();check('dispose restores original body mesh list',meshes.length===1,{remaining:meshes.length});report.passed=checks.every(c=>c.passed);fs.writeFileSync(path.join(root,'validation-v11/assembly.json'),JSON.stringify(report,null,2));
+const report={version:artVersion,passed:checks.every(c=>c.passed),checks,note:'Actual production meshes, skeleton and motion; not browser frame-rate or visual acceptance.'};
+fs.mkdirSync(path.join(root,validationDir),{recursive:true});fs.writeFileSync(path.join(root,validationDir+'/assembly.json'),JSON.stringify(report,null,2));
+rider.dispose();check('dispose restores original body mesh list',meshes.length===1,{remaining:meshes.length});report.passed=checks.every(c=>c.passed);fs.writeFileSync(path.join(root,validationDir+'/assembly.json'),JSON.stringify(report,null,2));
 console.log(JSON.stringify({passed:report.passed,checks:checks.length,failed:checks.filter(c=>!c.passed),wind:{skinChange,rootChange,tipChange,maxModuleGap,maxNormalAngle:T.MathUtils.radToDeg(maxNormalAngle)}},null,2));if(!report.passed)process.exitCode=1;

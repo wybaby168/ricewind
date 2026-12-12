@@ -1,0 +1,1166 @@
+{
+  "version": 12,
+  "sourceHead": "src/assets/hinako-head-v12.glb",
+  "headSHA256": "0bea6eacc769f309e3c66653819f945609121f30255513639101308506e3fcd9",
+  "sourceWig": "src/assets/hinako-bob-clean-v10.glb",
+  "sourceWigSHA256": "8b74bb791c0cb922a87a78d6b7e0c80a3cfdd4bdd66976052f92f5f5fffd43d1",
+  "file": "src/assets/hinako-bob-v12.glb",
+  "bytes": 3940272,
+  "sha256": "d39c4ced83307e7408f007d5a3ecf707ce29c7a22d8fe938d936254ac4355938",
+  "parts": [
+    {
+      "name": "Hair_high_fringe",
+      "lod": "high",
+      "part": "fringe",
+      "vertices": 6561,
+      "triangles": 8280
+    },
+    {
+      "name": "Hair_high_side-left",
+      "lod": "high",
+      "part": "side-left",
+      "vertices": 6349,
+      "triangles": 8717
+    },
+    {
+      "name": "Hair_high_side-right",
+      "lod": "high",
+      "part": "side-right",
+      "vertices": 6283,
+      "triangles": 8415
+    },
+    {
+      "name": "Hair_high_rear",
+      "lod": "high",
+      "part": "rear",
+      "vertices": 9302,
+      "triangles": 13501
+    },
+    {
+      "name": "Hair_high_roots",
+      "lod": "high",
+      "part": "roots",
+      "vertices": 2121,
+      "triangles": 3636
+    },
+    {
+      "name": "Hair_low_fringe",
+      "lod": "low",
+      "part": "fringe",
+      "vertices": 2932,
+      "triangles": 4125
+    },
+    {
+      "name": "Hair_low_side-left",
+      "lod": "low",
+      "part": "side-left",
+      "vertices": 3470,
+      "triangles": 4736
+    },
+    {
+      "name": "Hair_low_side-right",
+      "lod": "low",
+      "part": "side-right",
+      "vertices": 3405,
+      "triangles": 4593
+    },
+    {
+      "name": "Hair_low_rear",
+      "lod": "low",
+      "part": "rear",
+      "vertices": 5529,
+      "triangles": 7952
+    },
+    {
+      "name": "Hair_low_roots",
+      "lod": "low",
+      "part": "roots",
+      "vertices": 375,
+      "triangles": 495
+    }
+  ],
+  "grooming": {
+    "sourceComponents": 774,
+    "retainedComponents": 727,
+    "removedComponents": 47,
+    "removedTriangles": 122,
+    "removed": [
+      {
+        "component": 8,
+        "triangles": 2,
+        "lengthCanonical": 0.009088455389245487,
+        "areaCanonical": 0.000008590074807916535,
+        "meanWidthCanonical": 0.0009451633352441061
+      },
+      {
+        "component": 5521,
+        "triangles": 2,
+        "lengthCanonical": 0.00913768231879286,
+        "areaCanonical": 0.000009264209219341138,
+        "meanWidthCanonical": 0.0010138467169391585
+      },
+      {
+        "component": 728,
+        "triangles": 1,
+        "lengthCanonical": 0.006676860010119054,
+        "areaCanonical": 0.000002901841513787913,
+        "meanWidthCanonical": 0.0004346117051113928
+      },
+      {
+        "component": 2395,
+        "triangles": 3,
+        "lengthCanonical": 0.02686306000663222,
+        "areaCanonical": 0.000003931769504517192,
+        "meanWidthCanonical": 0.00014636342633886376
+      },
+      {
+        "component": 2615,
+        "triangles": 9,
+        "lengthCanonical": 0.029005326669764048,
+        "areaCanonical": 0.000016720553856403922,
+        "meanWidthCanonical": 0.0005764649385532999
+      },
+      {
+        "component": 176,
+        "triangles": 6,
+        "lengthCanonical": 0.006309833227695411,
+        "areaCanonical": 0.0000014213569296878443,
+        "meanWidthCanonical": 0.000225260617578474
+      },
+      {
+        "component": 185,
+        "triangles": 1,
+        "lengthCanonical": 0.00824630562109383,
+        "areaCanonical": 0.000007176985925157111,
+        "meanWidthCanonical": 0.0008703274235675394
+      },
+      {
+        "component": 742,
+        "triangles": 2,
+        "lengthCanonical": 0.012870456523489957,
+        "areaCanonical": 0.0000034145050081556318,
+        "meanWidthCanonical": 0.00026529789381781415
+      },
+      {
+        "component": 4953,
+        "triangles": 1,
+        "lengthCanonical": 0.02174386966296305,
+        "areaCanonical": 0.000014891224113406442,
+        "meanWidthCanonical": 0.0006848470094893498
+      },
+      {
+        "component": 638,
+        "triangles": 2,
+        "lengthCanonical": 0.01268688121470577,
+        "areaCanonical": 0.0000073965047401980525,
+        "meanWidthCanonical": 0.000583004176915011
+      },
+      {
+        "component": 6452,
+        "triangles": 2,
+        "lengthCanonical": 0.007730354265827348,
+        "areaCanonical": 0.0000064811451031839835,
+        "meanWidthCanonical": 0.0008384020809802218
+      },
+      {
+        "component": 679,
+        "triangles": 2,
+        "lengthCanonical": 0.010924675098188352,
+        "areaCanonical": 0.0000016870515800712783,
+        "meanWidthCanonical": 0.0001544257897748413
+      },
+      {
+        "component": 3727,
+        "triangles": 10,
+        "lengthCanonical": 0.030489813932887695,
+        "areaCanonical": 0.0000041257877222508154,
+        "meanWidthCanonical": 0.0001353169203109027
+      },
+      {
+        "component": 4378,
+        "triangles": 2,
+        "lengthCanonical": 0.009733952545257232,
+        "areaCanonical": 0.000006127817803098684,
+        "meanWidthCanonical": 0.0006295302729911499
+      },
+      {
+        "component": 959,
+        "triangles": 4,
+        "lengthCanonical": 0.006882264893794769,
+        "areaCanonical": 6.959931477424679e-7,
+        "meanWidthCanonical": 0.00010112850325915145
+      },
+      {
+        "component": 1092,
+        "triangles": 1,
+        "lengthCanonical": 0.016565551476710304,
+        "areaCanonical": 0.000007440250317136709,
+        "meanWidthCanonical": 0.0004491399110737147
+      },
+      {
+        "component": 2119,
+        "triangles": 8,
+        "lengthCanonical": 0.01829018920400128,
+        "areaCanonical": 0.00001874094667386198,
+        "meanWidthCanonical": 0.001024644768013777
+      },
+      {
+        "component": 6557,
+        "triangles": 2,
+        "lengthCanonical": 0.016192372181682273,
+        "areaCanonical": 0.000011611669677650662,
+        "meanWidthCanonical": 0.0007171073853395267
+      },
+      {
+        "component": 2548,
+        "triangles": 2,
+        "lengthCanonical": 0.010615750943330391,
+        "areaCanonical": 0.000011621371446819937,
+        "meanWidthCanonical": 0.0010947290972497194
+      },
+      {
+        "component": 3548,
+        "triangles": 8,
+        "lengthCanonical": 0.01751334635114146,
+        "areaCanonical": 0.000018984134239650872,
+        "meanWidthCanonical": 0.0010839809742250403
+      },
+      {
+        "component": 9570,
+        "triangles": 2,
+        "lengthCanonical": 0.034538197918804484,
+        "areaCanonical": 0.000015107885470271676,
+        "meanWidthCanonical": 0.0004374254124603912
+      },
+      {
+        "component": 5560,
+        "triangles": 1,
+        "lengthCanonical": 0.012561767556772777,
+        "areaCanonical": 0.000008844929135466274,
+        "meanWidthCanonical": 0.0007041150137105873
+      },
+      {
+        "component": 2176,
+        "triangles": 1,
+        "lengthCanonical": 0.012159516903165175,
+        "areaCanonical": 0.00001302637101826978,
+        "meanWidthCanonical": 0.001071290177233847
+      },
+      {
+        "component": 2353,
+        "triangles": 6,
+        "lengthCanonical": 0.02227508879193247,
+        "areaCanonical": 0.00001978159041588493,
+        "meanWidthCanonical": 0.0008880588805127175
+      },
+      {
+        "component": 2356,
+        "triangles": 1,
+        "lengthCanonical": 0.01772973894868381,
+        "areaCanonical": 0.000016620692690125874,
+        "meanWidthCanonical": 0.0009374471185521732
+      },
+      {
+        "component": 5706,
+        "triangles": 3,
+        "lengthCanonical": 0.017851092376194713,
+        "areaCanonical": 0.000005710409297286709,
+        "meanWidthCanonical": 0.0003198913084390182
+      },
+      {
+        "component": 9649,
+        "triangles": 1,
+        "lengthCanonical": 0.011104559132199147,
+        "areaCanonical": 0.000005209307748632897,
+        "meanWidthCanonical": 0.00046911432382108856
+      },
+      {
+        "component": 2715,
+        "triangles": 2,
+        "lengthCanonical": 0.02083200781102183,
+        "areaCanonical": 0.00001610772532890767,
+        "meanWidthCanonical": 0.0007732200119656912
+      },
+      {
+        "component": 8515,
+        "triangles": 2,
+        "lengthCanonical": 0.004310436695040673,
+        "areaCanonical": 0.0000016059912638496517,
+        "meanWidthCanonical": 0.00037258203227932975
+      },
+      {
+        "component": 2853,
+        "triangles": 2,
+        "lengthCanonical": 0.016467658511624163,
+        "areaCanonical": 0.000017590131136390896,
+        "meanWidthCanonical": 0.0010681622480800414
+      },
+      {
+        "component": 5524,
+        "triangles": 1,
+        "lengthCanonical": 0.020394936759759053,
+        "areaCanonical": 0.000020111213559389734,
+        "meanWidthCanonical": 0.0009860885471864207
+      },
+      {
+        "component": 3781,
+        "triangles": 2,
+        "lengthCanonical": 0.010126421039842832,
+        "areaCanonical": 0.000007861844936033522,
+        "meanWidthCanonical": 0.0007763695490342304
+      },
+      {
+        "component": 2976,
+        "triangles": 2,
+        "lengthCanonical": 0.012249114958262997,
+        "areaCanonical": 0.0000015569451243972573,
+        "meanWidthCanonical": 0.0001271067444221327
+      },
+      {
+        "component": 5955,
+        "triangles": 1,
+        "lengthCanonical": 0.024215048230202044,
+        "areaCanonical": 0.000021907039469825783,
+        "meanWidthCanonical": 0.0009046870054341822
+      },
+      {
+        "component": 8897,
+        "triangles": 1,
+        "lengthCanonical": 0.026111133746775397,
+        "areaCanonical": 0.000018270406425138423,
+        "meanWidthCanonical": 0.0006997170862944523
+      },
+      {
+        "component": 7560,
+        "triangles": 1,
+        "lengthCanonical": 0.029751331972709887,
+        "areaCanonical": 0.000008490065384744578,
+        "meanWidthCanonical": 0.0002853675725353168
+      },
+      {
+        "component": 3679,
+        "triangles": 2,
+        "lengthCanonical": 0.01141335462063148,
+        "areaCanonical": 0.000012521028386385982,
+        "meanWidthCanonical": 0.0010970506746326976
+      },
+      {
+        "component": 6564,
+        "triangles": 1,
+        "lengthCanonical": 0.022301925247632234,
+        "areaCanonical": 0.00002313337748905085,
+        "meanWidthCanonical": 0.0010372816352035297
+      },
+      {
+        "component": 4568,
+        "triangles": 6,
+        "lengthCanonical": 0.013458292643167646,
+        "areaCanonical": 0.000012169561218063577,
+        "meanWidthCanonical": 0.0009042425767314313
+      },
+      {
+        "component": 5457,
+        "triangles": 2,
+        "lengthCanonical": 0.026087499543771705,
+        "areaCanonical": 0.000011690941171783908,
+        "meanWidthCanonical": 0.0004481434164346762
+      },
+      {
+        "component": 4826,
+        "triangles": 1,
+        "lengthCanonical": 0.0063379131957417385,
+        "areaCanonical": 0.000002873179415786018,
+        "meanWidthCanonical": 0.0004533320869267229
+      },
+      {
+        "component": 9882,
+        "triangles": 2,
+        "lengthCanonical": 0.014141636596240167,
+        "areaCanonical": 0.000004149248776019081,
+        "meanWidthCanonical": 0.00029340654794666695
+      },
+      {
+        "component": 6234,
+        "triangles": 2,
+        "lengthCanonical": 0.015280117125536598,
+        "areaCanonical": 0.000011706068471355465,
+        "meanWidthCanonical": 0.0007660980851901931
+      },
+      {
+        "component": 6876,
+        "triangles": 2,
+        "lengthCanonical": 0.009749302765785096,
+        "areaCanonical": 0.0000020083264920336825,
+        "meanWidthCanonical": 0.00020599693539950854
+      },
+      {
+        "component": 6912,
+        "triangles": 2,
+        "lengthCanonical": 0.01632859224809927,
+        "areaCanonical": 0.000011148029022387284,
+        "meanWidthCanonical": 0.0006827305656851693
+      },
+      {
+        "component": 7328,
+        "triangles": 1,
+        "lengthCanonical": 0.009563474119348318,
+        "areaCanonical": 0.000006100187657960277,
+        "meanWidthCanonical": 0.0006378631428111148
+      },
+      {
+        "component": 9097,
+        "triangles": 2,
+        "lengthCanonical": 0.017027934740403435,
+        "areaCanonical": 0.00001160345228594798,
+        "meanWidthCanonical": 0.0006814362671014715
+      }
+    ],
+    "sourceTriangles": 10398,
+    "retainedTriangles": 10276,
+    "sourceFit": [
+      0.27999999999999997,
+      0,
+      0,
+      0,
+      0,
+      0.27999999999999997,
+      0,
+      0,
+      0,
+      0,
+      0.27999999999999997,
+      0,
+      0.0006152343749999999,
+      0.826041015625,
+      -0.025794921874999998,
+      1
+    ],
+    "maximumReliefCanonical": 0.0011499977239752114,
+    "reliefVertices": 2901,
+    "method": "remove tiny isolated shards, preserve native locks and add continuous outward groom relief to broad fringe"
+  },
+  "finish": {
+    "method": "low-amplitude relief-aware volume normals; face winding agrees with normal field",
+    "modules": [
+      {
+        "lod": "high",
+        "module": "fringe",
+        "adjustedNormalVertices": 6085,
+        "maximumNormalChangeDegrees": 3.5255499966555783,
+        "windingCorrections": 1
+      },
+      {
+        "lod": "high",
+        "module": "side-left",
+        "adjustedNormalVertices": 138,
+        "maximumNormalChangeDegrees": 0.16661834952590668,
+        "windingCorrections": 0
+      },
+      {
+        "lod": "high",
+        "module": "side-right",
+        "adjustedNormalVertices": 119,
+        "maximumNormalChangeDegrees": 0.1383249174150674,
+        "windingCorrections": 0
+      },
+      {
+        "lod": "high",
+        "module": "rear",
+        "adjustedNormalVertices": 0,
+        "maximumNormalChangeDegrees": 0,
+        "windingCorrections": 0
+      },
+      {
+        "lod": "high",
+        "module": "roots",
+        "adjustedNormalVertices": 0,
+        "maximumNormalChangeDegrees": 0,
+        "windingCorrections": 0
+      },
+      {
+        "lod": "low",
+        "module": "fringe",
+        "adjustedNormalVertices": 2664,
+        "maximumNormalChangeDegrees": 3.5122372118400254,
+        "windingCorrections": 1
+      },
+      {
+        "lod": "low",
+        "module": "side-left",
+        "adjustedNormalVertices": 83,
+        "maximumNormalChangeDegrees": 0.24838965714242792,
+        "windingCorrections": 0
+      },
+      {
+        "lod": "low",
+        "module": "side-right",
+        "adjustedNormalVertices": 77,
+        "maximumNormalChangeDegrees": 0.13843090984977222,
+        "windingCorrections": 0
+      },
+      {
+        "lod": "low",
+        "module": "rear",
+        "adjustedNormalVertices": 0,
+        "maximumNormalChangeDegrees": 0,
+        "windingCorrections": 0
+      },
+      {
+        "lod": "low",
+        "module": "roots",
+        "adjustedNormalVertices": 0,
+        "maximumNormalChangeDegrees": 0,
+        "windingCorrections": 0
+      }
+    ]
+  },
+  "metrics": {
+    "version": 12,
+    "method": "independent Meshy wig and bald head; exact triangle rest clearance with cached wind limits",
+    "faceAtlasUsedByHair": false,
+    "independentSourceAsset": true,
+    "syntheticScalp": false,
+    "levels": [
+      {
+        "lod": "high",
+        "sourceTriangles": 42549,
+        "hairTriangles": 42549,
+        "skinTriangles": 31568,
+        "collision": {
+          "vertices": 27406,
+          "correctedVertices": 10490,
+          "maximumCorrectionCanonical": 0.03430942357200778,
+          "minimumVertexClearanceCanonical": 0.003061000956222415,
+          "faceInteriorSamples": 778260,
+          "requestedClearanceCanonical": 0.0035,
+          "conformingSubdivisions": 28711,
+          "triangleSamples": 38913,
+          "minimumTriangleClearanceCanonical": 0.0019649440653256717,
+          "restIntersectingTriangles": 0,
+          "windReserveCanonical": 0.0008,
+          "windLimit": "65% of exact incident triangle separation after the reserve; per-corner displacement clamp",
+          "winding": {
+            "components": 728,
+            "reorientedTriangles": 15489
+          },
+          "rootCap": {
+            "vertices": 2121,
+            "correctedVertices": 680,
+            "maximumCorrectionCanonical": 0.0004543017751571116,
+            "minimumVertexClearanceCanonical": 0.0016999008366838098,
+            "faceInteriorSamples": 14544,
+            "requestedClearanceCanonical": 0.0017,
+            "triangleSamples": 3636,
+            "minimumTriangleClearanceCanonical": 0.0016120237011550947,
+            "restIntersectingTriangles": 0,
+            "windReserveCanonical": 0,
+            "windLimit": "65% of exact incident triangle separation after the reserve; per-corner displacement clamp"
+          },
+          "normalTransfer": {
+            "outwardFaceCorrections": 7040,
+            "normalWindingCorrections": 29,
+            "transferredVertices": 27406,
+            "method": "smooth groom volume normals with 18% sheet detail; final face winding aligned to authored normals"
+          }
+        },
+        "modules": [
+          {
+            "name": "fringe",
+            "vertices": 6561,
+            "triangles": 8280,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-left",
+            "vertices": 6349,
+            "triangles": 8717,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-right",
+            "vertices": 6283,
+            "triangles": 8415,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "rear",
+            "vertices": 9302,
+            "triangles": 13501,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "roots",
+            "vertices": 2121,
+            "triangles": 3636,
+            "faceAtlasUsed": false
+          }
+        ]
+      },
+      {
+        "lod": "low",
+        "sourceTriangles": 21901,
+        "hairTriangles": 21901,
+        "skinTriangles": 15784,
+        "collision": {
+          "vertices": 14810,
+          "correctedVertices": 5462,
+          "maximumCorrectionCanonical": 0.03424300911008508,
+          "minimumVertexClearanceCanonical": 0.003162556793540716,
+          "faceInteriorSamples": 428120,
+          "requestedClearanceCanonical": 0.0035,
+          "conformingSubdivisions": 13546,
+          "triangleSamples": 21406,
+          "minimumTriangleClearanceCanonical": 0.0017177321844700196,
+          "restIntersectingTriangles": 0,
+          "windReserveCanonical": 0.0008,
+          "windLimit": "65% of exact incident triangle separation after the reserve; per-corner displacement clamp",
+          "winding": {
+            "components": 962,
+            "reorientedTriangles": 9573
+          },
+          "rootCap": {
+            "vertices": 375,
+            "correctedVertices": 112,
+            "maximumCorrectionCanonical": 0.0001491085456189175,
+            "minimumVertexClearanceCanonical": 0.0016999016515910625,
+            "faceInteriorSamples": 1980,
+            "requestedClearanceCanonical": 0.0017,
+            "triangleSamples": 495,
+            "minimumTriangleClearanceCanonical": 0.0015644117588492715,
+            "restIntersectingTriangles": 0,
+            "windReserveCanonical": 0,
+            "windLimit": "65% of exact incident triangle separation after the reserve; per-corner displacement clamp"
+          },
+          "normalTransfer": {
+            "outwardFaceCorrections": 4799,
+            "normalWindingCorrections": 18,
+            "transferredVertices": 14648,
+            "method": "smooth groom volume normals with 18% sheet detail; final face winding aligned to authored normals"
+          }
+        },
+        "modules": [
+          {
+            "name": "fringe",
+            "vertices": 2932,
+            "triangles": 4125,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-left",
+            "vertices": 3470,
+            "triangles": 4736,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "side-right",
+            "vertices": 3405,
+            "triangles": 4593,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "rear",
+            "vertices": 5529,
+            "triangles": 7952,
+            "faceAtlasUsed": false
+          },
+          {
+            "name": "roots",
+            "vertices": 375,
+            "triangles": 495,
+            "faceAtlasUsed": false
+          }
+        ]
+      }
+    ],
+    "addedDrawCalls": 5,
+    "modules": [
+      "fringe",
+      "side-left",
+      "side-right",
+      "rear",
+      "roots"
+    ],
+    "colliderTriangles": 31568,
+    "clearanceCanonical": 0.0035,
+    "fit": {
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "sourceBounds": {
+        "min": [
+          -0.12250000238418579,
+          0.698003888130188,
+          -0.14699609577655792
+        ],
+        "max": [
+          0.12250000238418579,
+          0.9589999914169312,
+          0.0961344987154007
+        ]
+      }
+    },
+    "rootCap": "Conforming independent hair root mesh offset from the actual skull, not a replacement scalp.",
+    "groomRefinement": {
+      "sourceComponents": 774,
+      "retainedComponents": 727,
+      "removedComponents": 47,
+      "removedTriangles": 122,
+      "removed": [
+        {
+          "component": 8,
+          "triangles": 2,
+          "lengthCanonical": 0.009088455389245487,
+          "areaCanonical": 0.000008590074807916535,
+          "meanWidthCanonical": 0.0009451633352441061
+        },
+        {
+          "component": 5521,
+          "triangles": 2,
+          "lengthCanonical": 0.00913768231879286,
+          "areaCanonical": 0.000009264209219341138,
+          "meanWidthCanonical": 0.0010138467169391585
+        },
+        {
+          "component": 728,
+          "triangles": 1,
+          "lengthCanonical": 0.006676860010119054,
+          "areaCanonical": 0.000002901841513787913,
+          "meanWidthCanonical": 0.0004346117051113928
+        },
+        {
+          "component": 2395,
+          "triangles": 3,
+          "lengthCanonical": 0.02686306000663222,
+          "areaCanonical": 0.000003931769504517192,
+          "meanWidthCanonical": 0.00014636342633886376
+        },
+        {
+          "component": 2615,
+          "triangles": 9,
+          "lengthCanonical": 0.029005326669764048,
+          "areaCanonical": 0.000016720553856403922,
+          "meanWidthCanonical": 0.0005764649385532999
+        },
+        {
+          "component": 176,
+          "triangles": 6,
+          "lengthCanonical": 0.006309833227695411,
+          "areaCanonical": 0.0000014213569296878443,
+          "meanWidthCanonical": 0.000225260617578474
+        },
+        {
+          "component": 185,
+          "triangles": 1,
+          "lengthCanonical": 0.00824630562109383,
+          "areaCanonical": 0.000007176985925157111,
+          "meanWidthCanonical": 0.0008703274235675394
+        },
+        {
+          "component": 742,
+          "triangles": 2,
+          "lengthCanonical": 0.012870456523489957,
+          "areaCanonical": 0.0000034145050081556318,
+          "meanWidthCanonical": 0.00026529789381781415
+        },
+        {
+          "component": 4953,
+          "triangles": 1,
+          "lengthCanonical": 0.02174386966296305,
+          "areaCanonical": 0.000014891224113406442,
+          "meanWidthCanonical": 0.0006848470094893498
+        },
+        {
+          "component": 638,
+          "triangles": 2,
+          "lengthCanonical": 0.01268688121470577,
+          "areaCanonical": 0.0000073965047401980525,
+          "meanWidthCanonical": 0.000583004176915011
+        },
+        {
+          "component": 6452,
+          "triangles": 2,
+          "lengthCanonical": 0.007730354265827348,
+          "areaCanonical": 0.0000064811451031839835,
+          "meanWidthCanonical": 0.0008384020809802218
+        },
+        {
+          "component": 679,
+          "triangles": 2,
+          "lengthCanonical": 0.010924675098188352,
+          "areaCanonical": 0.0000016870515800712783,
+          "meanWidthCanonical": 0.0001544257897748413
+        },
+        {
+          "component": 3727,
+          "triangles": 10,
+          "lengthCanonical": 0.030489813932887695,
+          "areaCanonical": 0.0000041257877222508154,
+          "meanWidthCanonical": 0.0001353169203109027
+        },
+        {
+          "component": 4378,
+          "triangles": 2,
+          "lengthCanonical": 0.009733952545257232,
+          "areaCanonical": 0.000006127817803098684,
+          "meanWidthCanonical": 0.0006295302729911499
+        },
+        {
+          "component": 959,
+          "triangles": 4,
+          "lengthCanonical": 0.006882264893794769,
+          "areaCanonical": 6.959931477424679e-7,
+          "meanWidthCanonical": 0.00010112850325915145
+        },
+        {
+          "component": 1092,
+          "triangles": 1,
+          "lengthCanonical": 0.016565551476710304,
+          "areaCanonical": 0.000007440250317136709,
+          "meanWidthCanonical": 0.0004491399110737147
+        },
+        {
+          "component": 2119,
+          "triangles": 8,
+          "lengthCanonical": 0.01829018920400128,
+          "areaCanonical": 0.00001874094667386198,
+          "meanWidthCanonical": 0.001024644768013777
+        },
+        {
+          "component": 6557,
+          "triangles": 2,
+          "lengthCanonical": 0.016192372181682273,
+          "areaCanonical": 0.000011611669677650662,
+          "meanWidthCanonical": 0.0007171073853395267
+        },
+        {
+          "component": 2548,
+          "triangles": 2,
+          "lengthCanonical": 0.010615750943330391,
+          "areaCanonical": 0.000011621371446819937,
+          "meanWidthCanonical": 0.0010947290972497194
+        },
+        {
+          "component": 3548,
+          "triangles": 8,
+          "lengthCanonical": 0.01751334635114146,
+          "areaCanonical": 0.000018984134239650872,
+          "meanWidthCanonical": 0.0010839809742250403
+        },
+        {
+          "component": 9570,
+          "triangles": 2,
+          "lengthCanonical": 0.034538197918804484,
+          "areaCanonical": 0.000015107885470271676,
+          "meanWidthCanonical": 0.0004374254124603912
+        },
+        {
+          "component": 5560,
+          "triangles": 1,
+          "lengthCanonical": 0.012561767556772777,
+          "areaCanonical": 0.000008844929135466274,
+          "meanWidthCanonical": 0.0007041150137105873
+        },
+        {
+          "component": 2176,
+          "triangles": 1,
+          "lengthCanonical": 0.012159516903165175,
+          "areaCanonical": 0.00001302637101826978,
+          "meanWidthCanonical": 0.001071290177233847
+        },
+        {
+          "component": 2353,
+          "triangles": 6,
+          "lengthCanonical": 0.02227508879193247,
+          "areaCanonical": 0.00001978159041588493,
+          "meanWidthCanonical": 0.0008880588805127175
+        },
+        {
+          "component": 2356,
+          "triangles": 1,
+          "lengthCanonical": 0.01772973894868381,
+          "areaCanonical": 0.000016620692690125874,
+          "meanWidthCanonical": 0.0009374471185521732
+        },
+        {
+          "component": 5706,
+          "triangles": 3,
+          "lengthCanonical": 0.017851092376194713,
+          "areaCanonical": 0.000005710409297286709,
+          "meanWidthCanonical": 0.0003198913084390182
+        },
+        {
+          "component": 9649,
+          "triangles": 1,
+          "lengthCanonical": 0.011104559132199147,
+          "areaCanonical": 0.000005209307748632897,
+          "meanWidthCanonical": 0.00046911432382108856
+        },
+        {
+          "component": 2715,
+          "triangles": 2,
+          "lengthCanonical": 0.02083200781102183,
+          "areaCanonical": 0.00001610772532890767,
+          "meanWidthCanonical": 0.0007732200119656912
+        },
+        {
+          "component": 8515,
+          "triangles": 2,
+          "lengthCanonical": 0.004310436695040673,
+          "areaCanonical": 0.0000016059912638496517,
+          "meanWidthCanonical": 0.00037258203227932975
+        },
+        {
+          "component": 2853,
+          "triangles": 2,
+          "lengthCanonical": 0.016467658511624163,
+          "areaCanonical": 0.000017590131136390896,
+          "meanWidthCanonical": 0.0010681622480800414
+        },
+        {
+          "component": 5524,
+          "triangles": 1,
+          "lengthCanonical": 0.020394936759759053,
+          "areaCanonical": 0.000020111213559389734,
+          "meanWidthCanonical": 0.0009860885471864207
+        },
+        {
+          "component": 3781,
+          "triangles": 2,
+          "lengthCanonical": 0.010126421039842832,
+          "areaCanonical": 0.000007861844936033522,
+          "meanWidthCanonical": 0.0007763695490342304
+        },
+        {
+          "component": 2976,
+          "triangles": 2,
+          "lengthCanonical": 0.012249114958262997,
+          "areaCanonical": 0.0000015569451243972573,
+          "meanWidthCanonical": 0.0001271067444221327
+        },
+        {
+          "component": 5955,
+          "triangles": 1,
+          "lengthCanonical": 0.024215048230202044,
+          "areaCanonical": 0.000021907039469825783,
+          "meanWidthCanonical": 0.0009046870054341822
+        },
+        {
+          "component": 8897,
+          "triangles": 1,
+          "lengthCanonical": 0.026111133746775397,
+          "areaCanonical": 0.000018270406425138423,
+          "meanWidthCanonical": 0.0006997170862944523
+        },
+        {
+          "component": 7560,
+          "triangles": 1,
+          "lengthCanonical": 0.029751331972709887,
+          "areaCanonical": 0.000008490065384744578,
+          "meanWidthCanonical": 0.0002853675725353168
+        },
+        {
+          "component": 3679,
+          "triangles": 2,
+          "lengthCanonical": 0.01141335462063148,
+          "areaCanonical": 0.000012521028386385982,
+          "meanWidthCanonical": 0.0010970506746326976
+        },
+        {
+          "component": 6564,
+          "triangles": 1,
+          "lengthCanonical": 0.022301925247632234,
+          "areaCanonical": 0.00002313337748905085,
+          "meanWidthCanonical": 0.0010372816352035297
+        },
+        {
+          "component": 4568,
+          "triangles": 6,
+          "lengthCanonical": 0.013458292643167646,
+          "areaCanonical": 0.000012169561218063577,
+          "meanWidthCanonical": 0.0009042425767314313
+        },
+        {
+          "component": 5457,
+          "triangles": 2,
+          "lengthCanonical": 0.026087499543771705,
+          "areaCanonical": 0.000011690941171783908,
+          "meanWidthCanonical": 0.0004481434164346762
+        },
+        {
+          "component": 4826,
+          "triangles": 1,
+          "lengthCanonical": 0.0063379131957417385,
+          "areaCanonical": 0.000002873179415786018,
+          "meanWidthCanonical": 0.0004533320869267229
+        },
+        {
+          "component": 9882,
+          "triangles": 2,
+          "lengthCanonical": 0.014141636596240167,
+          "areaCanonical": 0.000004149248776019081,
+          "meanWidthCanonical": 0.00029340654794666695
+        },
+        {
+          "component": 6234,
+          "triangles": 2,
+          "lengthCanonical": 0.015280117125536598,
+          "areaCanonical": 0.000011706068471355465,
+          "meanWidthCanonical": 0.0007660980851901931
+        },
+        {
+          "component": 6876,
+          "triangles": 2,
+          "lengthCanonical": 0.009749302765785096,
+          "areaCanonical": 0.0000020083264920336825,
+          "meanWidthCanonical": 0.00020599693539950854
+        },
+        {
+          "component": 6912,
+          "triangles": 2,
+          "lengthCanonical": 0.01632859224809927,
+          "areaCanonical": 0.000011148029022387284,
+          "meanWidthCanonical": 0.0006827305656851693
+        },
+        {
+          "component": 7328,
+          "triangles": 1,
+          "lengthCanonical": 0.009563474119348318,
+          "areaCanonical": 0.000006100187657960277,
+          "meanWidthCanonical": 0.0006378631428111148
+        },
+        {
+          "component": 9097,
+          "triangles": 2,
+          "lengthCanonical": 0.017027934740403435,
+          "areaCanonical": 0.00001160345228594798,
+          "meanWidthCanonical": 0.0006814362671014715
+        }
+      ],
+      "sourceTriangles": 10398,
+      "retainedTriangles": 10276,
+      "sourceFit": [
+        0.27999999999999997,
+        0,
+        0,
+        0,
+        0,
+        0.27999999999999997,
+        0,
+        0,
+        0,
+        0,
+        0.27999999999999997,
+        0,
+        0.0006152343749999999,
+        0.826041015625,
+        -0.025794921874999998,
+        1
+      ],
+      "maximumReliefCanonical": 0.0011499977239752114,
+      "reliefVertices": 2901,
+      "method": "remove tiny isolated shards, preserve native locks and add continuous outward groom relief to broad fringe",
+      "finish": {
+        "method": "low-amplitude relief-aware volume normals; face winding agrees with normal field",
+        "modules": [
+          {
+            "lod": "high",
+            "module": "fringe",
+            "adjustedNormalVertices": 6085,
+            "maximumNormalChangeDegrees": 3.5255499966555783,
+            "windingCorrections": 1
+          },
+          {
+            "lod": "high",
+            "module": "side-left",
+            "adjustedNormalVertices": 138,
+            "maximumNormalChangeDegrees": 0.16661834952590668,
+            "windingCorrections": 0
+          },
+          {
+            "lod": "high",
+            "module": "side-right",
+            "adjustedNormalVertices": 119,
+            "maximumNormalChangeDegrees": 0.1383249174150674,
+            "windingCorrections": 0
+          },
+          {
+            "lod": "high",
+            "module": "rear",
+            "adjustedNormalVertices": 0,
+            "maximumNormalChangeDegrees": 0,
+            "windingCorrections": 0
+          },
+          {
+            "lod": "high",
+            "module": "roots",
+            "adjustedNormalVertices": 0,
+            "maximumNormalChangeDegrees": 0,
+            "windingCorrections": 0
+          },
+          {
+            "lod": "low",
+            "module": "fringe",
+            "adjustedNormalVertices": 2664,
+            "maximumNormalChangeDegrees": 3.5122372118400254,
+            "windingCorrections": 1
+          },
+          {
+            "lod": "low",
+            "module": "side-left",
+            "adjustedNormalVertices": 83,
+            "maximumNormalChangeDegrees": 0.24838965714242792,
+            "windingCorrections": 0
+          },
+          {
+            "lod": "low",
+            "module": "side-right",
+            "adjustedNormalVertices": 77,
+            "maximumNormalChangeDegrees": 0.13843090984977222,
+            "windingCorrections": 0
+          },
+          {
+            "lod": "low",
+            "module": "rear",
+            "adjustedNormalVertices": 0,
+            "maximumNormalChangeDegrees": 0,
+            "windingCorrections": 0
+          },
+          {
+            "lod": "low",
+            "module": "roots",
+            "adjustedNormalVertices": 0,
+            "maximumNormalChangeDegrees": 0,
+            "windingCorrections": 0
+          }
+        ]
+      }
+    }
+  },
+  "preprocessed": true,
+  "runtimeCollisionQueries": 0,
+  "checks": [
+    {
+      "name": "all ten separate near/far hair modules survive GLB round trip",
+      "passed": true
+    },
+    {
+      "name": "preprocessed identity and head dependency survive GLB round trip",
+      "passed": true
+    }
+  ]
+}
