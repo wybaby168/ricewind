@@ -1,3 +1,16 @@
+# 阳菜子 V14 · 编辑入口
+
+[Blender 工程](hinako-v14.blend)　·　[发型引导线](hinako-v14-guides.blend)　·　[人像渲染](../validation-v14/blender-preview.png)　·　[局部特写](hinako-v14-eyes.jpg)　·　[交互对照](../validation-v14/review.html)　·　[静态模型 GLB](hinako-head-modules-v14.glb)　·　[文件清单](hinako-head-modules-v14.json)
+
+在 Blender 5.2.1 LTS 打开工程后，按 F12 渲染。切到前视正交视图，打开视图叠加层，启用集合 05，就能把原画叠在按瞳距对齐的头模上。参考图已内嵌，渲染和游戏均不显示这张图。
+
+- 集合 01 包含运行时静态导出的 18 个部件。四组头发可分别编辑偏移和蓬松度，双眼各有眼球、虹膜、瞳孔和角膜。
+- 集合 02 保留高低两级头部形态键。启用单个头模时先隐藏集合 01 和 04，注意两个坐标原点的差别。
+- 集合 03 包含摄影机、柔光和眼神光。集合 04 包含 2,019 条只供 Cycles 预览的细丝，改变发束形状后应当重新生成。
+- 游戏用的 73 条贝塞尔引导曲线由 [groom-v14.py](../scripts/groom-v14.py) 生成。详见[重建顺序](../START_HERE_中文.md)。运行时共享一张八格图集，通过同一套参数处理两个细节级别。着色、风动、对焦和眨眼的最终表现以浏览器为准。
+
+---
+
 # 阳菜子 V13 · 编辑入口
 
 [交互对照页](../validation-v13/review.html)　·　[游戏模型对照图](hinako-v13-review.jpg)　·　[Blender 棚拍](../validation-v13/blender-preview.png)　·　[Blender 工程](hinako-v13.blend)　·　[静态 GLB](hinako-head-modules-v13.glb)　·　[模型清单](hinako-head-modules-v13.json)

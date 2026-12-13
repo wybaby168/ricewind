@@ -1,10 +1,10 @@
 # 稻风 · 阳菜子的夏日
 
-**[直接游玩](https://wybaby168.github.io/ricewind/)**　·　[下载离线版](https://github.com/wybaby168/ricewind/raw/main/standalone/ricewind.html)　·　[头部建模工程](art/hinako-v13.blend)　·　[实测记录](validation-v13/README.md)
+**[直接游玩](https://wybaby168.github.io/ricewind/)**　·　[下载离线版](https://github.com/wybaby168/ricewind/raw/main/standalone/ricewind.html)　·　[头部建模工程](art/hinako-v14.blend)　·　[实测记录](validation-v14/README.md)
 
 在水田与山林之间骑行，在外婆的老屋门口停下车，翻翻相册，听一会儿风铃。沿途有五张明信片可以收集。天气和光线随时间改变，也可以在旅途设置里选择清晨、晴空或一场阵雨。
 
-[![稻风 · 乡间骑行实机画面](validation-v13/riding.jpg)](https://wybaby168.github.io/ricewind/)
+[![稻风 · 乡间骑行实机画面](validation-v14/riding.jpg)](https://wybaby168.github.io/ricewind/)
 
 ## 开始游玩
 
@@ -18,17 +18,16 @@
 
 <br clear="right">
 
-## 阳菜子 · V13
+## 阳菜子 · V14
 
-[![原画、V12 与 V13 的正面造型对照](art/hinako-v13-review.jpg)](art/hinako-v13-review.jpg)
+[![原画、V13 与 V14 的刘海和双眼特写](art/hinako-v14-eyes.jpg)](art/hinako-v14-eyes.jpg)
 
-- 在 Blender 调整眼睑、眼下弧面、鼻根、笑肌和唇形。双眼根据同一个目标转动，站定后靠近镜头会短暂对视，移动时视线逐渐转向前方。
-- 重做内外眼角和眨眼时的眼睑内壁，缝合眼眶裁切后没有对齐的三角面。用两级模型在不同角度检查睁眼、半闭和闭眼。
-- 用偏分的多层发束塑造刘海、鬓角和后发。发根较密，末端透光。低细节级别减少发片与睫毛，保留发夹和眼睛的完整结构。
+- 参照原画，在 Blender 里重新梳理偏分短发。刘海从发缝向左轻扫，发夹下方和耳朵上方留出细碎鬓发。每束头发的末端逐渐透光。
+- 虹膜保留茶棕色的深浅变化。角膜随光线和视角产生反光，眼睑在眨眼时跟着眼球表面闭合。站定时人物会短暂看向镜头，骑行时仍以看路为主。
 
-[眼角修复前后](art/hinako-v13-socket.jpg)　·　[眼部放大](art/hinako-v13-eyes.jpg)　·　[转侧](art/hinako-v13-turn.jpg)　·　[网页侧脸实拍](validation-v13/game-side.jpg)　·　[Blender 棚拍](validation-v13/blender-preview.png)
+[8 秒动态近景](https://github.com/wybaby168/ricewind/raw/main/validation-v14/portrait-motion.mp4)　·　[正面对比](art/hinako-v14-review.jpg)　·　[转头对比](art/hinako-v14-turn.jpg)　·　[游戏内侧脸](validation-v14/game-side.jpg)　·　[Blender 渲染图](validation-v14/blender-preview.png)
 
-### 从走路到跑步
+### 从走路到跑步 · V13 动作沿用至今
 
 [![左右对照同速度下的步幅与摆臂](validation-v13/running.jpg)](https://github.com/wybaby168/ricewind/raw/main/validation-v13/run-comparison.mp4)
 
@@ -36,14 +35,14 @@
 
 ## 性能与验证
 
-| 文件合计 | V12 | V13 |
+| 文件合计 | V13 | V14 |
 | --- | ---: | ---: |
-| 手机网页首载 | 9.97 MB | 7.26 MB |
-| 完整离线 HTML | 16.70 MB | 13.42 MB |
+| 手机网页首载 | 7.26 MB | 7.28 MB |
+| 完整离线 HTML | 13.42 MB | 13.45 MB |
 
-网页只传输梳理头发所需的尺寸和发根，加载时生成各层发束。两种资源在运行时生成的发型几何已逐项对比。桌面和移动版分别使用不同尺寸的纹理。首载为浏览器选择的文件总大小，实际网络流量受缓存和传输压缩影响。
+网页加载发根、发束范围和 Blender 引导曲线，再按距离生成 503 束或 146 束头发。压缩前后两档共十个模块的渲染数据完全一致。桌面和移动版分别使用不同尺寸的纹理。首载为浏览器选择的文件总大小，实际网络流量受缓存和传输压缩影响。
 
-[角色与动作检查、手机测试范围和网页验证](validation-v13/README.md)　·　[移动版人物特写](validation-v13/mobile-face.jpg)
+[角色与动作检查、手机测试范围和网页验证](validation-v14/README.md)　·　[移动版人物特写](validation-v14/mobile-face.jpg)
 
 ## 开发与美术
 
@@ -62,4 +61,4 @@ npm run preview
 
 ## 素材与依赖
 
-角色身体、基础动作、头发、头模和口腔沿用原工程中的 Meshy 素材，V13 在本地用 Blender 和游戏骨骼完成精修。原工程保留了角色设定、场景参考与资源来源。游戏以 Three.js 驱动，环境声由浏览器合成。第三方依赖声明见 [third_party](third_party/README.md)，参考模型的原始许可见 [MakeHuman 资源目录](src/references/makehuman/)。
+角色身体、基础动作、头发、头模和口腔沿用原工程中的 Meshy 素材，V14 沿用角色骨骼，在本地用 Blender 与游戏着色器完成精修。原工程保留了角色设定、场景参考与资源来源。游戏以 Three.js 驱动，环境声由浏览器合成。第三方依赖声明见 [third_party](third_party/README.md)，参考模型的原始许可见 [MakeHuman 资源目录](src/references/makehuman/)。

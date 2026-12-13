@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稻风 · 阳菜子的刘海与眼神</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--pine:#233f35;--sub:#576c62;--line:#ccd0c6;--paper:#f6f5ee}
+body{margin:0;background:var(--paper);color:var(--pine);font:16px/1.6 system-ui,"PingFang SC",sans-serif}
+main{margin:0 auto;max-width:1660px;padding:25px 3.25vw 40px}
+header,nav,footer,.section,figcaption{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+header,.section,footer{justify-content:space-between}
+header{border-top:2px solid var(--pine);padding:20px 0}
+h1,h2,p,figure{margin:0}
+h1,h2{font-weight:600;font-size:26px;line-height:1.5;letter-spacing:.04em}
+h1 small{font-size:17px;font-weight:500;color:var(--sub);margin:0 0 0 18px;padding:0 0 0 17px;border-left:1px solid var(--line)}
+nav{gap:4px}
+button{font:inherit;padding:6px 17px;border-radius:22px;color:inherit;background:transparent;border:0;cursor:pointer}
+button:hover{background:#e4e8df}
+button[aria-pressed=true]{background:var(--pine);color:#fff}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.24em}
+a:hover{color:#966735}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.photo{display:block;position:relative;overflow:hidden;aspect-ratio:1000/1050;background:#768182}
+img{display:block;width:100%;height:auto}
+#ref{background:#e8e3e0}
+#ref img{position:absolute;width:73%;left:11.72%;top:11.1%;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 3%);mask-composite:intersect}
+.macro #ref img{width:150%;left:-28.6%;top:-25.1%;mask:none}
+figcaption{padding:13px 0;line-height:1.5}
+strong{font-size:18px;font-weight:600}
+figcaption span,footer,p{font-size:14px;color:var(--sub)}
+footer{padding:14px 0 2px;border-top:1px solid var(--line)}
+.section{margin:36px 0 16px}
+.section h2{font-size:22px}
+.extras{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+#split{display:block;position:relative;overflow:hidden;isolation:isolate;width:100%;aspect-ratio:1000/574;--edge:50%;background:#768182}
+#split img{position:absolute;top:-16%;pointer-events:none}
+#split .old{clip-path:inset(0 calc(100% - var(--edge)) 0 0)}
+#split input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+#split:focus-within{outline:3px solid #cb8734;outline-offset:3px}
+#split i{position:absolute;left:var(--edge);top:0;bottom:0;border-left:2px solid #fff;pointer-events:none}
+#split i:after{position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);content:'‹  ›';color:#183629;font:600 22px/42px system-ui;white-space:pre;background:white;width:42px;height:42px;border-radius:50%;text-align:center;box-shadow:0 1px 12px #30271940}
+#split b{position:absolute;top:16px;left:18px;font-size:14px;color:#fff;background:#172b23bf;border-radius:3px;padding:3px 10px;font-weight:500}
+#split b:last-of-type{left:auto;right:18px}
+.sample img{aspect-ratio:1400/1210;object-fit:cover}
+#real{padding-bottom:10px}
+.motion{background:#e3e7de;display:grid;grid-template-columns:minmax(300px,620px) 1fr;margin:35px 0 0;align-items:center;gap:4vw}
+video{display:block;width:100%;height:auto;aspect-ratio:960/1008;background:#768182}
+.motion article{padding:18px 3vw 18px 0}
+.motion p{font-size:16px;margin:12px 0;max-width:26em}
+.motion a{font-size:15px}
+@media(max-width:940px){.motion{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.motion{grid-template-columns:1fr;gap:0}.motion article{padding:20px}.motion p{font-size:14px}}
+@media(max-width:940px){h1{font-size:23px}header{gap:10px}figcaption{display:block}figcaption span{display:block;margin-top:3px}button{padding:5px 13px}nav{gap:2px}}
+@media(max-width:680px){main{padding:14px 14px 24px}header{padding:15px 0}h1{font-size:21px}h1 small{font-size:13px;margin-left:10px;padding-left:10px}nav{width:100%;justify-content:space-between}button{padding:6px 10px;font-size:14px}.grid{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}.grid figure:last-child{grid-column:1/-1}figcaption{padding:6px 0 10px}strong{font-size:15px}figcaption span{font-size:12px}.section{margin:24px 0 12px;gap:4px}.section h2{font-size:19px}.extras{font-size:14px;gap:10px 17px}#split i:after{width:34px;height:34px;line-height:34px}#split b{top:7px;left:7px;padding:2px 6px;font-size:12px}#split b:last-of-type{right:7px}}
+</style>
+</head>
+<body><main>
+<div id="comparison">
+<header><h1>稻风 · 阳菜子<small>刘海与眼神</small></h1><nav aria-label="选择对照视角">
+<button data-view="eyes" aria-pressed="true">特写</button><button data-view="front">正面</button><button data-view="turn">转头</button><button data-view="side">侧面</button><button data-view="half">眨眼</button><button data-view="low">远景</button>
+</nav></header>
+<div class="grid macro" id="portraits">
+<figure><a class="photo" id="ref" href="../src/references/hinako-head-reference-v7.png"><img src="../src/references/hinako-head-reference-v7.png" alt="角色正面原画"></a><figcaption><strong>原画</strong><span>阳菜子的角色设定</span></figcaption></figure>
+<figure><a class="photo" id="v13" href="../validation-v13/portraits/v13-eyes.png"><img src="../validation-v13/portraits/v13-eyes.png" alt="V13 游戏头模"></a><figcaption><strong>V13</strong><span>上一版游戏模型</span></figcaption></figure>
+<figure><a class="photo" id="v14" href="portraits/v14-eyes.png"><img src="portraits/v14-eyes.png" alt="V14 游戏头模"></a><figcaption><strong>V14</strong><span>弧形刘海、渐细发梢与角膜反光</span></figcaption></figure>
+</div>
+<footer><p>两版使用相同的 WebGL 机位和光照。点击图片可查看原图。</p><div class="extras"><a href="portrait-motion.mp4">观看转头与眨眼</a><a href="blender-preview.png">查看 Blender 渲染图 ↗</a></div></footer>
+</div>
+<section class="motion"><video playsinline controls muted loop preload="none" poster="portraits/v14-turn.png" aria-label="阳菜子八秒动态近景" src="portrait-motion.mp4"></video>
+<article><h2>视线跟随与眨眼</h2><p>镜头绕到侧面，再从眼前掠过。看她的目光如何跟上镜头，留意眨眼时眼角的贴合，以及耳边碎发的摆动。</p><p>用游戏中的头部模型和动画控制器逐帧渲染，时长 8 秒。</p><a href="portrait-motion.mp4">单独打开视频 ↗</a></article></section>
+<div class="section"><h2>拖动看细节</h2><p>向左看更多新版，向右看更多旧版。</p></div>
+<label id="split"><img src="portraits/v14-eyes.png" alt="新版近景"><img class="old" src="../validation-v13/portraits/v13-eyes.png" alt="旧版近景"><i></i><b>V13</b><b>V14</b><input type="range" value="50" min="0" max="100" aria-label="调整旧版画面的占比"></label>
+<div class="section"><h2>游戏内特写</h2><div class="extras"><a href="portraits/v14-blink.png">闭眼</a><a href="portraits/v14-behind.png">发尾</a><a href="portraits/v14-noaa.png">关闭抗锯齿</a></div></div>
+<div class="grid" id="real">
+<figure><a class="sample" href="game-side.jpg"><img src="game-side.jpg" alt="左侧头发与近侧眼角"></a></figure>
+<figure><a class="sample" href="game-other.jpg"><img src="game-other.jpg" alt="右侧发夹和耳边碎发"></a></figure>
+<figure><a class="sample" href="game-front.jpg"><img src="game-front.jpg" alt="转头看向镜头"></a></figure>
+</div>
+<footer><a href="../standalone/ricewind.html">打开离线游戏</a><a href="../art/hinako-v14.blend">Blender 工程</a><a href="README.md">测试记录</a><a href="https://wybaby168.github.io/ricewind/">在线游玩 ↗</a></footer>
+</main>
+<script>
+const buttons=document.querySelectorAll('nav button');
+for(const button of buttons)button.onclick=()=>{
+ const view=button.dataset.view;
+ document.getElementById('portraits').classList.toggle('macro',view==='eyes'||view==='half');
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
+ for(const version of ['v13','v14']){
+  const a=document.getElementById(version);
+  const dir=version==='v13'?'../validation-v13/':'';
+  a.href=a.firstElementChild.src=dir+'portraits/'+version+'-'+view+'.png';
+ }
+};
+const slider=document.querySelector('#split input');
+slider.oninput=()=>slider.parentElement.style.setProperty('--edge',slider.value+'%');
+</script>
+</body></html>

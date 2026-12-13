@@ -1,7 +1,7 @@
 // Render actual GLB poses or the live character controller using the same camera and light.
 // node tests/v13-run-preview.mjs work/run [run,walk,transition,clip-run,clip-walk,idle] [src]
 // FRAMES=120 exports a numbered 60 Hz sequence for each requested motion.
-// FRAMES=360 RICEWIND_ART_VERSION=13 node tests/v13-run-preview.mjs work/video follow src
+// FRAMES=360 RICEWIND_ART_VERSION=14 node tests/v13-run-preview.mjs work/video follow src
 // "follow" exports idle, walk, run and stop in one 480 × 720 camera view.
 // Optional SUPERSAMPLE=2 renders at twice the width and height before resolving each frame.
 import fs from 'node:fs';
@@ -35,7 +35,7 @@ try{
  await page.evaluate(async ({count,art,follow,samples})=>{
   window.mobileGPU=false;
   const loader=new GLTFLoader();
-  const [rig,head,hair,oral,raw]=await Promise.all(['hinako-game.glb','hinako-head-v'+art+'.glb','hinako-bob-v'+art+'.glb','hinako-oral.glb','hinako-game.glb'].map(file=>loader.loadAsync(file)));
+  const [rig,head,hair,oral,raw]=await Promise.all(['hinako-game.glb','hinako-head-v'+(Number(art)===14?13:art)+'.glb','hinako-bob-v'+art+'.glb','hinako-oral.glb','hinako-game.glb'].map(file=>loader.loadAsync(file)));
   const clip=name=>({animations:rig.animations.filter(c=>c.name===name||c.name.startsWith(name+'_'))});
   const actor=createRider(T,{meshy:{rig,head,hair,oral,walk:clip('walk'),run:clip('run'),idle:clip('idle')}});
   const rawGroup=new T.Group(),bounds=new T.Box3().setFromObject(raw.scene),scale=1.585/bounds.getSize(new T.Vector3()).y;
@@ -115,7 +115,7 @@ try{
    }
    if(count||index===columns-1)return sheet.toDataURL('image/png').split(',')[1];
   };
- },{count,follow,samples,art:process.env.RICEWIND_ART_VERSION||'13'});
+ },{count,follow,samples,art:process.env.RICEWIND_ART_VERSION||'14'});
  for(const key of selection.split(',')){
   if(!follow&&!/^(clip-)?(walk|run|idle)$|^transition$/.test(key))throw Error('Unknown gait '+key);
   const period=await page.evaluate(name=>window.setup(name),key);

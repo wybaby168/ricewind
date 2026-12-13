@@ -12,7 +12,10 @@ from mathutils import Vector, Quaternion
 
 root = Path(__file__).resolve().parents[1]
 src, art = root/'src/assets', root/'art'
-evidence = root/'validation-v13'
+# The V14 assembly deliberately reuses this evaluated facial topology and
+# its skin maps. Keep its snapshots separate from the original V13 master.
+edition = 14 if '--v14' in sys.argv else 13
+evidence = root/f'validation-v{edition}'
 evidence.mkdir(exist_ok=True)
 raw = (src/'hinako-head-v11.glb').read_bytes()
 nj = struct.unpack_from('<I',raw,12)[0]
@@ -236,7 +239,7 @@ else:
 # origins. Never render two LODs or the neutral head and the study together.
 assembled = '--assemble' in sys.argv
 if assembled:
-    snapshot = art/'hinako-head-modules-v13.glb'
+    snapshot = art/f'hinako-head-modules-v{edition}.glb'
     manifest = json.loads(snapshot.with_suffix('.json').read_text())
     assert manifest['passed'] and manifest['sha256']==sha256(snapshot.read_bytes()).hexdigest()
     assert all(sha256((root/p).read_bytes()).hexdigest()==h for p,h in manifest['sourceHashes'].items())
@@ -335,7 +338,9 @@ bpy.ops.outliner.orphans_purge(do_recursive=True)
 if assembled:
     import runpy
     runpy.run_path(str(root/'scripts/finish-v13-studio.py'))
-    runpy.run_path(str(root/'scripts/groom-v13.py'))
+    runpy.run_path(str(root/f'scripts/groom-v{edition}.py'))
+    if edition==14:
+        runpy.run_path(str(root/'scripts/finish-v14-studio.py'))
 # The glTF importer already packed every image. Do not try to re-read
 # unnamed embedded images from the project directory.
 for im in bpy.data.images:
@@ -345,6 +350,6 @@ for im in bpy.data.images:
         im.filepath_raw='//textures/'+filename
         for packed in im.packed_files: packed.filepath=im.filepath
 bpy.context.preferences.filepaths.save_version=0
-target=art/('hinako-v13.blend' if assembled else 'hinako-sculpt-v13.blend')
+target=art/(f'hinako-v{edition}.blend' if assembled else 'hinako-sculpt-v13.blend')
 if assembled or '--study' in sys.argv:
     bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True)

@@ -3,12 +3,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-process.env.RICEWIND_ART_VERSION='13';
-const {createCharacter,THREE:T,root,validationDir,sourceRoot,headAssetPath}=await import('./character-runtime.mjs');
+process.env.RICEWIND_ART_VERSION??='13';
+const {createCharacter,THREE:T,root,artVersion,validationDir,sourceRoot,headAssetPath}=await import('./character-runtime.mjs');
 
 const V=(...args)=>new T.Vector3(...args);
 const results=[];
-const step=.0001,margin=.0012,distance=.24;
+// The farther eye is most vulnerable at the outer corner. Sample its full
+// window at eight times the linear density to catch sub-pixel separations.
+const fine=process.argv.includes('--far-detail');
+const views=fine?[-40]:[-40,-30,-20,0,25,40,55,70,85],pitches=fine?[0]:[-16,0,16];
+const step=fine?.0000125:.0001,margin=.0012,distance=.24;
 const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const headAssetHash=hash(headAssetPath);
 const sourceHashes=Object.fromEntries(['eye-parts.js','facial-rig.js','facial-landmarks.js'].map(name=>[name,hash(path.join(sourceRoot,name))]));
@@ -176,7 +180,7 @@ try{
       face.setExpression({blink});
       if(face.metrics.activeLod!==lod)throw Error('Unexpected head LOD: '+face.metrics.activeLod);
       const scene=capture();
-      for(const eye of face.eyes)for(const degrees of [-40,-30,-20,0,25,40,55,70,85])for(const pitch of [-16,0,16]){
+      for(const eye of face.eyes)for(const degrees of views)for(const pitch of pitches){
         results.push(inspect(scene,eye,lod,blink,degrees*Math.sign(eye.centre.x),pitch));
       }
     }
@@ -185,7 +189,7 @@ try{
 
 const failures=results.filter(r=>!r.passed);
 const report={
-  version:13,passed:!failures.length,views:results.length,failedViews:failures.length,
+  version:artVersion,passed:!failures.length,views:results.length,failedViews:failures.length,
   counts:Object.fromEntries(Object.keys(results[0].counts).map(k=>[k,results.reduce((s,r)=>s+r.counts[k],0)])),
   referenceRays:results.reduce((s,r)=>s+r.rays+r.exterior,0),
   rays:results.reduce((s,r)=>s+r.rays,0),escaped:results.reduce((s,r)=>s+r.escaped,0),
@@ -194,7 +198,7 @@ const report={
   limits:['Sampled geometry only; hair and clothing are deliberately excluded. No inference about shader colour, every pixel or every intermediate pose.'],
   results
 };
-const output=path.resolve(process.argv[2]||path.join(root,validationDir,'eyes','eye-socket.json'));
+const output=path.resolve(process.argv.slice(2).find(v=>!v.startsWith('--'))||path.join(root,validationDir,'eyes',fine?'eye-socket-expanded.json':'eye-socket.json'));
 fs.mkdirSync(path.dirname(output),{recursive:true});
 fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({output,passed:report.passed,views:report.views,rays:report.rays,escaped:report.escaped,failedViews:failures.length,counts:report.counts,worst:failures.sort((a,b)=>b.escaped-a.escaped)[0]},null,2));

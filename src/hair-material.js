@@ -117,41 +117,44 @@ window.applyHinakoHairMaterial=function(T,options){
 window.HinakoHairFinish={hairMask,finishColour};
 })();
 
-/* V13 fibre atlas. Each strip follows one curve in the groom. The eight
- * patterns run from dense undercoat to broken, backlit outer wisps. */
+/* The two atlas strips per depth represent core, broken locks, loose strands
+ * and fine flyaways from the Blender groom. Store pixel coverage and pigment
+ * separately. The transparent gutters protect neighbouring strips at minification. */
 (function(){
 'use strict';
 window.createHinakoFibreMap=function(T){
  const stripe=128,width=stripe*8,height=128,data=new Uint8Array(width*height*4);
- let seed=136779;
+ let seed=146779;
  function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}
- const clamp=x=>Math.max(0,Math.min(1,x));
+ const saturate=x=>Math.max(0,Math.min(1,x));
+ const smooth=x=>{x=saturate(x);return x*x*(3-2*x);};
+ for(let i=0;i<data.length;i+=4){data[i]=183;data[i+1]=179;data[i+2]=175;}
  for(let tile=0;tile<8;tile++){
-  const group=tile>>1,count=[176,106,43,17][group];
-  for(let j=0;j<height;j++){
-   for(let x=0;x<stripe;x++){
-    const k=(j*width+tile*stripe+x)*4;
-    data[k]=185;data[k+1]=184;data[k+2]=182;
-   }
-  }
+  const layer=tile>>1,count=[167,103,42,13][layer];
   for(let i=0;i<count;i++){
-   const centre=(i+random())/count,base=5+(stripe-10)*centre;
-   const stop=1-[.052,.091,.100,.108][group]*random()-.027*(2*centre-1)**2;
-   const curl=(random()-.5)*.084,shift=random()*6;
-   const colour=135+random()*92,highlight=22*random(),radius=[1.8,1.42,1.28,1.19][group]*(.75+.53*random());
-   for(let y=0;y<height;y++){
-    const t=y/(height-1),u=t/stop;
-    if(u>=1)break;
-    const p=base+Math.sin(5*t+shift)*1.4+t*t*stripe*curl+2.6*Math.sin(3*t+tile+centre*9);
-    const span=radius*(1-.90*clamp((u-.90)*10));
-    const rootFade=clamp(t*99),opacity=clamp((1-u)*65)*rootFade;
-    for(let x=Math.max(1,Math.floor(p-span));x<=Math.min(stripe-2,Math.ceil(p+span));x++){
-     const alpha=clamp(span+.55-Math.abs(x-p))*opacity;
-     const k=(y*width+tile*stripe+x)*4;
-     const brightness=colour+highlight*(1-Math.abs(x-p)/radius);
-     data[k]+=Math.round((brightness-data[k])*alpha);
-     data[k+1]+=Math.round((brightness*.988-data[k+1])*alpha);
-     data[k+2]+=Math.round((brightness*.965-data[k+2])*alpha);
+   const u=(i+random())/count,base=6+(stripe-12)*u;
+   // Vary length within each lock. Shorter neighbours break up the
+   // silhouette below the temples, while narrow wisp tips extend farther.
+   const edge=4*u*(1-u),taper=[.106,.093,.088,.085][layer];
+   const stop=.998-taper*(.11+.75*random()+.54*(1-edge));
+   const phase=random()*Math.PI*2,curl=(random()-.5)*.14,drift=random()-.5;
+   const tone=125+random()*97+22*Math.sin(u*18+tile);
+   const radius=[1.67,1.30,.98,1.21][layer]*(.70+random()*.58);
+   const strength=(.82+.18*random())*(.40+.60*smooth(edge*2.17));
+   for(let y=1;y<height;y++){
+    const t=y/(height-1),v=t/stop;
+    if(v>=1)break;
+    const p=base+Math.sin(t*4+phase)*1.68+stripe*curl*t*t
+       +3.4*Math.sin(3.5*t+tile+u*9)+drift*3*Math.sin(6*t+phase);
+    const span=radius*(1-.93*smooth((v-.78)/.22));
+    const coverage=strength*smooth(t*58)*smooth((1-v)*14);
+    for(let x=Math.max(2,Math.floor(p-span));x<=Math.min(stripe-3,Math.ceil(p+span));x++){
+     const dist=Math.abs(x-p),k=(y*width+tile*stripe+x)*4;
+     const alpha=saturate(span+.50-dist)*coverage*smooth(Math.min(x,stripe-x-1)/8);
+     const c=tone+18*(1-dist/radius)+5*Math.sin(phase+t*11);
+     data[k]+=Math.round((c-data[k])*alpha);
+     data[k+1]+=Math.round((c*.985-data[k+1])*alpha);
+     data[k+2]+=Math.round((c*.958-data[k+2])*alpha);
      data[k+3]+=Math.round((255-data[k+3])*alpha);
     }
    }
@@ -163,35 +166,51 @@ window.createHinakoFibreMap=function(T){
  tex.name='阳菜子 · 分束发丝';return tex;
 };
 window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}){
- const m=new T.MeshPhysicalMaterial({color:atlas?0x3c3030:0x241c1c,roughness:.49,metalness:0,anisotropy:.55,clearcoat:0,specularIntensity:.48,side:T.DoubleSide,vertexColors:!!atlas,alphaToCoverage:!!atlas});
+ // One blended pass per module. Guides are emitted from the inside out
+ // and write depth. Tiny coverages must not hide the next layer, even
+ // when the GPU has no multisampled framebuffer.
+ const m=new T.MeshPhysicalMaterial({color:atlas?0x443738:0x251c1b,roughness:.47,metalness:0,anisotropy:.55,clearcoat:0,specularIntensity:.48,side:T.DoubleSide,vertexColors:!!atlas,transparent:true,forceSinglePass:true});
  if(atlas)m.color.multiplyScalar(3);
  m.name=atlas?'阳菜子 · 轻透栗发 · '+lod:'阳菜子 · 发根层 · '+lod;
  m.hinakoFibreMap=atlas;
- m.onBeforeCompile=function(shader,renderer){
+ m.onBeforeCompile=function(shader){
   if(atlas)shader.uniforms.hinakoFibreMap={value:atlas};
-  // Maintain a dense core when the mip chain averages thin fibres over
-  // several MSAA samples. Sparse ends retain continuous edge coverage.
-  const aa=!!renderer?.getContext?.()?.getContextAttributes?.()?.antialias;
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 hinakoHairData;\nvarying vec4 vHinakoFlow;\nvarying vec2 vHinakoLock;')
    .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvec3 hinakoDirection=hinakoHairData.yzw;')
    .replace('#include <skinnormal_vertex>','#include <skinnormal_vertex>\n#ifdef USE_SKINNING\nhinakoDirection=(skinMatrix*vec4(hinakoDirection,0.0)).xyz;\n#endif')
    .replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\nvHinakoFlow=vec4(normalize((modelViewMatrix*vec4(hinakoDirection,0.0)).xyz),hinakoHairData.x);\nvHinakoLock=uv;');
+  if(!atlas)shader.vertexShader=shader.vertexShader
+   .replace('#include <common>','#include <common>\nattribute vec3 hinakoCanonical;')
+   .replace('vHinakoLock=uv;',`vec3 rest=hinakoCanonical;
+    float front=smoothstep(.012,.070,rest.z);
+    float rim=mix(.835,.865,front);
+    float fade=smoothstep(rim-.002,rim+.031,rest.y);
+    vHinakoLock=vec2(mix(1.,fade,smoothstep(-.022,.036,rest.z)),0.);`);
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vHinakoFlow;\nvarying vec2 vHinakoLock;'+(atlas?'\nuniform sampler2D hinakoFibreMap;':''))
    .replace('#include <normal_fragment_begin>',T.ShaderChunk.normal_fragment_begin
     .replace('normal *= faceDirection;','vec3 hinakoView=normalize(vViewPosition); normal=normalize(normal-2.0*min(0.0,dot(normal,hinakoView))*hinakoView);')
     .replace('tbn[0] *= faceDirection;','').replace('tbn[1] *= faceDirection;',''))
    .replace('#include <color_fragment>',`#include <color_fragment>
     ${atlas?`vec4 fibres=texture2D(hinakoFibreMap,vHinakoLock);
-    ${aa?'if(fibres.a<0.065)discard;float endFade=smoothstep(.63,.99,vHinakoLock.y);diffuseColor.a=smoothstep(.348-.09*endFade,.43+.28*endFade,fibres.a);':'if(fibres.a<0.51)discard;'}
-    diffuseColor.rgb*=fibres.rgb*vec3(1.14,1.12,1.045);
-    float grain=fibres.g-0.47;`:'float grain=0.0;'}
+    float layer=floor(vHinakoLock.x*4.);
+    float tail=smoothstep(.76,1.,vHinakoLock.y);
+    float body=1.-smoothstep(.66,.88,vHinakoLock.y);
+    float coverage=min(1.,fibres.a*(1.38-.095*layer-.38*tail));
+    coverage=mix(coverage,smoothstep(.04,.87,fibres.a),body*.48);
+    if(coverage<.022) discard;
+    diffuseColor.a=coverage;
+    diffuseColor.rgb*=fibres.rgb*vec3(1.16,1.13,1.04);
+    float grain=fibres.g-0.47;
+    diffuseColor.rgb*=vec3(1.0)+grain*vec3(.53,.45,.42);`:`float grain=0.;
+    diffuseColor.a=vHinakoLock.x;
+    if(diffuseColor.a<.025)discard;`}
     diffuseColor.rgb*=vHinakoFlow.w;`)
    .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
     roughnessFactor=clamp(roughnessFactor-0.25*grain,0.38,0.65);`)
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
     normal=normalize(normal+cross(normal,vHinakoFlow.xyz)*(grain*0.22));`)
    .replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
-    material.specularColor=vec3(0.017,0.0160,0.0155);
+    material.specularColor=vec3(0.018,0.0165,0.016);
     material.specularF90=0.45;
     #ifdef USE_ANISOTROPY
      vec3 fibreT=vHinakoFlow.xyz-normal*dot(normal,vHinakoFlow.xyz);
@@ -202,14 +221,18 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
     #if NUM_DIR_LIGHTS > 0 && defined(USE_ANISOTROPY)
      vec3 halfLight=directionalLights[0].direction+geometryViewDir;
      halfLight*=inversesqrt(max(0.0001,dot(halfLight,halfLight)));
-     float incidence=dot(fibreT,halfLight)+0.11*grain;
-     float mainGlint=exp2(-90.0*pow2(incidence+0.043));
-     float warmGlint=exp2(-30.0*pow2(incidence-0.156));
-     vec3 sheen=(mainGlint*vec3(0.89,1.24,1.47)+warmGlint*vec3(0.48,0.45,0.46));
-     reflectedLight.directSpecular+=reflectedLight.directDiffuse*sheen*(1.0+grain);
+     float incidence=dot(fibreT,halfLight)+0.173*grain;
+     float mainGlint=exp2(-63.0*pow2(incidence+0.068));
+     float warmGlint=exp2(-48.0*pow2(incidence-0.180));
+     vec3 sheen=(mainGlint*vec3(1.62,2.05,2.87)+warmGlint*vec3(1.0,0.87,0.83));
+     // Fibre tips catch warm light against the sky. Scale the rim by
+     // actual irradiance instead of adding a constant halo in the dark.
+     float edge=pow2(1.0-max(0.0,dot(normal,geometryViewDir)));
+     vec3 rim=edge*vec3(3.08,1.83,1.09);
+     reflectedLight.directSpecular+=reflectedLight.directDiffuse*(sheen+rim)*(1.0+grain*1.35);
     #endif`);
  };
- m.customProgramCacheKey=()=>atlas?'hinako-chestnut-v13':'hinako-roots-v13';
- m.userData.hinakoHair={lod,anisotropy:m.anisotropy,roughness:m.roughness,attribute:'hinakoHairData',version:13,independentMesh:true,faceAtlasUsed:false,proceduralStrandUV:!!atlas,groomVolumeNormalTwoSided:true};return m;
+ m.customProgramCacheKey=()=>atlas?'hinako-chestnut-v14':'hinako-roots-v14';
+ m.userData.hinakoHair={lod,anisotropy:m.anisotropy,roughness:m.roughness,attribute:'hinakoHairData',version:14,independentMesh:true,faceAtlasUsed:false,proceduralStrandUV:!!atlas,groomVolumeNormalTwoSided:true};return m;
 };
 })();

@@ -1,0 +1,400 @@
+{
+  "version": 14,
+  "passed": true,
+  "checks": [
+    {
+      "name": "high neutral hair clears animated skin and eyes",
+      "passed": true,
+      "minimumWorldSeparation": 0.0013438169360984965
+    },
+    {
+      "name": "high blink hair clears animated skin and eyes",
+      "passed": true,
+      "minimumWorldSeparation": 0.001343814593348289
+    },
+    {
+      "name": "high greeting hair clears animated skin and eyes",
+      "passed": true,
+      "minimumWorldSeparation": 0.001343819320855899
+    },
+    {
+      "name": "high crosswind-left hair clears animated skin and eyes",
+      "passed": true,
+      "minimumWorldSeparation": 0.0012205727938980652
+    },
+    {
+      "name": "high crosswind-right hair clears animated skin and eyes",
+      "passed": true,
+      "minimumWorldSeparation": 0.0013438157273912802
+    },
+    {
+      "name": "low neutral hair clears animated skin and eyes",
+      "passed": true,
+      "minimumWorldSeparation": 0.0013041208058714462
+    },
+    {
+      "name": "low blink hair clears animated skin and eyes",
+      "passed": true,
+      "minimumWorldSeparation": 0.0013041141452814265
+    },
+    {
+      "name": "low greeting hair clears animated skin and eyes",
+      "passed": true,
+      "minimumWorldSeparation": 0.0013041145123952923
+    },
+    {
+      "name": "low crosswind-left hair clears animated skin and eyes",
+      "passed": true,
+      "minimumWorldSeparation": 0.0011765524299598524
+    },
+    {
+      "name": "low crosswind-right hair clears animated skin and eyes",
+      "passed": true,
+      "minimumWorldSeparation": 0.0013041160379238285
+    }
+  ],
+  "poses": [
+    {
+      "lod": "high",
+      "pose": "neutral",
+      "windSpeed": 0,
+      "headYaw": 0,
+      "colliderParts": 10,
+      "parts": [
+        {
+          "module": "fringe",
+          "minimumWorldSeparation": 0.0013811057236681986,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-left",
+          "minimumWorldSeparation": 0.005722646190277822,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-right",
+          "minimumWorldSeparation": 0.0036578969802778935,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "rear",
+          "minimumWorldSeparation": 0.01212480501156393,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "roots",
+          "minimumWorldSeparation": 0.0013438169360984965,
+          "intersectingTriangles": 0
+        }
+      ]
+    },
+    {
+      "lod": "high",
+      "pose": "blink",
+      "windSpeed": 7,
+      "headYaw": 0.45,
+      "colliderParts": 10,
+      "parts": [
+        {
+          "module": "fringe",
+          "minimumWorldSeparation": 0.0014528172386195472,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-left",
+          "minimumWorldSeparation": 0.005952579341991848,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-right",
+          "minimumWorldSeparation": 0.0036579135915417085,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "rear",
+          "minimumWorldSeparation": 0.012124810230729718,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "roots",
+          "minimumWorldSeparation": 0.001343814593348289,
+          "intersectingTriangles": 0
+        }
+      ]
+    },
+    {
+      "lod": "high",
+      "pose": "greeting",
+      "windSpeed": 7,
+      "headYaw": -0.45,
+      "colliderParts": 10,
+      "parts": [
+        {
+          "module": "fringe",
+          "minimumWorldSeparation": 0.0015484947517709954,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-left",
+          "minimumWorldSeparation": 0.005635776398431627,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-right",
+          "minimumWorldSeparation": 0.0036579061654698404,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "rear",
+          "minimumWorldSeparation": 0.012124754351698972,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "roots",
+          "minimumWorldSeparation": 0.001343819320855899,
+          "intersectingTriangles": 0
+        }
+      ]
+    },
+    {
+      "lod": "high",
+      "pose": "crosswind-left",
+      "windSpeed": 7,
+      "headYaw": 0.3,
+      "colliderParts": 10,
+      "parts": [
+        {
+          "module": "fringe",
+          "minimumWorldSeparation": 0.0012205727938980652,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-left",
+          "minimumWorldSeparation": 0.00567795564375999,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-right",
+          "minimumWorldSeparation": 0.0036579057264619227,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "rear",
+          "minimumWorldSeparation": 0.01212480953488291,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "roots",
+          "minimumWorldSeparation": 0.00134381547067164,
+          "intersectingTriangles": 0
+        }
+      ]
+    },
+    {
+      "lod": "high",
+      "pose": "crosswind-right",
+      "windSpeed": 7,
+      "headYaw": -0.3,
+      "colliderParts": 10,
+      "parts": [
+        {
+          "module": "fringe",
+          "minimumWorldSeparation": 0.0015398662114727945,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-left",
+          "minimumWorldSeparation": 0.0054989478966140344,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-right",
+          "minimumWorldSeparation": 0.003657905670071411,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "rear",
+          "minimumWorldSeparation": 0.012124737290963267,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "roots",
+          "minimumWorldSeparation": 0.0013438157273912802,
+          "intersectingTriangles": 0
+        }
+      ]
+    },
+    {
+      "lod": "low",
+      "pose": "neutral",
+      "windSpeed": 0,
+      "headYaw": 0,
+      "colliderParts": 10,
+      "parts": [
+        {
+          "module": "fringe",
+          "minimumWorldSeparation": 0.0013746337970552435,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-left",
+          "minimumWorldSeparation": 0.005501393720005024,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-right",
+          "minimumWorldSeparation": 0.0036751349409326795,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "rear",
+          "minimumWorldSeparation": 0.012280298108842706,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "roots",
+          "minimumWorldSeparation": 0.0013041208058714462,
+          "intersectingTriangles": 0
+        }
+      ]
+    },
+    {
+      "lod": "low",
+      "pose": "blink",
+      "windSpeed": 7,
+      "headYaw": 0.45,
+      "colliderParts": 10,
+      "parts": [
+        {
+          "module": "fringe",
+          "minimumWorldSeparation": 0.0014649081398904974,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-left",
+          "minimumWorldSeparation": 0.005538662353985013,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-right",
+          "minimumWorldSeparation": 0.0036751331439995897,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "rear",
+          "minimumWorldSeparation": 0.012280230445523344,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "roots",
+          "minimumWorldSeparation": 0.0013041141452814265,
+          "intersectingTriangles": 0
+        }
+      ]
+    },
+    {
+      "lod": "low",
+      "pose": "greeting",
+      "windSpeed": 7,
+      "headYaw": -0.45,
+      "colliderParts": 10,
+      "parts": [
+        {
+          "module": "fringe",
+          "minimumWorldSeparation": 0.0015813231420192086,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-left",
+          "minimumWorldSeparation": 0.005449255722896171,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-right",
+          "minimumWorldSeparation": 0.0036751332746125537,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "rear",
+          "minimumWorldSeparation": 0.012280311608997223,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "roots",
+          "minimumWorldSeparation": 0.0013041145123952923,
+          "intersectingTriangles": 0
+        }
+      ]
+    },
+    {
+      "lod": "low",
+      "pose": "crosswind-left",
+      "windSpeed": 7,
+      "headYaw": 0.3,
+      "colliderParts": 10,
+      "parts": [
+        {
+          "module": "fringe",
+          "minimumWorldSeparation": 0.0011765524299598524,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-left",
+          "minimumWorldSeparation": 0.005452723293891615,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-right",
+          "minimumWorldSeparation": 0.0036751380311640554,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "rear",
+          "minimumWorldSeparation": 0.012280242788399728,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "roots",
+          "minimumWorldSeparation": 0.0013041250426598272,
+          "intersectingTriangles": 0
+        }
+      ]
+    },
+    {
+      "lod": "low",
+      "pose": "crosswind-right",
+      "windSpeed": 7,
+      "headYaw": -0.3,
+      "colliderParts": 10,
+      "parts": [
+        {
+          "module": "fringe",
+          "minimumWorldSeparation": 0.0015702140035232003,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-left",
+          "minimumWorldSeparation": 0.005344445941069242,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "side-right",
+          "minimumWorldSeparation": 0.0036751329576302253,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "rear",
+          "minimumWorldSeparation": 0.012280329715780117,
+          "intersectingTriangles": 0
+        },
+        {
+          "module": "roots",
+          "minimumWorldSeparation": 0.0013041160379238285,
+          "intersectingTriangles": 0
+        }
+      ]
+    }
+  ],
+  "windClamps": 3714472,
+  "scope": "Actual evaluated game head/hair, both full eye assemblies, inner eyelid margins, facial expressions, bone transforms and production secondary-motion updates. Exact triangle distances in world coordinates; no screenshot or browser frame-rate claim."
+}

@@ -1,0 +1,59 @@
+{
+  "blender": "5.2.1 LTS",
+  "base": "daf4cd4f72ba7a540e480f91939f0fac937c981634e6eb7456c91e6679f1e091",
+  "output": "37f22ae43e4f894b4eaa1605ae9e363c078ea436380232b16c530f913b19fbf2",
+  "lod": [
+    {
+      "mesh": "Hinako_Head_High_Geometry",
+      "vertices": 20422,
+      "triangles": 31568,
+      "shapeKeys": [
+        "01  Nasal bridge and alae",
+        "02  Malar arc and orbit",
+        "03  Smile and philtrum",
+        "04  Oval jaw and chin",
+        "05  Eyelid and tear trough",
+        "06  Smile support",
+        "07  Alar and glabella planes",
+        "08  Lip bow and chin",
+        "09  Triangle guards"
+      ],
+      "moved": 5628,
+      "maxDelta": 0.005953561430316345,
+      "inverted": 0,
+      "protectedNeckAndCrown": 4202,
+      "protectedMaxDelta": 0.0
+    },
+    {
+      "mesh": "Hinako_Head_Low_Geometry",
+      "vertices": 10877,
+      "triangles": 15784,
+      "shapeKeys": [
+        "01  Nasal bridge and alae",
+        "02  Malar arc and orbit",
+        "03  Smile and philtrum",
+        "04  Oval jaw and chin",
+        "05  Eyelid and tear trough",
+        "06  Smile support",
+        "07  Alar and glabella planes",
+        "08  Lip bow and chin",
+        "09  Triangle guards"
+      ],
+      "moved": 5575,
+      "maxDelta": 0.005953561430316345,
+      "inverted": 0,
+      "protectedNeckAndCrown": 2487,
+      "protectedMaxDelta": 0.0
+    }
+  ],
+  "skin": {
+    "uvSize": [
+      2048,
+      2048
+    ],
+    "texels": 375126,
+    "method": "UV projection onto evaluated high-LOD triangles. Common scalp, neck, PBR maps and facial UVs across LODs.",
+    "albedoSHA256": "ff8da12635ab3a0a3fc634cf26710a4c03e5b63d01aee62e955fc44c846cb9d5",
+    "referenceSHA256": "51eec5e7095329de7f30bf1cd93030f26dfdec6d5df871a06be1866911b35dee"
+  }
+}

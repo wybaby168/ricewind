@@ -145,13 +145,103 @@ function groomProfile(T,parts){
  return {width:(b.max.x-b.min.x)*.435,front:b.max.z+.0265,back:-b.min.z-.026,high:b.max.y,low:b.min.y};
 }
 
+// Blender paths are equal arc-length samples in the fitted scalp's frame.
+// Expand each trunk into overlapping locks, then smaller offshoots. Bake
+// order is also draw order within each module so the dense base goes first.
+function addGuideLocks(T,part,near,guides,locks){
+ const fringe=part==='fringe',n=guides.samples;
+ const paths=guides[part].map(a=>{
+  const frames=[];
+  for(let k=0;k<n;k++){
+   const p=new T.Vector3().fromArray(a,1+3*k).divideScalar(guides.scale);
+   const up=new T.Vector3(p.x/.108,(p.y-.831)/.126*(p.y>.831?1:.24),(p.z+.025)/.141).normalize();
+   frames.push({p,up});
+  }
+  for(let k=0;k<n;k++){
+   const tangent=frames[Math.min(n-1,k+1)].p.clone().sub(frames[Math.max(0,k-1)].p).normalize();
+   const f=frames[k];f.edge=new T.Vector3().crossVectors(f.up,tangent).normalize();
+   f.up.crossVectors(tangent,f.edge).normalize();
+  }
+  return {frames,half:a[0]*.001};
+ });
+ for(let layer=0;layer<(near?4:3);layer++)for(const [id,path]of paths.entries()){
+  const narrow=path.half<.003,tucked=fringe&&id>=guides.undercoat;
+  const distribution=tucked?[1,0,0,0]:
+   narrow?(near?[0,0,2,2]:[0,0,1]):
+   fringe?(near?[1,2,4,2]:[1,1,1]):
+   near?[1,2,3,2]:[1,1,0];
+  const count=distribution[layer];
+  for(let j=0;j<count;j++){
+   const seed=257*layer+19*id+j;
+   const branch=(j+.5)/count*2-1;
+   const spread=(count===1?0:branch+.084*Math.sin(seed*9.25));
+   const width=path.half*(narrow?.66:(fringe?[1.25,.62,.28,.15]:[1.55,.92,.56,.21])[layer]);
+   const reach=tucked?1.015:narrow?1.019:(fringe?[.89,.974,1.005,1.007]:[1.021,1.016,1.015,1.017])[layer];
+   locks.push({layer,seed,width,spread,frames:path.frames,narrow,tucked,extent:reach+(fringe?.021:.014)*Math.sin(seed*2.67)});
+  }
+ }
+ locks.sort((a,b)=>a.layer-b.layer||Number(b.tucked)-Number(a.tucked));
+}
+
+function guideSurface(T,part,lock){
+ const {layer,seed,width,extent,spread,frames,narrow,tucked}=lock;
+ const up=new T.Vector3(),edge=new T.Vector3(),fringe=part==='fringe';
+ const cheek=fringe&&frames[frames.length-1].p.y<.792;
+ const phase=Math.sin(seed*3.76),side=Math.cos(seed*1.42);
+ const amplitude=fringe?.0024:.0042;
+ return function(t,e,p){
+  if(layer===3)t*=.58+.42*t;
+  const end=smooth(.60,1,t);
+  const q=t*extent-end*(.008*e*e+.014*e*phase+(cheek&&!narrow&&layer<2?.036:0));
+  const u=q*(frames.length-1),i=Math.min(Math.floor(u),frames.length-2);
+  const a=frames[i],b=frames[i+1],f=u-i;
+  p.lerpVectors(a.p,b.p,f);
+  up.lerpVectors(a.up,b.up,f).normalize();
+  edge.lerpVectors(a.edge,b.edge,f).normalize();
+  const root=tucked?.87:(fringe?.49:.84)+(fringe?.51:.16)*smooth(.01,.44,t);
+  const tuft=fringe?1-(layer===0?.54:.32)*end:1+(layer===0?.23:.11)*end;
+  const fill=fringe&&layer===0?.19*smooth(.34,.62,t)*(1-smooth(.71,.87,t)):0;
+  const splay=spread*width*[0,.87,fringe?2.62:1.91,fringe?4.31:3.8][layer];
+  const offset=(width*e*(tuft+fill)*(cheek?1-.32*end:1)+splay*(1+(cheek?.64:-.18)*end))*root;
+  const ripple=amplitude*(phase*Math.sin(5*t+side)+side*.63*Math.sin(9*t+phase))*t;
+  const bow=.00085*(1-e*e)+[.0005,.0020,.0043,.0053+.0014*phase][layer]+amplitude*.68*side*Math.sin(6*t);
+  p.addScaledVector(edge,offset+ripple).addScaledVector(up,bow*root);
+  // Disperse only the outer two layers. Keep the underlying silhouette
+  // intact and pin the first row of every strand to the part.
+  if(layer>=2){
+   if(cheek)p.addScaledVector(edge,.0031*side*end);
+   if(layer===3){
+    const crown=Math.sin(Math.PI*Math.min(1,t/(.33+.085*phase)));
+    const lift=(fringe?.0018:.0030)*crown*(.58+.52*phase);
+    p.addScaledVector(up,lift);
+    if(!fringe){
+     const loose=smooth(.24,.52,t)*(1-smooth(.75,.98,t));
+     p.addScaledVector(up,loose*(.0024+.0018*side));
+     p.addScaledVector(edge,.0044*Math.sin(10*t+2*phase)*loose);
+    }
+   }
+  }
+  if(!fringe)p.y+=(.0036*phase+.0019*side-.0022)*end;
+  if(!fringe)p.y-=.0036*(1-smooth(.002,.024,Math.abs(p.x-.009)))*(1-smooth(.035,.12,t));
+  if(p.x>.04&&p.z>-.008){
+   const radial=Math.hypot(p.x,p.z+.025);
+   const mask=(1-smooth(.13,.44,Math.abs(Math.atan2(p.x,p.z+.025)-.876)))*(1-smooth(.014,.053,Math.abs(p.y-.845)));
+   const limit=Math.min(1,(.1107+.0004*phase+.00042*layer)/radial);
+   const shrink=1-mask*(1-limit);
+   p.x*=shrink;p.z=(p.z+.025)*shrink-.025;
+  }
+  return p;
+ };
+}
+
 function groomLocks(T,part,lod,profile){
  const near=lod==='high',locks=[];
  // Each lock lies on a great-circle arc from the part, finishing in a free
  // length below the temple. Narrow cards carry the broken edge and flyaways.
  const add=(angle,tip,width,sweep,layer,seed)=>locks.push({angle,tip,width,sweep,layer,seed});
  const wave=k=>Math.sin(k*2.39996);
- if(part==='fringe'){
+ if(profile.guides)addGuideLocks(T,part,near,profile.guides,locks);
+ else if(part==='fringe'){
   // Asymmetric swept fringe. Leave an opening above the outer brow on the
   // clasp side, then run the temple locks down just in front of the ear.
   // tip angle, height, angular half-width, bend towards the part.
@@ -210,12 +300,13 @@ function groomLocks(T,part,lod,profile){
  const indices=[],V=()=>new T.Vector3(),up=V(),flow=V(),normal=V(),edgeDir=V(),a=V(),b=V(),c=V();
  for(const lock of locks){
   const {angle,tip,width,sweep,layer,seed}=lock;
-  const fine=layer===3,start=arrays.position.length/3,rows=near?19:11,cols=layer===0?(near?5:3):layer===1?2:1;
+  const fine=layer===3,start=arrays.position.length/3,rows=near?19:11,cols=layer===0?(near?(lock.tucked?2:lock.frames?4:5):3):layer===1?2:1;
   const side=angle<0?-1:1,ridge=wave(seed+1.28),phase=wave(seed+2.61);
   const tile=layer*2+(Math.abs(seed)%2);
   const tint=.94+.11*wave(seed+2.0)+.10*wave(seed*.91)+.043*layer;
   const centre=.831,depth=Math.max(.001,centre-tip),reach=1+depth/.175;
-  function surface(t,e,p){
+  const surface=lock.frames?guideSurface(T,part,lock):legacySurface;
+  function legacySurface(t,e,p){
    const taper=smooth(.70,1,t);
    t-=taper*(.029*e*e+.018*e*phase);
    const q=t*reach,h=Math.min(q,1),fall=Math.max(q-1,0)*.175;
@@ -276,9 +367,12 @@ function groomLocks(T,part,lod,profile){
     normal.multiplyScalar(.38).addScaledVector(up,.62).addScaledVector(edgeDir,.14*e).normalize();
     flow.addScaledVector(normal,-normal.dot(flow)).normalize();
     const motion=(part==='fringe'?.49:1)*smooth(.928,.72,p.y);
-    const budget=(part==='fringe'?.0027:.0062)*motion;
+    const anchored=lock.frames&&part==='side-right'?smooth(.780,.825,p.y)*smooth(-.020,.016,p.z):0;
+    const budget=(part==='fringe'?.0027:.0062-.0030*anchored)*motion;
     arrays.position.push(p.x,p.y,p.z);arrays.normal.push(normal.x,normal.y,normal.z);
-    arrays.uv.push((tile+.012+.976*col/cols)/8,.005+.99*t);
+    // Dense undercoat overlaps at the centre of the strand atlas.
+    const inset=lock.frames&&layer===0?.086:.012;
+    arrays.uv.push((tile+inset+(1-2*inset)*col/cols)/8,.005+.99*(lock.frames&&part!=='fringe'?t**1.38:t));
     arrays.hinakoHairData.push(1,flow.x,flow.y,flow.z);
     arrays.hinakoHairRootWeight.push(1-motion);arrays.hinakoHairTipWeight.push(motion);
     arrays.hinakoHairRestClearance.push(finishClearance);arrays.hinakoHairCollisionBudget.push(budget);
@@ -371,7 +465,7 @@ function buildPrepared(T,options,asset,sourceRoot){
  const metadata=asset.userData?.hinakoPreparedWig||sourceRoot.userData?.hinakoPreparedWig,report={...JSON.parse(JSON.stringify(metadata.metrics)),preprocessed:true,runtimeCollisionQueries:0};
  const aliases={_hinako_canonical:'hinakoCanonical',_hinako_hair_root:'hinakoHairRootWeight',_hinako_hair_tip:'hinakoHairTipWeight',_hinako_hair_budget:'hinakoHairCollisionBudget',_hinako_hair_clearance:'hinakoHairRestClearance',_hinako_hair_data:'hinakoHairData'};
  const sourceParts=[];sourceRoot.traverse(m=>{if((m.isMesh||m.userData.hinakoGuideBounds)&&m.userData.hinakoHairModule)sourceParts.push(m);});
- const profile=groomProfile(T,sourceParts),atlas=window.createHinakoFibreMap(T);
+ const profile=metadata.guides?{guides:metadata.guides}:groomProfile(T,sourceParts),atlas=window.createHinakoFibreMap(T);
  const baseMaterial=window.createHinakoIndependentHairMaterial(T);
  const depth=new T.MeshDepthMaterial({map:atlas,alphaTest:.34,side:T.DoubleSide,depthPacking:T.RGBADepthPacking});
  materials.push(baseMaterial,depth);
@@ -383,13 +477,13 @@ function buildPrepared(T,options,asset,sourceRoot){
    if(part==='roots'){
     for(const [from,to]of Object.entries(aliases))if(g.attributes[from]){g.setAttribute(to,g.attributes[from]);g.deleteAttribute(from);}
     if(!g.attributes.hinakoCanonical)g.setAttribute('hinakoCanonical',g.attributes.position.clone());
-    liftCrown(T,g);
+    if(!metadata.rootsFinished)liftCrown(T,g);
    }
    if(part==='fringe'||part==='side-right')holdTemple(g);
    const c=g.attributes.hinakoCanonical,p=g.attributes.position,n=g.attributes.normal,f=g.attributes.hinakoHairData,budget=g.attributes.hinakoHairCollisionBudget,skinI=new Uint16Array(p.count*4),skinW=new Float32Array(p.count*4);
    if(!f||!budget||!g.attributes.hinakoHairTipWeight)throw new Error('Prepared wig lost its strand weights or clearance bounds.');
    for(let i=0;i<p.count;i++){point.fromBufferAttribute(c,i).applyMatrix4(toMesh);p.setXYZ(i,point.x,point.y,point.z);normal.fromBufferAttribute(n,i).applyMatrix3(normalMatrix).normalize();n.setXYZ(i,normal.x,normal.y,normal.z);flow.set(f.getY(i),f.getZ(i),f.getW(i)).applyMatrix3(direction).normalize();f.setY(i,flow.x);f.setZ(i,flow.y);f.setW(i,flow.z);budget.setX(i,budget.getX(i)*minimumScale);skinI[i*4]=headIndex;skinW[i*4]=1;}
-   g.setAttribute('skinIndex',new T.BufferAttribute(skinI,4));g.setAttribute('skinWeight',new T.BufferAttribute(skinW,4));g.computeBoundingBox();g.computeBoundingSphere();const m=new T.SkinnedMesh(g,part==='roots'?baseMaterial:material);if(part!=='roots')m.customDepthMaterial=depth;m.name='阳菜子 · '+source.userData.hinakoHairModule+' · '+lod;m.position.copy(head.position);m.quaternion.copy(head.quaternion);m.scale.copy(head.scale);m.bindMode=head.bindMode;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;head.parent.add(m);m.bind(head.skeleton,head.bindMatrix.clone());Object.assign(m.userData,{hinakoHeadLod:lod,hinakoMeshyHead:true,hinakoHairModule:source.userData.hinakoHairModule,hinakoHairMaterial:true,hinakoHairRootsPinned:true,hinakoIndependentWig:true});meshes.push(m);geometries.push(g);level.modules.push(m);
+   g.setAttribute('skinIndex',new T.BufferAttribute(skinI,4));g.setAttribute('skinWeight',new T.BufferAttribute(skinW,4));g.computeBoundingBox();g.computeBoundingSphere();const m=new T.SkinnedMesh(g,part==='roots'?baseMaterial:material);if(part==='roots')m.renderOrder=-1;else m.customDepthMaterial=depth;m.name='阳菜子 · '+source.userData.hinakoHairModule+' · '+lod;m.position.copy(head.position);m.quaternion.copy(head.quaternion);m.scale.copy(head.scale);m.bindMode=head.bindMode;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;head.parent.add(m);m.bind(head.skeleton,head.bindMatrix.clone());Object.assign(m.userData,{hinakoHeadLod:lod,hinakoMeshyHead:true,hinakoHairModule:source.userData.hinakoHairModule,hinakoHairMaterial:true,hinakoHairRootsPinned:true,hinakoIndependentWig:true});meshes.push(m);geometries.push(g);level.modules.push(m);
   }
   head.userData.hinakoSkinOnly=true;head.userData.hinakoHairMaterial=false;level.hairTriangles=level.modules.reduce((s,m)=>s+m.geometry.index.count/3,0);level.skinTriangles=head.geometry.index.count/3;levels.push(level);
  }
@@ -398,7 +492,7 @@ function buildPrepared(T,options,asset,sourceRoot){
  materials.push(clip.material);geometries.push(clip.geometry);
  report.clasp={material:clip.material.name,triangles:clip.geometry.index.count/3,sharedBetweenLevels:true};
  report.finishedLevels=levels.map(level=>({lod:level.lod,hairTriangles:level.hairTriangles,totalWithClasp:level.hairTriangles+report.clasp.triangles}));
- report.groom={version:13,atlas:[atlas.image.width,atlas.image.height],sharedAcrossLods:true,levels:levels.map(l=>({lod:l.lod,locks:l.modules.reduce((sum,m)=>sum+(m.geometry.userData.guides||0),0)}))};
+ report.groom={version:metadata.guides?14:13,atlas:[atlas.image.width,atlas.image.height],sharedAcrossLods:true,levels:levels.map(l=>({lod:l.lod,locks:l.modules.reduce((sum,m)=>sum+(m.geometry.userData.guides||0),0)}))};
  report.addedDrawCalls=Math.max(...levels.map(l=>l.modules.length))+1;
  let active='high';
  function setDetail(lod){

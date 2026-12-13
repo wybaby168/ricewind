@@ -2,8 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-process.env.RICEWIND_ART_VERSION='13';
-const {createCharacter,THREE:T,root,validationDir}=await import('./character-runtime.mjs');
+process.env.RICEWIND_ART_VERSION??='13';
+const {createCharacter,THREE:T,root,artVersion,validationDir}=await import('./character-runtime.mjs');
 const rider=await createCharacter(),face=rider.parts.face,eyes=face.eyeAssemblies;
 const metrics=face.metrics,focus=metrics.gazeFocus;
 const results=[];
@@ -74,9 +74,9 @@ try{
     check('complete blink and reopen',max===1&&metrics.blink===0&&intermediate&&finite,{quality,fps,max,finite,intermediate});
   }
 }finally{rider.dispose();}
-const report={version:13,passed:results.every(r=>r.passed),results};
+const report={version:artVersion,passed:results.every(r=>r.passed),results};
 const output=path.resolve(process.argv[2]||path.join(root,validationDir,'eyes','gaze.json'));
 fs.mkdirSync(path.dirname(output),{recursive:true});
 fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({output,passed:report.passed,checks:results.length,failed:results.filter(r=>!r.passed)},null,2));
-assert.ok(report.passed,'V13 gaze checks failed');
+assert.ok(report.passed,'Gaze checks failed');

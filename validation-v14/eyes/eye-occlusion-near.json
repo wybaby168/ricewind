@@ -1,0 +1,1127 @@
+{
+  "version": 14,
+  "passed": true,
+  "method": "Evaluated production skin and ocular triangles projected from front and ±30°; both LODs and nine converged near-focus gaze poses. Complete globe sampled every third triangle; iris, pupil and cornea sampled at every front-facing triangle centroid.",
+  "headAssetHash": "37f22ae43e4f894b4eaa1605ae9e363c078ea436380232b16c530f913b19fbf2",
+  "hairAssetHash": "0f52ed46a8b227e0654c687c786dd8ed81c41d971a50e6fd2c5d6601cd1227e7",
+  "sourceHashes": {
+    "eye-parts.js": "2ec4dc11b5b682b3cd03ffcf903ba08cb3ad9a027bdbbc0cb51a613d2f444a23",
+    "facial-rig.js": "6eea0ebf1789e835d220349937a512fcfa0a7692b8768bd2de9e562b8d35bd6c",
+    "facial-landmarks.js": "fa8bf91b6d170bf1bc3137dd092daccf39472a3c6ef269a6641f4f46ede52bbe"
+  },
+  "results": [
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": 0,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 4037,
+      "failed": 0,
+      "minimumCover": 0.0006936465582671469
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": 0,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 4036,
+      "failed": 0,
+      "minimumCover": 0.00217712424276377
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": -0.16,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 4041,
+      "failed": 0,
+      "minimumCover": 0.0006277152944755005
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": -0.16,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 4039,
+      "failed": 0,
+      "minimumCover": 0.002377566993846822
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": 0.16,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 4042,
+      "failed": 0,
+      "minimumCover": 0.0007388069290194116
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": 0.16,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 4039,
+      "failed": 0,
+      "minimumCover": 0.0020204560309493858
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": 0,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 4039,
+      "failed": 0,
+      "minimumCover": 0.0006618016613024053
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": 0,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 4036,
+      "failed": 0,
+      "minimumCover": 0.0021228917982173273
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": 0,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 4046,
+      "failed": 0,
+      "minimumCover": 0.0007478852508266409
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": 0,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 4045,
+      "failed": 0,
+      "minimumCover": 0.0021443079633291923
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": -0.16,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 4043,
+      "failed": 0,
+      "minimumCover": 0.0006842402241973716
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": -0.16,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 4044,
+      "failed": 0,
+      "minimumCover": 0.0023096034202966242
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": 0.16,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 4041,
+      "failed": 0,
+      "minimumCover": 0.0007982925179026712
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": 0.16,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 4041,
+      "failed": 0,
+      "minimumCover": 0.0019973753135391903
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": 0.16,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 4043,
+      "failed": 0,
+      "minimumCover": 0.0007534330121136551
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": 0.16,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 4042,
+      "failed": 0,
+      "minimumCover": 0.002067530929129771
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": -0.16,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 4045,
+      "failed": 0,
+      "minimumCover": 0.000597886197249084
+    },
+    {
+      "lod": "high",
+      "degrees": 0,
+      "gazeX": -0.16,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 4039,
+      "failed": 0,
+      "minimumCover": 0.002168435833411933
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": 0,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 4037,
+      "failed": 0,
+      "minimumCover": 0.0006292595989984273
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": 0,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 4039,
+      "failed": 0,
+      "minimumCover": 0.0033350317712259048
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": -0.16,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 4040,
+      "failed": 0,
+      "minimumCover": 0.0006346640047255742
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": -0.16,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 4035,
+      "failed": 0,
+      "minimumCover": 0.0034256604419035247
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": 0.16,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 4046,
+      "failed": 0,
+      "minimumCover": 0.0006400540588124698
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": 0.16,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 4039,
+      "failed": 0,
+      "minimumCover": 0.0030942108227939302
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": 0,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 4039,
+      "failed": 0,
+      "minimumCover": 0.0006691258556560109
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": 0,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 4040,
+      "failed": 0,
+      "minimumCover": 0.0032097802748618925
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": 0,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 4038,
+      "failed": 0,
+      "minimumCover": 0.0007658110790559475
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": 0,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 4039,
+      "failed": 0,
+      "minimumCover": 0.0032188933843969314
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": -0.16,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 4038,
+      "failed": 0,
+      "minimumCover": 0.0006855897163252911
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": -0.16,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 4039,
+      "failed": 0,
+      "minimumCover": 0.003348540768843805
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": 0.16,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 4040,
+      "failed": 0,
+      "minimumCover": 0.0007613968355718592
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": 0.16,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 4036,
+      "failed": 0,
+      "minimumCover": 0.0030446216166823553
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": 0.16,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 4034,
+      "failed": 0,
+      "minimumCover": 0.000694576170265776
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": 0.16,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 4037,
+      "failed": 0,
+      "minimumCover": 0.0031648820166859104
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": -0.16,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 4043,
+      "failed": 0,
+      "minimumCover": 0.0005982387513717852
+    },
+    {
+      "lod": "high",
+      "degrees": -30,
+      "gazeX": -0.16,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 4043,
+      "failed": 0,
+      "minimumCover": 0.0034686065151061235
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": 0,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 4038,
+      "failed": 0,
+      "minimumCover": 0.0009324065886159583
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": 0,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 4038,
+      "failed": 0,
+      "minimumCover": 0.0019104416281260361
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": -0.16,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 4042,
+      "failed": 0,
+      "minimumCover": 0.0008448422420442164
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": -0.16,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 4042,
+      "failed": 0,
+      "minimumCover": 0.0019481686805926102
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": 0.16,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 4038,
+      "failed": 0,
+      "minimumCover": 0.0009943633597584572
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": 0.16,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 4037,
+      "failed": 0,
+      "minimumCover": 0.0018553962926140255
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": 0,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 4039,
+      "failed": 0,
+      "minimumCover": 0.0008907337173294505
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": 0,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 4040,
+      "failed": 0,
+      "minimumCover": 0.0019493212894140244
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": 0,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 4040,
+      "failed": 0,
+      "minimumCover": 0.0009995860825839503
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": 0,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 4038,
+      "failed": 0,
+      "minimumCover": 0.0019331970172642016
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": -0.16,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 4040,
+      "failed": 0,
+      "minimumCover": 0.0009209249407020059
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": -0.16,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 4036,
+      "failed": 0,
+      "minimumCover": 0.0019332599410165213
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": 0.16,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 4042,
+      "failed": 0,
+      "minimumCover": 0.0011231674180630924
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": 0.16,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 4040,
+      "failed": 0,
+      "minimumCover": 0.0018378886765530456
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": 0.16,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 4040,
+      "failed": 0,
+      "minimumCover": 0.0010140624784631125
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": 0.16,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 4043,
+      "failed": 0,
+      "minimumCover": 0.0018975556243212566
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": -0.16,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 4035,
+      "failed": 0,
+      "minimumCover": 0.0007963537902029305
+    },
+    {
+      "lod": "high",
+      "degrees": 30,
+      "gazeX": -0.16,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 4040,
+      "failed": 0,
+      "minimumCover": 0.0019428177927860307
+    },
+    {
+      "lod": "high",
+      "openPupil": "negativeX",
+      "visible": true,
+      "skinDepth": -0.137407718114455,
+      "pupilDepth": -0.1129509058942698
+    },
+    {
+      "lod": "high",
+      "openPupil": "positiveX",
+      "visible": true,
+      "skinDepth": -0.13782950418428896,
+      "pupilDepth": -0.11482241863766844
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": 0,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.0008549289527372828
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": 0,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 658,
+      "failed": 0,
+      "minimumCover": 0.002280014232113284
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": -0.16,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.0006518593007367735
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": -0.16,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 660,
+      "failed": 0,
+      "minimumCover": 0.002425230181533275
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": 0.16,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 660,
+      "failed": 0,
+      "minimumCover": 0.0010047506515555027
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": 0.16,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.0020502700670320534
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": 0,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 660,
+      "failed": 0,
+      "minimumCover": 0.0006831453847328806
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": 0,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.002331036375174636
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": 0,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 659,
+      "failed": 0,
+      "minimumCover": 0.0009950185994597877
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": 0,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 659,
+      "failed": 0,
+      "minimumCover": 0.002381166571340812
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": -0.16,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.0007326472211478668
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": -0.16,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 658,
+      "failed": 0,
+      "minimumCover": 0.0028263068192018598
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": 0.16,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 660,
+      "failed": 0,
+      "minimumCover": 0.0008650445523442352
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": 0.16,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 659,
+      "failed": 0,
+      "minimumCover": 0.0020274149023564725
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": 0.16,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 659,
+      "failed": 0,
+      "minimumCover": 0.0008675707864534421
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": 0.16,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 658,
+      "failed": 0,
+      "minimumCover": 0.0021024209148048506
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": -0.16,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 659,
+      "failed": 0,
+      "minimumCover": 0.0006008201215087078
+    },
+    {
+      "lod": "low",
+      "degrees": 0,
+      "gazeX": -0.16,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.002640944796770503
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": 0,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 656,
+      "failed": 0,
+      "minimumCover": 0.0007546646876194218
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": 0,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 658,
+      "failed": 0,
+      "minimumCover": 0.0034949509135455276
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": -0.16,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 660,
+      "failed": 0,
+      "minimumCover": 0.0006562187441848527
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": -0.16,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.003795499770049754
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": 0.16,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 659,
+      "failed": 0,
+      "minimumCover": 0.0008634413709194128
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": 0.16,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 659,
+      "failed": 0,
+      "minimumCover": 0.0031300436202666287
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": 0,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 656,
+      "failed": 0,
+      "minimumCover": 0.0006907056655390958
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": 0,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.0033924678532098462
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": 0,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.000965392345646951
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": 0,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 658,
+      "failed": 0,
+      "minimumCover": 0.0035667900619126697
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": -0.16,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 658,
+      "failed": 0,
+      "minimumCover": 0.0008009140928520175
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": -0.16,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 658,
+      "failed": 0,
+      "minimumCover": 0.003919627092098518
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": 0.16,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.0009779615196391367
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": 0.16,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 660,
+      "failed": 0,
+      "minimumCover": 0.003136772355207443
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": 0.16,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.0013977757536818708
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": 0.16,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 658,
+      "failed": 0,
+      "minimumCover": 0.003263797322687001
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": -0.16,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 660,
+      "failed": 0,
+      "minimumCover": 0.0006074716201298624
+    },
+    {
+      "lod": "low",
+      "degrees": -30,
+      "gazeX": -0.16,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 658,
+      "failed": 0,
+      "minimumCover": 0.004008631809346158
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": 0,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 658,
+      "failed": 0,
+      "minimumCover": 0.0012041918703935006
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": 0,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 659,
+      "failed": 0,
+      "minimumCover": 0.002020309496656561
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": -0.16,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 660,
+      "failed": 0,
+      "minimumCover": 0.0008773656355774706
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": -0.16,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 656,
+      "failed": 0,
+      "minimumCover": 0.002397104112976972
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": 0.16,
+      "gazeY": 0,
+      "eye": "negativeX",
+      "count": 658,
+      "failed": 0,
+      "minimumCover": 0.0014415677570551039
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": 0.16,
+      "gazeY": 0,
+      "eye": "positiveX",
+      "count": 660,
+      "failed": 0,
+      "minimumCover": 0.0019482266449682983
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": 0,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 658,
+      "failed": 0,
+      "minimumCover": 0.0009677313084007766
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": 0,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 656,
+      "failed": 0,
+      "minimumCover": 0.0021697880955617588
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": 0,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 660,
+      "failed": 0,
+      "minimumCover": 0.0013812675568591476
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": 0,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.002461711076529982
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": -0.16,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 659,
+      "failed": 0,
+      "minimumCover": 0.001031457924471249
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": -0.16,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.0024972697943988625
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": 0.16,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.0012355094326250565
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": 0.16,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 660,
+      "failed": 0,
+      "minimumCover": 0.0018720977683788775
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": 0.16,
+      "gazeY": 0.1,
+      "eye": "negativeX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.0013427351700563833
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": 0.16,
+      "gazeY": 0.1,
+      "eye": "positiveX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.0019254878126238328
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": -0.16,
+      "gazeY": -0.1,
+      "eye": "negativeX",
+      "count": 659,
+      "failed": 0,
+      "minimumCover": 0.0008086453105175806
+    },
+    {
+      "lod": "low",
+      "degrees": 30,
+      "gazeX": -0.16,
+      "gazeY": -0.1,
+      "eye": "positiveX",
+      "count": 657,
+      "failed": 0,
+      "minimumCover": 0.0025392091273410827
+    },
+    {
+      "lod": "low",
+      "openPupil": "negativeX",
+      "visible": true,
+      "skinDepth": -0.137407718114455,
+      "pupilDepth": -0.1129509058942698
+    },
+    {
+      "lod": "low",
+      "openPupil": "positiveX",
+      "visible": true,
+      "skinDepth": -0.13782950418428896,
+      "pupilDepth": -0.11482241863766844
+    }
+  ],
+  "failures": [],
+  "limits": [
+    "Ten-micron depth tolerance; finite triangle-centroid sampling is not a proof about every pixel or every intermediate animation time.",
+    "Appearance and temporal quality require the separate actual-material portrait review; no browser GPU performance is inferred."
+  ]
+}

@@ -158,7 +158,7 @@ window.graftHinakoMeshyHead=function(T,options){
   const previousCompile=material.onBeforeCompile,previousKey=material.customProgramCacheKey.bind(material);
   const neckTint=new T.Vector3(...(bodyMaterial.userData.hinakoNeckTint||[1,1,1]));
   material.userData.hinakoNeckVertexColour=!!bodyMaterial.map;
-  material.userData.hinakoComplexion={version:13,neckTint:neckTint.toArray(),restSpace:true};
+  material.userData.hinakoComplexion={version:14,neckTint:neckTint.toArray(),restSpace:true};
   material.onBeforeCompile=function(shader,renderer){
    previousCompile.call(this,shader,renderer);
    shader.uniforms.hinakoNeckTint={value:neckTint};
@@ -166,7 +166,7 @@ window.graftHinakoMeshyHead=function(T,options){
     varying float vHinakoNeckBlend;
     varying vec4 vHinakoComplexion;
     varying vec2 vHinakoSkinUV;
-    varying vec2 vHinakoSheen;\n`;
+    varying vec4 vHinakoSheen;\n`;
    shader.vertexShader=varyings+`attribute vec3 hinakoNeckColor;
     attribute float hinakoNeckBlend;
     attribute vec3 hinakoCanonical;
@@ -192,7 +192,16 @@ window.graftHinakoMeshyHead=function(T,options){
     vHinakoComplexion=front*vec4(trough,cheek,lips,.83*nostril+.33*crease);
     float nasal=hinakoRegion(face-vec2(.002,.770),vec2(.012,.021));
     float orbit=hinakoRegion(face-vec2(.032,.801),vec2(.022,.007));
-    vHinakoSheen=front*vec2(nasal,orbit);
+    // Lower-lid roll follows the measured asymmetry of the original eyes.
+    // Keep the narrow specular crest separate from the soft crease below.
+    float eyeX=face.x-.033;
+    float relativeY=face.y-.0017*step(0.0,hinakoCanonical.x);
+    float eyeY=relativeY-(.7972+13.0*eyeX*eyeX);
+    float roll=hinakoRegion(vec2(eyeX,eyeY+.0025),vec2(.0130,.0022));
+    float hollow=hinakoRegion(vec2(eyeX,eyeY+.0058),vec2(.0135,.00165));
+    float upper=relativeY-.8089+23.0*eyeX*eyeX;
+    float fold=hinakoRegion(vec2(eyeX,upper),vec2(.014,.0014));
+    vHinakoSheen=front*vec4(nasal,orbit,roll,hollow+1.35*fold);
     vHinakoSkinUV=hinakoCanonical.xy+vec2(.38,.17)*hinakoCanonical.z;`);
    shader.fragmentShader=varyings+shader.fragmentShader;
    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
@@ -209,16 +218,17 @@ window.graftHinakoMeshyHead=function(T,options){
     h+=dot(h,h.yzx+33.33);
     float pore=(fract((h.x+h.y)*h.z)-.5)*area;
     warmth+=pore*.115*(cheek+trough*.3+vHinakoSheen.x*.35);
-    warmth-=vec3(.10,.12,.11)*vHinakoSheen.y;
+    warmth-=vec3(.068,.096,.088)*vHinakoSheen.y;
+    warmth+=vec3(.135,.135,.14)*vHinakoSheen.z-vec3(.106,.135,.127)*vHinakoSheen.w;
     warmth*=vec3(1.0)-vHinakoComplexion.w*vec3(.95,1.05,1.03);
     float seam=clamp(vHinakoNeckBlend,.0,1.0);
     diffuseColor.rgb=mix(diffuseColor.rgb*warmth,vHinakoNeckColor,seam);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-    roughnessFactor=mix(clamp(roughnessFactor*(.858-.156*lips-.135*vHinakoSheen.x-.085*vHinakoSheen.y)+pore*.059*cheek,.325,.91),roughnessFactor,seam);`);
+    roughnessFactor=mix(clamp(roughnessFactor*(.858-.156*lips-.135*vHinakoSheen.x-.098*vHinakoSheen.y-.157*vHinakoSheen.z)+pore*(.059*cheek+.049*vHinakoSheen.z),.325,.91),roughnessFactor,seam);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',
     'vec3 hinakoNeckGeometricNormal=normal;\n#include <normal_fragment_maps>\nnormal=normalize(mix(normal,hinakoNeckGeometricNormal,seam));');
   };
-  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v13';material.needsUpdate=true;
+  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v14';material.needsUpdate=true;
  }
 
  // Local diffusion approximation for skin under a directional sun. The

@@ -53,13 +53,15 @@ function assemble(doc, views) {
   bin.writeUInt32LE(size);bin.write('BIN',4);
   return Buffer.concat([head,json,bin,...chunks]);
 }
-// V13 re-combs the eight outer Meshy shells into curved fibre panels. The
-// solver samples only their AABBs. Keep the ordered transform nodes and
-// bounds, plus both complete scalp meshes and all their original attributes.
+// The fitted shells are authoring geometry. At runtime, rebuild the strands
+// from their bounds and the V14 Blender guide curves in extras. Keep both
+// full root meshes and the original ordering of the module nodes.
 // Never discard the source from art/ or the authoring GLBs.
 function packGroom(source) {
   const {doc,views}=inspect(source);
-  assert.equal(doc.extras.hinakoPreparedWig.version,13);
+  const wig=doc.extras.hinakoPreparedWig;
+  assert([13,14].includes(wig.version));
+  if(wig.version===14)assert(wig.guides,'missing Blender guide curves');
   assert.equal(doc.nodes.length,10);
   const meshes=[],accessors=[],bufferViews=[],payload=[];
   const keep=index=>{

@@ -25,9 +25,11 @@ globalThis.ProgressEvent=class ProgressEvent{constructor(type,values={}){this.ty
 export {THREE,createCanvas,loadImage};
 export async function loadGLTF(file){const data=fs.readFileSync(file);return new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'');}
 export const sourceRoot=path.resolve(process.env.HINAKO_SOURCE_DIR||path.join(root,'src'));
-export const artVersion=({12:12,13:13})[process.env.RICEWIND_ART_VERSION]||11;
+export const artVersion=({12:12,13:13,14:14})[process.env.RICEWIND_ART_VERSION]||11;
 export const validationDir='validation-v'+artVersion;
-export const headAssetPath=path.resolve(process.env.HINAKO_HEAD_ASSET||path.join(sourceRoot,'assets/hinako-head-v'+artVersion+'.glb'));
+// V14 keeps the V13 facial topology and the paired V13 eyelid anchors.
+export const headVersion=artVersion===14?13:artVersion;
+export const headAssetPath=path.resolve(process.env.HINAKO_HEAD_ASSET||path.join(sourceRoot,'assets/hinako-head-v'+headVersion+'.glb'));
 export const hairAssetPath=path.resolve(process.env.HINAKO_HAIR_ASSET||path.join(sourceRoot,'assets/hinako-bob-v'+artVersion+'.glb'));
 export async function createCharacter(file=path.join(sourceRoot,'assets/hinako-game.glb')){
  for(const name of ['meshy-appearance.js','hair-material.js','hair-modules.js','meshy-head.js','facial-landmarks.js','meshy-mouth.js','eye-parts.js','facial-rig.js','secondary-motion.js','meshy-character.js','rider.js']){const modulePath=path.join(sourceRoot,name);if(fs.existsSync(modulePath))vm.runInThisContext(fs.readFileSync(modulePath,'utf8'),{filename:name});}
