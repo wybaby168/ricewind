@@ -5056,8 +5056,8 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
     .replace('tbn[0] *= faceDirection;','').replace('tbn[1] *= faceDirection;',''))
    .replace('#include <color_fragment>',`#include <color_fragment>
     ${atlas?`vec4 fibres=texture2D(hinakoFibreMap,vHinakoLock);
-    ${aa?'if(fibres.a<0.065)discard;float wisp=smoothstep(.47,.96,vHinakoLock.x);diffuseColor.a=smoothstep(.045,.39+.38*wisp+.17*smoothstep(.80,1.0,vHinakoLock.y),fibres.a);':'if(fibres.a<0.51)discard;'}
-    diffuseColor.rgb*=fibres.rgb;
+    ${aa?'if(fibres.a<0.065)discard;float endFade=smoothstep(.63,.99,vHinakoLock.y);diffuseColor.a=smoothstep(.348-.09*endFade,.43+.28*endFade,fibres.a);':'if(fibres.a<0.51)discard;'}
+    diffuseColor.rgb*=fibres.rgb*vec3(1.14,1.12,1.045);
     float grain=fibres.g-0.47;`:'float grain=0.0;'}
     diffuseColor.rgb*=vHinakoFlow.w;`)
    .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
