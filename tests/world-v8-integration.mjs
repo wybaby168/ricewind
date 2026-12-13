@@ -8,8 +8,8 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import {root,THREE as T,loadImage,createCharacter} from './character-runtime.mjs';
 
-const output=path.join(root,'validation-v8/world-integration.json');
-const report={version:8,scope:'Actual world / physics / gameplay / main syncAvatar with the supplied repaired GLB and clips',gpuValidation:false,browserValidation:false,fixtures:[],checks:[],headSamples:[],sourceSHA256:{}};
+const output=path.resolve(root,process.env.RICEWIND_VALIDATION_DIR||'validation-v8','world-integration.json');
+const report={version:parseInt(JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version,10),scope:'Actual world / physics / gameplay / main syncAvatar with the supplied repaired GLB and clips',gpuValidation:false,browserValidation:false,fixtures:[],checks:[],headSamples:[],sourceSHA256:{}};
 const V=(...a)=>new T.Vector3(...a);
 function check(name,passed,data){report.checks.push({name,passed:Boolean(passed),...(data===undefined?{}:{data:JSON.parse(JSON.stringify(data))})});if(!passed)console.error('FAIL:',name,JSON.stringify(data));}
 const snapshot=value=>JSON.parse(JSON.stringify(value));
@@ -45,7 +45,7 @@ try{
   if(start<0||end<0)throw new Error('Could not locate the production syncAvatar function');
   const env={windDirection:.45,wind:1.3,wetness:0,night:0};
   const camera=new T.PerspectiveCamera(49,16/9,.06,1500);camera.position.set(0,2.25,-3.8);
-  const context=vm.createContext({rider,play,physics,env,camera,avatarHeadTarget:V(),quality:'high',gameTime:0,lastAvatarMode:undefined,walkingViewYaw:0,orbit:0,orbitHeight:0,gesture:'',gestureUntil:0});
+  const context=vm.createContext({rider,play,physics,world,started:true,cameraMode:0,env,camera,avatarHeadTarget:V(),quality:'high',gameTime:0,lastAvatarMode:undefined,walkingViewYaw:0,orbit:0,orbitHeight:0,gesture:'',gestureUntil:0});
   vm.runInContext(main.slice(start,end),context,{filename:'main.js:syncAvatar'});
   const sync=dt=>{context.play=play;context.syncAvatar(dt);scene.updateMatrixWorld(true);};
   const events=[];

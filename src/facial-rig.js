@@ -1,4 +1,4 @@
-/* Hinako V14: independent complete eyes with fitted native eyelid and lip skin.
+/* Hinako V15: independent complete eyes with fitted native eyelid and lip skin.
  * Both near and far heads have real apertures. A far LOD never restores painted
  * eyeballs; only the independent ocular geometry changes detail.
  */
@@ -10,7 +10,7 @@ window.createHinakoFacialRig=function(T,options={}){
  if(!window.createHinakoEyeParts)throw new Error('Load the independent ocular module before the facial rig.');
  const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp;
  const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
- const report={version:14,method:'Independent complete ocular assemblies and conforming native eyelids at both LODs',eyeCount:2,completeIndependentEyes:true,articulatedLids:4,teethSource:'Meshy mouth-interior asset',sourceFaceTextureUsedByEyes:false,overlaidSkinPatches:0,skullPreserved:true,blink:0,mouthOpen:0,gaze:[0,0],quality:'high',poseUpdates:0,geometryUpdates:0,cutEyeTriangles:0,cutLipTriangles:0,triangles:0,drawCalls:0,visible:true,levels:[]};
+ const report={version:15,method:'Independent complete ocular assemblies and conforming native eyelids at both LODs',eyeCount:2,completeIndependentEyes:true,articulatedLids:4,teethSource:'Meshy mouth-interior asset',sourceFaceTextureUsedByEyes:false,overlaidSkinPatches:0,skullPreserved:true,blink:0,mouthOpen:0,gaze:[0,0],quality:'high',poseUpdates:0,geometryUpdates:0,cutEyeTriangles:0,cutLipTriangles:0,triangles:0,drawCalls:0,visible:true,levels:[]};
  const root=new T.Group();root.name='阳菜子 · 独立眼球与面部动作';bones.head.add(root);root.matrixAutoUpdate=false;
  head.updateWorldMatrix(true,false);bones.head.updateWorldMatrix(true,false);
  root.matrix.copy(bones.head.matrixWorld).invert().multiply(head.matrixWorld).multiply(graft.canonicalToMesh);
@@ -19,7 +19,44 @@ window.createHinakoFacialRig=function(T,options={}){
  const mouthCurve=data.mouth,mouthCentre=mouthCurve.reduce((p,q)=>p.add(V(...q)),V()).multiplyScalar(1/mouthCurve.length),mouthHalfWidth=(mouthCurve.at(-1)[0]-mouthCurve[0][0])*.5;
  const jawPivot=V(...(data.jawPivot||[mouthCentre.x,mouthCentre.y+.023,mouthCentre.z-.120]));report.jawPivot=jawPivot.toArray();
  function curveAt(curve,x){if(x<=curve[0][0])return curve[0].slice(1);if(x>=curve.at(-1)[0])return curve.at(-1).slice(1);for(let i=1;i<curve.length;i++)if(x<=curve[i][0]){const a=curve[i-1],b=curve[i],t=(x-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}}
- function jawWeightAt(x,y,lowerSide){const lip=curveAt(mouthCurve,x)[0],distance=Math.abs(x-mouthCentre.x),horizontal=1-smooth(mouthHalfWidth*1.6,mouthHalfWidth*2.8,distance),vertical=smooth(mouthCentre.y-.052,mouthCentre.y-.024,y)*(1-smooth(lip+.005,lip+.014,y)),width=clamp(distance/mouthHalfWidth,0,1),corner=width**3*.16,lower=lowerSide??(y<lip),lipBand=1-smooth(0,.009,Math.abs(y-lip));let weight=(lower?1:(1-smooth(lip,lip+.006,y))*.05)*horizontal*vertical;if(lower)weight*=1-.82*width**5*lipBand;else weight=Math.max(weight,corner*lipBand*horizontal);return weight;}
+ function jawWeightAt(x,y,lowerSide){
+  const lip=curveAt(mouthCurve,x)[0],distance=Math.abs(x-mouthCentre.x);
+  const horizontal=1-smooth(mouthHalfWidth*1.6,mouthHalfWidth*2.8,distance);
+  const vertical=smooth(mouthCentre.y-.052,mouthCentre.y-.024,y)*(1-smooth(lip+.005,lip+.014,y));
+  // Both margins share the same hinge weight at the commissures. The
+  // opening rounds off before the corners instead of stretching a slit.
+  const centre=1-smooth(.14,.81,distance/mouthHalfWidth);
+  const lipBand=1-smooth(0,.011,Math.abs(y-lip));
+  const rim=.22+(lowerSide?.78:-.47)*centre;
+  return ((lowerSide?1-lipBand:0)+rim*lipBand)*horizontal*vertical;
+ }
+ function smileAt(x,y){
+  const u=(x-mouthCentre.x)/mouthHalfWidth;
+  const vertical=1-smooth(0,.016,Math.abs(y-mouthCentre.y-.001));
+  const pull=vertical*smooth(.04,.92,Math.abs(u))*(1-smooth(.92,1.86,Math.abs(u)));
+  return pull*(1+.045*u);
+ }
+ // Apply the same corner motion to skin and inner lip. Keep the landmark
+ // weights and output vectors around between frames, including on mobile.
+ const corners=V();
+ function lipOffsets(open,smile){
+  const round=open*(1-smile);
+  return corners.set(.0019*smile-.00245*round,.00295*smile-.00225*round,-.0011*smile+.00075*round);
+ }
+ const lips=[false,true].map(lower=>mouthCurve.map(([x,y,z])=>({
+  x,y:y-jawPivot.y,z:z-jawPivot.z,weight:jawWeightAt(x,y,lower),
+  side:Math.sign(x-mouthCentre.x),pull:smileAt(x,y),point:V()
+ })));
+ function updateLipMargins(open,smile){
+  const offset=lipOffsets(open,smile);
+  for(const row of lips)for(const r of row){
+   const theta=.065*open*r.weight,co=Math.cos(theta),si=Math.sin(theta);
+   r.point.set(r.x+offset.x*r.side*r.pull,
+    jawPivot.y+co*r.y-si*r.z+offset.y*r.pull,
+    jawPivot.z+si*r.y+co*r.z+offset.z*r.pull);
+  }
+  oral.lineLips(lips);
+ }
  // Fit a continuous arc to the two canthi and the crease. In the source
  // scan the separately painted lid surfaces can be several mm apart.
  function rimArc(r,x,upper){
@@ -57,18 +94,18 @@ window.createHinakoFacialRig=function(T,options={}){
   // triangle. They are invisible until a blink moves the inserted points.
   // Split the neighbouring faces at the same cuts, retaining UV seams.
   const orbits=regions.filter(r=>r.kind==='eye');
-  function stitchOrbit(){
+  function stitchApertures(){
    const xyz=values.hinakoCanonical,uv=values.uv,slots=new Map(),eps=2e-8;
    const width=.0025,tile=(x,y)=>Math.floor(x/width)*4096+Math.floor(y/width);
    for(let i=canonical.count;i<xyz.length/3;i++){
     const x=xyz[3*i],y=xyz[3*i+1],z=xyz[3*i+2];
-    if(!orbits.some(r=>x>=r.xmin-.006&&x<=r.xmax+.006&&y>=r.ymin-.008&&y<=r.ymax+.009&&z>=r.zmin&&z<=r.zmax))continue;
+    if(!regions.some(r=>x>=r.xmin-.006&&x<=r.xmax+.006&&y>=r.ymin-.008&&y<=r.ymax+.009&&z>=r.zmin&&z<=r.zmax))continue;
     const k=tile(x,y);if(!slots.has(k))slots.set(k,[]);
     slots.get(k).push(i);
    }
    function split(i,j){
     const a=3*i,b=3*j,x=xyz[a],y=xyz[a+1],z=xyz[a+2];
-    if(y<.777||y>.828||z<.060||Math.abs(x)>.064)return -1;
+    if(y<mouthCentre.y-.018||y>.828||z<.060||Math.abs(x)>.064)return -1;
     const dx=xyz[b]-x,dy=xyz[b+1]-y,dz=xyz[b+2]-z;
     const length=dx*dx+dy*dy+dz*dz;
     if(length<16*eps*eps)return -1;
@@ -110,7 +147,23 @@ window.createHinakoFacialRig=function(T,options={}){
    }
    metrics.stitchedTriangles=(out.length-initial)/3;
   }
-  stitchOrbit();
+  stitchApertures();
+  // A thin overlapping face from the source scan can span both cut
+  // margins. Leave its two separate lip edges free to move apart.
+  const xyz=values.hinakoCanonical;
+  const lipSide=i=>{
+   const x=xyz[3*i],y=xyz[3*i+1],z=xyz[3*i+2];
+   if(Math.abs(x-mouthCentre.x)>=mouthHalfWidth||Math.abs(y-mouthCentre.y)>.008||z<mouthCentre.z-.019)return 0;
+   const delta=y-curveAt(mouthCurve,x)[0];
+   return Math.abs(Math.abs(delta)-.000012)<.000002?Math.sign(delta):0;
+  };
+  let keep=0;
+  for(let i=0;i<out.length;i+=3){
+   const a=lipSide(out[i]),b=lipSide(out[i+1]),c=lipSide(out[i+2]);
+   if(Math.min(a,b,c)<0&&Math.max(a,b,c)>0)continue;
+   out[keep++]=out[i];out[keep++]=out[i+1];out[keep++]=out[i+2];
+  }
+  out.length=keep;
   const geometry=original.clone();for(const k of names)geometry.setAttribute(k,new T.BufferAttribute(new attributes[k].array.constructor(values[k]),attributes[k].itemSize,attributes[k].normalized));geometry.setIndex(out);geometry.computeBoundingBox();geometry.computeBoundingSphere();mesh.geometry=geometry;
   const canon=geometry.attributes.hinakoCanonical,basePosition=new Float32Array(geometry.attributes.position.array),baseNormal=new Float32Array(geometry.attributes.normal.array),active=new Uint8Array(canon.count),records=[];
   for(let i=0;i<canon.count;i++){const x=canon.getX(i),y=canon.getY(i),z=canon.getZ(i);let found=false;
@@ -150,7 +203,17 @@ window.createHinakoFacialRig=function(T,options={}){
   // Preserve authored cheek/lip normals at neutral. Only changed eyelids need
   // local face averaging; geometric duplicates across UV seams share one sum.
   const normalToCanonical=new T.Matrix3().getNormalMatrix(graft.meshToCanonical),normalToMesh=new T.Matrix3().getNormalMatrix(graft.canonicalToMesh),jacobian=new T.Matrix3(),normalTransport=new T.Matrix3();
-  for(const r of records)if(r.kind==='jaw'){const epsilon=.00002,lowerSide=r.y<curveAt(mouthCurve,r.x)[0];r.weight=jawWeightAt(r.x,r.y,lowerSide);r.weightDX=(jawWeightAt(r.x+epsilon,r.y,lowerSide)-jawWeightAt(r.x-epsilon,r.y,lowerSide))/(2*epsilon);r.weightDY=(jawWeightAt(r.x,r.y+epsilon,lowerSide)-jawWeightAt(r.x,r.y-epsilon,lowerSide))/(2*epsilon);r.sourceNormal=V(baseNormal[r.i*3],baseNormal[r.i*3+1],baseNormal[r.i*3+2]).applyMatrix3(normalToCanonical).normalize();}
+  const jaw=records.filter(r=>r.kind==='jaw'),lids=records.filter(r=>r.kind==='lid');
+  for(const r of jaw){
+   const e=.00002,lo=r.y<r.lip;
+   r.weight=jawWeightAt(r.x,r.y,lo);
+   r.weightDX=(jawWeightAt(r.x+e,r.y,lo)-jawWeightAt(r.x-e,r.y,lo))/(2*e);
+   r.weightDY=(jawWeightAt(r.x,r.y+e,lo)-jawWeightAt(r.x,r.y-e,lo))/(2*e);
+   r.smile=smileAt(r.x,r.y);
+   r.smileDX=(smileAt(r.x+e,r.y)-smileAt(r.x-e,r.y))/(2*e);
+   r.smileDY=(smileAt(r.x,r.y+e)-smileAt(r.x,r.y-e))/(2*e);
+   r.side=Math.sign(r.x-mouthCentre.x);r.sourceNormal=V();
+  }
   const groupByPosition=new Map(),weldId=new Int32Array(canon.count),groups=[];
   for(let i=0;i<canon.count;i++){const key=[canon.getX(i),canon.getY(i),canon.getZ(i)].map(v=>Math.round(v*1e7)).join('/');let candidates=groupByPosition.get(key);if(!candidates){candidates=[];groupByPosition.set(key,candidates);}let id=candidates.find(id=>{const j=groups[id][0];return baseNormal[i*3]*baseNormal[j*3]+baseNormal[i*3+1]*baseNormal[j*3+1]+baseNormal[i*3+2]*baseNormal[j*3+2]>.65;});if(id===undefined){id=groups.length;groups.push([]);candidates.push(id);}groups[id].push(i);weldId[i]=id;}
   // Polygon clipping can reach the same new boundary point through separate
@@ -161,26 +224,36 @@ window.createHinakoFacialRig=function(T,options={}){
   const lidIds=new Set(records.filter(r=>r.kind==='lid').map(r=>r.i)),affectedGroups=new Set(),triangles=[];
   for(let j=0;j<geometry.index.count;j+=3){const ids=[geometry.index.getX(j),geometry.index.getX(j+1),geometry.index.getX(j+2)];if(ids.some(i=>lidIds.has(i)))ids.forEach(i=>affectedGroups.add(weldId[i]));}
   const affectedIds=[...affectedGroups].flatMap(id=>groups[id]),flag=new Uint8Array(canon.count);affectedIds.forEach(i=>flag[i]=1);for(let j=0;j<geometry.index.count;j+=3){const a=geometry.index.getX(j),b=geometry.index.getX(j+1),c=geometry.index.getX(j+2);if(flag[a]||flag[b]||flag[c])triangles.push(a,b,c);}
-  const sums=new Float32Array(groups.length*3),a=V(),b=V(),c=V(),n=V(),point=V(),q=new T.Quaternion();
-  function updateNormals(g,blink,open){const normals=g.attributes.normal,p=g.attributes.position;
+  const sums=new Float32Array(groups.length*3),a=V(),b=V(),c=V(),n=V(),point=V();
+  function updateLidNormals(g,blink){const normals=g.attributes.normal,p=g.attributes.position;
    if(blink<1e-5&&metrics.neutralLidFitMax<1e-7){for(const i of affectedIds)normals.setXYZ(i,baseNormal[i*3],baseNormal[i*3+1],baseNormal[i*3+2]);}
    else{for(const id of affectedGroups)sums[id*3]=sums[id*3+1]=sums[id*3+2]=0;
     for(let j=0;j<triangles.length;j+=3){const i=triangles[j],k=triangles[j+1],l=triangles[j+2];a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,k);c.fromBufferAttribute(p,l);n.crossVectors(b.sub(a),c.sub(a));for(const v of[i,k,l])if(flag[v]){const id=weldId[v];sums[id*3]+=n.x;sums[id*3+1]+=n.y;sums[id*3+2]+=n.z;}}
     for(const id of affectedGroups){n.fromArray(sums,id*3);if(n.lengthSq()>1e-15){n.normalize();for(const i of groups[id])normals.setXYZ(i,n.x,n.y,n.z);}}
    }
-   // Transport smooth authored jaw normals by the exact local deformation
-   // Jacobian. UV-island boundaries therefore never become hard shading edges.
-   for(const r of records)if(r.kind==='jaw'){
-    if(open<1e-5){normals.setXYZ(r.i,baseNormal[r.i*3],baseNormal[r.i*3+1],baseNormal[r.i*3+2]);continue;}
-    const amount=.065*open,theta=amount*r.weight,co=Math.cos(theta),si=Math.sin(theta),y=r.y-jawPivot.y,z=r.z-jawPivot.z,uy=-si*y-co*z,uz=co*y-si*z,kx=amount*r.weightDX,ky=amount*r.weightDY;
-    jacobian.set(1,0,0,uy*kx,co+uy*ky,-si,uz*kx,si+uz*ky,co);normalTransport.copy(jacobian).invert().transpose();n.copy(r.sourceNormal).applyMatrix3(normalTransport).applyMatrix3(normalToMesh).normalize();normals.setXYZ(r.i,n.x,n.y,n.z);
-   }
-   normals.needsUpdate=true;
   }
-  let lastBlink=-1,lastOpen=-1;
-  function deform(blink,open){if(Math.abs(blink-lastBlink)<1e-5&&Math.abs(open-lastOpen)<1e-5)return;const g=mesh.geometry,p=g.attributes.position;
-   for(const r of records){point.set(r.x,r.y,r.z);
-    if(r.kind==='lid'){
+  function moveJaw(p,normals,open,smile){
+   // Lift and draw the corners slightly back into the cheeks. Transport
+   // the original welded normals with the same jaw and smile deformation.
+   const seal=1-smooth(0,.048,open);
+   const {x:pull,y:lift,z:tuck}=lipOffsets(open,smile);
+   for(const r of jaw){
+    const amount=.065*open,theta=amount*r.weight,co=Math.cos(theta),si=Math.sin(theta),y=r.y-jawPivot.y,z=r.z-jawPivot.z,uy=-si*y-co*z,uz=co*y-si*z,kx=amount*r.weightDX,ky=amount*r.weightDY;
+    const dx=pull*r.side,sx=r.smileDX,sy=r.smileDY;
+    point.set(r.x+dx*r.smile,jawPivot.y+uz+lift*r.smile+r.seal*seal,jawPivot.z-uy+tuck*r.smile);
+    point.applyMatrix4(graft.canonicalToMesh);p.setXYZ(r.i,point.x,point.y,point.z);
+    if(open<1e-5&&smile<1e-5){normals.setXYZ(r.i,baseNormal[r.i*3],baseNormal[r.i*3+1],baseNormal[r.i*3+2]);continue;}
+    jacobian.set(1+dx*sx,dx*sy,0,uy*kx+lift*sx,co+uy*ky+lift*sy,-si,uz*kx+tuck*sx,si+uz*ky+tuck*sy,co);
+    normalTransport.copy(jacobian).invert().transpose();n.copy(r.sourceNormal).applyMatrix3(normalTransport).applyMatrix3(normalToMesh).normalize();normals.setXYZ(r.i,n.x,n.y,n.z);
+   }
+  }
+  let lastBlink=-1,lastOpen=-1,lastSmile=-1;
+  function deform(blink,open,smile=0){
+   const changeLids=Math.abs(blink-lastBlink)>=1e-5,changeJaw=Math.abs(open-lastOpen)>=1e-5||Math.abs(smile-lastSmile)>=1e-5;
+   if(!changeLids&&!changeJaw)return;
+   const g=mesh.geometry,p=g.attributes.position;
+   if(changeLids){
+    for(const r of lids){point.set(r.x,r.y,r.z);
      const closed=closedLidAt(r.r,r.x),edge=r.upper?r.up:r.lo;
      point.y+=(closed-edge)*blink*r.w;
      const envelope=eyeAssemblies.envelopeDepth(r.r,r.x,point.y);
@@ -194,11 +267,12 @@ window.createHinakoFacialRig=function(T,options={}){
        point.z=Math.max(target,r.z+(target-r.z)*blend*(1-smooth(0,.0035,Math.abs(r.y-edge))));
       }
      }
+     point.applyMatrix4(graft.canonicalToMesh);p.setXYZ(r.i,point.x,point.y,point.z);
     }
-    else{point.y+=r.seal*(1-smooth(0,.048,open));q.setFromAxisAngle(V(1,0,0),.065*open*r.weight);point.sub(jawPivot).applyQuaternion(q).add(jawPivot);}
-    point.applyMatrix4(graft.canonicalToMesh);p.setXYZ(r.i,point.x,point.y,point.z);
+    updateLidNormals(g,blink);lastBlink=blink;
    }
-   p.needsUpdate=true;updateNormals(g,blink,open);lastBlink=blink;lastOpen=open;metrics.geometryUpdates++;report.geometryUpdates++;
+   if(changeJaw){moveJaw(p,g.attributes.normal,open,smile);lastOpen=open;lastSmile=smile;}
+   p.needsUpdate=true;g.attributes.normal.needsUpdate=true;metrics.geometryUpdates++;report.geometryUpdates++;
   }
   metrics.lidVertices=records.filter(r=>r.kind==='lid').length;metrics.jawVertices=records.filter(r=>r.kind==='jaw').length;report.cutEyeTriangles+=metrics.cutEyeTriangles;report.cutLipTriangles+=metrics.cutLipTriangles;report.levels.push(metrics);
   return{mesh,lod,geometry,original,metrics,regions,records,deform,invalidate(){lastBlink=-1;lastOpen=-1;},dispose(){if(mesh.geometry===geometry)mesh.geometry=original;geometry.dispose();}};
@@ -434,19 +508,22 @@ window.createHinakoFacialRig=function(T,options={}){
  report.drawCalls=eyeAssemblies.metrics.drawCalls+1+(oral?(oral.metrics?.drawCalls||2):0);report.nativeLidVertices=levels[0].metrics.lidVertices;report.nativeJawVertices=levels[0].metrics.jawVertices;
  let manual=null,quality='high',accumulator=1,disposed=false,lastBlink=-1,lastOpen=-1,lastGazeX=-9,lastGazeY=-9,lastFocus=-1;
  function syncLod(){const lod=head.visible!==false?'high':'low';root.visible=levels.some(level=>level.mesh.visible!==false);eyeAssemblies.setDetail(lod);lidMargins.setDetail(lod);report.lidMarginTriangles=lidMargins.triangles;report.activeLod=lod;report.visible=root.visible;report.triangles=eyeAssemblies.metrics.triangles+lidMargins.triangles+(oral?.metrics?.triangles||0);return lod;}
- function expression(blink,open,gazeX,gazeY,focus=0){
-  blink=clamp(blink,0,1);open=clamp(open,0,1);
+ function expression(blink,open,gazeX,gazeY,focus=0,smile=0){
+  blink=clamp(blink,0,1);open=clamp(open,0,1);smile=clamp(smile,0,1);
   const lod=syncLod();
   // Keep a small natural overlap of the upper lid on the resting iris.
-  const lidPose=.09+.91*blink;
-  for(const level of levels)if(level.lod===lod||manual)level.deform(lidPose,open);
-  if(Math.abs(blink-lastBlink)>1e-5)lidMargins.update(lidPose);
+  const lidPose=.09+.91*blink+.068*smile*(1-blink);
+  for(const level of levels)if(level.lod===lod||manual)level.deform(lidPose,open,smile);
+  if(Math.abs(lidPose-lastBlink)>1e-5)lidMargins.update(lidPose);
   if(Math.abs(gazeX-lastGazeX)>1e-5||Math.abs(gazeY-lastGazeY)>1e-5||Math.abs(focus-lastFocus)>1e-5){
    eyeAssemblies.setGaze(gazeX,gazeY,focus);
    lastGazeX=gazeX;lastGazeY=gazeY;lastFocus=focus;
   }
-  if(Math.abs(open-lastOpen)>1e-5)oral?.update(open);
-  lastBlink=blink;lastOpen=open;report.blink=blink;report.mouthOpen=open;
+  if(oral&&(Math.abs(open-lastOpen)>1e-5||Math.abs(smile-report.smile)>1e-5)){
+   oral.update(open);
+   updateLipMargins(open,smile);
+  }
+  lastBlink=lidPose;lastOpen=open;report.blink=blink;report.mouthOpen=open;report.smile=smile;
   report.gaze[0]=gazeX;report.gaze[1]=gazeY;report.poseUpdates++;
  }
  // Vary the inter-blink interval and hold full closure long enough for a
@@ -485,7 +562,7 @@ window.createHinakoFacialRig=function(T,options={}){
    if(z>.16){
     const yaw=Math.atan2(x,z),pitch=Math.atan2(y,Math.hypot(x,z));
     const offAxis=(1-smooth(.18,.49,Math.abs(yaw)))*(1-smooth(.115,.34,Math.abs(pitch)));
-    weight=offAxis*(1-road)*(1-smooth(1.8,2.65,state.cameraDistance||z));
+    weight=offAxis*(1-road)*(1-smooth(1.8,2.65,state.cameraDistance||z))*(1-(state.attention?.away||0));
     const targetX=clamp(yaw+dx*.34,-.159,.159);
     const targetY=clamp(pitch+dy*.28,-.095,.095);
     goal.x+=(targetX-goal.x)*weight;
@@ -510,17 +587,18 @@ window.createHinakoFacialRig=function(T,options={}){
   if(dt>0&&accumulator<interval&&!manual)return;
   const elapsed=dt>0?Math.min(.10,accumulator):0;accumulator=0;
   if(manual)return setManual(manual);
-  let open=0;
+  const breathing=state.breath,smile=state.attention?.smile||0;
+  let open=Math.max(breathing?.jaw||0,state.attention?.part||0);
   if(state.gesture==='greet')open=.06+.24*Math.sin(time*7.3)**2;
   if(state.gesture==='drink')open=.14;
   pursue(state,elapsed,time);
-  expression(blinkAt(time),open,tracking.x,tracking.y,tracking.z);
+  expression(blinkAt(time),open,tracking.x,tracking.y,tracking.z,smile);
   gazeFocus.vergence=eyeAssemblies.metrics.vergence;
  }
  function setManual(value){
   tracking.set(clamp(value.gazeX??0,-.11,.11),clamp(value.gazeY??0,-.065,.065),0);
   gazeFocus.weight=gazeFocus.inverseDepth=gazeFocus.vergence=0;
-  expression(value.blink??0,value.mouthOpen??0,tracking.x,tracking.y);
+  expression(value.blink??0,value.mouthOpen??0,tracking.x,tracking.y,0,value.smile??0);
  }
  function setExpression(value){manual=value?{...value}:null;accumulator=1;if(manual)setManual(manual);}
  expression(0,0,0,0);

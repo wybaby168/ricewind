@@ -1,4 +1,4 @@
-# 稻风 V14 · 开发与模型制作
+# 稻风 V15 · 开发与模型制作
 
 游玩入口和按键见 [README](README.md)。构建后的文件已随项目提供。改动网页源码时需要重新构建，游戏本身无需安装 Blender、Python 或连接 Meshy。
 
@@ -7,6 +7,7 @@
 | 目标 | 文件 |
 | --- | --- |
 | 游戏装配、相机、画质、触控、下载 | `src/main.js`、`src/ui.html` |
+| 天空、光照、景深 | `src/summer-light.js`、`src/main.js` |
 | 山林、田地、植被与老屋 | `src/landscape.js`、`src/vegetation.js`、`src/world.js` |
 | 骑行、步行、互动、环境声 | `src/physics.js`、`src/gameplay.js`、`src/soundscape.js` |
 | 车体、动作与身体 | `src/rider.js`、`src/meshy-character.js`、`src/secondary-motion.js` |
@@ -28,21 +29,21 @@ npm run verify:character
 npm run preview
 ```
 
-保持预览服务运行。在第二个终端用本机 Chrome 检查触屏操作、渲染游戏人像，用 FFmpeg 编码 8 秒转头视频，再导出跟拍步行与跑步的 360 帧序列。最后一条命令采用 macOS 或 Linux 的环境变量写法。
+保持预览服务运行。在第二个终端用本机 Chrome 检查触屏操作和真实时间下的浏览器帧间隔。另两项画面测试通过游戏按键控制角色，用固定时间步导出帧序列，适合比较动作和光照。性能测量和录像应分开运行。
 
 ```sh
 npm run verify:mobile
-node tests/portrait-v14.cjs work/portraits front,eyes,turn,side,half,blink,low,canthus,other,opposite,behind
-node tests/portrait-v14.cjs work/movie motion
-ffmpeg -framerate 30 -i work/movie/%04d.jpg -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart -an work/portrait-motion.mp4
-FRAMES=360 node tests/v13-run-preview.mjs work/run follow src
+node tests/v15-mobile-timing.mjs
+node tests/v15-scenes.mjs http://127.0.0.1:4173/ work/mobile-scenes --mobile
+node tests/v15-scenes.mjs http://127.0.0.1:4173/ work/scenes --film
+ffmpeg -framerate 30 -i work/scenes/frames/%04d.jpg -vf 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p' -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:v libx264 -preset slow -crf 19 -movflags +faststart -an work/summer.mp4
 ```
 
 新版资源体积按 `dist/index.html` 实际选择的文件计算。网页使用同源资源，文件名带内容哈希。移动端选择小尺寸贴图。身体、头部和口腔的几何、动画与骨骼缓冲区逐项与源文件校对。发型传输两级发根网格、八组发束的包围盒及 73 根 Blender 曲线的等弧长采样。运行时按曲线展开分层发束，测试逐项对比完整和压缩资源产生的顶点、索引、UV、颜色和运动数据。离线版内嵌桌面资源，运行时仍按设备限制渲染负载。HTML 内已包含 Three.js、解压代码和本地资源，无需 CDN。
 
 ## 在 Blender 中继续加工
 
-打开 [art/hinako-v14.blend](art/hinako-v14.blend)。工程在 Blender 5.2.1 LTS 下制作，贴图已打包。可以按 F12 检查 Cycles 灯光下的中性头部。游戏自定义的眼睛、皮肤与发丝着色以 WebGL 实际画面为准。
+打开 [art/hinako-v15.blend](art/hinako-v15.blend)。工程在 Blender 5.2.1 LTS 下制作，贴图已打包。可以按 F12 检查 Cycles 灯光下的中性头部。游戏自定义的眼睛、皮肤与发丝着色以 WebGL 实际画面为准。
 
 - 集合 01 是游戏中性姿态导出的 18 个独立部件。可以单独选中 `Hair_Clip`、`Hair_Fringe`、`Skin_And_Neck`、左右眼等。
 - 集合 02 默认隐藏。隐藏集合 01 和 04，再启用 02，单独查看高模或低模并聚焦所选对象。两级模型各有八个造型用形态键和一个保护极窄三角面的修正键。集合 02 使用角色原始坐标，集合 01 使用头骨局部坐标。
@@ -51,14 +52,14 @@ FRAMES=360 node tests/v13-run-preview.mjs work/run follow src
 
 - 集合 05 是原画。按数字键盘 1 切换到正面，切到正交视图，开启视图叠加层后显示该集合，可以查看原画和模型的眼睛、发缝及轮廓。它对齐了瞳距，其他五官存在透视和造型差异。
 
-V14 保留了 V13 已配对的面部拓扑和眼睑锚点。造型参数在 `scripts/sculpt-v13.py`，原画肤色与眉形投影在 `scripts/skin-v13.py`，刘海、鬓发及后发的控制点在 `scripts/groom-v14.py`，棚灯与着色节点由 `scripts/finish-v13-studio.py` 和 `scripts/finish-v14-studio.py` 依次处理。要让模型改动进入游戏，更新制作参数，或将手工编辑的模型按原节点名、两级 LOD、坐标、UV 与材质约定导回 `src/assets/hinako-head-v13.glb`。只保存 .blend 不会自动改写游戏。若直接导回手工编辑的 GLB，先保留自己的 Blender 母版，并为新形状重新计算发根间距和运动界限。最后的 `--assemble --v14` 会检查脚本生成的头模与当前资产一致，仅适用于脚本重建流程。
+V15 使用 V13 的面部拓扑、眼睑锚点和 V14 的发型曲线。新版静态装配包含更新后的口腔内衬。造型参数在 `scripts/sculpt-v13.py`，原画肤色与眉形投影在 `scripts/skin-v13.py`，刘海、鬓发及后发的控制点在 `scripts/groom-v14.py`，棚灯与着色节点由 `scripts/finish-v13-studio.py` 和 `scripts/finish-v14-studio.py` 依次处理。要让模型改动进入游戏，更新制作参数，或将手工编辑的模型按原节点名、两级 LOD、坐标、UV 与材质约定导回 `src/assets/hinako-head-v13.glb`。只保存 .blend 不会自动改写游戏。若直接导回手工编辑的 GLB，先保留自己的 Blender 母版，并为新形状重新计算发根间距和运动界限。最后的 `--assemble --v14` 会检查脚本生成的头模与当前资产一致，仅适用于脚本重建流程。
 
 ```sh
-blender -b --factory-startup --python-exit-code 1 -P scripts/sculpt-v13.py -- --v14
+blender -b --factory-startup --python-exit-code 1 -P scripts/sculpt-v13.py -- --v15
 npm run bake:hair
 npm run export:head
-blender -b --factory-startup --python-exit-code 1 -P scripts/sculpt-v13.py -- --assemble --v14
-blender -b art/hinako-v14.blend --python-exit-code 1 -P tests/verify-blender-v14.py
+blender -b --factory-startup --python-exit-code 1 -P scripts/sculpt-v13.py -- --assemble --v15
+blender -b art/hinako-v15.blend --python-exit-code 1 -P tests/verify-blender-v14.py -- --v15
 npm run verify:character
 npm run build
 npm run verify:package
@@ -68,17 +69,24 @@ npm run verify:package
 
 烘焙时，设置 `BLENDER_BIN` 可指定 Blender 的可执行文件，设置 `RICEWIND_GUIDE_BLEND` 为另一个文件路径可保留可编辑的原始贝塞尔曲线。修改发束时从 `npm run bake:hair` 开始即可。它读取 `hinako-head-v13.glb`、`hinako-bob-v13.glb` 配对的发根和新版引导曲线，生成 `hinako-bob-v14.glb`。若两者的头模哈希不匹配，需先重新适配发根。
 
-头模脚本从完整保留的 V11 资产开始，通过 Blender 求值获得两级网格。离线贴合脚本重新计算发根、发梢和风动预算。导出脚本将游戏实际装配写到 [18 部件静态 GLB](art/hinako-head-modules-v14.glb)，并在[配套清单](art/hinako-head-modules-v14.json)中记录文件、材质和结构校验。
+头模脚本从完整保留的 V11 资产开始，通过 Blender 求值获得两级网格。离线贴合脚本重新计算发根、发梢和风动预算。导出脚本将游戏实际装配写到 [18 部件静态 GLB](art/hinako-head-modules-v15.glb)，并在[配套清单](art/hinako-head-modules-v15.json)中记录文件、材质和结构校验。
+
+## 表情、风与光
+
+- `src/meshy-character.js` 根据踩踏、速度和跑步负荷驱动呼吸。停车后先缓和呼吸，随后才进入空闲片段。眼神、抬头与笑容有各自的起止时间。`src/facial-rig.js` 和 `src/meshy-mouth.js` 负责眼睑、唇角、颌部和口腔内层。
+- `src/secondary-motion.js` 将风向转换到人物坐标，再减去前进速度。头发受头部转动和碰撞上限约束。领结结心与裙腰固定，尾带和裙边沿长度依次跟随。植被使用相同风向和阵风波形。改动后运行 `npm run verify:character`，再用特写和侧拍检查。
+- `src/summer-light.js` 控制天光、太阳、雾色和桌面镜头效果。桌面复用现有 HDR 输出阶段的深度，近景保护脸部轮廓。手机直接绘制到屏幕。`src/main.js` 让特写镜头跟随角色平移，对头部起伏和镜头转向做平滑处理。
+- `npm run export:head` 刷新模块与源文件哈希。更改人物装配源码后要先执行此命令，再运行 `npm run verify:package`。只改光照无需重做发型或骨骼。
 
 ## 动作和头发
 
-- `src/meshy-character.js` 从原有 Meshy 步行、跑步片段中测量脚踝的落地相位。步频按实际移动速度调整，肩和骨盆反向转动。用脚掌接地点求鞋跟抬起和脚尖离地，双腿由两段式逆向运动学求解。坡度、门槛和停步测试见 [run.json](validation-v14/run.json)。
+- `src/meshy-character.js` 从原有 Meshy 步行、跑步片段中测量脚踝的落地相位。步频按实际移动速度调整，肩和骨盆反向转动。用脚掌接地点求鞋跟抬起和脚尖离地，双腿由两段式逆向运动学求解。坡度、门槛和停步测试见 [run.json](validation-v15/run.json)。
 - `src/hair-modules.js` 控制发缝、刘海、鬓角和后发的弧线、深度与发梢运动。`src/hair-material.js` 生成八格发丝纹理，设置方向性高光和边缘覆盖率。着色调整需重新导出头模清单和构建网页，几何变化还需重做 Blender 组装与碰撞检查。
-- `src/facial-rig.js` 控制眼睑、注视距离与微小眼动。`src/eye-parts.js` 在眼球局部坐标中旋转虹膜、瞳孔和角膜。站定后切至正面近景可观察视线变化。用 `RICEWIND_ART_VERSION=14 node tests/v13-eye-socket.mjs` 检测两侧、不同俯仰角下的眼角漏缝，附加 `--far-detail` 复测远侧眼。
+- `src/facial-rig.js` 控制眼睑、注视距离与微小眼动。`src/eye-parts.js` 在眼球局部坐标中旋转虹膜、瞳孔和角膜。站定后切至正面近景可观察视线变化。用 `RICEWIND_ART_VERSION=14 RICEWIND_VALIDATION_DIR=validation-v15 node tests/v13-eye-socket.mjs` 检测两侧、不同俯仰角下的眼角漏缝，附加 `--far-detail` 复测远侧眼。
 
 ## 版本与交付
 
 - `main` 包含游戏、模型、开发工具和测试数据。`gh-pages` 只发布 `dist/` 的内容。
-- [验收说明](validation-v14/README.md)区分实机、浏览器仿真与在线验证。[对照页](validation-v14/review.html)可在本地打开并切换正面、眼部、转侧与侧面视角，也能观看转头、风动和眨眼。
-- `EXPORT_INFO.json`、[素材指南](docs/ASSET_GUIDE_中文.md)和 `validation-v5/` 至 `validation-v13/` 为历史资料。历史脚本可能依赖旧装配方式。V14 的角色检查通过 `tests/verify-character.mjs` 将既有几何断言显式应用到当前两级模型。
+- [验收说明](validation-v15/README.md)记录角色、触屏模拟与公开部署检查。下载工程后打开[动作与光照对照页](validation-v15/review.html)，可跳转短片时间点，切换时段或查看原始截图。
+- `EXPORT_INFO.json`、[素材指南](docs/ASSET_GUIDE_中文.md)和 `validation-v5/` 至 `validation-v14/` 为历史资料。历史脚本可能依赖旧装配方式。V15 的角色检查通过 `tests/verify-character.mjs` 将既有几何断言显式应用到当前两级模型。
 - [V11 公共快照](https://github.com/wybaby168/ricewind/tree/v11.0.0)保留原游戏和离线文件，已移除旧站点配置及历史账户余额。

@@ -22,8 +22,10 @@
     const rawHeight=Math.max(.001,bounds.max.y-bounds.min.y),canonScale=SOURCE_HEIGHT/rawHeight;
     const rootToCanonical=M().set(canonScale,0,0,-(bounds.min.x+bounds.max.x)*.5*canonScale,0,canonScale,0,SOURCE_MIN_Y-bounds.min.y*canonScale,0,0,canonScale,SOURCE_CENTER_Z-(bounds.min.z+bounds.max.z)*.5*canonScale,0,0,0,1);
     const textures=new Map(),records=[];
-    let quality=options.quality||'high',accumulator=0,normalAccumulator=0,disposed=false,filteredX=0,filteredZ=0,smoothedRide=0,hasPose=false;
+    let quality=options.quality||'high',accumulator=0,normalAccumulator=0,disposed=false,smoothedRide=0,hasPose=false;
     const stats={method:'bounded CPU garment and hair deformation with measured head clearance',vertices:0,activeVertices:0,hairVertices:0,skirtVertices:0,collarVertices:0,protectedFaceVertices:0,protectedFaceMoving:0,crownMoving:0,waistMoving:0,rewrittenSkirtWeights:0,updates:0,normalUpdates:0,updatedRecords:0,skippedHiddenRecords:0,visibleActiveVertices:0,reactivatedRecords:0,hairClearanceClamps:0,maxWindMetres:0,maxWindByRegionMetres:{hair:0,skirt:0,collar:0},maxGarmentCorrectionMetres:0,normalization:{height,sourceHeight:SOURCE_HEIGHT,rawHeight},quality};
+    const flow={x:0,z:0,speed:0,windX:0,windZ:0,strength:0,gust:1,time:0,ride:0,run:0,walk:0};
+    stats.flow=flow;stats.tieVertices=0;stats.maxWindByRegionMetres.tie=0;
     function recordVisible(mesh){for(let node=mesh;node;node=node.parent)if(!node.visible)return false;return true;}
 
     function colorSampler(mesh){
@@ -76,10 +78,19 @@
       const toCanonical=M().multiplyMatrices(rootToCanonical,M().multiplyMatrices(rootInverse,mesh.matrixWorld)),fromCanonical=toCanonical.clone().invert();
       const canonical=new Float32Array(p.count*3),weights=new Float32Array(p.count*3),regions=new Float32Array(p.count),progress=new Float32Array(p.count),poseParameters=new Float32Array(p.count*9),protectedSet=new Uint8Array(p.count),weld=new Map(),sampler=colorSampler(mesh);
       const originalSkinIndex=geometry.attributes.skinIndex,originalSkinWeight=geometry.attributes.skinWeight,explicitHairTips=geometry.attributes.hinakoHairTipWeight,skinOnly=!!mesh.userData.hinakoSkinOnly;
+      const tieWeights=!explicitHairTips&&!skinOnly?new Float32Array(p.count):null;
       const armBones=new Set((mesh.skeleton?.bones||[]).map((bone,index)=>/arm|hand|finger|thumb|index|middle|ring|pinky/i.test(bone.name)?index:-1).filter(index=>index>=0));
       for(let i=0;i<p.count;i++){
         point.fromBufferAttribute(p,i).applyMatrix4(toCanonical);canonical.set([point.x,point.y,point.z],i*3);
-        const c=classify(point.x,point.y,point.z,sampler?.(i));
+        const colour=sampler?.(i),c=classify(point.x,point.y,point.z,colour);
+        if(tieWeights&&point.y>.30&&point.y<.477&&Math.abs(point.x)<.054&&point.z>.126){
+          // The red tails project from the shirt. At the knot their backs
+          // merge into it, so leave that shared patch attached to the chest.
+          const red=colour?smooth(.035,.13,colour[0]-Math.max(colour[1],colour[2])):0;
+          const shell=Math.max(smooth(.140,.148,point.z),red*smooth(.128,.142,point.z));
+          const along=clamp((.476-point.y)/.159);
+          tieWeights[i]=shell*along*along*(1-smooth(.041,.054,Math.abs(point.x)));
+        }
         // Independent V10 hair modules have authored root/tip weights. The face
         // atlas no longer decides whether a strand can move; skin/scalp stay fixed.
         if(explicitHairTips){c.hair=clamp(explicitHairTips.getX(i));c.skirt=c.skirtRegion=c.collar=0;c.protectedFace=false;c.ear=false;}
@@ -93,6 +104,10 @@
       }
       // Coincident UV seams receive the same motion, so a texture seam cannot split the skin.
       for(const ids of weld.values())if(ids.length>1){let h=1,s=0,c=0,sr=0,protect=0;for(const i of ids){h=Math.min(h,weights[i*3]);s=Math.max(s,weights[i*3+1]);c=Math.max(c,weights[i*3+2]);sr=Math.max(sr,regions[i]);protect|=protectedSet[i];}for(const i of ids){weights.set([protect?0:h,s,c],i*3);regions[i]=sr;protectedSet[i]=protect;}}
+      if(tieWeights)for(const ids of weld.values())if(ids.length>1){
+        let w=0;for(const i of ids)w=Math.max(w,tieWeights[i]);
+        if(w>0)for(const i of ids)tieWeights[i]=w;
+      }
       const active=[],stationary=[],skirt=[],skinIndex=geometry.attributes.skinIndex,skinWeight=geometry.attributes.skinWeight,hipsIndex=mesh.skeleton?.bones.indexOf(bones.hips)??-1;
       for(let i=0;i<p.count;i++){
         const j=i*3,h=weights[j],s=weights[j+1],c=weights[j+2],sr=regions[i];
@@ -100,23 +115,31 @@
         if(protectedSet[i]){stats.protectedFaceVertices++;if(h+s+c>.001)stats.protectedFaceMoving++;}
         if(canonical[j+1]>.93&&h>.001)stats.crownMoving++;
         if(canonical[j+1]>.18&&s>.001)stats.waistMoving++;
-        if(h+s+c>.0001||sr>.35)active.push(i);else stationary.push(i);
+        const tie=tieWeights?.[i]||0;if(tie>.0001)stats.tieVertices++;
+        if(h+s+c+tie>.0001||sr>.35)active.push(i);else stationary.push(i);
         if(sr>.35){skirt.push(i);if(hipsIndex>=0&&skinIndex&&skinWeight){skinIndex.setXYZW(i,hipsIndex,0,0,0);skinWeight.setXYZW(i,1,0,0,0);stats.rewrittenSkirtWeights++;}}
       }
       if(skinIndex&&skinWeight&&hipsIndex>=0){skinIndex.needsUpdate=true;skinWeight.needsUpdate=true;}
       geometry.setAttribute('secondaryWeights',new T.BufferAttribute(weights,3));
       geometry.computeBoundingSphere();if(geometry.boundingSphere)geometry.boundingSphere.radius+=.15/Math.max(.001,options.normalizeScale||1);
-      const welded=[...weld.values()].filter(x=>x.length>1),activeWeld=welded.filter(ids=>ids.some(i=>weights[i*3]+weights[i*3+1]+weights[i*3+2]>.001||regions[i]>.35));
-      // A separate head has only strand motion. Its spatial phases and radial
-      // direction do not change with time, so cache those values once. Keeping
-      // double precision makes the angle-addition result agree with the original
-      // formula before the final Float32 position write.
-      let hairPhase=null;
-      if(mesh.userData.hinakoMeshyHead&&active.length&&active.every(i=>weights[i*3]>.0001&&weights[i*3+1]<=.0001&&weights[i*3+2]<=.0001&&regions[i]<=.35)){
-        hairPhase=new Float64Array(active.length*8);
-        for(let k=0;k<active.length;k++){const i=active[k],j=i*3,x=canonical[j],z=canonical[j+2],phase=x*12+z*9,radialZ=z+.018,length=Math.hypot(x,radialZ)||1,offset=k*8;hairPhase.set([Math.sin(phase*1.3),Math.cos(phase*1.3),Math.sin(phase*2.9),Math.cos(phase*2.9),Math.sin(phase*.9),Math.cos(phase*.9),x/length,radialZ/length],offset);}
-      }
+      const welded=[...weld.values()].filter(x=>x.length>1),activeWeld=welded.filter(ids=>ids.some(i=>weights[i*3]+weights[i*3+1]+weights[i*3+2]>.001||regions[i]>.35||tieWeights?.[i]>.0001));
+      // One phase per cross section of a Blender guide. The two sides of
+      // a wisp must bend together even when its last row is subpixel thin.
+      const hairPhase=mesh.userData.hinakoIndependentWig&&geometry.userData.guides&&active.length&&
+        geometry.attributes.hinakoHairCollisionBudget?hairRows(mesh,geometry,active):null;
       const record={mesh,geometry,originalGeometry,base,baseNormal,canonical,weights,regions,progress,poseParameters,protectedSet,active,stationary,skirt,hipsIndex,toCanonical,fromCanonical,waistGeometry:V(0,.185,-.012).applyMatrix4(fromCanonical),weld:welded,activeWeld,hairPhase,hairCollisionBudget:geometry.attributes.hinakoHairCollisionBudget,hipsToActor:M(),actorToHips:M(),headInverse:new T.Matrix3(),collarInverse:new T.Matrix3(),plainToActor:M(),wasVisible:recordVisible(mesh),visibleNow:recordVisible(mesh),reactivated:false,updates:0};
+      record.tieWeights=tieWeights;
+      if(skirt.length){
+        record.pleatDepth=new Float32Array(p.count);
+        for(const i of skirt){
+          const v=progress[i],j=i*3;
+          const radius=Math.hypot(canonical[j]/(.153+.090*v),(canonical[j+2]+.012)/(.105+.075*v));
+          record.pleatDepth[i]=clamp((radius-(1.08-.15*v))*.073,-.005,.012);
+        }
+      }
+      // The collar and tie move in the torso's own frame. Convert metres
+      // to rest-mesh units, then let the existing chest weights bend them.
+      record.fabricBasis=new T.Matrix3().setFromMatrix4(fromCanonical).multiplyScalar(1/metresPerCanonical);
       records.push(record);stats.vertices+=p.count;stats.activeVertices+=active.length;
       mesh.userData.hinakoSecondaryMotion={vertices:p.count,activeVertices:active.length,skirtVertices:skirt.length,faceFixed:true,crownFixed:true};
     }
@@ -154,11 +177,14 @@
       for(const end of [capsule.a,capsule.b]){const ex=px-end.x,ey=py-end.y,ez=pz-end.z,b=ex*rx+ez*rz,c=ex*ex+ey*ey+ez*ez-r*r,d=b*b-c;if(d>=0)outer=Math.max(outer,-b+Math.sqrt(d));}
       return outer;
     }
-    function keepOutsideThighs(p,amount){
+    function keepOutsideThighs(p,amount,fold){
       const dx=p.x-waist.x,dz=p.z-waist.z,length=Math.hypot(dx,dz);if(length<1e-6)return 0;
       const rx=dx/length,rz=dz/length;let outer=0;
       for(const capsule of capsules)outer=Math.max(outer,outerCapsuleRadius(capsule,waist.x,p.y,waist.z,rx,rz));
-      const correction=Math.min(.32,Math.max(0,outer+.006-length))*amount;
+      // Preserve the inner/outer order of the pleats under compression.
+      // Sending every fold to the exact same radius produces depth flicker.
+      const gap=outer+.011+fold-length;
+      const correction=Math.min(.32,gap<-.006?0:gap>.006?gap:(gap+.006)**2/.024)*amount;
       p.x+=rx*correction;p.z+=rz*correction;return correction;
     }
     function avoidThighs(p,amount,maxCorrection){
@@ -166,6 +192,118 @@
       for(const capsule of capsules){const ax=capsule.a.x,ay=capsule.a.y,az=capsule.a.z,dx=capsule.b.x-ax,dy=capsule.b.y-ay,dz=capsule.b.z-az,den=dx*dx+dy*dy+dz*dz,t=clamp(((p.x-ax)*dx+(p.y-ay)*dy+(p.z-az)*dz)/Math.max(1e-8,den));let nx=p.x-ax-t*dx,ny=p.y-ay-t*dy,nz=p.z-az-t*dz,d=Math.hypot(nx,ny,nz);if(d<capsule.radius){if(d<1e-6){nx=p.x>=waist.x?1:-1;ny=0;nz=.3;d=Math.hypot(nx,ny,nz);}const correction=Math.min(maxCorrection,capsule.radius-d)*amount;p.x+=nx/d*correction;p.y+=ny/d*correction;p.z+=nz/d*correction;total+=correction;}}
       return total;
     }
+    function hairRows(mesh,geometry,active){
+      const {uv,hinakoCanonical:c}=geometry.attributes,rows=[];
+      const fringe=mesh.userData.hinakoHairModule==='fringe';
+      let nextGuide=0,phase=0;
+      for(let k=0;k<active.length;){
+        const first=active[k++],t=uv.getY(first),layer=Math.floor(uv.getX(first)*4);
+        if(first>=nextGuide){
+          // Use the guide tip as a stable seed, shared across LODs. A small
+          // offset decorrelates neighbouring flyaways more than dense locks.
+          nextGuide=first+1;
+          while(nextGuide<uv.count&&uv.getY(nextGuide)>=uv.getY(nextGuide-1))nextGuide++;
+          const end=nextGuide-1,x=c.getX(end),z=c.getZ(end);
+          phase=x*19+z*14+(.24+.26*layer)*Math.sin(x*349+z*191);
+        }
+        while(k<active.length&&active[k]===active[k-1]+1&&uv.getY(active[k])===t)k++;
+        const last=active[k-1],x=.5*(c.getX(first)+c.getX(last)),z=.5*(c.getZ(first)+c.getZ(last))+.025;
+        const radius=Math.hypot(x,z)||1,angle=phase-t*(1.1+layer*.28);
+        const sweep=fringe?2*smooth(-.021,.057,x)-1:0;
+        rows.push(first,last,(fringe?4:0)+layer,x/radius,z/radius,
+          Math.sin(angle),Math.cos(angle),(.22+.78*t)*(.57+.20*layer),sweep);
+      }
+      return new Float32Array(rows);
+    }
+
+    function createHairDynamics(){
+      // Shared modes rather than one spring per vertex. Short fringe responds
+      // sooner than the heavier bob. Outer wisps have less damping.
+      const modes=Array.from({length:8},(_,i)=>{
+        const layer=i%4;
+        return {omega:(i>=4?19:12)+layer*1.6,damping:.82-.086*layer,
+          position:new Float64Array(4),velocity:new Float64Array(4),wave:0,sin:0,cos:1,ripple:0};
+      });
+      const guides=records.filter(r=>r.hairPhase);
+      const air=V(),forward=V(),head=V(),drive=new Float64Array(4);
+      let lastYaw=0,lastY=0,tracked=false,scale=1;
+      function reset(){
+        tracked=false;
+        for(const m of modes){m.position.fill(0);m.velocity.fill(0);m.wave=m.sin=m.ripple=0;m.cos=1;}
+      }
+      function update(step,flow){
+        let record;
+        for(const candidate of guides)if(candidate.visibleNow){record=candidate;break;}
+        if(!record||step<=0){if(!record)tracked=false;return;}
+        const frame=skinToActor(record,bones.head,temporary);
+        scale=forward.setFromMatrixColumn(frame,0).length();
+        // The wind is local to the actor. Yaw also includes the bicycle
+        // turning in world space, so the hair lags both glances and steering.
+        forward.set(0,0,1).transformDirection(frame).transformDirection(actor.matrixWorld);
+        air.set(flow.x,0,flow.z).transformDirection(frame.invert()).multiplyScalar(flow.speed);
+        const yaw=Math.atan2(forward.x,forward.z);
+        const y=head.setFromMatrixPosition(bones.head.matrixWorld).applyMatrix4(actorInverse).y;
+        const turn=yaw-lastYaw;
+        const yawRate=tracked?clamp(Math.atan2(Math.sin(turn),Math.cos(turn))/step,-5,5):0;
+        const bounce=tracked?clamp((y-lastY)/step,-.7,.7):0;
+        lastYaw=yaw;lastY=y;tracked=true;
+        drive[0]=air.x*.28;drive[1]=air.z*.28;
+        drive[2]=-.41*yawRate;drive[3]=air.y*.14-bounce*1.50;
+        // Bound the substep through low frame rates and short frame stalls.
+        const count=Math.ceil(step*120),dt=step/count;
+        for(let i=0;i<modes.length;i++){
+          const m=modes[i],p=m.position,v=m.velocity,w=m.omega;
+          for(let s=0;s<count;s++)for(let j=0;j<4;j++){
+            v[j]+=dt*w*((drive[j]-p[j])*w-2*m.damping*v[j]);
+            p[j]+=dt*v[j];
+          }
+          const layer=i%4,pressure=Math.min(1.45,Math.hypot(p[0],p[1]));
+          m.wave+=step*(5.1+1.39*layer+pressure*1.95+flow.run*1.3);
+          m.sin=Math.sin(m.wave);m.cos=Math.cos(m.wave);
+          m.ripple=pressure*(.12+.095*layer);
+        }
+      }
+      function deform(record){
+        const {base,baseNormal:rest,hairPhase:rows}=record;
+        const {position,normal,hinakoHairData,hinakoHairCollisionBudget}=record.geometry.attributes;
+        const a=position.array,n=normal.array,tangent=hinakoHairData.array,budgets=hinakoHairCollisionBudget.array;
+        let maximum=0;
+        for(let k=0;k<rows.length;k+=9){
+          const first=rows[k],last=rows[k+1],m=modes[rows[k+2]],p=m.position;
+          const rx=rows[k+3],rz=rows[k+4],flex=rows[k+7];
+          const wave=m.ripple*(m.sin*rows[k+6]+m.cos*rows[k+5]);
+          const lift=m.ripple*(m.cos*rows[k+6]-m.sin*rows[k+5]);
+          // Resolve pressure travelling into the head along its surface.
+          // Headwind sweeps the fringe outward and lifts the free ends.
+          const inward=Math.max(0,-(p[0]*rx+p[1]*rz));
+          const twist=p[2]+wave+.65*inward*rows[k+8];
+          const x=p[0]+twist*rz+inward*rx*.92;
+          const z=p[1]-twist*rx+inward*rz*.92;
+          const y=p[3]+.26*inward+.15*m.ripple+.83*lift;
+          // A smooth saturation leaves room to flutter even at riding speed.
+          // The original measured mesh-space collision budget remains absolute.
+          const magSq=x*x+y*y+z*z,gain=.995*flex/Math.sqrt(1+magSq*flex*flex);
+          for(let i=first;i<=last;i++){
+            const j=3*i,d=budgets[i]*gain,dx=d*x,dy=d*y,dz=d*z;
+            a[j]=base[j]+dx;a[j+1]=base[j+1]+dy;a[j+2]=base[j+2]+dz;
+            maximum=Math.max(maximum,d*d*magSq);
+            // Transport the smooth groom normal along its longitudinal bend.
+            // No face-normal rebuild, no stepped light changes between frames.
+            const u=4*i,nx=rest[j],ny=rest[j+1],nz=rest[j+2];
+            const tilt=(nx*dx+ny*dy+nz*dz)*(rows[k+2]>=4?19:10);
+            const inv=1/Math.sqrt(1+tilt*tilt);
+            n[j]=(nx-tangent[u+1]*tilt)*inv;
+            n[j+1]=(ny-tangent[u+2]*tilt)*inv;
+            n[j+2]=(nz-tangent[u+3]*tilt)*inv;
+          }
+        }
+        position.needsUpdate=true;normal.needsUpdate=true;
+        return Math.sqrt(maximum)*scale;
+      }
+      return {update,reset,deform};
+    }
+    const hairDynamics=createHairDynamics();
+
     function updateNormals(record){
       const geometry=record.geometry;geometry.computeVertexNormals();const a=geometry.attributes.normal.array;
       // Preserve the authored smooth groom-volume normal field on thin sheets.
@@ -177,25 +315,75 @@
       geometry.attributes.normal.needsUpdate=true;
     }
 
+    // A small spring chain per strip propagates a gust away from the seam.
+    // The chains tick on elapsed simulation time, including frames on which
+    // the mobile renderer skips a buffer upload. No per-vertex simulation.
+    function makeStrip(rate,damping){
+      const links=Array.from({length:5},()=>({x:0,z:0,vx:0,vz:0,twist:0,ripple:0}));
+      function advance(dt,x,z,phase){
+        const count=Math.ceil(dt*120),sub=dt/count;
+        for(let n=0;n<count;n++)for(let k=0;k<links.length;k++){
+          const link=links[k],lead=links[k-1];
+          const tx=lead?lead.x:x,tz=lead?lead.z:z;
+          link.vx+=((tx-link.x)*rate*rate-link.vx*(2*damping*rate))*sub;
+          link.vz+=((tz-link.z)*rate*rate-link.vz*(2*damping*rate))*sub;
+          link.x+=link.vx*sub;link.z+=link.vz*sub;
+        }
+        for(let k=0;k<links.length;k++){
+          const link=links[k],p=phase-k*.52,a=Math.hypot(link.x,link.z);
+          link.twist=a*(.74*Math.sin(p)+.26*Math.sin(p*1.79+.8));
+          link.ripple=a*Math.sin(p*1.31-1.1);
+        }
+      }
+      function reset(){for(const link of links)link.x=link.z=link.vx=link.vz=link.twist=link.ripple=0;}
+      return{links,advance,reset};
+    }
+    const hem=makeStrip(23,.78),ribbon=makeStrip(31,.70),cape=makeStrip(27,.84);
+    let flutterPhase=0;
+    function advanceFlow(step,state,speed,ride){
+      smoothedRide=hasPose?mix(smoothedRide,ride,1-Math.exp(-step*15)):ride;hasPose=true;
+      const t=flow.time+=step;
+      const direction=finite(state.windDirection,.8)-finite(state.heading);
+      const breeze=clamp(finite(state.windSpeed,2.4),0,30);
+      const pulse=.54*Math.sin(t*1.47)+.30*Math.sin(t*2.63+1.4)+.16*Math.sin(t*4.19-.8);
+      const gust=flow.gust=.58+.91*smooth(-.72,.78,pulse);
+      // World wind points toward +Z at zero heading. A forward rider
+      // subtracts her velocity from it, including in still air indoors.
+      const alpha=1-Math.exp(-step*11);
+      flow.x=mix(flow.x,Math.sin(direction)*breeze*gust,alpha);
+      flow.z=mix(flow.z,Math.cos(direction)*breeze*gust-speed,alpha);
+      const air=flow.speed=Math.hypot(flow.x,flow.z),unit=1/Math.max(.001,air);
+      flow.windX=flow.x*unit;flow.windZ=flow.z*unit;
+      flow.strength=clamp(air/6,0,1.8);
+      flow.ride=smoothedRide;
+      flow.run=(1-smoothedRide)*clamp(finite(state.runWeight,smooth(1.65,2.7,Math.abs(speed))));
+      flow.walk=(1-smoothedRide)*clamp(finite(state.walkWeight,smooth(.1,.6,Math.abs(speed))))*(1-flow.run);
+      flutterPhase+=step*(4.3+Math.min(air,9)*.76+flow.run*1.7);
+      const pressure=.029/(1.65+air),x=flow.x*pressure,z=flow.z*pressure;
+      hem.advance(step,x,z,flutterPhase);
+      ribbon.advance(step,x,z,flutterPhase*1.37+.57);
+      cape.advance(step,x,z,flutterPhase*1.08-.83);
+    }
+
     function update(dt,time,state={}){
       if(disposed||!Number.isFinite(time))return;
       let reactivated=false;for(const record of records){record.visibleNow=recordVisible(record.mesh);record.reactivated=record.visibleNow&&!record.wasVisible;reactivated||=record.reactivated;record.wasVisible=record.visibleNow;}
       if(!(dt>0)&&!reactivated)return;
       const step=clamp(dt,0,.1);accumulator+=step;normalAccumulator+=step;if(state.quality&&state.quality!==quality)setQuality(state.quality);
-      const interval=quality==='low'?1/15:quality==='medium'?1/24:1/30,windDue=accumulator>=interval;
+      const interval=quality==='low'?1/20:quality==='medium'?1/30:state.cameraDistance<2.8?1/60:1/30;
+      const windDue=accumulator+1e-8>=interval;
+      if(windDue)accumulator=Math.max(0,accumulator-interval*Math.floor((accumulator+1e-8)/interval));
       const ride=clamp(Number.isFinite(state.rideBlend)?state.rideBlend:state.mode==='ride'?1:0),poseActive=ride>.001||smoothedRide>.001||Math.abs(finite(state.speed))>.05||state.walkWeight>.015;
+      const speed=clamp(finite(state.speed),-3,15);
+      actor.updateWorldMatrix(true,false);actorInverse.copy(actor.matrixWorld).invert();
+      if(step>0){advanceFlow(step,state,speed,ride);hairDynamics.update(step,flow,state);}
       // Knee clearance follows every articulated pose. Quality throttles the
       // free wind motion, never the skirt's contact with a moving leg.
       if(!windDue&&!poseActive&&!reactivated)return;
-      const elapsed=poseActive?step:Math.min(.16,accumulator);if(windDue)accumulator=0;
-      smoothedRide=hasPose?mix(smoothedRide,ride,1-Math.exp(-elapsed*15)):ride;hasPose=true;
-      const direction=finite(state.windDirection,.8)-finite(state.heading),ambient=Math.max(0,finite(state.windSpeed,2.4)),speed=clamp(finite(state.speed),-3,15);
-      const wx=Math.sin(direction)*ambient,wz=Math.cos(direction)*ambient-speed*.65,windBlend=1-Math.exp(-elapsed*4.2);filteredX=mix(filteredX,wx,windBlend);filteredZ=mix(filteredZ,wz,windBlend);
-      const strength=clamp(Math.hypot(filteredX,filteredZ)/7,0,1.8),length=Math.max(.2,Math.hypot(filteredX,filteredZ)),windX=filteredX/length,windZ=filteredZ/length,gust=.79+.14*Math.sin(time*.79)+.07*Math.sin(time*1.73);
-      const running=(1-smoothedRide)*(state.runWeight??smooth(1.65,2.7,Math.abs(speed)));
-      actor.updateWorldMatrix(true,true);actorInverse.copy(actor.matrixWorld).invert();for(const record of records)if(record.visibleNow){record.mesh.updateMatrixWorld(true);record.mesh.skeleton?.update();}currentCapsules(speed);
+      const running=flow.run;
+      actor.updateWorldMatrix(false,true);for(const record of records)if(record.visibleNow){record.mesh.updateMatrixWorld(true);record.mesh.skeleton?.update();}currentCapsules(speed);
       const normalDue=normalAccumulator>=(quality==='low'?1/6:quality==='medium'?1/10:1/15);if(normalDue)normalAccumulator=0;
-      let maxWind=0,maxCorrection=0,maxHair=0,maxSkirt=0,maxCollar=0;stats.updatedRecords=0;stats.skippedHiddenRecords=0;stats.visibleActiveVertices=0;stats.reactivatedRecords=0;
+      let maxWind=0,maxCorrection=0,maxHair=0,maxSkirt=0,maxCollar=0,maxTie=0;stats.updatedRecords=0;stats.skippedHiddenRecords=0;stats.visibleActiveVertices=0;stats.reactivatedRecords=0;
       const knees=state.rideTargets?.knees||capsules.map((c,i)=>({side:i?1:-1,position:c.b}));
       for(const record of records){
         if(!record.visibleNow){stats.skippedHiddenRecords++;continue;}
@@ -208,20 +396,11 @@
         stats.updatedRecords++;record.updates++;
         const p=record.geometry.attributes.position,a=p.array,c=record.canonical,w=record.weights;
         if(record.hairPhase){
-          const cache=record.hairPhase,phase=time*2.4,s13=Math.sin(phase*1.3),c13=Math.cos(phase*1.3),s29=Math.sin(phase*2.9),c29=Math.cos(phase*2.9),s09=Math.sin(phase*.9),c09=Math.cos(phase*.9),amplitude=Math.min(.014,.0105*strength*gust),vertical=.0015*strength;
-          record.headInverse.setFromMatrix4(skinToActor(record,bones.head,temporary).invert());
-          for(let k=0;k<record.active.length;k++){
-            const i=record.active[k],j=i*3,offset=k*8,h=w[j],flutterH=.78+.17*(s13*cache[offset+1]+c13*cache[offset])+.05*(s29*cache[offset+3]+c29*cache[offset+2]),radialX=cache[offset+6],radialZ=cache[offset+7];
-            let dx=windX*amplitude*h*flutterH,dz=windZ*amplitude*h*flutterH;const dot=dx*radialX+dz*radialZ;if(dot<0){dx-=radialX*dot*.72;dz-=radialZ*dot*.72;}
-            const dy=-Math.abs(s09*cache[offset+5]+c09*cache[offset+4])*vertical*h;delta.set(dx,dy,dz).applyMatrix3(record.headInverse);let collisionScale=1;
-            if(record.hairCollisionBudget){const length=delta.length(),budget=record.hairCollisionBudget.getX(i);if(length>budget){collisionScale=budget/length;delta.multiplyScalar(collisionScale);stats.hairClearanceClamps++;}}
-            a[j]=record.base[j]+delta.x;a[j+1]=record.base[j+1]+delta.y;a[j+2]=record.base[j+2]+delta.z;maxHair=Math.max(maxHair,Math.hypot(dx,dy,dz)*collisionScale);
-          }
-          p.needsUpdate=true;if(normalDue||record.reactivated)updateNormals(record);continue;
+          maxHair=Math.max(maxHair,hairDynamics.deform(record));
+          continue;
         }
         skinToActor(record,bones.hips,record.hipsToActor);record.actorToHips.copy(record.hipsToActor).invert();waist.copy(record.waistGeometry).applyMatrix4(record.hipsToActor);
         record.headInverse.setFromMatrix4(skinToActor(record,bones.head,temporary).invert());
-        record.collarInverse.setFromMatrix4(skinToActor(record,bones.spine2||bones.spine1||bones.spine,temporary).invert());
         let positiveY=waist.y-.4,negativeY=waist.y-.4,positiveZ=waist.z,negativeZ=waist.z,kneeX=.14;
         for(const entry of knees){const q=entry.position;if(!q)continue;const qx=q.x??q[0],qy=q.y??q[1],qz=q.z??q[2];if(qx>=waist.x){positiveY=qy;positiveZ=qz;}else{negativeY=qy;negativeZ=qz;}kneeX=Math.max(kneeX,Math.abs(qx-waist.x));}
         const positiveHemY=clamp(positiveY+.05,waist.y-.23,waist.y+.13),negativeHemY=clamp(negativeY+.05,waist.y-.23,waist.y+.13),positiveHemZ=clamp(positiveZ+.065,waist.z+.22,waist.z+.52),negativeHemZ=clamp(negativeZ+.065,waist.z+.22,waist.z+.52),skirtLength=.469*metresPerCanonical;
@@ -231,7 +410,6 @@
           if(!recordWindDue&&record.regions[i]<=.35)continue;
           const j=i*3,x=c[j],y=c[j+1],z=c[j+2],h=w[j],s=w[j+1],collar=w[j+2],v=record.progress[i],pk=i*9,pp=record.poseParameters;
           a[j]=record.base[j];a[j+1]=record.base[j+1];a[j+2]=record.base[j+2];
-          const phase=time*2.4+x*12+z*9,flutter=.70+.20*Math.sin(phase)+.10*Math.sin(phase*1.71+.6);
           if(record.regions[i]>.35){
             baseActor.fromArray(record.base,j).applyMatrix4(record.hipsToActor);target.copy(baseActor);
             const front=pp[pk],back=pp[pk+1],sin=pp[pk+2],sideBlend=clamp(.5+sin*.72);
@@ -253,33 +431,89 @@
               const restHemY=waist.y-skirtLength,frontLift=frontHemY-restHemY,backLift=skirtLength-.24*height/1.585;
               const extraWidth=Math.min(.075,Math.max(0,kneeX+.052-.243*metresPerCanonical));
               const tx=waist.x+x*metresPerCanonical+sin*extraWidth*front*pp[pk+3];
-              const ty=waist.y-skirtLength*v+front*frontLift*pp[pk+4]+back*backLift*pp[pk+6]-.018*front*Math.sin(Math.PI*v)*(1-Math.abs(sin)*.35);
+              // At the top of the pedal cycle the cloth tightens over the
+              // knee. A linear rise there keeps adjacent folds in order
+              // without changing either the waist or the hem anchor.
+              const tension=smooth(.12,.265,frontLift),rise=mix(pp[pk+4],v,tension);
+              const ty=waist.y-skirtLength*v+front*frontLift*rise+back*backLift*pp[pk+6]-.018*front*Math.sin(Math.PI*v)*(1-Math.abs(sin)*.35)*(1-tension);
               const tz=waist.z+(z+.012)*metresPerCanonical+front*(frontHemZ-(waist.z+.180*metresPerCanonical))*pp[pk+5]+back*.028*metresPerCanonical*v;
               const blend=smoothedRide*pp[pk+7];target.lerp(delta.set(tx,ty,tz),blend);
             }
-            const amplitude=Math.min(.026,.017*strength*gust)*s,dx=windX*amplitude*flutter,dz=windZ*amplitude*flutter,dy=-Math.abs(Math.sin(phase*.83))*.003*strength*s;
-            target.x+=dx;target.y+=dy;target.z+=dz;maxSkirt=Math.max(maxSkirt,Math.hypot(dx,dy,dz));
-            const correction=pp[pk+8]>.001?keepOutsideThighs(target,pp[pk+8])+avoidThighs(target,pp[pk+8],.12):0;maxCorrection=Math.max(maxCorrection,correction);
+            // Blend neighbouring spring stations along each pleat. Opposite
+            // folds respond at different phases while the waistband stays put.
+            const level=v*4,index=Math.min(3,level|0),f=level-index;
+            const first=hem.links[index],last=hem.links[index+1];
+            const twist=mix(first.twist,last.twist,f),wave=mix(first.ripple,last.ripple,f);
+            const weight=s*(1-smoothedRide*(.15+front*.31));
+            let dx=weight*(mix(first.x,last.x,f)+(z+.012)*twist*2.25+sin*wave*.11);
+            let dz=weight*(mix(first.z,last.z,f)-x*twist*1.76+(front-back)*wave*.13);
+            let dy=weight*(sin*twist*.083+(front-back)*wave*.061);
+            const magnitude=dx*dx+dy*dy+dz*dz;
+            if(magnitude>.030**2){const factor=.030/Math.sqrt(magnitude);dx*=factor;dy*=factor;dz*=factor;}
+            target.x+=dx;target.y+=dy;target.z+=dz;maxSkirt=Math.max(maxSkirt,Math.min(.030**2,magnitude));
+            const correction=pp[pk+8]>.001?keepOutsideThighs(target,pp[pk+8],record.pleatDepth[i])+avoidThighs(target,pp[pk+8],.12):0;maxCorrection=Math.max(maxCorrection,correction);
             target.applyMatrix4(record.actorToHips);target.toArray(a,j);
           }
           if(h>.0001){
-            const amplitude=Math.min(.014,.0105*strength*gust)*h,flutterH=.78+.17*Math.sin(phase*1.3)+.05*Math.sin(phase*2.9);
-            let dx=windX*amplitude*flutterH,dz=windZ*amplitude*flutterH;const radialX=x,radialZ=z+.018,rd=Math.hypot(radialX,radialZ)||1,dot=(dx*radialX+dz*radialZ)/rd;if(dot<0){dx-=radialX/rd*dot*.72;dz-=radialZ/rd*dot*.72;}
-            const dy=-Math.abs(Math.sin(phase*.9))*.0015*h*strength;delta.set(dx,dy,dz).applyMatrix3(record.headInverse);let collisionScale=1;
-            if(record.hairCollisionBudget){const length=delta.length(),budget=record.hairCollisionBudget.getX(i);if(length>budget){collisionScale=budget/length;delta.multiplyScalar(collisionScale);stats.hairClearanceClamps++;}}
-            a[j]+=delta.x;a[j+1]+=delta.y;a[j+2]+=delta.z;maxHair=Math.max(maxHair,Math.hypot(dx,dy,dz)*collisionScale);
+            // Legacy mixed body meshes lack guide rows and measured tips.
+            const phase=flow.time*3.5+x*12+z*9;
+            const amplitude=.012*h*flow.strength/(1+flow.strength)*(.84+.16*Math.sin(phase));
+            const dx=flow.windX*amplitude,dz=flow.windZ*amplitude,dy=.14*amplitude*Math.sin(phase*.8);
+            delta.set(dx,dy,dz).applyMatrix3(record.headInverse);
+            const limit=record.hairCollisionBudget?.getX(i)??Infinity;
+            if(delta.lengthSq()>limit*limit){delta.setLength(limit);stats.hairClearanceClamps++;}
+            a[j]+=delta.x;a[j+1]+=delta.y;a[j+2]+=delta.z;
+            maxHair=Math.max(maxHair,Math.min(limit,Math.hypot(dx,dy,dz)));
           }
-          if(collar>.0001){
-            const dx=windX*.0075*strength*collar*flutter,dy=-.0018*strength*collar*Math.abs(Math.sin(phase)),dz=-(.003+.0075*strength*gust)*collar*(.70+.30*Math.sin(phase*1.55));delta.set(dx,dy,dz).applyMatrix3(record.collarInverse);a[j]+=delta.x;a[j+1]+=delta.y;a[j+2]+=delta.z;maxCollar=Math.max(maxCollar,Math.hypot(dx,dy,dz));
+          const tie=record.tieWeights?.[i]||0;
+          if(collar>.0001||tie>.0001){
+            const isTie=tie>.0001;
+            const along=isTie?clamp((.476-y)/.159):clamp((.637-y)/.157);
+            const level=along*4,index=Math.min(3,level|0),f=level-index,links=isTie?ribbon.links:cape.links;
+            const first=links[index],last=links[index+1];
+            const sx=mix(first.x,last.x,f),sz=mix(first.z,last.z,f);
+            const twist=mix(first.twist,last.twist,f),wave=mix(first.ripple,last.ripple,f);
+            let dx,dy,dz;
+            if(isTie){
+              // The knot is sewn down. Both tails swing together near the
+              // centreline and open slightly at the ends. Limit inward travel
+              // against the blouse, including when leaning over the bicycle.
+              const side=clamp(x/.032,-1,1);
+              dx=clamp(.82*sx+.31*twist+.14*side*wave,-.023,.023)*tie;
+              dz=clamp(.48*sz+.24*Math.abs(sx)+.18*wave+.09*side*twist,-.002,.012)*tie;
+              dy=(dx*dx+dz*dz)*3.8+tie*(.13*wave+.063*twist*side);
+              maxTie=Math.max(maxTie,dx*dx+dy*dy+dz*dz);
+            }else{
+              const free=collar*along;
+              dx=(.55*sx+.17*twist)*free;
+              dy=(.18*wave+x*.60*twist)*free;
+              dz=clamp(.46*sz-.15*Math.abs(sx)-.16*twist,-.015,.002)*free;
+              maxCollar=Math.max(maxCollar,dx*dx+dy*dy+dz*dz);
+            }
+            delta.set(dx,dy,dz).applyMatrix3(record.fabricBasis);
+            a[j]+=delta.x;a[j+1]+=delta.y;a[j+2]+=delta.z;
           }
         }
         p.needsUpdate=true;if(normalDue||record.reactivated)updateNormals(record);
       }
       if(normalDue||reactivated)for(const group of crossHairWelds){if(!group[0].record.visibleNow)continue;normalSum.set(0,0,0);for(const entry of group)normalSum.add(normalVector.fromBufferAttribute(entry.record.geometry.attributes.normal,entry.i));if(normalSum.lengthSq()<1e-10)continue;normalSum.normalize();for(const entry of group){entry.record.geometry.attributes.normal.setXYZ(entry.i,normalSum.x,normalSum.y,normalSum.z);entry.record.geometry.attributes.normal.needsUpdate=true;}}
-      maxWind=Math.max(maxHair,maxSkirt,maxCollar);stats.updates++;if(normalDue)stats.normalUpdates++;stats.maxWindMetres=Math.max(stats.maxWindMetres,maxWind);stats.maxWindByRegionMetres.hair=Math.max(stats.maxWindByRegionMetres.hair,maxHair);stats.maxWindByRegionMetres.skirt=Math.max(stats.maxWindByRegionMetres.skirt,maxSkirt);stats.maxWindByRegionMetres.collar=Math.max(stats.maxWindByRegionMetres.collar,maxCollar);stats.maxGarmentCorrectionMetres=Math.max(stats.maxGarmentCorrectionMetres,maxCorrection);stats.lastWind={x:filteredX,z:filteredZ};stats.rideBlend=smoothedRide;
+      maxSkirt=Math.sqrt(maxSkirt);maxCollar=Math.sqrt(maxCollar);maxTie=Math.sqrt(maxTie);
+      maxWind=Math.max(maxHair,maxSkirt,maxCollar,maxTie);stats.updates++;if(normalDue)stats.normalUpdates++;
+      stats.maxWindMetres=Math.max(stats.maxWindMetres,maxWind);
+      const maxima=stats.maxWindByRegionMetres;
+      maxima.hair=Math.max(maxima.hair,maxHair);maxima.skirt=Math.max(maxima.skirt,maxSkirt);
+      maxima.collar=Math.max(maxima.collar,maxCollar);maxima.tie=Math.max(maxima.tie,maxTie);
+      stats.maxGarmentCorrectionMetres=Math.max(stats.maxGarmentCorrectionMetres,maxCorrection);
+      stats.lastWind={x:flow.x,z:flow.z};stats.rideBlend=smoothedRide;
+      stats.currentClothWindMetres={skirt:maxSkirt,collar:maxCollar,tie:maxTie};
     }
     function setQuality(value){quality=['low','medium','high'].includes(value)?value:'medium';stats.quality=quality;}
-    function reset(){for(const record of records){record.geometry.attributes.position.array.set(record.base);record.geometry.attributes.normal.array.set(record.baseNormal);record.geometry.attributes.position.needsUpdate=true;record.geometry.attributes.normal.needsUpdate=true;}filteredX=filteredZ=0;accumulator=normalAccumulator=0;smoothedRide=0;hasPose=false;}
+    function reset(){
+      for(const record of records){record.geometry.attributes.position.array.set(record.base);record.geometry.attributes.normal.array.set(record.baseNormal);record.geometry.attributes.position.needsUpdate=true;record.geometry.attributes.normal.needsUpdate=true;}
+      hairDynamics.reset();hem.reset();ribbon.reset();cape.reset();flutterPhase=0;
+      for(const key of Object.keys(flow))flow[key]=key==='gust'?1:0;
+      accumulator=normalAccumulator=smoothedRide=0;hasPose=false;
+    }
     function dispose(){if(disposed)return;for(const record of records){if(record.mesh.geometry===record.geometry)record.mesh.geometry=record.originalGeometry;record.geometry.dispose();}crossHairWelds.length=0;textures.clear();disposed=true;}
     return{update,setQuality,reset,dispose,metrics:stats,records};
   };

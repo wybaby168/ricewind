@@ -11,7 +11,7 @@ const dist=path.join(root,'dist');
 const version=JSON.parse(fs.readFileSync('package.json')).version;
 const sha=data=>crypto.createHash('sha256').update(data).digest('hex');
 const read=file=>fs.readFileSync(path.join(source,file));
-const parts=['vegetation.js','landscape.js','world.js','meshy-appearance.js','hair-material.js','hair-modules.js','meshy-head.js','facial-landmarks.js','meshy-mouth.js','eye-parts.js','facial-rig.js','secondary-motion.js','meshy-character.js','rider.js','physics.js','gameplay.js','soundscape.js','main.js'];
+const parts=['vegetation.js','landscape.js','world.js','meshy-appearance.js','hair-material.js','hair-modules.js','meshy-head.js','facial-landmarks.js','meshy-mouth.js','eye-parts.js','facial-rig.js','secondary-motion.js','meshy-character.js','rider.js','physics.js','gameplay.js','soundscape.js','summer-light.js','main.js'];
 const assetNames=['bark','road','wood','roof','ground','fabric','hair','mountainPanorama'];
 const models={rig:'hinako-game.glb',head:'hinako-head-v13.glb',hair:'hinako-bob-v14.glb',oral:'hinako-oral.glb'};
 const engine=await build({stdin:{contents:`import * as THREE from 'three';

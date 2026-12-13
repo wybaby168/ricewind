@@ -1,4 +1,4 @@
-/* Ricewind XIII — distance-driven walk, run, riding and quiet standing. */
+/* Ricewind XV — distance-driven locomotion, breathing and quiet standing. */
 window.createMeshyRider=function(T,asset,bicycle){
   if(!asset?.rig?.scene)throw new Error('阳菜子的骨骼模型尚未载入。');
   const {group,bike,character,parts:bikeParts,materials,headlight}=bicycle;
@@ -101,26 +101,90 @@ window.createMeshyRider=function(T,asset,bicycle){
   let walkCycles=0,walkWeight=0,runWeight=0,mode='ride',modeElapsed=1,transition=null,initialized=false,secondary=null,face=null,headGraft=null,idleElapsed=0,idleBodyBlend=0;
   const transitionDuration=.42,metrics={triangles:meshes.reduce((n,m)=>n+(m.geometry.index?.count||m.geometry.attributes.position.count)/3,0),boneCount:allBones.length,mode:'ride',footErrors:[],handErrors:[],ikClamps:0,walkStride,runStride,footContacts:[],footstepSerial:0,lastFootstepSide:null,idleAction:'standing',idleElapsed:0,gaitOffsets,clipNames:Object.keys(clips).filter(k=>clips[k]),skinMeshes:meshes.length};
   let rideBlend=1;
+  // Keep a single respiratory phase across accelerations, coasting, dismount
+  // and rest. Effort rises promptly and decays over several slower breaths.
+  const breath=metrics.breath={effort:0,phase:0,bpm:60/4.7,expansion:0,jaw:0};
+  const attention=metrics.attention={away:0,smile:0,liftDegrees:0,part:0,inhale:0,turnDegrees:0};
+  function breathe(state,dt){
+    const step=clamp(dt,0,.1),v=Math.abs(state.speed||0),riding=mode==='ride';
+    const demand=riding?(state.pedaling?.56+.22*smoothUnit(v/8)+(state.sprinting?.12:0):.31*smoothUnit(v/3))
+      :.11*smoothUnit(v/1.4)+.89*smoothUnit((v-1.55)/1.45);
+    breath.effort+=(demand-breath.effort)*(1-Math.exp(-step/(demand>breath.effort?.84:3.15)));
+    const e=breath.effort;
+    breath.bpm=60/4.7+21.5*e;
+    breath.phase=(breath.phase+step*breath.bpm/60)%1;
+    const p=breath.phase,fill=smoothUnit(p/.425)*(1-smoothUnit((p-.425)/.575));
+    // Lips part just before peak inhalation and settle during expiration.
+    const draw=smoothUnit((p-.035)/.28)*(1-smoothUnit((p-.33)/.49));
+    const pant=smoothUnit((e-.10)/.24);
+    breath.expansion=(2*fill-1)*(1+1.85*e);
+    breath.jaw=(.12*e+(.15+.60*e)*draw)*pant;
+    // A fresh idle sequence starts after exertion settles. Its first soft
+    // inhalation has a local clock, independent of phase at the dismount.
+    if(step>0){
+      if(v>.08||(riding&&state.pedaling)||state.gesture||e>.22)idleElapsed=0;
+      else idleElapsed+=step;
+    }
+    metrics.idleElapsed=idleElapsed;
+    const t=idleElapsed%31,ease=1-Math.exp(-step*9);
+    const first=gestureEnvelope(t,.44,1.89,.86);
+    const later=gestureEnvelope(t,10.4,2.54,.8)+gestureEnvelope(t,23,6,.92);
+    attention.part+=(.226*Math.max(first,later*draw)-attention.part)*ease;
+    attention.inhale+=(gestureEnvelope(t,.44,2.86,1.35)-attention.inhale)*ease;
+    breath.expansion+=(1-breath.expansion)*.78*attention.inhale;
+    // Let the eyes release the observer, then lift the chin and smile.
+    const look=gestureEnvelope(t,2.24,5.25,.39);
+    const up=gestureEnvelope(t,2.67,4.68,1.10);
+    const smile=gestureEnvelope(t,3.21,4.34,1.22);
+    const away=Math.max(look,gestureEnvelope(t,5.25,5.68,.45),gestureEnvelope(t,12.25,5.53,.49),gestureEnvelope(t,19.4,6.8,.61),gestureEnvelope(t,27.9,2.42,.49));
+    attention.away+=(away-attention.away)*ease;
+    attention.smile+=(smile*.93-attention.smile)*ease;
+    attention.liftDegrees+=(4.6*up-attention.liftDegrees)*ease;
+    const turn=riding?0:gestureEnvelope(t,5.6,5,1.25);
+    const second=gestureEnvelope(t,12.14,5.38,.52);
+    metrics.idleGazeX=look*(.113-.085*turn)-(riding?.105:.018)*second;
+    metrics.idleGazeY=look*.063-up*.042+.024*second;
+    attention.turnDegrees+=((riding?up*5.6-second*5:0)-attention.turnDegrees)*ease;
+    if(riding){
+      metrics.headTurnDegrees=attention.turnDegrees;
+      metrics.idleAction=idleElapsed<=0?'riding':look>.1||second>.1?'looking':'parked';
+    }
+  }
+  function liftShoulders(actorQ,amount){
+    for(const l of limbInfo){
+      const shoulder=bones[l.sideName+'Shoulder'];if(!shoulder)continue;
+      const p=shoulder.getWorldPosition(V());
+      p.add(V(0,amount*.00096,amount*.00025).applyQuaternion(actorQ));
+      setWorldPosition(shoulder,p);rotateActorAxis(shoulder,V(0,0,1),-l.side*amount*.002);
+    }
+  }
   const transitionPosition=V(),transitionRotation=Q(),identityRotation=Q();
-  function setMode(next){next=next==='walk'?'walk':'ride';if(next===mode)return;character.updateWorldMatrix(true,true);transition={worldOrigin:visualRoot.getWorldPosition(V()),worldRotation:visualRoot.getWorldQuaternion(Q()),poses:new Map(allBones.map(b=>[b,{position:b.position.clone(),quaternion:b.quaternion.clone()}])),offsetReady:false,fromRide:rideBlend};mode=next;modeElapsed=0;haveOrigin=false;bodyGroundY=undefined;walkWeight=runWeight=0;stride=walkStride;for(const l of limbInfo){l.plant=null;l.groundY=undefined;l.release.set(0,0,0);l.wasGrounded=undefined;}}
+  function setMode(next){next=next==='walk'?'walk':'ride';if(next===mode)return;character.updateWorldMatrix(true,true);transition={worldOrigin:visualRoot.getWorldPosition(V()),worldRotation:visualRoot.getWorldQuaternion(Q()),poses:new Map(allBones.map(b=>[b,{position:b.position.clone(),quaternion:b.quaternion.clone()}])),offsetReady:false,fromRide:rideBlend};mode=next;modeElapsed=0;idleElapsed=0;haveOrigin=false;bodyGroundY=undefined;walkWeight=runWeight=0;stride=walkStride;for(const l of limbInfo){l.plant=null;l.groundY=undefined;l.release.set(0,0,0);l.wasGrounded=undefined;}}
   function finishPose(dt,time,state){
     const step=clamp(dt,0,.1);modeElapsed+=step;const t=clamp(modeElapsed/transitionDuration,0,1),e=t*t*(3-2*t);rideBlend=transition?T.MathUtils.lerp(transition.fromRide,mode==='ride'?1:0,e):(mode==='ride'?1:0);
     if(transition){if(!transition.offsetReady){character.updateWorldMatrix(true,false);transitionPosition.copy(character.worldToLocal(transition.worldOrigin.clone()));transitionRotation.copy(character.getWorldQuaternion(Q()).invert().multiply(transition.worldRotation));transition.offsetReady=true;}for(const b of allBones){const p=transition.poses.get(b),targetQuaternion=b.quaternion.clone();b.position.lerpVectors(p.position,b.position,e);b.quaternion.slerpQuaternions(p.quaternion,targetQuaternion,e);}visualRoot.position.copy(transitionPosition).multiplyScalar(1-e);visualRoot.quaternion.slerpQuaternions(transitionRotation,identityRotation,e);if(t>=1){transition=null;visualRoot.position.set(0,0,0);visualRoot.quaternion.identity();}}
     character.updateWorldMatrix(true,true);for(const m of meshes)m.skeleton.update();
     headGraft?.setDetail?.(state.cameraDistance,state.quality||'high');
     if(secondary)secondary.update(step,time,{...state,mode,rideBlend,height,walkWeight,runWeight,rideTargets:currentRideTargets});
-    character.updateWorldMatrix(true,true);if(face)face.update(step,time,{...state,mode,rideBlend,height,idleElapsed,idleAction:metrics.idleAction,idleGazeX:metrics.idleGazeX||0,idleGazeY:metrics.idleGazeY||0});metrics.mode=mode;metrics.transitioning=!!transition;metrics.rideBlend=rideBlend;initialized=true;
+    character.updateWorldMatrix(true,true);if(face)face.update(step,time,{...state,mode,rideBlend,height,breath,attention,idleElapsed,idleAction:metrics.idleAction,idleGazeX:metrics.idleGazeX||0,idleGazeY:metrics.idleGazeY||0});metrics.mode=mode;metrics.transitioning=!!transition;metrics.rideBlend=rideBlend;initialized=true;
   }
   let currentRideTargets=null;
   function startPose(){visualRoot.position.set(0,0,0);visualRoot.quaternion.identity();restoreBindPose();character.updateWorldMatrix(true,true);}
   function ridePose(state,dt,time){
-    setMode('ride');startPose();idleElapsed=0;idleBodyBlend=0;metrics.idleBodyWeight=0;metrics.idleBreath=0;metrics.idleSwayMm=0;metrics.idleGazeX=metrics.idleGazeY=metrics.headTurnDegrees=0;metrics.footContacts=[];const angle=Number.isFinite(state.pedalAngle)?state.pedalAngle:0,steer=state.steer||0,bob=state.pedaling?Math.sin(angle*2)*.001:0;
+    setMode('ride');startPose();idleBodyBlend=0;metrics.idleBodyWeight=0;metrics.idleBreath=0;metrics.idleSwayMm=0;metrics.idleGazeX=metrics.idleGazeY=metrics.headTurnDegrees=0;metrics.footContacts=[];const angle=Number.isFinite(state.pedalAngle)?state.pedalAngle:0,steer=state.steer||0,bob=state.pedaling?Math.sin(angle*2)*.001:0;
     bicycle.updateBike(state);character.updateWorldMatrix(true,true);bike.updateWorldMatrix(true,true);
     rotateActorAxis(bones.hips,V(1,0,0),.035);
     const hipCentre=actorToWorld(V(-Math.sin(steer)*.11,.943+bob,-.229)),rootRotation=bones.hips.getWorldQuaternion(Q());setWorldPosition(bones.hips,hipCentre.sub(rotateOffset(bones.hips,hipJointOffset,rootRotation)));
     const torsoLean=.64+Math.abs(steer)*.46,totalLean=torsoLean+.32;
     rotateActorAxis(bones.spine,V(1,0,0),torsoLean);rotateActorAxis(bones.spine,V(0,0,1),steer*.22);rotateActorAxis(bones.spine1,V(1,0,0),.20);rotateActorAxis(bones.spine2,V(1,0,0),.12);rotateActorAxis(bones.spine2,V(0,1,0),steer*1.15);for(const l of limbInfo)rotateActorAxis(bones[l.sideName+'Shoulder'],V(0,1,0),-l.side*.35);rotateActorAxis(bones.neck,V(1,0,0),-(totalLean-.1)*.5);rotateActorAxis(bones.head,V(1,0,0),-(totalLean-.1)*.5);rotateActorAxis(bones.head,V(0,1,0),Math.sin(time*.47)*.018-steer*.35);
     const actorQ=character.getWorldQuaternion(Q()),knees=[],ankles=[],grips=[];metrics.footErrors=[];metrics.handErrors=[];metrics.ikClamps=0;
+    // Apply clavicle and rib-cage motion before solving against the grips.
+    breathe(state,dt);
+    rotateActorAxis(bones.spine1,V(1,0,0),-.0046*breath.expansion);
+    rotateActorAxis(bones.neck,V(1,0,0),.0024*breath.expansion);
+    rotateActorAxis(bones.head,V(1,0,0),-T.MathUtils.degToRad(attention.liftDegrees));
+    rotateActorAxis(bones.head,V(0,1,0),T.MathUtils.degToRad(metrics.headTurnDegrees));
+    liftShoulders(actorQ,breath.expansion*.79);
     for(const l of limbInfo){
       const a=angle+(l.side===-1?Math.PI:0),pitch=.055*Math.sin(a),pedal=bikeParts.pedals[l.side===-1?0:1],contact=pedal.localToWorld(V(0,.0135,0));
       const footQ=actorQ.clone().multiply(Q().setFromAxisAngle(V(1,0,0),pitch)).multiply(l.footNeutral),ankle=contact.clone().sub(rotateOffset(l.foot,l.footContact,footQ));
@@ -289,7 +353,6 @@ window.createMeshyRider=function(T,asset,bicycle){
       const walking=T.MathUtils.lerp(.58,walkStride,clamp(speed/1.55,0,1));
       stride+= (T.MathUtils.lerp(walking,runStride,smoothUnit((speed-1.55)/1.38))-stride)*ease;
       walkCycles=(walkCycles+distance/stride)%1;
-      if(speed>.08)idleElapsed=0;else idleElapsed+=step;
     }
     const still=1-walkWeight;
     // Only relaxed standing receives this layer. Filtering the weight, while
@@ -297,16 +360,18 @@ window.createMeshyRider=function(T,asset,bicycle){
     // walking frame or snapping when an interaction starts.
     const idleTarget=still*(state.gesture?0:1);
     idleBodyBlend+=(idleTarget-idleBodyBlend)*(1-Math.exp(-step*5));
-    const breath=Math.sin(time*TAU/4.7),sway=Math.sin(time*.46)*.0032+Math.sin(time*.79+.6)*.0007;
-    const idleMotion={weight:idleBodyBlend,breath:breath*idleBodyBlend,x:sway*idleBodyBlend,z:Math.sin(time*.34)*.0013*idleBodyBlend,roll:Math.sin(time*.46)*.0042*idleBodyBlend,yaw:Math.sin(time*.31)*.0048*idleBodyBlend};
-    metrics.idleBodyWeight=idleBodyBlend;metrics.idleBreath=idleMotion.breath;metrics.idleSwayMm=idleMotion.x*1000;
+    breathe(state,step);
+    const sway=Math.sin(time*.46)*.0032+Math.sin(time*.79+.6)*.0007;
+    const idleMotion={weight:idleBodyBlend,breath:breath.expansion*(idleBodyBlend+walkWeight*.72),x:sway*idleBodyBlend,z:Math.sin(time*.34)*.0013*idleBodyBlend,roll:Math.sin(time*.46)*.0042*idleBodyBlend,yaw:Math.sin(time*.31)*.0048*idleBodyBlend};
+    metrics.idleBodyWeight=idleBodyBlend;metrics.idleBreath=breath.expansion*idleBodyBlend;metrics.idleSwayMm=idleMotion.x*1000;
     // A quiet pause, a held left glance, a held right glance, then one hair
     // tuck. Eyes can lead the head by 220 ms; limits remain in the facial rig.
     const idlePhase=idleElapsed%31,hairTime=idlePhase-20.3,hairWeight=gestureEnvelope(idlePhase,20.3,3.9,1.2)*still*(state.gesture?0:1);
     const glanceAt=t=>gestureEnvelope(t,5.6,5,1.25)*T.MathUtils.degToRad(28)-gestureEnvelope(t,12.6,4.8,1.2)*T.MathUtils.degToRad(25);
     const glance=glanceAt(idlePhase)*still;
     const eyeLead=(glanceAt(idlePhase+.22)-glanceAt(idlePhase))*.35;
-    metrics.idleGazeX=clamp((eyeLead+glance*.028)*still,-.030,.030);metrics.idleGazeY=-hairWeight*.010;
+    metrics.idleGazeX+=clamp((eyeLead+glance*.028)*still,-.030,.030);
+    metrics.idleGazeY-=hairWeight*.010;
     const gaitPhase=phaseOf(limbInfo[0])*TAU;
     const pelvisCycle=T.MathUtils.lerp(-Math.cos(gaitPhase*2)*.003,Math.cos(gaitPhase*2-.43*TAU*2)*.012,runWeight);
     const shift=Math.sin(gaitPhase+.24)*walkWeight;
@@ -329,10 +394,10 @@ window.createMeshyRider=function(T,asset,bicycle){
     rotateActorAxis(bones.spine2,V(0,1,0),yaw*.8);
     // Small clavicle lifts make inhalation visible without stretching the skin
     // or scaling bones. The arm IK below follows these moving shoulder anchors.
-    for(const l of limbInfo){const shoulderBone=bones[l.sideName+'Shoulder'];if(shoulderBone){const p=shoulderBone.getWorldPosition(V());p.add(V(0,idleMotion.breath*.0008,idleMotion.breath*.00025).applyQuaternion(actorQ));setWorldPosition(shoulderBone,p);rotateActorAxis(shoulderBone,V(0,0,1),-l.side*idleMotion.breath*.002);}}
+    liftShoulders(actorQ,idleMotion.breath);
     rotateActorAxis(bones.neck,V(1,0,0),-lean*.50-idleMotion.breath*.0035);
     rotateActorAxis(bones.neck,V(0,1,0),-yaw*.76);
-    rotateActorAxis(bones.head,V(1,0,0),-lean*.42);
+    rotateActorAxis(bones.head,V(1,0,0),-lean*.42-T.MathUtils.degToRad(attention.liftDegrees));
     rotateActorAxis(bones.neck,V(0,1,0),glance*.35+hairWeight*.022);rotateActorAxis(bones.head,V(0,1,0),glance*.65+hairWeight*.045);
     rotateActorAxis(bones.head,V(0,0,1),-.026*hairWeight);rotateActorAxis(bones.head,V(1,0,0),Math.sin(idleElapsed*.42)*.009*still);
     character.updateWorldMatrix(true,true);

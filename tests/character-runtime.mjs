@@ -26,7 +26,7 @@ export {THREE,createCanvas,loadImage};
 export async function loadGLTF(file){const data=fs.readFileSync(file);return new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'');}
 export const sourceRoot=path.resolve(process.env.HINAKO_SOURCE_DIR||path.join(root,'src'));
 export const artVersion=({12:12,13:13,14:14})[process.env.RICEWIND_ART_VERSION]||11;
-export const validationDir='validation-v'+artVersion;
+export const validationDir=process.env.RICEWIND_VALIDATION_DIR||'validation-v'+artVersion;
 // V14 keeps the V13 facial topology and the paired V13 eyelid anchors.
 export const headVersion=artVersion===14?13:artVersion;
 export const headAssetPath=path.resolve(process.env.HINAKO_HEAD_ASSET||path.join(sourceRoot,'assets/hinako-head-v'+headVersion+'.glb'));

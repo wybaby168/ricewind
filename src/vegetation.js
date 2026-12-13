@@ -80,23 +80,45 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
     }
     return b.finish('Japanese cedar / '+['closed fifteen-tier needle crown and fine sprays','closed eleven-tier drooping crown','closed six-tier evergreen silhouette'][tier]);
   }
-  function windShader(s,amp){s.uniforms.vegTime=wind.time;s.uniforms.vegWind=wind.strength;s.vertexShader='uniform float vegTime; uniform float vegWind; attribute float windWeight;\n'+s.vertexShader;s.vertexShader=s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+  // Project the world breeze into each randomly oriented instance. The shadow
+  // shader uses the identical function so moving leaves keep their penumbra.
+  function windShader(s,amp){
+    s.uniforms.vegTime=wind.time;s.uniforms.vegWind=wind.strength;s.uniforms.flowDir=wind.direction;
+    s.vertexShader='uniform float vegTime,vegWind;uniform vec2 flowDir;attribute float windWeight;\n'+s.vertexShader;
+    s.vertexShader=s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
       float vegPhase=0.;
+      vec2 localDir=flowDir;
       #ifdef USE_INSTANCING
-      vegPhase=instanceMatrix[3].x*.211+instanceMatrix[3].z*.173;
+       vegPhase=dot(instanceMatrix[3].xz,flowDir)*.47;
+       localDir=flowDir*mat2(instanceMatrix[0].xz,instanceMatrix[2].xz);
       #endif
-      float vegWave=sin(vegTime*1.42+vegPhase)+.31*sin(vegTime*2.73+vegPhase*1.91);
-      float vegAmount=clamp(vegWind,0.,9.)*windWeight*${amp.toFixed(5)};
-      transformed.x+=(vegWave+.2)*vegAmount;
-      transformed.z+=(.52*vegWave+.19*sin(vegTime*.83+vegPhase))*vegAmount;
-    `);}
+      float smallWave=sin(vegTime*2.73-vegPhase*1.91);
+      float pressure=.71+.45*sin(vegPhase-vegTime*1.45)+.22*smallWave;
+      float amount=clamp(vegWind,0.,7.)*windWeight*${amp.toFixed(5)};
+      transformed.xz+=(localDir*pressure+vec2(-localDir.y,localDir.x)*.16*smallWave)*amount;
+    `);
+  }
   function makeMaterial(name,amp){const m=new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,side:T.DoubleSide,roughness:.88,metalness:0});m.name=name;
     if(forestTexture&&(/forest|cedar/.test(name))){
       m.map=forestTexture;m.userData.forestLuminanceDetail=true;
     }
     m.onBeforeCompile=s=>{
       windShader(s,amp);
-      if(!m.map)return;
+      if(!m.map){
+        s.uniforms.foliageSun=wind.sun;s.uniforms.leafDay=wind.day;
+        s.vertexShader='varying vec2 vLeaf;uniform vec3 foliageSun;\n'+s.vertexShader;
+        s.vertexShader=s.vertexShader.replace('#include <project_vertex>',`
+          float towards=max(0.,dot(normalize(instanceMatrix[3].xyz-cameraPosition),foliageSun));
+          vLeaf=vec2(clamp(windWeight,0.,1.),towards*towards*towards*towards);
+          #include <project_vertex>`);
+        s.fragmentShader='varying vec2 vLeaf;uniform float leafDay;\n'+s.fragmentShader;
+        s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+          diffuseColor.rgb*=mix(vec3(.46,.62,.55),vec3(1.27,1.32,.94),smoothstep(.0,.78,vLeaf.x));`)
+          .replace('#include <opaque_fragment>',`
+          outgoingLight+=diffuseColor.rgb*leafDay*vLeaf.x*vec3(.83,.88,.31)*(.17+vLeaf.y*1.03);
+          #include <opaque_fragment>`);
+        return;
+      }
       // Two crossed projections keep foliage detail on the sides of each crown.
       // The offset is constant per tree and anchored to its local position.
       s.vertexShader='varying vec3 vCrown;\n'+s.vertexShader;
@@ -110,8 +132,8 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
         vec3 leafGrain=texture2D(map,leafUV).rgb;
         vec3 lightPatch=texture2D(map,canopyUV).rgb;
         float value=dot(.55*leafGrain+.45*lightPatch,vec3(.2126,.7152,.0722));
-        diffuseColor.rgb*=clamp(.72+value*4.2,.76,1.54);
-        diffuseColor.rgb*=mix(vec3(.80,.88,.94),vec3(1.14,1.12,1.06),smoothstep(1.,6.7,vCrown.y));
+        diffuseColor.rgb*=clamp(.42+value*6.8,.43,2.);
+        diffuseColor.rgb*=mix(vec3(.18,.39,.43),vec3(.82,1.09,1.12),smoothstep(1.,6.7,vCrown.y));
         #endif`);
     };
     m.customProgramCacheKey=()=>`ricewind-v8-${name}-${amp}`;materials.push(m);const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide}),distance=new T.MeshDistanceMaterial({side:T.DoubleSide});for(const d of [depth,distance]){d.onBeforeCompile=s=>windShader(s,amp);d.customProgramCacheKey=()=>`ricewind-v8-shadow-${name}-${amp}-${d.type}`;}return{m,depth,distance};}
@@ -125,7 +147,7 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
   function seal(){if(sealed)return;for(const kind of kinds)makePool(kind,pending[kind]);for(const k of kinds)pending[k].length=0;sealed=true;}
   // Keep the original 15 pools. Compact visible instances in place; changing
   // the view, even at a standstill, must refresh the selection before drawing.
-  let lastDirX=0,lastDirZ=0,lastCone=-1;
+  let lastDirX=0,lastDirZ=0,lastCone=-1,lastPortrait=false;
   function update(time,env={}){
     if(!sealed)seal();
     const eye=env.cameraPosition||env.playerPosition;if(!eye)return;
@@ -137,10 +159,12 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
     const cone=length>.72&&Number.isFinite(env.halfViewAngle)
       ?Math.cos(Math.min(Math.PI/2,env.halfViewAngle+.22+.55*(1-length))):-1;
     const turn=(dirX-lastDirX)**2+(dirZ-lastDirZ)**2;
-    const changed=turn>.012||Math.abs(cone-lastCone)>.028;
+    const changed=lastPortrait!==!!env.portrait||turn>.012||Math.abs(cone-lastCone)>.028;
     if(!force&&!changed&&(dx*dx+dz*dz<.64||(time-lastUpdate<.22&&dx*dx+dz*dz<12)))return;
-    lastX=eye.x;lastZ=eye.z;lastDirX=dirX;lastDirZ=dirZ;lastCone=cone;lastUpdate=time;
+    lastPortrait=!!env.portrait;lastX=eye.x;lastZ=eye.z;lastDirX=dirX;lastDirZ=dirZ;lastCone=cone;lastUpdate=time;
     const qi=quality==='high'?0:quality==='medium'?1:2;
+    // Close shots have a narrow frustum and a distant, out-of-focus canopy.
+    // Keep local shadow casters while using simpler surfaces behind the face.
     const qscale=mobile?[.78,.60,.46][qi]:[1,.79,.58][qi];
     for(const pool of pools){
       const {kind,conf,positions,prior,rank,matrix,colors,levels,cells}=pool;
@@ -161,7 +185,7 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
           if(rank[i]>threshold||d>=outer*jitter||(cone>=0&&d>keep&&x*dirX+z*dirZ<d*cone-pad)){
             prior[i]=-1;pool.culled++;continue;
           }
-          const close=rs[0]*qscale*jitter*nearest,mid=rs[1]*qscale*jitter;
+          const close=rs[0]*qscale*jitter*nearest*(env.portrait?.65:1),mid=rs[1]*qscale*jitter*(env.portrait?.68:1);
           let tier=d<close?0:d<mid?1:2;
           const old=prior[i];
           if(!force&&old>=0&&Math.abs(old-tier)===1&&Math.abs(d-(Math.min(old,tier)===0?close:mid))<1.2)tier=old;

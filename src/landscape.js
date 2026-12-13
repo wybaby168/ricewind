@@ -6,7 +6,7 @@ window.createSatoyamaLandscape = function(T,{group,terrainHeight,panorama=null})
   const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
   const root=new T.Group();root.name='Satoyama • foothills and distant forest';group.add(root);
   const resources=[],materials=[],ridgeMeshes=[],baseColours=[];let quality='high';
-  const dayTint=new T.Color(0xffffff),nightTint=new T.Color('#28465c'),horizon=new T.Color('#dbe0ce');
+  const dayTint=new T.Color('#87adbd'),nightTint=new T.Color('#18325a'),horizon=new T.Color('#dbe0ce');
   const atmospheric={haze:{value:.26},horizon:{value:horizon},night:{value:0}};
   let canopyTexture=null;
   if(panorama?.image){const image=panorama.image,c=document.createElement('canvas');c.width=image.width;c.height=Math.floor(image.height*.32);const ctx=c.getContext('2d');ctx.drawImage(image,0,image.height-c.height,image.width,c.height,0,0,c.width,c.height);canopyTexture=new T.CanvasTexture(c);canopyTexture.colorSpace=T.SRGBColorSpace;canopyTexture.wrapS=canopyTexture.wrapT=T.MirroredRepeatWrapping;canopyTexture.anisotropy=4;canopyTexture.userData={asset:'mountainPanorama.webp',crop:[0,.68,1,.32]};resources.push(canopyTexture);}
@@ -49,7 +49,7 @@ window.createSatoyamaLandscape = function(T,{group,terrainHeight,panorama=null})
     const map=panorama.clone();map.wrapS=T.MirroredRepeatWrapping;map.wrapT=T.ClampToEdgeWrapping;map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;map.needsUpdate=true;
     // Four mirrored 3:1 panels on one cylindrical band retain the scale of the
     // generated crowns. Even repeat count makes the full-circle seam exact.
-    const p=[],uv=[],index=[],segments=256,r=1030,bottom=-60,top=565;
+    const p=[],uv=[],index=[],segments=256,r=1030,bottom=-60,top=292;
     for(let j=0;j<=segments;j++){
       const a=j/segments*TAU+.21,x=Math.cos(a)*r,z=Math.sin(a)*r;
       p.push(x,bottom,z,x,top,z);uv.push(j/segments*4,0,j/segments*4,1);
@@ -63,8 +63,8 @@ window.createSatoyamaLandscape = function(T,{group,terrainHeight,panorama=null})
   }
   function update(time,dt,env={}){
     const night=clamp(env.night||0,0,1),fog=clamp(env.fogLevel??((env.wetness||0)*.5),0,1),cloud=clamp(env.cloudCover??.25,0,1);
-    if(env.horizonColor?.isColor)horizon.copy(env.horizonColor);else horizon.set('#dbe0ce').lerp(new T.Color('#435c74'),night);
-    atmospheric.haze.value=clamp(.32+cloud*.12+fog*.68,.32,.93);
+    if(env.horizonColor?.isColor)horizon.copy(env.horizonColor).multiplyScalar(.76);else horizon.set('#dbe0ce').lerp(new T.Color('#435c74'),night);
+    atmospheric.haze.value=clamp(.22+cloud*.14+fog*.69,.22,.94);
     if(panoramaMesh){panoramaMesh.material.color.copy(dayTint).lerp(nightTint,night).multiplyScalar(1-cloud*.12);panoramaMesh.material.opacity=1;}
   }
   update(0,0,{});

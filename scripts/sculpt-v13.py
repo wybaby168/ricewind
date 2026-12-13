@@ -14,7 +14,10 @@ root = Path(__file__).resolve().parents[1]
 src, art = root/'src/assets', root/'art'
 # The V14 assembly deliberately reuses this evaluated facial topology and
 # its skin maps. Keep its snapshots separate from the original V13 master.
-edition = 14 if '--v14' in sys.argv else 13
+# V15 uses the same baked face and groom. Its evaluated neutral assembly
+# includes the new mouth lining and must not overwrite the earlier study.
+edition = 15 if '--v15' in sys.argv else 14 if '--v14' in sys.argv else 13
+groom_version = min(edition,14)
 evidence = root/f'validation-v{edition}'
 evidence.mkdir(exist_ok=True)
 raw = (src/'hinako-head-v11.glb').read_bytes()
@@ -338,8 +341,8 @@ bpy.ops.outliner.orphans_purge(do_recursive=True)
 if assembled:
     import runpy
     runpy.run_path(str(root/'scripts/finish-v13-studio.py'))
-    runpy.run_path(str(root/f'scripts/groom-v{edition}.py'))
-    if edition==14:
+    runpy.run_path(str(root/f'scripts/groom-v{groom_version}.py'))
+    if groom_version==14:
         runpy.run_path(str(root/'scripts/finish-v14-studio.py'))
 # The glTF importer already packed every image. Do not try to re-read
 # unnamed embedded images from the project directory.

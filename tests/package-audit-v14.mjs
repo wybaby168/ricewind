@@ -100,7 +100,9 @@ for(const profile of ['desktop','mobile']){
     details.models[key]={sourceSHA256:sha(original),imageSizes:sizes,preservedViews:views.length-imgs.size};
   }
 }
-const staticHead=JSON.parse(load('art/hinako-head-modules-v14.json'));
+const edition=Number(version.split('.')[0]);
+const staticHead=JSON.parse(load('art/hinako-head-modules-v'+edition+'.json'));
+assert.equal(staticHead.version,edition);
 assert(staticHead.passed&&staticHead.modules.length===18);
 assert.equal(sha(read('art/'+staticHead.file)),staticHead.sha256);
 for(const [file,expected] of Object.entries(staticHead.sourceHashes))assert.equal(sha(read(file)),expected,file);
@@ -109,6 +111,7 @@ assert.deepEqual(fs.readdirSync('dist/assets').sort(),Object.keys(artifacts).map
 assert.deepEqual(fs.readdirSync('dist').filter(n=>n!=='.DS_Store').sort(),['.nojekyll','assets','index.html','ricewind.html']);
 const summary={version,passed:true,hostBytes:Buffer.byteLength(host),indexSHA256:sha(host),profiles,
   offline:{bytes:Buffer.byteLength(offline),sha256:sha(offline)},sourceModules:parts.length,artifacts};
-fs.mkdirSync('validation-v14',{recursive:true});
-fs.writeFileSync('validation-v14/package.json',JSON.stringify(summary,null,2)+'\n');
+const output='validation-v'+edition;
+fs.mkdirSync(output,{recursive:true});
+fs.writeFileSync(output+'/package.json',JSON.stringify(summary,null,2)+'\n');
 console.log({passed:true,version,desktop:profiles.desktop.bytes,mobile:profiles.mobile.bytes,offline:summary.offline.bytes});

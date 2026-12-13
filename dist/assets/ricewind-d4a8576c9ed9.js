@@ -4004,23 +4004,45 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
     }
     return b.finish('Japanese cedar / '+['closed fifteen-tier needle crown and fine sprays','closed eleven-tier drooping crown','closed six-tier evergreen silhouette'][tier]);
   }
-  function windShader(s,amp){s.uniforms.vegTime=wind.time;s.uniforms.vegWind=wind.strength;s.vertexShader='uniform float vegTime; uniform float vegWind; attribute float windWeight;\n'+s.vertexShader;s.vertexShader=s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+  // Project the world breeze into each randomly oriented instance. The shadow
+  // shader uses the identical function so moving leaves keep their penumbra.
+  function windShader(s,amp){
+    s.uniforms.vegTime=wind.time;s.uniforms.vegWind=wind.strength;s.uniforms.flowDir=wind.direction;
+    s.vertexShader='uniform float vegTime,vegWind;uniform vec2 flowDir;attribute float windWeight;\n'+s.vertexShader;
+    s.vertexShader=s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
       float vegPhase=0.;
+      vec2 localDir=flowDir;
       #ifdef USE_INSTANCING
-      vegPhase=instanceMatrix[3].x*.211+instanceMatrix[3].z*.173;
+       vegPhase=dot(instanceMatrix[3].xz,flowDir)*.47;
+       localDir=flowDir*mat2(instanceMatrix[0].xz,instanceMatrix[2].xz);
       #endif
-      float vegWave=sin(vegTime*1.42+vegPhase)+.31*sin(vegTime*2.73+vegPhase*1.91);
-      float vegAmount=clamp(vegWind,0.,9.)*windWeight*${amp.toFixed(5)};
-      transformed.x+=(vegWave+.2)*vegAmount;
-      transformed.z+=(.52*vegWave+.19*sin(vegTime*.83+vegPhase))*vegAmount;
-    `);}
+      float smallWave=sin(vegTime*2.73-vegPhase*1.91);
+      float pressure=.71+.45*sin(vegPhase-vegTime*1.45)+.22*smallWave;
+      float amount=clamp(vegWind,0.,7.)*windWeight*${amp.toFixed(5)};
+      transformed.xz+=(localDir*pressure+vec2(-localDir.y,localDir.x)*.16*smallWave)*amount;
+    `);
+  }
   function makeMaterial(name,amp){const m=new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,side:T.DoubleSide,roughness:.88,metalness:0});m.name=name;
     if(forestTexture&&(/forest|cedar/.test(name))){
       m.map=forestTexture;m.userData.forestLuminanceDetail=true;
     }
     m.onBeforeCompile=s=>{
       windShader(s,amp);
-      if(!m.map)return;
+      if(!m.map){
+        s.uniforms.foliageSun=wind.sun;s.uniforms.leafDay=wind.day;
+        s.vertexShader='varying vec2 vLeaf;uniform vec3 foliageSun;\n'+s.vertexShader;
+        s.vertexShader=s.vertexShader.replace('#include <project_vertex>',`
+          float towards=max(0.,dot(normalize(instanceMatrix[3].xyz-cameraPosition),foliageSun));
+          vLeaf=vec2(clamp(windWeight,0.,1.),towards*towards*towards*towards);
+          #include <project_vertex>`);
+        s.fragmentShader='varying vec2 vLeaf;uniform float leafDay;\n'+s.fragmentShader;
+        s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+          diffuseColor.rgb*=mix(vec3(.46,.62,.55),vec3(1.27,1.32,.94),smoothstep(.0,.78,vLeaf.x));`)
+          .replace('#include <opaque_fragment>',`
+          outgoingLight+=diffuseColor.rgb*leafDay*vLeaf.x*vec3(.83,.88,.31)*(.17+vLeaf.y*1.03);
+          #include <opaque_fragment>`);
+        return;
+      }
       // Two crossed projections keep foliage detail on the sides of each crown.
       // The offset is constant per tree and anchored to its local position.
       s.vertexShader='varying vec3 vCrown;\n'+s.vertexShader;
@@ -4034,8 +4056,8 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
         vec3 leafGrain=texture2D(map,leafUV).rgb;
         vec3 lightPatch=texture2D(map,canopyUV).rgb;
         float value=dot(.55*leafGrain+.45*lightPatch,vec3(.2126,.7152,.0722));
-        diffuseColor.rgb*=clamp(.72+value*4.2,.76,1.54);
-        diffuseColor.rgb*=mix(vec3(.80,.88,.94),vec3(1.14,1.12,1.06),smoothstep(1.,6.7,vCrown.y));
+        diffuseColor.rgb*=clamp(.42+value*6.8,.43,2.);
+        diffuseColor.rgb*=mix(vec3(.18,.39,.43),vec3(.82,1.09,1.12),smoothstep(1.,6.7,vCrown.y));
         #endif`);
     };
     m.customProgramCacheKey=()=>`ricewind-v8-${name}-${amp}`;materials.push(m);const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide}),distance=new T.MeshDistanceMaterial({side:T.DoubleSide});for(const d of [depth,distance]){d.onBeforeCompile=s=>windShader(s,amp);d.customProgramCacheKey=()=>`ricewind-v8-shadow-${name}-${amp}-${d.type}`;}return{m,depth,distance};}
@@ -4049,7 +4071,7 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
   function seal(){if(sealed)return;for(const kind of kinds)makePool(kind,pending[kind]);for(const k of kinds)pending[k].length=0;sealed=true;}
   // Keep the original 15 pools. Compact visible instances in place; changing
   // the view, even at a standstill, must refresh the selection before drawing.
-  let lastDirX=0,lastDirZ=0,lastCone=-1;
+  let lastDirX=0,lastDirZ=0,lastCone=-1,lastPortrait=false;
   function update(time,env={}){
     if(!sealed)seal();
     const eye=env.cameraPosition||env.playerPosition;if(!eye)return;
@@ -4061,10 +4083,12 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
     const cone=length>.72&&Number.isFinite(env.halfViewAngle)
       ?Math.cos(Math.min(Math.PI/2,env.halfViewAngle+.22+.55*(1-length))):-1;
     const turn=(dirX-lastDirX)**2+(dirZ-lastDirZ)**2;
-    const changed=turn>.012||Math.abs(cone-lastCone)>.028;
+    const changed=lastPortrait!==!!env.portrait||turn>.012||Math.abs(cone-lastCone)>.028;
     if(!force&&!changed&&(dx*dx+dz*dz<.64||(time-lastUpdate<.22&&dx*dx+dz*dz<12)))return;
-    lastX=eye.x;lastZ=eye.z;lastDirX=dirX;lastDirZ=dirZ;lastCone=cone;lastUpdate=time;
+    lastPortrait=!!env.portrait;lastX=eye.x;lastZ=eye.z;lastDirX=dirX;lastDirZ=dirZ;lastCone=cone;lastUpdate=time;
     const qi=quality==='high'?0:quality==='medium'?1:2;
+    // Close shots have a narrow frustum and a distant, out-of-focus canopy.
+    // Keep local shadow casters while using simpler surfaces behind the face.
     const qscale=mobile?[.78,.60,.46][qi]:[1,.79,.58][qi];
     for(const pool of pools){
       const {kind,conf,positions,prior,rank,matrix,colors,levels,cells}=pool;
@@ -4085,7 +4109,7 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
           if(rank[i]>threshold||d>=outer*jitter||(cone>=0&&d>keep&&x*dirX+z*dirZ<d*cone-pad)){
             prior[i]=-1;pool.culled++;continue;
           }
-          const close=rs[0]*qscale*jitter*nearest,mid=rs[1]*qscale*jitter;
+          const close=rs[0]*qscale*jitter*nearest*(env.portrait?.65:1),mid=rs[1]*qscale*jitter*(env.portrait?.68:1);
           let tier=d<close?0:d<mid?1:2;
           const old=prior[i];
           if(!force&&old>=0&&Math.abs(old-tier)===1&&Math.abs(d-(Math.min(old,tier)===0?close:mid))<1.2)tier=old;
@@ -4120,7 +4144,7 @@ window.createSatoyamaLandscape = function(T,{group,terrainHeight,panorama=null})
   const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
   const root=new T.Group();root.name='Satoyama • foothills and distant forest';group.add(root);
   const resources=[],materials=[],ridgeMeshes=[],baseColours=[];let quality='high';
-  const dayTint=new T.Color(0xffffff),nightTint=new T.Color('#28465c'),horizon=new T.Color('#dbe0ce');
+  const dayTint=new T.Color('#87adbd'),nightTint=new T.Color('#18325a'),horizon=new T.Color('#dbe0ce');
   const atmospheric={haze:{value:.26},horizon:{value:horizon},night:{value:0}};
   let canopyTexture=null;
   if(panorama?.image){const image=panorama.image,c=document.createElement('canvas');c.width=image.width;c.height=Math.floor(image.height*.32);const ctx=c.getContext('2d');ctx.drawImage(image,0,image.height-c.height,image.width,c.height,0,0,c.width,c.height);canopyTexture=new T.CanvasTexture(c);canopyTexture.colorSpace=T.SRGBColorSpace;canopyTexture.wrapS=canopyTexture.wrapT=T.MirroredRepeatWrapping;canopyTexture.anisotropy=4;canopyTexture.userData={asset:'mountainPanorama.webp',crop:[0,.68,1,.32]};resources.push(canopyTexture);}
@@ -4163,7 +4187,7 @@ window.createSatoyamaLandscape = function(T,{group,terrainHeight,panorama=null})
     const map=panorama.clone();map.wrapS=T.MirroredRepeatWrapping;map.wrapT=T.ClampToEdgeWrapping;map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;map.needsUpdate=true;
     // Four mirrored 3:1 panels on one cylindrical band retain the scale of the
     // generated crowns. Even repeat count makes the full-circle seam exact.
-    const p=[],uv=[],index=[],segments=256,r=1030,bottom=-60,top=565;
+    const p=[],uv=[],index=[],segments=256,r=1030,bottom=-60,top=292;
     for(let j=0;j<=segments;j++){
       const a=j/segments*TAU+.21,x=Math.cos(a)*r,z=Math.sin(a)*r;
       p.push(x,bottom,z,x,top,z);uv.push(j/segments*4,0,j/segments*4,1);
@@ -4177,8 +4201,8 @@ window.createSatoyamaLandscape = function(T,{group,terrainHeight,panorama=null})
   }
   function update(time,dt,env={}){
     const night=clamp(env.night||0,0,1),fog=clamp(env.fogLevel??((env.wetness||0)*.5),0,1),cloud=clamp(env.cloudCover??.25,0,1);
-    if(env.horizonColor?.isColor)horizon.copy(env.horizonColor);else horizon.set('#dbe0ce').lerp(new T.Color('#435c74'),night);
-    atmospheric.haze.value=clamp(.32+cloud*.12+fog*.68,.32,.93);
+    if(env.horizonColor?.isColor)horizon.copy(env.horizonColor).multiplyScalar(.76);else horizon.set('#dbe0ce').lerp(new T.Color('#435c74'),night);
+    atmospheric.haze.value=clamp(.22+cloud*.14+fog*.69,.22,.94);
     if(panoramaMesh){panoramaMesh.material.color.copy(dayTint).lerp(nightTint,night).multiplyScalar(1-cloud*.12);panoramaMesh.material.opacity=1;}
   }
   update(0,0,{});
@@ -4190,7 +4214,7 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
   const group=new THREE.Group();group.name='A living countryside';
   const colliders=[],landmarks=[],footbridges=[],houses=[],walkColliders=[],interactionSpots=[],interiorLights=[],windowMaterials=[],walkSurfaces=[],batches=new Map(),lod=[];let batchDestination=batches,activeIndoorId=null,lastEnvIndoor=undefined;const interactiveProps=new Map();let seed=820171,quality=mobile?'medium':'high';
   const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;},clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=(a,b,v)=>{let t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
-  const V=(x,y,z)=>new THREE.Vector3(x,y,z),obj=new THREE.Object3D(),col=new THREE.Color(),wind={time:{value:0},strength:{value:1},sun:{value:V(.3,.7,.5)},night:{value:0}};
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z),obj=new THREE.Object3D(),col=new THREE.Color(),wind={time:{value:0},strength:{value:1},direction:{value:new THREE.Vector2(.717,.697)},horizon:{value:new THREE.Color()},day:{value:1},sun:{value:V(.3,.7,.5)},night:{value:0}};
   const makeCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')];};
   function texture(canvas,repeat=1){const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(repeat,repeat);t.anisotropy=8;return t;}
   function noiseTexture(base,scale=1){const [c,ctx]=makeCanvas(512,512);ctx.fillStyle=base;ctx.fillRect(0,0,512,512);for(let i=0;i<46000;i++){let v=rand()>.5?255:0;ctx.fillStyle=`rgba(${v},${v},${v},${.015+rand()*.07})`;let r=.3+rand()*scale;ctx.fillRect(rand()*512,rand()*512,r,r);}return texture(c);}
@@ -4230,33 +4254,91 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
   // Sculpted valley: fine elevation mesh plus shaded, textured forest hills.
   const terrainGeo=new THREE.PlaneGeometry(780,780,196,196);terrainGeo.rotateX(-Math.PI/2);const pp=terrainGeo.attributes.position,cv=[];for(let i=0;i<pp.count;i++){const x=pp.getX(i),z=pp.getZ(i),h=groundHeight(x,z);pp.setY(i,h);const mott=.82+.14*Math.sin(x*.03+z*.017)+.06*Math.cos(x*.11-z*.083),high=smooth(2,18,h);cv.push((.39-high*.25)*mott,(.62-high*.35)*mott,(.24-high*.16)*mott);}terrainGeo.setAttribute('color',new THREE.Float32BufferAttribute(cv,3));const terrainIndices=[];const originalIndices=terrainGeo.index.array;for(let j=0;j<originalIndices.length;j+=3){const a=originalIndices[j],b=originalIndices[j+1],c=originalIndices[j+2],x=(pp.getX(a)+pp.getX(b)+pp.getX(c))/3,z=(pp.getZ(a)+pp.getZ(b)+pp.getZ(c))/3;let remove=false;if(x>-20&&x<130&&z>-125&&z<35){const ri=roadInfo(x,z);remove=(ri.index<195||ri.index>739)&&ri.distance<7.1;}if(!remove)terrainIndices.push(a,b,c);}terrainGeo.setIndex(terrainIndices);terrainGeo.computeVertexNormals();const terrainMat=mapped('ground',0xffffff,140,{vertexColors:true});
   terrainMat.userData.satoyamaCanopyTexture=landscape?.canopyTexture;
-  terrainMat.onBeforeCompile=s=>{if(landscape?.canopyTexture)s.uniforms.satoyamaCanopy={value:landscape.canopyTexture};s.vertexShader='varying vec3 vLandWorld;\n'+s.vertexShader;s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvLandWorld=(modelMatrix*vec4(position,1.)).xyz;');s.fragmentShader=(landscape?.canopyTexture?'uniform sampler2D satoyamaCanopy;\n':'')+'varying vec3 vLandWorld;\nfloat landNoise(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}\n'+s.fragmentShader;s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat detail=landNoise(floor(vLandWorld.xz*19.));diffuseColor.rgb*=.91+.18*detail;'+(landscape?.canopyTexture?'\nfloat forestBlend=smoothstep(151.,192.,length(vLandWorld.xz));vec3 forestAlbedo=texture2D(satoyamaCanopy,vLandWorld.xz/vec2(160.,44.)).rgb;diffuseColor.rgb=mix(diffuseColor.rgb,forestAlbedo*.84,forestBlend);':''));};const coarseTerrain=mesh(terrainGeo,terrainMat);coarseTerrain.name='CountrysideGround';coarseTerrain.material.polygonOffset=true;coarseTerrain.material.polygonOffsetFactor=1;coarseTerrain.material.polygonOffsetUnits=1;
+  terrainMat.onBeforeCompile=s=>{if(landscape?.canopyTexture)s.uniforms.satoyamaCanopy={value:landscape.canopyTexture};s.vertexShader='varying vec3 vLandWorld;\n'+s.vertexShader;s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvLandWorld=(modelMatrix*vec4(position,1.)).xyz;');s.fragmentShader=(landscape?.canopyTexture?'uniform sampler2D satoyamaCanopy;\n':'')+'varying vec3 vLandWorld;\nfloat landNoise(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}\n'+s.fragmentShader;s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat detail=landNoise(floor(vLandWorld.xz*19.));float shade=.5+.25*sin(vLandWorld.x*.31+vLandWorld.z*.15)+.25*cos(vLandWorld.z*.42-vLandWorld.x*.17);diffuseColor.rgb=(diffuseColor.rgb*vec3(.89,1.21,.91)+vec3(.017,.043,.01)*shade)*(.86+.25*detail);'+(landscape?.canopyTexture?'\nfloat forestBlend=smoothstep(151.,192.,length(vLandWorld.xz));vec3 forestAlbedo=texture2D(satoyamaCanopy,vLandWorld.xz/vec2(160.,44.)).rgb;diffuseColor.rgb=mix(diffuseColor.rgb,forestAlbedo*.84,forestBlend);':''));};const coarseTerrain=mesh(terrainGeo,terrainMat);coarseTerrain.name='CountrysideGround';coarseTerrain.material.polygonOffset=true;coarseTerrain.material.polygonOffsetFactor=1;coarseTerrain.material.polygonOffsetUnits=1;
   // A dense replacement strip resolves the narrow canal rather than spanning it with 4 m triangles.
   const stripOffsets=[-12,-10,-8,-6,-5,-4.8,-4.47,-4.43,-4.25,-4,-3.65,-3.3,-3.05,-2.87,-2.83,-2.6,-2.3,-1.8,-1.4,0,1.4,1.8,2.3,3.5,5,7,9,12],stripP=[],stripC=[],stripUV=[],stripI=[],stripRows=460;for(let row=0;row<=stripRows;row++){const t=-.016+row/stripRows*.278;for(const off of stripOffsets){const p=roadAt(t,off),h=groundHeight(p.x,p.z);stripP.push(p.x,h+.002,p.z);stripUV.push((p.x+390)/780,(390-p.z)/780);const mott=.82+.14*Math.sin(p.x*.03+p.z*.017)+.06*Math.cos(p.x*.11-p.z*.083),hi=smooth(2,18,h);stripC.push((.39-hi*.25)*mott,(.62-hi*.35)*mott,(.24-hi*.16)*mott);}if(row<stripRows)for(let j=0;j<stripOffsets.length-1;j++){let k=row*stripOffsets.length+j;stripI.push(k,k+stripOffsets.length,k+1,k+1,k+stripOffsets.length,k+stripOffsets.length+1);}}const stripGeo=new THREE.BufferGeometry();stripGeo.setAttribute('position',new THREE.Float32BufferAttribute(stripP,3));stripGeo.setAttribute('color',new THREE.Float32BufferAttribute(stripC,3));stripGeo.setAttribute('uv',new THREE.Float32BufferAttribute(stripUV,2));stripGeo.setIndex(stripI);stripGeo.computeVertexNormals();const canalGround=mesh(stripGeo,terrainMat);canalGround.name='CanalGround';
-  const roadMat=mapped('road',0xb8b9ae,1,{roughness:.9}),shoulderMat=mapped('ground',0x95937e,1);roadMat.map.repeat.set(3,6);
+  const roadMat=mapped('road',0xb8b9ae,1,{roughness:.9}),shoulderMat=mapped('ground',0x95937e,1);roadMat.map.repeat.set(2,3);
+  roadMat.onBeforeCompile=s=>{
+    s.vertexShader='varying vec2 vLane;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvLane=uv;');
+    s.fragmentShader='varying vec2 vLane;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      float shoulder=abs(vLane.x-.5)*2.;
+      float verge=smoothstep(.72,1.02,shoulder+.04*sin(vLane.y*23.)+.035*cos(vLane.y*41.2));
+      diffuseColor.rgb*=mix(vec3(1.06,1.04,1.),vec3(.51,.52,.39),verge);
+      diffuseColor.rgb*=.94+.055*sin(vLane.y*1.7+vLane.x*3.1)+.046*cos(vLane.y*2.8-vLane.x*7.8);`);
+  };
   function ribbon(width,material,lift,offset=0){const p=[],uv=[],ix=[];for(let i=0;i<=750;i++){const a=samples[i%750],b=samples[(i+1)%750],c=samples[(i+749)%750],d=b.clone().sub(c).normalize(),nx=d.z,nz=-d.x;for(let s of [-1,1]){let x=a.x+nx*(s*width/2+offset),z=a.z+nz*(s*width/2+offset);p.push(x,farmHeight(x,z)+lift,z);uv.push((s+1)/2,i*.155);}if(i<750){const k=i*2;ix.push(k,k+2,k+1,k+1,k+2,k+3);}}return triangleMesh(p,ix,material,uv);}
   ribbon(3.75,shoulderMat,.013);ribbon(2.84,roadMat,.038);
   // Small cracking seams and tar repairs break up the lane's repeating albedo.
   const crackMat=mat(0x343c36,{transparent:true,opacity:.42,depthWrite:false});for(let j=0;j<16;j++){const p=roadAt(.012+j*.0075),path=[];for(let k=0;k<5;k++){const off=-1.25+k*.62,q=roadAt(p.t+(rand()-.5)*.001,off);path.push(V(q.x,farmHeight(q.x,q.z)+.044,q.z));}for(let k=0;k<4;k++)rod(crackMat,path[k],path[k+1],.008+rand()*.008);}
   const water=new THREE.MeshPhysicalMaterial({color:0x718d77,metalness:.12,roughness:.15,transparent:true,opacity:.76,clearcoat:1,clearcoatRoughness:.12,side:THREE.DoubleSide});
   water.forceSinglePass=true; // Canal, pond and field water are planar.
-  water.onBeforeCompile=s=>{s.uniforms.waterTime=wind.time;s.uniforms.waterSun=wind.sun;s.vertexShader='varying vec3 vWaterWorld;\n'+s.vertexShader;s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWaterWorld=(modelMatrix*vec4(position,1.)).xyz;');s.fragmentShader='uniform float waterTime;uniform vec3 waterSun;varying vec3 vWaterWorld;\n'+s.fragmentShader;s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nfloat wave=sin(vWaterWorld.x*7.+waterTime*.7)*.036+cos(vWaterWorld.z*9.-waterTime*.8)*.025;normal=normalize(normal+vec3(wave,0.,wave*.7));');s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat rip=sin(vWaterWorld.x*4.+vWaterWorld.z*3.+waterTime*.6)*.5+.5;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.39,.52,.57),rip*.1);');};
+  // World-space normals keep the reflection fixed when the camera turns.
+  water.color.setHex(0x386c65);water.opacity=.83;water.clearcoat=.48;
+  water.onBeforeCompile=s=>{
+    Object.assign(s.uniforms,{waterTime:wind.time,waterSun:wind.sun,waterSky:wind.horizon,waterDay:wind.day,breeze:wind.strength});
+    s.vertexShader='varying vec3 vWaterWorld;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+      vWaterWorld=(modelMatrix*vec4(position,1.)).xyz;`);
+    s.fragmentShader=`uniform float waterTime,waterDay,breeze;uniform vec3 waterSun,waterSky;varying vec3 vWaterWorld;\n`+s.fragmentShader;
+    s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      vec2 bank=vWaterWorld.xz;
+      float wobble=sin(dot(bank,vec2(3.1,-4.5))+waterTime*.91);
+      float r1=sin(dot(bank,vec2(11.3,16.7))-waterTime*1.9+wobble);
+      float r2=cos(dot(bank,vec2(-27.7,10.3))-waterTime*2.65+2.*wobble);
+      vec2 slope=(vec2(.59,.82)*r1+vec2(-.89,.47)*r2*.62)*(.027+.004*breeze);
+      vec3 surface=normalize(vec3(slope.x,1.,slope.y));
+      normal=mat3(viewMatrix)*surface;`)
+    .replace('#include <opaque_fragment>',`
+      vec3 eye=normalize(cameraPosition-vWaterWorld);
+      vec3 reflected=reflect(-eye,surface);
+      float grazing=pow(1.-clamp(dot(eye,surface),0.,1.),4.);
+      float glitter=pow(max(0.,dot(reflected,waterSun)),420.)*waterDay;
+      vec3 skyBand=mix(waterSky*vec3(.19,.28,.25),waterSky*.94,smoothstep(.01,.29,reflected.y+.04*wobble));
+      outgoingLight=mix(outgoingLight,skyBand,.18+.64*grazing)+glitter*vec3(2.2,1.57,.86);
+      #include <opaque_fragment>`);
+  };
   const pondPlane=mesh(new THREE.CircleGeometry(1,72),water);pondPlane.rotation.x=-Math.PI/2;pondPlane.position.set(pond.x,pond.h+.04,pond.z);pondPlane.scale.set(pond.rx,pond.rz,1);
   // Mossy irrigation channel accompanies the opening road.
   const canalP=[],canalUV=[],canalI=[];for(let i=0;i<=180;i++){const t=i/750,p=roadAt(t,-3.65);for(let off of [-.57,.57]){let q=roadAt(t,-3.65+off);canalP.push(q.x,farmHeight(q.x,q.z)-.23,q.z);canalUV.push((off+.57)/1.14,i*.3);}if(i<180){let k=i*2;canalI.push(k,k+1,k+2,k+1,k+3,k+2);}if(i%2===0)for(const off of [-.81,.81]){const q=roadAt(t,-3.65+off);for(let row=0;row<2;row++)rock(q.x+(rand()-.5)*.15,farmHeight(q.x,q.z)-.26+row*.28,q.z,.34+rand()*.1,.22,.39+rand()*.14,row?M.moss:M.stone);}}triangleMesh(canalP,canalI,water,canalUV);
   for(let i=0;i<88;i++){const a=i/88*Math.PI*2,x=pond.x+Math.cos(a)*pond.rx,z=pond.z+Math.sin(a)*pond.rz;rock(x,groundHeight(x,z)+.16,z,.45+rand()*.35,.32,.45+rand()*.4,M.moss);}
-  function windMaterial(m,amp,leaf=false){m.onBeforeCompile=s=>{s.uniforms.foliageTime=wind.time;s.uniforms.foliageWind=wind.strength;s.uniforms.foliageSun=wind.sun;s.vertexShader='uniform float foliageTime;uniform float foliageWind;varying float vLeafLight;\n'+s.vertexShader;s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat phase=0.;\n#ifdef USE_INSTANCING\nphase=instanceMatrix[3].x*.31+instanceMatrix[3].z*.24;\n#else\nphase=modelMatrix[3].x*.31+modelMatrix[3].z*.24;\n#endif\nfloat bend=sin(foliageTime*1.45+phase)+.36*sin(foliageTime*3.2+phase*2.1);transformed.x+=bend*pow(max(position.y,0.),1.45)*foliageWind*'+amp.toFixed(3)+';transformed.z+=cos(foliageTime*.9+phase*.7)*max(position.y,0.)*foliageWind*'+(amp*.36).toFixed(3)+';vLeafLight=sin(phase)*.5+.5;');s.fragmentShader='uniform vec3 foliageSun;varying float vLeafLight;\n'+s.fragmentShader;if(leaf)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=.88+.18*vLeafLight;');};m.customProgramCacheKey=()=>`ricewind_foliage_${amp}_${leaf}`;}
+  function windMaterial(m,amp,rice=false){
+    m.onBeforeCompile=s=>{
+      Object.assign(s.uniforms,{foliageTime:wind.time,foliageWind:wind.strength,foliageSun:wind.sun,foliageDay:wind.day,flowDir:wind.direction});
+      s.vertexShader=`uniform float foliageTime,foliageWind;uniform vec2 flowDir;uniform vec3 foliageSun;varying vec3 vLeafLight;
+      `+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+      #ifdef USE_INSTANCING
+       mat4 sprout=instanceMatrix;
+      #else
+       mat4 sprout=modelMatrix;
+      #endif
+      vec2 field=sprout[3].xz;
+      float phase=dot(field,flowDir)*.47;
+      float bend=.73+.37*sin(phase-foliageTime*1.45)+.21*sin(phase*2.1-foliageTime*3.2);
+      vec2 localWind=flowDir*mat2(sprout[0].xz,sprout[2].xz);
+      float stalk=clamp(position.y,0.,1.35);
+      transformed.xz+=localWind*bend*stalk*stalk*min(7.,foliageWind)*${amp.toFixed(4)};
+      vec3 viewRay=normalize(sprout[3].xyz-cameraPosition);
+      float light=max(0.,dot(viewRay,foliageSun));
+      vLeafLight=vec3(stalk,bend,light*light*light*light);`);
+      s.fragmentShader='uniform float foliageDay;varying vec3 vLeafLight;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+       float tip=smoothstep(.035,.82,vLeafLight.x);
+       diffuseColor.rgb*=mix(vec3(.24,.31,.19),vec3(1.2,1.09,.82),tip)*(.87+.18*vLeafLight.y);`)
+       .replace('#include <opaque_fragment>',`
+       outgoingLight+=diffuseColor.rgb*vec3(1.23,.85,.32)*foliageDay*tip*(.12+vLeafLight.z*${rice?'1.15':'.47'});
+       #include <opaque_fragment>`);
+    };
+    m.customProgramCacheKey=()=>'ricewind-waves-'+amp+'-'+rice;
+  }
   // Curved blades with actual stems and drooping grain silhouettes, repeated in dense rows.
   const riceP=[],riceC=[];function tri(a,b,c,color){riceP.push(...a,...b,...c);for(let k=0;k<3;k++)riceC.push(...color);}
   for(let leaf=0;leaf<5;leaf++){const a=leaf*Math.PI*.4,dx=Math.cos(a),dz=Math.sin(a),height=.7+leaf*.055,lean=.26+leaf*.026,width=.025;let prev=[0,0,0];for(let s=1;s<=3;s++){const t=s/3,next=[dx*lean*t*t,height*t,dz*lean*t*t],w=width*(1-(s-1)/3*.8),wn=s===3?0:width*(1-s/3*.8);const A=[prev[0]-dz*w,prev[1],prev[2]+dx*w],B=[prev[0]+dz*w,prev[1],prev[2]-dx*w],C=[next[0]+dz*wn,next[1],next[2]-dx*wn],D=[next[0]-dz*wn,next[1],next[2]+dx*wn];tri(A,B,D,[.67,.82,.40]);if(s<3)tri(B,C,D,[.73,.84,.43]);prev=next;}}
   for(let j=0;j<2;j++){const a=j*2.9+.5,dx=Math.cos(a),dz=Math.sin(a),h=.96-j*.12;let start=[dx*.07,.28,dz*.07],last=start;for(let k=1;k<=4;k++){const t=k/4,q=[dx*(.07+.23*t*t),.28+(h-.28)*t-.1*t*t,dz*(.07+.23*t*t)];tri([last[0]-.006,last[1],last[2]], [last[0]+.006,last[1],last[2]],q,[.76,.80,.35]);if(k>1){for(let side of [-1,1]){const mid=[q[0]+side*.018,q[1]-.016,q[2]+side*.015];tri([mid[0]-.011,mid[1],mid[2]],[mid[0]+.012,mid[1],mid[2]],[mid[0]+side*.018,mid[1]+.052,mid[2]+.012],[.84,.77,.43]);}}last=q;}}
-  const riceGeo=new THREE.BufferGeometry();riceGeo.setAttribute('position',new THREE.Float32BufferAttribute(riceP,3));riceGeo.setAttribute('color',new THREE.Float32BufferAttribute(riceC,3));riceGeo.computeVertexNormals();const riceMat=mat(0xffffff,{vertexColors:true,side:THREE.DoubleSide,roughness:.93});windMaterial(riceMat,.09);
+  const riceGeo=new THREE.BufferGeometry();riceGeo.setAttribute('position',new THREE.Float32BufferAttribute(riceP,3));riceGeo.setAttribute('color',new THREE.Float32BufferAttribute(riceC,3));riceGeo.computeVertexNormals();const riceMat=mat(0xffffff,{vertexColors:true,side:THREE.DoubleSide,roughness:.93});windMaterial(riceMat,.068,true);
   function instances(geo,material,transforms,center,range=170,shadow=false){const m=new THREE.InstancedMesh(geo,material,transforms.length);for(let i=0;i<transforms.length;i++){const p=transforms[i];obj.position.set(p.x,p.y,p.z);obj.rotation.set(p.rx||0,p.ry||0,p.rz||0);obj.scale.set(p.sx??1,p.sy??1,p.sz??1);obj.updateMatrix();m.setMatrixAt(i,obj.matrix);if(p.color!==undefined)m.setColorAt(i,col.set(p.color));}m.count=transforms.length;m.castShadow=shadow;m.receiveShadow=true;// Compute with the complete field. Prefix LOD changes must never shrink this bound.
     m.computeBoundingSphere();m.boundingSphere.radius+=1.5;
     group.add(m);lod.push({mesh:m,full:transforms.length,center:center||V(0,0,0),range,kind:material===riceMat?'rice':'plant'});return m;}
   // Paddies are individually level; dry plots share the same validated field bed.
   const seedGeo=new THREE.BufferGeometry();seedGeo.setAttribute('position',new THREE.Float32BufferAttribute(riceP.slice(0,225),3));seedGeo.setAttribute('color',new THREE.Float32BufferAttribute(riceC.slice(0,225),3));seedGeo.computeVertexNormals();
-  const cropMat=mat(0xffffff,{vertexColors:true,side:THREE.DoubleSide,roughness:.92});windMaterial(cropMat,.045);
+  const cropMat=mat(0xffffff,{vertexColors:true,side:THREE.DoubleSide,roughness:.92});windMaterial(cropMat,.034);
   function cropGeometry(kind,tint){const p=[],colors=[];function add(geo,matrix,color){let g=geo.clone();if(matrix)g.applyMatrix4(matrix);if(g.index)g=g.toNonIndexed();const a=g.attributes.position.array;for(let i=0;i<a.length;i++)p.push(a[i]);const c=new THREE.Color(color);for(let i=0;i<a.length/3;i++)colors.push(c.r,c.g,c.b);}
     function tr(a,b,c,color){p.push(...a,...b,...c);const cc=new THREE.Color(color);for(let j=0;j<3;j++)colors.push(cc.r,cc.g,cc.b);}const temp=new THREE.Object3D();
     const height=kind==='sunflower'?1.45:kind==='cabbage'?.2:.83;
@@ -4266,7 +4348,7 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
       temp.position.set(0,height+.009,0);temp.scale.set(kind==='sunflower'?.080:.028,kind==='sunflower'?.027:.014,kind==='sunflower'?.080:.028);temp.updateMatrix();add(new THREE.SphereGeometry(1,10,5),temp.matrix,kind==='sunflower'?0x5e4b27:0xcea64c);if(kind==='sunflower')for(let q=headStart;q<p.length;q+=3){const dy=p[q+1]-height,dz=p[q+2];p[q+1]=height+dy*.5-dz*.866;p[q+2]=dy*.866+dz*.5;}
     }const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.computeVertexNormals();return g;}
   const cosmosGeos=[cropGeometry('cosmos',0xe8c4d1),cropGeometry('cosmos',0xc77f9f),cropGeometry('cosmos',0xf1ecdb)],sunflowerGeo=cropGeometry('sunflower',0xe6bd46),cabbageGeo=cropGeometry('cabbage');
-  for(const f of fields){const flooded=['seedling','rice'].includes(f.crop);const p=mesh(new THREE.PlaneGeometry(f.w-.3,f.d-.3),flooded?water:M.earth);p.rotation.x=-Math.PI/2;p.position.set(f.x,flooded?f.h-.055:f.h-.145,f.z);for(const side of [-1,1]){box(M.earth,f.x,f.h-.02,f.z+side*f.d/2,f.w+.5,.19,.35);box(M.earth,f.x+side*f.w/2,f.h-.02,f.z,.35,.19,f.d);}const plants=[],variants=[[],[],[]],spacing=f.crop==='seedling'?.72:f.crop==='cosmos'?.49:f.crop==='sunflower'?.83:f.crop==='vegetable'?.86:.62;for(let x=-f.w/2+.65;x<f.w/2-.65;x+=spacing)for(let z=-f.d/2+.65;z<f.d/2-.65;z+=spacing){let scale=f.crop==='seedling'?.27+rand()*.11:.84+rand()*.27;const plant={x:f.x+x+(rand()-.5)*.11,y:f.h-(flooded?.11:.146),z:f.z+z+(rand()-.5)*.11,ry:rand()*6.28,sx:scale,sy:scale,sz:scale};if(f.crop==='golden')plant.color=new THREE.Color().setHSL(.115+rand()*.025,.59,.62+rand()*.08);else if(f.crop==='rice'||f.crop==='seedling')plant.color=new THREE.Color().setHSL(.20+rand()*.035,.47,.47+rand()*.08);if(f.crop==='seedling'){plant.sx=.50+rand()*.18;plant.sz=plant.sx;}if(f.crop==='cosmos'){variants[Math.floor(rand()*3)].push(plant);}else plants.push(plant);}for(let i=plants.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[plants[i],plants[j]]=[plants[j],plants[i]];}if(f.crop==='cosmos')variants.forEach((p,i)=>{
+  for(const f of fields){const flooded=['seedling','rice'].includes(f.crop);const p=mesh(new THREE.PlaneGeometry(f.w-.3,f.d-.3),flooded?water:M.earth);p.rotation.x=-Math.PI/2;p.position.set(f.x,flooded?f.h-.055:f.h-.145,f.z);for(const side of [-1,1]){box(M.earth,f.x,f.h-.02,f.z+side*f.d/2,f.w+.5,.19,.35);box(M.earth,f.x+side*f.w/2,f.h-.02,f.z,.35,.19,f.d);}const plants=[],variants=[[],[],[]],spacing=f.crop==='seedling'?.72:f.crop==='cosmos'?.49:f.crop==='sunflower'?.83:f.crop==='vegetable'?.86:.62;for(let x=-f.w/2+.65;x<f.w/2-.65;x+=spacing)for(let z=-f.d/2+.65;z<f.d/2-.65;z+=spacing){let scale=f.crop==='seedling'?.27+rand()*.11:.84+rand()*.27;const plant={x:f.x+x+(rand()-.5)*.11,y:f.h-(flooded?.11:.146),z:f.z+z+(rand()-.5)*.11,ry:rand()*6.28,sx:scale,sy:scale,sz:scale};if(f.crop==='golden'||f.crop==='rice'){plant.sx*=1.29;plant.sz*=1.29;}if(f.crop==='golden')plant.color=new THREE.Color().setHSL(.096+rand()*.024,.76,.43+rand()*.13);else if(f.crop==='rice'||f.crop==='seedling')plant.color=new THREE.Color().setHSL(.225+rand()*.04,.67,.36+rand()*.1);if(f.crop==='seedling'){plant.sx=.50+rand()*.18;plant.sz=plant.sx;}if(f.crop==='cosmos'){variants[Math.floor(rand()*3)].push(plant);}else plants.push(plant);}for(let i=plants.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[plants[i],plants[j]]=[plants[j],plants[i]];}if(f.crop==='cosmos')variants.forEach((p,i)=>{
       // LOD renders a prefix. Interleave flower rows independently of the world seed
       // so the field stays covered and the tree/road layout never changes.
       let seed=901+i;
@@ -4307,6 +4389,20 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
   // Six individually curved blades make a near clump. The finite instance pool
   // replaces detail with simpler solid blades as it recedes, never billboards.
   for(let bin=0;bin<20;bin++){const plants=[];for(let k=0;k<950;k++){const t=(bin+rand())/20,side=rand()<.5?-1:1,offset=side*(1.75+Math.pow(rand(),1.7)*4.1),p=roadAt(t,offset);if(fields.some(f=>Math.abs(p.x-f.x)<f.w/2+.1&&Math.abs(p.z-f.z)<f.d/2+.1))continue;const ri=roadInfo(p.x,p.z);if(ri.index<185&&Math.abs(ri.signed+3.65)<.75)continue;const s=.38+rand()*.59;plants.push({x:p.x,y:groundHeight(p.x,p.z),z:p.z,ry:rand()*6.28,sx:s*(.8+rand()*.6),sy:s,sz:s,color:new THREE.Color().setRGB(.85+rand()*.15,.9+rand()*.1,.82+rand()*.18)});}vegetation.addGrass(plants);}
+  // Small clumps fill the strip between each bank and the cultivated plots.
+  // A separate sequence keeps houses, crops and collision shapes unchanged.
+  const meadow=[];
+  let grassSeed=1731;
+  const pick=()=>((grassSeed=Math.imul(grassSeed,1664525)+1013904223>>>0)/4294967296);
+  for(let i=0;i<(mobile?380:1250);i++){
+    const t=pick()*.28,side=pick()<.5?-1:1;
+    const p=roadAt(t,side*(4.88+pick()*5.88));
+    if(fields.some(f=>Math.abs(p.x-f.x)<f.w/2+.12&&Math.abs(p.z-f.z)<f.d/2+.12))continue;
+    if(Math.abs(p.x-homeClearance.x)<5.2&&Math.abs(p.z-homeClearance.z)<4.9)continue;
+    const scale=.21+.51*pick();
+    meadow.push({x:p.x,y:groundHeight(p.x,p.z)-.026,z:p.z,ry:pick()*6.28,sx:scale*1.65,sy:scale,sz:scale*1.65,color:pick()<.28?0xfdeb91:0xcfeab2});
+  }
+  vegetation.addGrass(meadow);
   const ferns=[];for(let i=0;i<300;i++){const p=roadAt(rand()*.18,(rand()<.6?1:-1)*(2.0+rand()*3));if(fields.some(f=>Math.abs(p.x-f.x)<f.w/2&&Math.abs(p.z-f.z)<f.d/2))continue;const s=.45+rand()*.7;ferns.push({x:p.x,y:groundHeight(p.x,p.z),z:p.z,ry:rand()*6.28,sx:s,sy:s,sz:s,color:0xd8e5b4});}vegetation.addFerns(ferns);
   // Farmhouses: timber grain, deep eaves, individually curved tiles and weathered frames.
   function roof(x,y,z,w,d,rise){const p=[-w/2,0,-d/2,w/2,0,-d/2,0,rise,-d/2,-w/2,0,d/2,0,rise,d/2,w/2,0,d/2,-w/2,0,-d/2,0,rise,-d/2,0,rise,d/2,-w/2,0,d/2,w/2,0,-d/2,w/2,0,d/2,0,rise,d/2,0,rise,-d/2],ix=[0,1,2,3,4,5,6,7,8,6,8,9,10,11,12,10,12,13],uv=[0,0,1,0,.5,1,0,0,.5,1,1,0,0,0,1,0,1,1,0,1,0,0,0,1,1,1,1,0];const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();obj.position.set(x,y,z);obj.rotation.set(0,0,0);obj.scale.set(1,1,1);obj.updateMatrix();bake(g,M.roof,obj.matrix);
@@ -4329,7 +4425,14 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
       box(M.stone,x,y-.04,z,w+.25,.18,d+.25);box(M.woodDark,x-w/2,fy-.12,z,.20,.56,d);box(M.woodDark,x+w/2,fy-.12,z,.20,.56,d);box(M.woodDark,x,fy-.12,back,w,.56,.20);
       box(M.wood,x,fy-.075,z+.715,w-.24,.15,d-1.43);box(M.wood,x-(w/2-.12+1.15)/2,fy-.075,front+.75,w/2-1.27,.15,1.48);box(M.wood,x+(w/2-.12+1.15)/2,fy-.075,front+.75,w/2-1.27,.15,1.48);box(tile,x,entryY-.035,front+.69,2.3,.07,1.4);box(M.woodDark,x,fy-.14,front+1.43,2.34,.28,.10);
       // Solid left wall and a large real window in the right wall.
-      box(M.plaster,x-w/2,fy+h/2,z,.18,h,d);box(M.wood,x-w/2+.11,fy+.42,z,.035,.78,d-.18);
+      box(M.plaster,x-w/2,fy+h/2,z,.18,h,d);
+      // The road looks onto the shaded timber siding under the western eave.
+      const outside=x-w/2-.106;
+      box(M.woodDark,outside,fy+.52,z,.031,1.10,d);
+      for(let j=0;j<24;j++)box(M.wood,outside-.021,fy+.52,front+d*(j+.5)/24,.025,1.04,d/26);
+      for(let j=0;j<=4;j++)box(M.woodDark,outside-.037,fy+h*.5,front+d*j/4,.086,h,.103);
+      for(const y of [1.09,h-.22,h-.04])box(M.woodDark,outside-.06,fy+y,z,.13,.098,d+.16);
+      box(M.wood,x-w/2+.11,fy+.42,z,.035,.78,d-.18);
       box(M.plaster,x+w/2,fy+.43,z,.18,.86,d);box(M.plaster,x+w/2,fy+2.52,z,.18,.76,d);box(M.plaster,x+w/2,fy+1.51,front+.85,.18,1.3,1.7);box(M.plaster,x+w/2,fy+1.51,back-.85,.18,1.3,1.7);
       // Back wall window frames a view across the fields.
       box(M.plaster,x,fy+.43,back,w,.86,.18);box(M.plaster,x,fy+2.52,back,w,.76,.18);box(M.plaster,x-w/2+1.1,fy+1.51,back,2.2,1.3,.18);box(M.plaster,x+w/2-1.1,fy+1.51,back,2.2,1.3,.18);
@@ -4450,7 +4553,14 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
 
   const start=roadAt(.005),spawn={x:start.x,z:start.z,heading:start.yaw};const lodFallback=V(spawn.x,1,spawn.z);vegetation.seal();let lastLod=-10;
   function setQuality(q){quality=q==='low'?'low':q==='medium'?'medium':'high';vegetation.setQuality(quality);landscape?.setQuality(quality);lastLod=-10;}
-  function update(time,dt,env={}){updateProps(time,dt,env);landscape?.update(time,dt,env);vegetation.update(time,env.cameraPosition||env.playerPosition?env:{cameraPosition:lodFallback});wind.time.value=time;wind.strength.value=env.wind??1;wind.night.value=env.night||0;if(env.sunDirection)wind.sun.value.copy(env.sunDirection);const wet=env.wetness||0;roadMat.roughness=.92-wet*.61;roadMat.color.setHex(wet>.3?0x838d87:0xb8b9ae);if(time-lastLod>.35){
+  function update(time,dt,env={}){updateProps(time,dt,env);landscape?.update(time,dt,env);vegetation.update(time,env.cameraPosition||env.playerPosition?env:{cameraPosition:lodFallback});wind.time.value=time;const angle=env.windDirection??.8;
+    wind.direction.value.set(Math.sin(angle),Math.cos(angle));
+    // Low-frequency pressure is common to the character and the field.
+    const pulse=.54*Math.sin(time*1.47)+.30*Math.sin(time*2.63+1.4)+.16*Math.sin(time*4.19-.8);
+    wind.strength.value=(env.wind??1)*(.58+.91*smooth(-.72,.78,pulse));
+    wind.day.value=(env.daylight??1)*(1-.86*(env.cloudCover??.28));
+    if(env.horizonColor)wind.horizon.value.copy(env.horizonColor);
+    wind.night.value=env.night||0;if(env.sunDirection)wind.sun.value.copy(env.sunDirection);const wet=env.wetness||0;roadMat.roughness=.92-wet*.61;roadMat.color.setRGB(.5-wet*.28,.485-wet*.23,.413-wet*.19);if(time-lastLod>.35){
       lastLod=time;
       const eye=env.cameraPosition||env.playerPosition||lodFallback;
       const q=mobile?(quality==='high'?.75:quality==='medium'?.44:.27):(quality==='high'?1:quality==='medium'?.68:.36);
@@ -4831,16 +4941,21 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
     .replace('normal *= faceDirection;','vec3 hinakoView=normalize(vViewPosition); normal=normalize(normal-2.0*min(0.0,dot(normal,hinakoView))*hinakoView);')
     .replace('tbn[0] *= faceDirection;','').replace('tbn[1] *= faceDirection;',''))
    .replace('#include <color_fragment>',`#include <color_fragment>
-    ${atlas?`vec4 fibres=texture2D(hinakoFibreMap,vHinakoLock);
+    ${atlas?`// Filtering by projected strand width damps specular sparkle on moving
+    // subpixel hairs. A single anisotropic sample also serves low detail.
+    float footprint=fwidth(vHinakoLock.x)*1024.;
+    float unresolved=smoothstep(1.2,8.,footprint);
+    vec4 fibres=texture2D(hinakoFibreMap,vHinakoLock,.14+.20*unresolved);
     float layer=floor(vHinakoLock.x*4.);
     float tail=smoothstep(.76,1.,vHinakoLock.y);
     float body=1.-smoothstep(.66,.88,vHinakoLock.y);
     float coverage=min(1.,fibres.a*(1.38-.095*layer-.38*tail));
     coverage=mix(coverage,smoothstep(.04,.87,fibres.a),body*.48);
-    if(coverage<.022) discard;
+    coverage*=smoothstep(.012,.105,coverage);
+    if(coverage<.012) discard;
     diffuseColor.a=coverage;
     diffuseColor.rgb*=fibres.rgb*vec3(1.16,1.13,1.04);
-    float grain=fibres.g-0.47;
+    float grain=(fibres.g-0.47)*(1.-.55*unresolved);
     diffuseColor.rgb*=vec3(1.0)+grain*vec3(.53,.45,.42);`:`float grain=0.;
     diffuseColor.a=vHinakoLock.x;
     if(diffuseColor.a<.025)discard;`}
@@ -4872,7 +4987,7 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
      reflectedLight.directSpecular+=reflectedLight.directDiffuse*(sheen+rim)*(1.0+grain*1.35);
     #endif`);
  };
- m.customProgramCacheKey=()=>atlas?'hinako-chestnut-v14':'hinako-roots-v14';
+ m.customProgramCacheKey=()=>atlas?'hinako-chestnut-v15':'hinako-roots-v14';
  m.userData.hinakoHair={lod,anisotropy:m.anisotropy,roughness:m.roughness,attribute:'hinakoHairData',version:14,independentMesh:true,faceAtlasUsed:false,proceduralStrandUV:!!atlas,groomVolumeNormalTwoSided:true};return m;
 };
 })();
@@ -5779,13 +5894,59 @@ window.createHinakoOralParts=function(T,{asset,parent,landmarks,jawPivot}={}){
  function material(original){
   if(Array.isArray(original))return original.map(material);
   const result=original.clone();result.name='阳菜子 · 原生牙齿与口腔材质';
-  result.metalness=0;result.envMapIntensity=.32;result.transparent=false;result.opacity=1;
+  result.metalness=0;result.envMapIntensity=.09;result.transparent=false;result.opacity=1;
+  result.vertexColors=true;
   result.depthTest=true;result.depthWrite=true;result.toneMapped=true;
   if(result.emissive)result.emissive.setRGB(0,0,0);
   ownedMaterials.push(result);return result;
  }
+ // The generated arches have no buccal wall between them. Continue the
+ // upper arch behind the incisors and around the two cheeks. The lining
+ // shares its draw call, with light falling off into the oral cavity.
+ let liningStart=0;
+ function fitInterior(g,upper){
+  const {position:p,uv,normal}=g.attributes,colors=[];
+  let tip=0;
+  for(let i=0;i<p.count;i++){
+   const x=Math.abs(p.getX(i)-midX),z=p.getZ(i);
+   if(z>p.getZ(tip))tip=i;
+   const light=T.MathUtils.smoothstep(z,lipZ-.028,lipZ-.006)*(1-T.MathUtils.smoothstep(x,.006,.023));
+   const tooth=(upper?.48:.22)*light;
+   colors.push(.056+tooth,.012+tooth*.89,.012+tooth*.86);
+  }
+  if(upper){
+   const pos=Array.from(p.array),normals=Array.from(normal.array),tex=Array.from(uv.array),indices=Array.from(g.index.array);
+   const rows=6,columns=32;
+   for(let j=0;j<=rows;j++)for(let i=0;i<=columns;i++){
+    const u=2*i/columns-1,v=2*j/rows-1,k=pos.length/3;
+    const depth=.024-.014*Math.sin(Math.PI*u)**2+.011*u**4;
+    pos.push(midX+.035*u,lipY-.002+.013*v,lipZ-depth-.006*v*v);
+    normals.push(0,0,1);
+    tex.push(uv.getX(tip),uv.getY(tip));
+    const tone=(1-.52*u*u)*(1-.74*Math.sin(v*4));
+    colors.push(.126*tone,.028*tone,.034*tone);
+    if(i&&j)indices.push(k-columns-2,k-columns-1,k,k,k-1,k-columns-2);
+   }
+   // The two soft margins continue inside and join the dark buccal wall.
+   // This short return hides the reverse face skin at grazing angles.
+   liningStart=pos.length/3;
+   for(const side of [1,-1])for(let i=0;i<mouth.length;i++)for(let j=0;j<4;j++){
+    const k=pos.length/3;
+    pos.push(...mouth[i]);normals.push(0,-side*.38,.925);tex.push(uv.getX(tip),uv.getY(tip));
+    const tone=[.46,.215,.115,.076][j];
+    colors.push(tone,tone*.26,tone*.27);
+    if(i&&j)indices.push(k-5,k-4,k,k,k-1,k-5);
+   }
+   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+   g.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
+   g.setAttribute('uv',new T.Float32BufferAttribute(tex,2));
+   g.setIndex(indices);
+  }
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+ }
  function nativeMesh(original){
   const geometry=original.geometry.clone().applyMatrix4(fit);
+  fitInterior(geometry,original===upperSource);
   geometry.computeBoundingBox();geometry.computeBoundingSphere();ownedGeometry.push(geometry);
   const mesh=new T.Mesh(geometry,material(original.material));
   mesh.name=original.name;mesh.castShadow=true;mesh.receiveShadow=true;
@@ -5793,16 +5954,35 @@ window.createHinakoOralParts=function(T,{asset,parent,landmarks,jawPivot}={}){
   return mesh;
  }
  const upper=nativeMesh(upperSource),lowerMesh=nativeMesh(lowerSource);
+ function lineLips(rim){
+  const p=upper.geometry.attributes.position;
+  let k=liningStart;
+  for(let row=0;row<2;row++)for(let i=0;i<mouth.length;i++){
+   const s=row===0?1:-1,{x,y,z}=rim[row][i].point,other=rim[1-row][i].point,d=x-midX;
+   const part=T.MathUtils.smoothstep(Math.abs(y-other.y),.0001,.0015);
+   const depth=.00165-.00205*part+.020*(1-T.MathUtils.smoothstep(Math.abs(d),.004,.010));
+   const yc=.5*(y+other.y),zc=.5*(z+other.z);
+   // At rest the two folds compress behind the sealed lip seam. Moving
+   // the inner row forward is only possible once the lip edges separate.
+   const recess=.0024*(1-part)+.0026*T.MathUtils.smoothstep(Math.abs(d),.011,.017);
+   p.setXYZ(k++,x,y+s*.0003,z-.00148-recess);
+   p.setXYZ(k++,x,y-s*.00020,z-.00163+.00132*part-recess);
+   p.setXYZ(k++,x,y*.68+yc*.32,zc-depth*.70-.00035-recess);
+   p.setXYZ(k++,x,yc,zc-depth-recess);
+  }
+  p.clearUpdateRanges();p.addUpdateRange(3*liningStart,3*(k-liningStart));p.needsUpdate=true;
+ }
  const lower=new T.Group();lower.name='阳菜子 · 下颌与舌体';
  const pivot=new T.Vector3(...(jawPivot||landmarks?.jawPivot||[0,.744,.025]));
  lower.position.copy(pivot);lowerMesh.position.copy(pivot).multiplyScalar(-1);
  lower.add(lowerMesh);root.add(upper,lower);parent.add(root);
  const count=mesh=>(mesh.geometry.index?.count||mesh.geometry.attributes.position.count)/3;
  const bounds=mesh=>{mesh.geometry.computeBoundingBox();return{min:mesh.geometry.boundingBox.min.toArray(),max:mesh.geometry.boundingBox.max.toArray()};};
- const metrics={version:10,source:'Meshy generated oral anatomy fitted to the new clean head',
+ const metrics={version:15,source:'Meshy oral anatomy with fitted inner lip margins and buccal lining',
   sourceTask:'01a263d1-4e7a-7043-b873-08ba0b7e9845',
   fit:{sourceAnchor:sourceAnchor.toArray(),targetAnchor:targetAnchor.toArray(),scale:scale.toArray(),legacyChinDeformationApplied:false},
   upperTriangles:count(upper),lowerTriangles:count(lowerMesh),triangles:count(upper)+count(lowerMesh),
+  liningTriangles:count(upper)-count(upperSource),
   nativeUV:true,nativeCurvedArches:true,tongue:true,tongueInLowerMesh:true,
   drawCalls:2,upperDrawCalls:1,lowerDrawCalls:1,
   jawPivot:pivot.toArray(),maximumJawAngle:.065,open:0,updates:0,
@@ -5812,11 +5992,13 @@ window.createHinakoOralParts=function(T,{asset,parent,landmarks,jawPivot}={}){
  function update(open=0){
   if(disposed)return;
   const value=Number.isFinite(open)?T.MathUtils.clamp(open,0,1):0;
+  const light=.29+.71*T.MathUtils.smoothstep(value,.03,.78);
+  for(const m of ownedMaterials)m.color.setRGB(light,light,light);
   lower.rotation.set(.065*value,0,0);
   metrics.open=value;metrics.updates++;
  }
  update(0);
- return{root,upper,lower,lowerMesh,metrics,update,dispose(){
+ return{root,upper,lower,lowerMesh,metrics,update,lineLips,dispose(){
   if(disposed)return;disposed=true;root.removeFromParent();
   for(const m of ownedMaterials)m.dispose();for(const g of ownedGeometry)g.dispose();
  }};
@@ -6084,7 +6266,7 @@ window.createHinakoEyeParts=function(T,options={}){
 };
 })();
 
-/* Hinako V14: independent complete eyes with fitted native eyelid and lip skin.
+/* Hinako V15: independent complete eyes with fitted native eyelid and lip skin.
  * Both near and far heads have real apertures. A far LOD never restores painted
  * eyeballs; only the independent ocular geometry changes detail.
  */
@@ -6096,7 +6278,7 @@ window.createHinakoFacialRig=function(T,options={}){
  if(!window.createHinakoEyeParts)throw new Error('Load the independent ocular module before the facial rig.');
  const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp;
  const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
- const report={version:14,method:'Independent complete ocular assemblies and conforming native eyelids at both LODs',eyeCount:2,completeIndependentEyes:true,articulatedLids:4,teethSource:'Meshy mouth-interior asset',sourceFaceTextureUsedByEyes:false,overlaidSkinPatches:0,skullPreserved:true,blink:0,mouthOpen:0,gaze:[0,0],quality:'high',poseUpdates:0,geometryUpdates:0,cutEyeTriangles:0,cutLipTriangles:0,triangles:0,drawCalls:0,visible:true,levels:[]};
+ const report={version:15,method:'Independent complete ocular assemblies and conforming native eyelids at both LODs',eyeCount:2,completeIndependentEyes:true,articulatedLids:4,teethSource:'Meshy mouth-interior asset',sourceFaceTextureUsedByEyes:false,overlaidSkinPatches:0,skullPreserved:true,blink:0,mouthOpen:0,gaze:[0,0],quality:'high',poseUpdates:0,geometryUpdates:0,cutEyeTriangles:0,cutLipTriangles:0,triangles:0,drawCalls:0,visible:true,levels:[]};
  const root=new T.Group();root.name='阳菜子 · 独立眼球与面部动作';bones.head.add(root);root.matrixAutoUpdate=false;
  head.updateWorldMatrix(true,false);bones.head.updateWorldMatrix(true,false);
  root.matrix.copy(bones.head.matrixWorld).invert().multiply(head.matrixWorld).multiply(graft.canonicalToMesh);
@@ -6105,7 +6287,44 @@ window.createHinakoFacialRig=function(T,options={}){
  const mouthCurve=data.mouth,mouthCentre=mouthCurve.reduce((p,q)=>p.add(V(...q)),V()).multiplyScalar(1/mouthCurve.length),mouthHalfWidth=(mouthCurve.at(-1)[0]-mouthCurve[0][0])*.5;
  const jawPivot=V(...(data.jawPivot||[mouthCentre.x,mouthCentre.y+.023,mouthCentre.z-.120]));report.jawPivot=jawPivot.toArray();
  function curveAt(curve,x){if(x<=curve[0][0])return curve[0].slice(1);if(x>=curve.at(-1)[0])return curve.at(-1).slice(1);for(let i=1;i<curve.length;i++)if(x<=curve[i][0]){const a=curve[i-1],b=curve[i],t=(x-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}}
- function jawWeightAt(x,y,lowerSide){const lip=curveAt(mouthCurve,x)[0],distance=Math.abs(x-mouthCentre.x),horizontal=1-smooth(mouthHalfWidth*1.6,mouthHalfWidth*2.8,distance),vertical=smooth(mouthCentre.y-.052,mouthCentre.y-.024,y)*(1-smooth(lip+.005,lip+.014,y)),width=clamp(distance/mouthHalfWidth,0,1),corner=width**3*.16,lower=lowerSide??(y<lip),lipBand=1-smooth(0,.009,Math.abs(y-lip));let weight=(lower?1:(1-smooth(lip,lip+.006,y))*.05)*horizontal*vertical;if(lower)weight*=1-.82*width**5*lipBand;else weight=Math.max(weight,corner*lipBand*horizontal);return weight;}
+ function jawWeightAt(x,y,lowerSide){
+  const lip=curveAt(mouthCurve,x)[0],distance=Math.abs(x-mouthCentre.x);
+  const horizontal=1-smooth(mouthHalfWidth*1.6,mouthHalfWidth*2.8,distance);
+  const vertical=smooth(mouthCentre.y-.052,mouthCentre.y-.024,y)*(1-smooth(lip+.005,lip+.014,y));
+  // Both margins share the same hinge weight at the commissures. The
+  // opening rounds off before the corners instead of stretching a slit.
+  const centre=1-smooth(.14,.81,distance/mouthHalfWidth);
+  const lipBand=1-smooth(0,.011,Math.abs(y-lip));
+  const rim=.22+(lowerSide?.78:-.47)*centre;
+  return ((lowerSide?1-lipBand:0)+rim*lipBand)*horizontal*vertical;
+ }
+ function smileAt(x,y){
+  const u=(x-mouthCentre.x)/mouthHalfWidth;
+  const vertical=1-smooth(0,.016,Math.abs(y-mouthCentre.y-.001));
+  const pull=vertical*smooth(.04,.92,Math.abs(u))*(1-smooth(.92,1.86,Math.abs(u)));
+  return pull*(1+.045*u);
+ }
+ // Apply the same corner motion to skin and inner lip. Keep the landmark
+ // weights and output vectors around between frames, including on mobile.
+ const corners=V();
+ function lipOffsets(open,smile){
+  const round=open*(1-smile);
+  return corners.set(.0019*smile-.00245*round,.00295*smile-.00225*round,-.0011*smile+.00075*round);
+ }
+ const lips=[false,true].map(lower=>mouthCurve.map(([x,y,z])=>({
+  x,y:y-jawPivot.y,z:z-jawPivot.z,weight:jawWeightAt(x,y,lower),
+  side:Math.sign(x-mouthCentre.x),pull:smileAt(x,y),point:V()
+ })));
+ function updateLipMargins(open,smile){
+  const offset=lipOffsets(open,smile);
+  for(const row of lips)for(const r of row){
+   const theta=.065*open*r.weight,co=Math.cos(theta),si=Math.sin(theta);
+   r.point.set(r.x+offset.x*r.side*r.pull,
+    jawPivot.y+co*r.y-si*r.z+offset.y*r.pull,
+    jawPivot.z+si*r.y+co*r.z+offset.z*r.pull);
+  }
+  oral.lineLips(lips);
+ }
  // Fit a continuous arc to the two canthi and the crease. In the source
  // scan the separately painted lid surfaces can be several mm apart.
  function rimArc(r,x,upper){
@@ -6143,18 +6362,18 @@ window.createHinakoFacialRig=function(T,options={}){
   // triangle. They are invisible until a blink moves the inserted points.
   // Split the neighbouring faces at the same cuts, retaining UV seams.
   const orbits=regions.filter(r=>r.kind==='eye');
-  function stitchOrbit(){
+  function stitchApertures(){
    const xyz=values.hinakoCanonical,uv=values.uv,slots=new Map(),eps=2e-8;
    const width=.0025,tile=(x,y)=>Math.floor(x/width)*4096+Math.floor(y/width);
    for(let i=canonical.count;i<xyz.length/3;i++){
     const x=xyz[3*i],y=xyz[3*i+1],z=xyz[3*i+2];
-    if(!orbits.some(r=>x>=r.xmin-.006&&x<=r.xmax+.006&&y>=r.ymin-.008&&y<=r.ymax+.009&&z>=r.zmin&&z<=r.zmax))continue;
+    if(!regions.some(r=>x>=r.xmin-.006&&x<=r.xmax+.006&&y>=r.ymin-.008&&y<=r.ymax+.009&&z>=r.zmin&&z<=r.zmax))continue;
     const k=tile(x,y);if(!slots.has(k))slots.set(k,[]);
     slots.get(k).push(i);
    }
    function split(i,j){
     const a=3*i,b=3*j,x=xyz[a],y=xyz[a+1],z=xyz[a+2];
-    if(y<.777||y>.828||z<.060||Math.abs(x)>.064)return -1;
+    if(y<mouthCentre.y-.018||y>.828||z<.060||Math.abs(x)>.064)return -1;
     const dx=xyz[b]-x,dy=xyz[b+1]-y,dz=xyz[b+2]-z;
     const length=dx*dx+dy*dy+dz*dz;
     if(length<16*eps*eps)return -1;
@@ -6196,7 +6415,23 @@ window.createHinakoFacialRig=function(T,options={}){
    }
    metrics.stitchedTriangles=(out.length-initial)/3;
   }
-  stitchOrbit();
+  stitchApertures();
+  // A thin overlapping face from the source scan can span both cut
+  // margins. Leave its two separate lip edges free to move apart.
+  const xyz=values.hinakoCanonical;
+  const lipSide=i=>{
+   const x=xyz[3*i],y=xyz[3*i+1],z=xyz[3*i+2];
+   if(Math.abs(x-mouthCentre.x)>=mouthHalfWidth||Math.abs(y-mouthCentre.y)>.008||z<mouthCentre.z-.019)return 0;
+   const delta=y-curveAt(mouthCurve,x)[0];
+   return Math.abs(Math.abs(delta)-.000012)<.000002?Math.sign(delta):0;
+  };
+  let keep=0;
+  for(let i=0;i<out.length;i+=3){
+   const a=lipSide(out[i]),b=lipSide(out[i+1]),c=lipSide(out[i+2]);
+   if(Math.min(a,b,c)<0&&Math.max(a,b,c)>0)continue;
+   out[keep++]=out[i];out[keep++]=out[i+1];out[keep++]=out[i+2];
+  }
+  out.length=keep;
   const geometry=original.clone();for(const k of names)geometry.setAttribute(k,new T.BufferAttribute(new attributes[k].array.constructor(values[k]),attributes[k].itemSize,attributes[k].normalized));geometry.setIndex(out);geometry.computeBoundingBox();geometry.computeBoundingSphere();mesh.geometry=geometry;
   const canon=geometry.attributes.hinakoCanonical,basePosition=new Float32Array(geometry.attributes.position.array),baseNormal=new Float32Array(geometry.attributes.normal.array),active=new Uint8Array(canon.count),records=[];
   for(let i=0;i<canon.count;i++){const x=canon.getX(i),y=canon.getY(i),z=canon.getZ(i);let found=false;
@@ -6236,7 +6471,17 @@ window.createHinakoFacialRig=function(T,options={}){
   // Preserve authored cheek/lip normals at neutral. Only changed eyelids need
   // local face averaging; geometric duplicates across UV seams share one sum.
   const normalToCanonical=new T.Matrix3().getNormalMatrix(graft.meshToCanonical),normalToMesh=new T.Matrix3().getNormalMatrix(graft.canonicalToMesh),jacobian=new T.Matrix3(),normalTransport=new T.Matrix3();
-  for(const r of records)if(r.kind==='jaw'){const epsilon=.00002,lowerSide=r.y<curveAt(mouthCurve,r.x)[0];r.weight=jawWeightAt(r.x,r.y,lowerSide);r.weightDX=(jawWeightAt(r.x+epsilon,r.y,lowerSide)-jawWeightAt(r.x-epsilon,r.y,lowerSide))/(2*epsilon);r.weightDY=(jawWeightAt(r.x,r.y+epsilon,lowerSide)-jawWeightAt(r.x,r.y-epsilon,lowerSide))/(2*epsilon);r.sourceNormal=V(baseNormal[r.i*3],baseNormal[r.i*3+1],baseNormal[r.i*3+2]).applyMatrix3(normalToCanonical).normalize();}
+  const jaw=records.filter(r=>r.kind==='jaw'),lids=records.filter(r=>r.kind==='lid');
+  for(const r of jaw){
+   const e=.00002,lo=r.y<r.lip;
+   r.weight=jawWeightAt(r.x,r.y,lo);
+   r.weightDX=(jawWeightAt(r.x+e,r.y,lo)-jawWeightAt(r.x-e,r.y,lo))/(2*e);
+   r.weightDY=(jawWeightAt(r.x,r.y+e,lo)-jawWeightAt(r.x,r.y-e,lo))/(2*e);
+   r.smile=smileAt(r.x,r.y);
+   r.smileDX=(smileAt(r.x+e,r.y)-smileAt(r.x-e,r.y))/(2*e);
+   r.smileDY=(smileAt(r.x,r.y+e)-smileAt(r.x,r.y-e))/(2*e);
+   r.side=Math.sign(r.x-mouthCentre.x);r.sourceNormal=V();
+  }
   const groupByPosition=new Map(),weldId=new Int32Array(canon.count),groups=[];
   for(let i=0;i<canon.count;i++){const key=[canon.getX(i),canon.getY(i),canon.getZ(i)].map(v=>Math.round(v*1e7)).join('/');let candidates=groupByPosition.get(key);if(!candidates){candidates=[];groupByPosition.set(key,candidates);}let id=candidates.find(id=>{const j=groups[id][0];return baseNormal[i*3]*baseNormal[j*3]+baseNormal[i*3+1]*baseNormal[j*3+1]+baseNormal[i*3+2]*baseNormal[j*3+2]>.65;});if(id===undefined){id=groups.length;groups.push([]);candidates.push(id);}groups[id].push(i);weldId[i]=id;}
   // Polygon clipping can reach the same new boundary point through separate
@@ -6247,26 +6492,36 @@ window.createHinakoFacialRig=function(T,options={}){
   const lidIds=new Set(records.filter(r=>r.kind==='lid').map(r=>r.i)),affectedGroups=new Set(),triangles=[];
   for(let j=0;j<geometry.index.count;j+=3){const ids=[geometry.index.getX(j),geometry.index.getX(j+1),geometry.index.getX(j+2)];if(ids.some(i=>lidIds.has(i)))ids.forEach(i=>affectedGroups.add(weldId[i]));}
   const affectedIds=[...affectedGroups].flatMap(id=>groups[id]),flag=new Uint8Array(canon.count);affectedIds.forEach(i=>flag[i]=1);for(let j=0;j<geometry.index.count;j+=3){const a=geometry.index.getX(j),b=geometry.index.getX(j+1),c=geometry.index.getX(j+2);if(flag[a]||flag[b]||flag[c])triangles.push(a,b,c);}
-  const sums=new Float32Array(groups.length*3),a=V(),b=V(),c=V(),n=V(),point=V(),q=new T.Quaternion();
-  function updateNormals(g,blink,open){const normals=g.attributes.normal,p=g.attributes.position;
+  const sums=new Float32Array(groups.length*3),a=V(),b=V(),c=V(),n=V(),point=V();
+  function updateLidNormals(g,blink){const normals=g.attributes.normal,p=g.attributes.position;
    if(blink<1e-5&&metrics.neutralLidFitMax<1e-7){for(const i of affectedIds)normals.setXYZ(i,baseNormal[i*3],baseNormal[i*3+1],baseNormal[i*3+2]);}
    else{for(const id of affectedGroups)sums[id*3]=sums[id*3+1]=sums[id*3+2]=0;
     for(let j=0;j<triangles.length;j+=3){const i=triangles[j],k=triangles[j+1],l=triangles[j+2];a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,k);c.fromBufferAttribute(p,l);n.crossVectors(b.sub(a),c.sub(a));for(const v of[i,k,l])if(flag[v]){const id=weldId[v];sums[id*3]+=n.x;sums[id*3+1]+=n.y;sums[id*3+2]+=n.z;}}
     for(const id of affectedGroups){n.fromArray(sums,id*3);if(n.lengthSq()>1e-15){n.normalize();for(const i of groups[id])normals.setXYZ(i,n.x,n.y,n.z);}}
    }
-   // Transport smooth authored jaw normals by the exact local deformation
-   // Jacobian. UV-island boundaries therefore never become hard shading edges.
-   for(const r of records)if(r.kind==='jaw'){
-    if(open<1e-5){normals.setXYZ(r.i,baseNormal[r.i*3],baseNormal[r.i*3+1],baseNormal[r.i*3+2]);continue;}
-    const amount=.065*open,theta=amount*r.weight,co=Math.cos(theta),si=Math.sin(theta),y=r.y-jawPivot.y,z=r.z-jawPivot.z,uy=-si*y-co*z,uz=co*y-si*z,kx=amount*r.weightDX,ky=amount*r.weightDY;
-    jacobian.set(1,0,0,uy*kx,co+uy*ky,-si,uz*kx,si+uz*ky,co);normalTransport.copy(jacobian).invert().transpose();n.copy(r.sourceNormal).applyMatrix3(normalTransport).applyMatrix3(normalToMesh).normalize();normals.setXYZ(r.i,n.x,n.y,n.z);
-   }
-   normals.needsUpdate=true;
   }
-  let lastBlink=-1,lastOpen=-1;
-  function deform(blink,open){if(Math.abs(blink-lastBlink)<1e-5&&Math.abs(open-lastOpen)<1e-5)return;const g=mesh.geometry,p=g.attributes.position;
-   for(const r of records){point.set(r.x,r.y,r.z);
-    if(r.kind==='lid'){
+  function moveJaw(p,normals,open,smile){
+   // Lift and draw the corners slightly back into the cheeks. Transport
+   // the original welded normals with the same jaw and smile deformation.
+   const seal=1-smooth(0,.048,open);
+   const {x:pull,y:lift,z:tuck}=lipOffsets(open,smile);
+   for(const r of jaw){
+    const amount=.065*open,theta=amount*r.weight,co=Math.cos(theta),si=Math.sin(theta),y=r.y-jawPivot.y,z=r.z-jawPivot.z,uy=-si*y-co*z,uz=co*y-si*z,kx=amount*r.weightDX,ky=amount*r.weightDY;
+    const dx=pull*r.side,sx=r.smileDX,sy=r.smileDY;
+    point.set(r.x+dx*r.smile,jawPivot.y+uz+lift*r.smile+r.seal*seal,jawPivot.z-uy+tuck*r.smile);
+    point.applyMatrix4(graft.canonicalToMesh);p.setXYZ(r.i,point.x,point.y,point.z);
+    if(open<1e-5&&smile<1e-5){normals.setXYZ(r.i,baseNormal[r.i*3],baseNormal[r.i*3+1],baseNormal[r.i*3+2]);continue;}
+    jacobian.set(1+dx*sx,dx*sy,0,uy*kx+lift*sx,co+uy*ky+lift*sy,-si,uz*kx+tuck*sx,si+uz*ky+tuck*sy,co);
+    normalTransport.copy(jacobian).invert().transpose();n.copy(r.sourceNormal).applyMatrix3(normalTransport).applyMatrix3(normalToMesh).normalize();normals.setXYZ(r.i,n.x,n.y,n.z);
+   }
+  }
+  let lastBlink=-1,lastOpen=-1,lastSmile=-1;
+  function deform(blink,open,smile=0){
+   const changeLids=Math.abs(blink-lastBlink)>=1e-5,changeJaw=Math.abs(open-lastOpen)>=1e-5||Math.abs(smile-lastSmile)>=1e-5;
+   if(!changeLids&&!changeJaw)return;
+   const g=mesh.geometry,p=g.attributes.position;
+   if(changeLids){
+    for(const r of lids){point.set(r.x,r.y,r.z);
      const closed=closedLidAt(r.r,r.x),edge=r.upper?r.up:r.lo;
      point.y+=(closed-edge)*blink*r.w;
      const envelope=eyeAssemblies.envelopeDepth(r.r,r.x,point.y);
@@ -6280,11 +6535,12 @@ window.createHinakoFacialRig=function(T,options={}){
        point.z=Math.max(target,r.z+(target-r.z)*blend*(1-smooth(0,.0035,Math.abs(r.y-edge))));
       }
      }
+     point.applyMatrix4(graft.canonicalToMesh);p.setXYZ(r.i,point.x,point.y,point.z);
     }
-    else{point.y+=r.seal*(1-smooth(0,.048,open));q.setFromAxisAngle(V(1,0,0),.065*open*r.weight);point.sub(jawPivot).applyQuaternion(q).add(jawPivot);}
-    point.applyMatrix4(graft.canonicalToMesh);p.setXYZ(r.i,point.x,point.y,point.z);
+    updateLidNormals(g,blink);lastBlink=blink;
    }
-   p.needsUpdate=true;updateNormals(g,blink,open);lastBlink=blink;lastOpen=open;metrics.geometryUpdates++;report.geometryUpdates++;
+   if(changeJaw){moveJaw(p,g.attributes.normal,open,smile);lastOpen=open;lastSmile=smile;}
+   p.needsUpdate=true;g.attributes.normal.needsUpdate=true;metrics.geometryUpdates++;report.geometryUpdates++;
   }
   metrics.lidVertices=records.filter(r=>r.kind==='lid').length;metrics.jawVertices=records.filter(r=>r.kind==='jaw').length;report.cutEyeTriangles+=metrics.cutEyeTriangles;report.cutLipTriangles+=metrics.cutLipTriangles;report.levels.push(metrics);
   return{mesh,lod,geometry,original,metrics,regions,records,deform,invalidate(){lastBlink=-1;lastOpen=-1;},dispose(){if(mesh.geometry===geometry)mesh.geometry=original;geometry.dispose();}};
@@ -6520,19 +6776,22 @@ window.createHinakoFacialRig=function(T,options={}){
  report.drawCalls=eyeAssemblies.metrics.drawCalls+1+(oral?(oral.metrics?.drawCalls||2):0);report.nativeLidVertices=levels[0].metrics.lidVertices;report.nativeJawVertices=levels[0].metrics.jawVertices;
  let manual=null,quality='high',accumulator=1,disposed=false,lastBlink=-1,lastOpen=-1,lastGazeX=-9,lastGazeY=-9,lastFocus=-1;
  function syncLod(){const lod=head.visible!==false?'high':'low';root.visible=levels.some(level=>level.mesh.visible!==false);eyeAssemblies.setDetail(lod);lidMargins.setDetail(lod);report.lidMarginTriangles=lidMargins.triangles;report.activeLod=lod;report.visible=root.visible;report.triangles=eyeAssemblies.metrics.triangles+lidMargins.triangles+(oral?.metrics?.triangles||0);return lod;}
- function expression(blink,open,gazeX,gazeY,focus=0){
-  blink=clamp(blink,0,1);open=clamp(open,0,1);
+ function expression(blink,open,gazeX,gazeY,focus=0,smile=0){
+  blink=clamp(blink,0,1);open=clamp(open,0,1);smile=clamp(smile,0,1);
   const lod=syncLod();
   // Keep a small natural overlap of the upper lid on the resting iris.
-  const lidPose=.09+.91*blink;
-  for(const level of levels)if(level.lod===lod||manual)level.deform(lidPose,open);
-  if(Math.abs(blink-lastBlink)>1e-5)lidMargins.update(lidPose);
+  const lidPose=.09+.91*blink+.068*smile*(1-blink);
+  for(const level of levels)if(level.lod===lod||manual)level.deform(lidPose,open,smile);
+  if(Math.abs(lidPose-lastBlink)>1e-5)lidMargins.update(lidPose);
   if(Math.abs(gazeX-lastGazeX)>1e-5||Math.abs(gazeY-lastGazeY)>1e-5||Math.abs(focus-lastFocus)>1e-5){
    eyeAssemblies.setGaze(gazeX,gazeY,focus);
    lastGazeX=gazeX;lastGazeY=gazeY;lastFocus=focus;
   }
-  if(Math.abs(open-lastOpen)>1e-5)oral?.update(open);
-  lastBlink=blink;lastOpen=open;report.blink=blink;report.mouthOpen=open;
+  if(oral&&(Math.abs(open-lastOpen)>1e-5||Math.abs(smile-report.smile)>1e-5)){
+   oral.update(open);
+   updateLipMargins(open,smile);
+  }
+  lastBlink=lidPose;lastOpen=open;report.blink=blink;report.mouthOpen=open;report.smile=smile;
   report.gaze[0]=gazeX;report.gaze[1]=gazeY;report.poseUpdates++;
  }
  // Vary the inter-blink interval and hold full closure long enough for a
@@ -6571,7 +6830,7 @@ window.createHinakoFacialRig=function(T,options={}){
    if(z>.16){
     const yaw=Math.atan2(x,z),pitch=Math.atan2(y,Math.hypot(x,z));
     const offAxis=(1-smooth(.18,.49,Math.abs(yaw)))*(1-smooth(.115,.34,Math.abs(pitch)));
-    weight=offAxis*(1-road)*(1-smooth(1.8,2.65,state.cameraDistance||z));
+    weight=offAxis*(1-road)*(1-smooth(1.8,2.65,state.cameraDistance||z))*(1-(state.attention?.away||0));
     const targetX=clamp(yaw+dx*.34,-.159,.159);
     const targetY=clamp(pitch+dy*.28,-.095,.095);
     goal.x+=(targetX-goal.x)*weight;
@@ -6596,17 +6855,18 @@ window.createHinakoFacialRig=function(T,options={}){
   if(dt>0&&accumulator<interval&&!manual)return;
   const elapsed=dt>0?Math.min(.10,accumulator):0;accumulator=0;
   if(manual)return setManual(manual);
-  let open=0;
+  const breathing=state.breath,smile=state.attention?.smile||0;
+  let open=Math.max(breathing?.jaw||0,state.attention?.part||0);
   if(state.gesture==='greet')open=.06+.24*Math.sin(time*7.3)**2;
   if(state.gesture==='drink')open=.14;
   pursue(state,elapsed,time);
-  expression(blinkAt(time),open,tracking.x,tracking.y,tracking.z);
+  expression(blinkAt(time),open,tracking.x,tracking.y,tracking.z,smile);
   gazeFocus.vergence=eyeAssemblies.metrics.vergence;
  }
  function setManual(value){
   tracking.set(clamp(value.gazeX??0,-.11,.11),clamp(value.gazeY??0,-.065,.065),0);
   gazeFocus.weight=gazeFocus.inverseDepth=gazeFocus.vergence=0;
-  expression(value.blink??0,value.mouthOpen??0,tracking.x,tracking.y);
+  expression(value.blink??0,value.mouthOpen??0,tracking.x,tracking.y,0,value.smile??0);
  }
  function setExpression(value){manual=value?{...value}:null;accumulator=1;if(manual)setManual(manual);}
  expression(0,0,0,0);
@@ -6638,8 +6898,10 @@ window.createHinakoFacialRig=function(T,options={}){
     const rawHeight=Math.max(.001,bounds.max.y-bounds.min.y),canonScale=SOURCE_HEIGHT/rawHeight;
     const rootToCanonical=M().set(canonScale,0,0,-(bounds.min.x+bounds.max.x)*.5*canonScale,0,canonScale,0,SOURCE_MIN_Y-bounds.min.y*canonScale,0,0,canonScale,SOURCE_CENTER_Z-(bounds.min.z+bounds.max.z)*.5*canonScale,0,0,0,1);
     const textures=new Map(),records=[];
-    let quality=options.quality||'high',accumulator=0,normalAccumulator=0,disposed=false,filteredX=0,filteredZ=0,smoothedRide=0,hasPose=false;
+    let quality=options.quality||'high',accumulator=0,normalAccumulator=0,disposed=false,smoothedRide=0,hasPose=false;
     const stats={method:'bounded CPU garment and hair deformation with measured head clearance',vertices:0,activeVertices:0,hairVertices:0,skirtVertices:0,collarVertices:0,protectedFaceVertices:0,protectedFaceMoving:0,crownMoving:0,waistMoving:0,rewrittenSkirtWeights:0,updates:0,normalUpdates:0,updatedRecords:0,skippedHiddenRecords:0,visibleActiveVertices:0,reactivatedRecords:0,hairClearanceClamps:0,maxWindMetres:0,maxWindByRegionMetres:{hair:0,skirt:0,collar:0},maxGarmentCorrectionMetres:0,normalization:{height,sourceHeight:SOURCE_HEIGHT,rawHeight},quality};
+    const flow={x:0,z:0,speed:0,windX:0,windZ:0,strength:0,gust:1,time:0,ride:0,run:0,walk:0};
+    stats.flow=flow;stats.tieVertices=0;stats.maxWindByRegionMetres.tie=0;
     function recordVisible(mesh){for(let node=mesh;node;node=node.parent)if(!node.visible)return false;return true;}
 
     function colorSampler(mesh){
@@ -6692,10 +6954,19 @@ window.createHinakoFacialRig=function(T,options={}){
       const toCanonical=M().multiplyMatrices(rootToCanonical,M().multiplyMatrices(rootInverse,mesh.matrixWorld)),fromCanonical=toCanonical.clone().invert();
       const canonical=new Float32Array(p.count*3),weights=new Float32Array(p.count*3),regions=new Float32Array(p.count),progress=new Float32Array(p.count),poseParameters=new Float32Array(p.count*9),protectedSet=new Uint8Array(p.count),weld=new Map(),sampler=colorSampler(mesh);
       const originalSkinIndex=geometry.attributes.skinIndex,originalSkinWeight=geometry.attributes.skinWeight,explicitHairTips=geometry.attributes.hinakoHairTipWeight,skinOnly=!!mesh.userData.hinakoSkinOnly;
+      const tieWeights=!explicitHairTips&&!skinOnly?new Float32Array(p.count):null;
       const armBones=new Set((mesh.skeleton?.bones||[]).map((bone,index)=>/arm|hand|finger|thumb|index|middle|ring|pinky/i.test(bone.name)?index:-1).filter(index=>index>=0));
       for(let i=0;i<p.count;i++){
         point.fromBufferAttribute(p,i).applyMatrix4(toCanonical);canonical.set([point.x,point.y,point.z],i*3);
-        const c=classify(point.x,point.y,point.z,sampler?.(i));
+        const colour=sampler?.(i),c=classify(point.x,point.y,point.z,colour);
+        if(tieWeights&&point.y>.30&&point.y<.477&&Math.abs(point.x)<.054&&point.z>.126){
+          // The red tails project from the shirt. At the knot their backs
+          // merge into it, so leave that shared patch attached to the chest.
+          const red=colour?smooth(.035,.13,colour[0]-Math.max(colour[1],colour[2])):0;
+          const shell=Math.max(smooth(.140,.148,point.z),red*smooth(.128,.142,point.z));
+          const along=clamp((.476-point.y)/.159);
+          tieWeights[i]=shell*along*along*(1-smooth(.041,.054,Math.abs(point.x)));
+        }
         // Independent V10 hair modules have authored root/tip weights. The face
         // atlas no longer decides whether a strand can move; skin/scalp stay fixed.
         if(explicitHairTips){c.hair=clamp(explicitHairTips.getX(i));c.skirt=c.skirtRegion=c.collar=0;c.protectedFace=false;c.ear=false;}
@@ -6709,6 +6980,10 @@ window.createHinakoFacialRig=function(T,options={}){
       }
       // Coincident UV seams receive the same motion, so a texture seam cannot split the skin.
       for(const ids of weld.values())if(ids.length>1){let h=1,s=0,c=0,sr=0,protect=0;for(const i of ids){h=Math.min(h,weights[i*3]);s=Math.max(s,weights[i*3+1]);c=Math.max(c,weights[i*3+2]);sr=Math.max(sr,regions[i]);protect|=protectedSet[i];}for(const i of ids){weights.set([protect?0:h,s,c],i*3);regions[i]=sr;protectedSet[i]=protect;}}
+      if(tieWeights)for(const ids of weld.values())if(ids.length>1){
+        let w=0;for(const i of ids)w=Math.max(w,tieWeights[i]);
+        if(w>0)for(const i of ids)tieWeights[i]=w;
+      }
       const active=[],stationary=[],skirt=[],skinIndex=geometry.attributes.skinIndex,skinWeight=geometry.attributes.skinWeight,hipsIndex=mesh.skeleton?.bones.indexOf(bones.hips)??-1;
       for(let i=0;i<p.count;i++){
         const j=i*3,h=weights[j],s=weights[j+1],c=weights[j+2],sr=regions[i];
@@ -6716,23 +6991,31 @@ window.createHinakoFacialRig=function(T,options={}){
         if(protectedSet[i]){stats.protectedFaceVertices++;if(h+s+c>.001)stats.protectedFaceMoving++;}
         if(canonical[j+1]>.93&&h>.001)stats.crownMoving++;
         if(canonical[j+1]>.18&&s>.001)stats.waistMoving++;
-        if(h+s+c>.0001||sr>.35)active.push(i);else stationary.push(i);
+        const tie=tieWeights?.[i]||0;if(tie>.0001)stats.tieVertices++;
+        if(h+s+c+tie>.0001||sr>.35)active.push(i);else stationary.push(i);
         if(sr>.35){skirt.push(i);if(hipsIndex>=0&&skinIndex&&skinWeight){skinIndex.setXYZW(i,hipsIndex,0,0,0);skinWeight.setXYZW(i,1,0,0,0);stats.rewrittenSkirtWeights++;}}
       }
       if(skinIndex&&skinWeight&&hipsIndex>=0){skinIndex.needsUpdate=true;skinWeight.needsUpdate=true;}
       geometry.setAttribute('secondaryWeights',new T.BufferAttribute(weights,3));
       geometry.computeBoundingSphere();if(geometry.boundingSphere)geometry.boundingSphere.radius+=.15/Math.max(.001,options.normalizeScale||1);
-      const welded=[...weld.values()].filter(x=>x.length>1),activeWeld=welded.filter(ids=>ids.some(i=>weights[i*3]+weights[i*3+1]+weights[i*3+2]>.001||regions[i]>.35));
-      // A separate head has only strand motion. Its spatial phases and radial
-      // direction do not change with time, so cache those values once. Keeping
-      // double precision makes the angle-addition result agree with the original
-      // formula before the final Float32 position write.
-      let hairPhase=null;
-      if(mesh.userData.hinakoMeshyHead&&active.length&&active.every(i=>weights[i*3]>.0001&&weights[i*3+1]<=.0001&&weights[i*3+2]<=.0001&&regions[i]<=.35)){
-        hairPhase=new Float64Array(active.length*8);
-        for(let k=0;k<active.length;k++){const i=active[k],j=i*3,x=canonical[j],z=canonical[j+2],phase=x*12+z*9,radialZ=z+.018,length=Math.hypot(x,radialZ)||1,offset=k*8;hairPhase.set([Math.sin(phase*1.3),Math.cos(phase*1.3),Math.sin(phase*2.9),Math.cos(phase*2.9),Math.sin(phase*.9),Math.cos(phase*.9),x/length,radialZ/length],offset);}
-      }
+      const welded=[...weld.values()].filter(x=>x.length>1),activeWeld=welded.filter(ids=>ids.some(i=>weights[i*3]+weights[i*3+1]+weights[i*3+2]>.001||regions[i]>.35||tieWeights?.[i]>.0001));
+      // One phase per cross section of a Blender guide. The two sides of
+      // a wisp must bend together even when its last row is subpixel thin.
+      const hairPhase=mesh.userData.hinakoIndependentWig&&geometry.userData.guides&&active.length&&
+        geometry.attributes.hinakoHairCollisionBudget?hairRows(mesh,geometry,active):null;
       const record={mesh,geometry,originalGeometry,base,baseNormal,canonical,weights,regions,progress,poseParameters,protectedSet,active,stationary,skirt,hipsIndex,toCanonical,fromCanonical,waistGeometry:V(0,.185,-.012).applyMatrix4(fromCanonical),weld:welded,activeWeld,hairPhase,hairCollisionBudget:geometry.attributes.hinakoHairCollisionBudget,hipsToActor:M(),actorToHips:M(),headInverse:new T.Matrix3(),collarInverse:new T.Matrix3(),plainToActor:M(),wasVisible:recordVisible(mesh),visibleNow:recordVisible(mesh),reactivated:false,updates:0};
+      record.tieWeights=tieWeights;
+      if(skirt.length){
+        record.pleatDepth=new Float32Array(p.count);
+        for(const i of skirt){
+          const v=progress[i],j=i*3;
+          const radius=Math.hypot(canonical[j]/(.153+.090*v),(canonical[j+2]+.012)/(.105+.075*v));
+          record.pleatDepth[i]=clamp((radius-(1.08-.15*v))*.073,-.005,.012);
+        }
+      }
+      // The collar and tie move in the torso's own frame. Convert metres
+      // to rest-mesh units, then let the existing chest weights bend them.
+      record.fabricBasis=new T.Matrix3().setFromMatrix4(fromCanonical).multiplyScalar(1/metresPerCanonical);
       records.push(record);stats.vertices+=p.count;stats.activeVertices+=active.length;
       mesh.userData.hinakoSecondaryMotion={vertices:p.count,activeVertices:active.length,skirtVertices:skirt.length,faceFixed:true,crownFixed:true};
     }
@@ -6770,11 +7053,14 @@ window.createHinakoFacialRig=function(T,options={}){
       for(const end of [capsule.a,capsule.b]){const ex=px-end.x,ey=py-end.y,ez=pz-end.z,b=ex*rx+ez*rz,c=ex*ex+ey*ey+ez*ez-r*r,d=b*b-c;if(d>=0)outer=Math.max(outer,-b+Math.sqrt(d));}
       return outer;
     }
-    function keepOutsideThighs(p,amount){
+    function keepOutsideThighs(p,amount,fold){
       const dx=p.x-waist.x,dz=p.z-waist.z,length=Math.hypot(dx,dz);if(length<1e-6)return 0;
       const rx=dx/length,rz=dz/length;let outer=0;
       for(const capsule of capsules)outer=Math.max(outer,outerCapsuleRadius(capsule,waist.x,p.y,waist.z,rx,rz));
-      const correction=Math.min(.32,Math.max(0,outer+.006-length))*amount;
+      // Preserve the inner/outer order of the pleats under compression.
+      // Sending every fold to the exact same radius produces depth flicker.
+      const gap=outer+.011+fold-length;
+      const correction=Math.min(.32,gap<-.006?0:gap>.006?gap:(gap+.006)**2/.024)*amount;
       p.x+=rx*correction;p.z+=rz*correction;return correction;
     }
     function avoidThighs(p,amount,maxCorrection){
@@ -6782,6 +7068,118 @@ window.createHinakoFacialRig=function(T,options={}){
       for(const capsule of capsules){const ax=capsule.a.x,ay=capsule.a.y,az=capsule.a.z,dx=capsule.b.x-ax,dy=capsule.b.y-ay,dz=capsule.b.z-az,den=dx*dx+dy*dy+dz*dz,t=clamp(((p.x-ax)*dx+(p.y-ay)*dy+(p.z-az)*dz)/Math.max(1e-8,den));let nx=p.x-ax-t*dx,ny=p.y-ay-t*dy,nz=p.z-az-t*dz,d=Math.hypot(nx,ny,nz);if(d<capsule.radius){if(d<1e-6){nx=p.x>=waist.x?1:-1;ny=0;nz=.3;d=Math.hypot(nx,ny,nz);}const correction=Math.min(maxCorrection,capsule.radius-d)*amount;p.x+=nx/d*correction;p.y+=ny/d*correction;p.z+=nz/d*correction;total+=correction;}}
       return total;
     }
+    function hairRows(mesh,geometry,active){
+      const {uv,hinakoCanonical:c}=geometry.attributes,rows=[];
+      const fringe=mesh.userData.hinakoHairModule==='fringe';
+      let nextGuide=0,phase=0;
+      for(let k=0;k<active.length;){
+        const first=active[k++],t=uv.getY(first),layer=Math.floor(uv.getX(first)*4);
+        if(first>=nextGuide){
+          // Use the guide tip as a stable seed, shared across LODs. A small
+          // offset decorrelates neighbouring flyaways more than dense locks.
+          nextGuide=first+1;
+          while(nextGuide<uv.count&&uv.getY(nextGuide)>=uv.getY(nextGuide-1))nextGuide++;
+          const end=nextGuide-1,x=c.getX(end),z=c.getZ(end);
+          phase=x*19+z*14+(.24+.26*layer)*Math.sin(x*349+z*191);
+        }
+        while(k<active.length&&active[k]===active[k-1]+1&&uv.getY(active[k])===t)k++;
+        const last=active[k-1],x=.5*(c.getX(first)+c.getX(last)),z=.5*(c.getZ(first)+c.getZ(last))+.025;
+        const radius=Math.hypot(x,z)||1,angle=phase-t*(1.1+layer*.28);
+        const sweep=fringe?2*smooth(-.021,.057,x)-1:0;
+        rows.push(first,last,(fringe?4:0)+layer,x/radius,z/radius,
+          Math.sin(angle),Math.cos(angle),(.22+.78*t)*(.57+.20*layer),sweep);
+      }
+      return new Float32Array(rows);
+    }
+
+    function createHairDynamics(){
+      // Shared modes rather than one spring per vertex. Short fringe responds
+      // sooner than the heavier bob. Outer wisps have less damping.
+      const modes=Array.from({length:8},(_,i)=>{
+        const layer=i%4;
+        return {omega:(i>=4?19:12)+layer*1.6,damping:.82-.086*layer,
+          position:new Float64Array(4),velocity:new Float64Array(4),wave:0,sin:0,cos:1,ripple:0};
+      });
+      const guides=records.filter(r=>r.hairPhase);
+      const air=V(),forward=V(),head=V(),drive=new Float64Array(4);
+      let lastYaw=0,lastY=0,tracked=false,scale=1;
+      function reset(){
+        tracked=false;
+        for(const m of modes){m.position.fill(0);m.velocity.fill(0);m.wave=m.sin=m.ripple=0;m.cos=1;}
+      }
+      function update(step,flow){
+        let record;
+        for(const candidate of guides)if(candidate.visibleNow){record=candidate;break;}
+        if(!record||step<=0){if(!record)tracked=false;return;}
+        const frame=skinToActor(record,bones.head,temporary);
+        scale=forward.setFromMatrixColumn(frame,0).length();
+        // The wind is local to the actor. Yaw also includes the bicycle
+        // turning in world space, so the hair lags both glances and steering.
+        forward.set(0,0,1).transformDirection(frame).transformDirection(actor.matrixWorld);
+        air.set(flow.x,0,flow.z).transformDirection(frame.invert()).multiplyScalar(flow.speed);
+        const yaw=Math.atan2(forward.x,forward.z);
+        const y=head.setFromMatrixPosition(bones.head.matrixWorld).applyMatrix4(actorInverse).y;
+        const turn=yaw-lastYaw;
+        const yawRate=tracked?clamp(Math.atan2(Math.sin(turn),Math.cos(turn))/step,-5,5):0;
+        const bounce=tracked?clamp((y-lastY)/step,-.7,.7):0;
+        lastYaw=yaw;lastY=y;tracked=true;
+        drive[0]=air.x*.28;drive[1]=air.z*.28;
+        drive[2]=-.41*yawRate;drive[3]=air.y*.14-bounce*1.50;
+        // Bound the substep through low frame rates and short frame stalls.
+        const count=Math.ceil(step*120),dt=step/count;
+        for(let i=0;i<modes.length;i++){
+          const m=modes[i],p=m.position,v=m.velocity,w=m.omega;
+          for(let s=0;s<count;s++)for(let j=0;j<4;j++){
+            v[j]+=dt*w*((drive[j]-p[j])*w-2*m.damping*v[j]);
+            p[j]+=dt*v[j];
+          }
+          const layer=i%4,pressure=Math.min(1.45,Math.hypot(p[0],p[1]));
+          m.wave+=step*(5.1+1.39*layer+pressure*1.95+flow.run*1.3);
+          m.sin=Math.sin(m.wave);m.cos=Math.cos(m.wave);
+          m.ripple=pressure*(.12+.095*layer);
+        }
+      }
+      function deform(record){
+        const {base,baseNormal:rest,hairPhase:rows}=record;
+        const {position,normal,hinakoHairData,hinakoHairCollisionBudget}=record.geometry.attributes;
+        const a=position.array,n=normal.array,tangent=hinakoHairData.array,budgets=hinakoHairCollisionBudget.array;
+        let maximum=0;
+        for(let k=0;k<rows.length;k+=9){
+          const first=rows[k],last=rows[k+1],m=modes[rows[k+2]],p=m.position;
+          const rx=rows[k+3],rz=rows[k+4],flex=rows[k+7];
+          const wave=m.ripple*(m.sin*rows[k+6]+m.cos*rows[k+5]);
+          const lift=m.ripple*(m.cos*rows[k+6]-m.sin*rows[k+5]);
+          // Resolve pressure travelling into the head along its surface.
+          // Headwind sweeps the fringe outward and lifts the free ends.
+          const inward=Math.max(0,-(p[0]*rx+p[1]*rz));
+          const twist=p[2]+wave+.65*inward*rows[k+8];
+          const x=p[0]+twist*rz+inward*rx*.92;
+          const z=p[1]-twist*rx+inward*rz*.92;
+          const y=p[3]+.26*inward+.15*m.ripple+.83*lift;
+          // A smooth saturation leaves room to flutter even at riding speed.
+          // The original measured mesh-space collision budget remains absolute.
+          const magSq=x*x+y*y+z*z,gain=.995*flex/Math.sqrt(1+magSq*flex*flex);
+          for(let i=first;i<=last;i++){
+            const j=3*i,d=budgets[i]*gain,dx=d*x,dy=d*y,dz=d*z;
+            a[j]=base[j]+dx;a[j+1]=base[j+1]+dy;a[j+2]=base[j+2]+dz;
+            maximum=Math.max(maximum,d*d*magSq);
+            // Transport the smooth groom normal along its longitudinal bend.
+            // No face-normal rebuild, no stepped light changes between frames.
+            const u=4*i,nx=rest[j],ny=rest[j+1],nz=rest[j+2];
+            const tilt=(nx*dx+ny*dy+nz*dz)*(rows[k+2]>=4?19:10);
+            const inv=1/Math.sqrt(1+tilt*tilt);
+            n[j]=(nx-tangent[u+1]*tilt)*inv;
+            n[j+1]=(ny-tangent[u+2]*tilt)*inv;
+            n[j+2]=(nz-tangent[u+3]*tilt)*inv;
+          }
+        }
+        position.needsUpdate=true;normal.needsUpdate=true;
+        return Math.sqrt(maximum)*scale;
+      }
+      return {update,reset,deform};
+    }
+    const hairDynamics=createHairDynamics();
+
     function updateNormals(record){
       const geometry=record.geometry;geometry.computeVertexNormals();const a=geometry.attributes.normal.array;
       // Preserve the authored smooth groom-volume normal field on thin sheets.
@@ -6793,25 +7191,75 @@ window.createHinakoFacialRig=function(T,options={}){
       geometry.attributes.normal.needsUpdate=true;
     }
 
+    // A small spring chain per strip propagates a gust away from the seam.
+    // The chains tick on elapsed simulation time, including frames on which
+    // the mobile renderer skips a buffer upload. No per-vertex simulation.
+    function makeStrip(rate,damping){
+      const links=Array.from({length:5},()=>({x:0,z:0,vx:0,vz:0,twist:0,ripple:0}));
+      function advance(dt,x,z,phase){
+        const count=Math.ceil(dt*120),sub=dt/count;
+        for(let n=0;n<count;n++)for(let k=0;k<links.length;k++){
+          const link=links[k],lead=links[k-1];
+          const tx=lead?lead.x:x,tz=lead?lead.z:z;
+          link.vx+=((tx-link.x)*rate*rate-link.vx*(2*damping*rate))*sub;
+          link.vz+=((tz-link.z)*rate*rate-link.vz*(2*damping*rate))*sub;
+          link.x+=link.vx*sub;link.z+=link.vz*sub;
+        }
+        for(let k=0;k<links.length;k++){
+          const link=links[k],p=phase-k*.52,a=Math.hypot(link.x,link.z);
+          link.twist=a*(.74*Math.sin(p)+.26*Math.sin(p*1.79+.8));
+          link.ripple=a*Math.sin(p*1.31-1.1);
+        }
+      }
+      function reset(){for(const link of links)link.x=link.z=link.vx=link.vz=link.twist=link.ripple=0;}
+      return{links,advance,reset};
+    }
+    const hem=makeStrip(23,.78),ribbon=makeStrip(31,.70),cape=makeStrip(27,.84);
+    let flutterPhase=0;
+    function advanceFlow(step,state,speed,ride){
+      smoothedRide=hasPose?mix(smoothedRide,ride,1-Math.exp(-step*15)):ride;hasPose=true;
+      const t=flow.time+=step;
+      const direction=finite(state.windDirection,.8)-finite(state.heading);
+      const breeze=clamp(finite(state.windSpeed,2.4),0,30);
+      const pulse=.54*Math.sin(t*1.47)+.30*Math.sin(t*2.63+1.4)+.16*Math.sin(t*4.19-.8);
+      const gust=flow.gust=.58+.91*smooth(-.72,.78,pulse);
+      // World wind points toward +Z at zero heading. A forward rider
+      // subtracts her velocity from it, including in still air indoors.
+      const alpha=1-Math.exp(-step*11);
+      flow.x=mix(flow.x,Math.sin(direction)*breeze*gust,alpha);
+      flow.z=mix(flow.z,Math.cos(direction)*breeze*gust-speed,alpha);
+      const air=flow.speed=Math.hypot(flow.x,flow.z),unit=1/Math.max(.001,air);
+      flow.windX=flow.x*unit;flow.windZ=flow.z*unit;
+      flow.strength=clamp(air/6,0,1.8);
+      flow.ride=smoothedRide;
+      flow.run=(1-smoothedRide)*clamp(finite(state.runWeight,smooth(1.65,2.7,Math.abs(speed))));
+      flow.walk=(1-smoothedRide)*clamp(finite(state.walkWeight,smooth(.1,.6,Math.abs(speed))))*(1-flow.run);
+      flutterPhase+=step*(4.3+Math.min(air,9)*.76+flow.run*1.7);
+      const pressure=.029/(1.65+air),x=flow.x*pressure,z=flow.z*pressure;
+      hem.advance(step,x,z,flutterPhase);
+      ribbon.advance(step,x,z,flutterPhase*1.37+.57);
+      cape.advance(step,x,z,flutterPhase*1.08-.83);
+    }
+
     function update(dt,time,state={}){
       if(disposed||!Number.isFinite(time))return;
       let reactivated=false;for(const record of records){record.visibleNow=recordVisible(record.mesh);record.reactivated=record.visibleNow&&!record.wasVisible;reactivated||=record.reactivated;record.wasVisible=record.visibleNow;}
       if(!(dt>0)&&!reactivated)return;
       const step=clamp(dt,0,.1);accumulator+=step;normalAccumulator+=step;if(state.quality&&state.quality!==quality)setQuality(state.quality);
-      const interval=quality==='low'?1/15:quality==='medium'?1/24:1/30,windDue=accumulator>=interval;
+      const interval=quality==='low'?1/20:quality==='medium'?1/30:state.cameraDistance<2.8?1/60:1/30;
+      const windDue=accumulator+1e-8>=interval;
+      if(windDue)accumulator=Math.max(0,accumulator-interval*Math.floor((accumulator+1e-8)/interval));
       const ride=clamp(Number.isFinite(state.rideBlend)?state.rideBlend:state.mode==='ride'?1:0),poseActive=ride>.001||smoothedRide>.001||Math.abs(finite(state.speed))>.05||state.walkWeight>.015;
+      const speed=clamp(finite(state.speed),-3,15);
+      actor.updateWorldMatrix(true,false);actorInverse.copy(actor.matrixWorld).invert();
+      if(step>0){advanceFlow(step,state,speed,ride);hairDynamics.update(step,flow,state);}
       // Knee clearance follows every articulated pose. Quality throttles the
       // free wind motion, never the skirt's contact with a moving leg.
       if(!windDue&&!poseActive&&!reactivated)return;
-      const elapsed=poseActive?step:Math.min(.16,accumulator);if(windDue)accumulator=0;
-      smoothedRide=hasPose?mix(smoothedRide,ride,1-Math.exp(-elapsed*15)):ride;hasPose=true;
-      const direction=finite(state.windDirection,.8)-finite(state.heading),ambient=Math.max(0,finite(state.windSpeed,2.4)),speed=clamp(finite(state.speed),-3,15);
-      const wx=Math.sin(direction)*ambient,wz=Math.cos(direction)*ambient-speed*.65,windBlend=1-Math.exp(-elapsed*4.2);filteredX=mix(filteredX,wx,windBlend);filteredZ=mix(filteredZ,wz,windBlend);
-      const strength=clamp(Math.hypot(filteredX,filteredZ)/7,0,1.8),length=Math.max(.2,Math.hypot(filteredX,filteredZ)),windX=filteredX/length,windZ=filteredZ/length,gust=.79+.14*Math.sin(time*.79)+.07*Math.sin(time*1.73);
-      const running=(1-smoothedRide)*(state.runWeight??smooth(1.65,2.7,Math.abs(speed)));
-      actor.updateWorldMatrix(true,true);actorInverse.copy(actor.matrixWorld).invert();for(const record of records)if(record.visibleNow){record.mesh.updateMatrixWorld(true);record.mesh.skeleton?.update();}currentCapsules(speed);
+      const running=flow.run;
+      actor.updateWorldMatrix(false,true);for(const record of records)if(record.visibleNow){record.mesh.updateMatrixWorld(true);record.mesh.skeleton?.update();}currentCapsules(speed);
       const normalDue=normalAccumulator>=(quality==='low'?1/6:quality==='medium'?1/10:1/15);if(normalDue)normalAccumulator=0;
-      let maxWind=0,maxCorrection=0,maxHair=0,maxSkirt=0,maxCollar=0;stats.updatedRecords=0;stats.skippedHiddenRecords=0;stats.visibleActiveVertices=0;stats.reactivatedRecords=0;
+      let maxWind=0,maxCorrection=0,maxHair=0,maxSkirt=0,maxCollar=0,maxTie=0;stats.updatedRecords=0;stats.skippedHiddenRecords=0;stats.visibleActiveVertices=0;stats.reactivatedRecords=0;
       const knees=state.rideTargets?.knees||capsules.map((c,i)=>({side:i?1:-1,position:c.b}));
       for(const record of records){
         if(!record.visibleNow){stats.skippedHiddenRecords++;continue;}
@@ -6824,20 +7272,11 @@ window.createHinakoFacialRig=function(T,options={}){
         stats.updatedRecords++;record.updates++;
         const p=record.geometry.attributes.position,a=p.array,c=record.canonical,w=record.weights;
         if(record.hairPhase){
-          const cache=record.hairPhase,phase=time*2.4,s13=Math.sin(phase*1.3),c13=Math.cos(phase*1.3),s29=Math.sin(phase*2.9),c29=Math.cos(phase*2.9),s09=Math.sin(phase*.9),c09=Math.cos(phase*.9),amplitude=Math.min(.014,.0105*strength*gust),vertical=.0015*strength;
-          record.headInverse.setFromMatrix4(skinToActor(record,bones.head,temporary).invert());
-          for(let k=0;k<record.active.length;k++){
-            const i=record.active[k],j=i*3,offset=k*8,h=w[j],flutterH=.78+.17*(s13*cache[offset+1]+c13*cache[offset])+.05*(s29*cache[offset+3]+c29*cache[offset+2]),radialX=cache[offset+6],radialZ=cache[offset+7];
-            let dx=windX*amplitude*h*flutterH,dz=windZ*amplitude*h*flutterH;const dot=dx*radialX+dz*radialZ;if(dot<0){dx-=radialX*dot*.72;dz-=radialZ*dot*.72;}
-            const dy=-Math.abs(s09*cache[offset+5]+c09*cache[offset+4])*vertical*h;delta.set(dx,dy,dz).applyMatrix3(record.headInverse);let collisionScale=1;
-            if(record.hairCollisionBudget){const length=delta.length(),budget=record.hairCollisionBudget.getX(i);if(length>budget){collisionScale=budget/length;delta.multiplyScalar(collisionScale);stats.hairClearanceClamps++;}}
-            a[j]=record.base[j]+delta.x;a[j+1]=record.base[j+1]+delta.y;a[j+2]=record.base[j+2]+delta.z;maxHair=Math.max(maxHair,Math.hypot(dx,dy,dz)*collisionScale);
-          }
-          p.needsUpdate=true;if(normalDue||record.reactivated)updateNormals(record);continue;
+          maxHair=Math.max(maxHair,hairDynamics.deform(record));
+          continue;
         }
         skinToActor(record,bones.hips,record.hipsToActor);record.actorToHips.copy(record.hipsToActor).invert();waist.copy(record.waistGeometry).applyMatrix4(record.hipsToActor);
         record.headInverse.setFromMatrix4(skinToActor(record,bones.head,temporary).invert());
-        record.collarInverse.setFromMatrix4(skinToActor(record,bones.spine2||bones.spine1||bones.spine,temporary).invert());
         let positiveY=waist.y-.4,negativeY=waist.y-.4,positiveZ=waist.z,negativeZ=waist.z,kneeX=.14;
         for(const entry of knees){const q=entry.position;if(!q)continue;const qx=q.x??q[0],qy=q.y??q[1],qz=q.z??q[2];if(qx>=waist.x){positiveY=qy;positiveZ=qz;}else{negativeY=qy;negativeZ=qz;}kneeX=Math.max(kneeX,Math.abs(qx-waist.x));}
         const positiveHemY=clamp(positiveY+.05,waist.y-.23,waist.y+.13),negativeHemY=clamp(negativeY+.05,waist.y-.23,waist.y+.13),positiveHemZ=clamp(positiveZ+.065,waist.z+.22,waist.z+.52),negativeHemZ=clamp(negativeZ+.065,waist.z+.22,waist.z+.52),skirtLength=.469*metresPerCanonical;
@@ -6847,7 +7286,6 @@ window.createHinakoFacialRig=function(T,options={}){
           if(!recordWindDue&&record.regions[i]<=.35)continue;
           const j=i*3,x=c[j],y=c[j+1],z=c[j+2],h=w[j],s=w[j+1],collar=w[j+2],v=record.progress[i],pk=i*9,pp=record.poseParameters;
           a[j]=record.base[j];a[j+1]=record.base[j+1];a[j+2]=record.base[j+2];
-          const phase=time*2.4+x*12+z*9,flutter=.70+.20*Math.sin(phase)+.10*Math.sin(phase*1.71+.6);
           if(record.regions[i]>.35){
             baseActor.fromArray(record.base,j).applyMatrix4(record.hipsToActor);target.copy(baseActor);
             const front=pp[pk],back=pp[pk+1],sin=pp[pk+2],sideBlend=clamp(.5+sin*.72);
@@ -6869,39 +7307,95 @@ window.createHinakoFacialRig=function(T,options={}){
               const restHemY=waist.y-skirtLength,frontLift=frontHemY-restHemY,backLift=skirtLength-.24*height/1.585;
               const extraWidth=Math.min(.075,Math.max(0,kneeX+.052-.243*metresPerCanonical));
               const tx=waist.x+x*metresPerCanonical+sin*extraWidth*front*pp[pk+3];
-              const ty=waist.y-skirtLength*v+front*frontLift*pp[pk+4]+back*backLift*pp[pk+6]-.018*front*Math.sin(Math.PI*v)*(1-Math.abs(sin)*.35);
+              // At the top of the pedal cycle the cloth tightens over the
+              // knee. A linear rise there keeps adjacent folds in order
+              // without changing either the waist or the hem anchor.
+              const tension=smooth(.12,.265,frontLift),rise=mix(pp[pk+4],v,tension);
+              const ty=waist.y-skirtLength*v+front*frontLift*rise+back*backLift*pp[pk+6]-.018*front*Math.sin(Math.PI*v)*(1-Math.abs(sin)*.35)*(1-tension);
               const tz=waist.z+(z+.012)*metresPerCanonical+front*(frontHemZ-(waist.z+.180*metresPerCanonical))*pp[pk+5]+back*.028*metresPerCanonical*v;
               const blend=smoothedRide*pp[pk+7];target.lerp(delta.set(tx,ty,tz),blend);
             }
-            const amplitude=Math.min(.026,.017*strength*gust)*s,dx=windX*amplitude*flutter,dz=windZ*amplitude*flutter,dy=-Math.abs(Math.sin(phase*.83))*.003*strength*s;
-            target.x+=dx;target.y+=dy;target.z+=dz;maxSkirt=Math.max(maxSkirt,Math.hypot(dx,dy,dz));
-            const correction=pp[pk+8]>.001?keepOutsideThighs(target,pp[pk+8])+avoidThighs(target,pp[pk+8],.12):0;maxCorrection=Math.max(maxCorrection,correction);
+            // Blend neighbouring spring stations along each pleat. Opposite
+            // folds respond at different phases while the waistband stays put.
+            const level=v*4,index=Math.min(3,level|0),f=level-index;
+            const first=hem.links[index],last=hem.links[index+1];
+            const twist=mix(first.twist,last.twist,f),wave=mix(first.ripple,last.ripple,f);
+            const weight=s*(1-smoothedRide*(.15+front*.31));
+            let dx=weight*(mix(first.x,last.x,f)+(z+.012)*twist*2.25+sin*wave*.11);
+            let dz=weight*(mix(first.z,last.z,f)-x*twist*1.76+(front-back)*wave*.13);
+            let dy=weight*(sin*twist*.083+(front-back)*wave*.061);
+            const magnitude=dx*dx+dy*dy+dz*dz;
+            if(magnitude>.030**2){const factor=.030/Math.sqrt(magnitude);dx*=factor;dy*=factor;dz*=factor;}
+            target.x+=dx;target.y+=dy;target.z+=dz;maxSkirt=Math.max(maxSkirt,Math.min(.030**2,magnitude));
+            const correction=pp[pk+8]>.001?keepOutsideThighs(target,pp[pk+8],record.pleatDepth[i])+avoidThighs(target,pp[pk+8],.12):0;maxCorrection=Math.max(maxCorrection,correction);
             target.applyMatrix4(record.actorToHips);target.toArray(a,j);
           }
           if(h>.0001){
-            const amplitude=Math.min(.014,.0105*strength*gust)*h,flutterH=.78+.17*Math.sin(phase*1.3)+.05*Math.sin(phase*2.9);
-            let dx=windX*amplitude*flutterH,dz=windZ*amplitude*flutterH;const radialX=x,radialZ=z+.018,rd=Math.hypot(radialX,radialZ)||1,dot=(dx*radialX+dz*radialZ)/rd;if(dot<0){dx-=radialX/rd*dot*.72;dz-=radialZ/rd*dot*.72;}
-            const dy=-Math.abs(Math.sin(phase*.9))*.0015*h*strength;delta.set(dx,dy,dz).applyMatrix3(record.headInverse);let collisionScale=1;
-            if(record.hairCollisionBudget){const length=delta.length(),budget=record.hairCollisionBudget.getX(i);if(length>budget){collisionScale=budget/length;delta.multiplyScalar(collisionScale);stats.hairClearanceClamps++;}}
-            a[j]+=delta.x;a[j+1]+=delta.y;a[j+2]+=delta.z;maxHair=Math.max(maxHair,Math.hypot(dx,dy,dz)*collisionScale);
+            // Legacy mixed body meshes lack guide rows and measured tips.
+            const phase=flow.time*3.5+x*12+z*9;
+            const amplitude=.012*h*flow.strength/(1+flow.strength)*(.84+.16*Math.sin(phase));
+            const dx=flow.windX*amplitude,dz=flow.windZ*amplitude,dy=.14*amplitude*Math.sin(phase*.8);
+            delta.set(dx,dy,dz).applyMatrix3(record.headInverse);
+            const limit=record.hairCollisionBudget?.getX(i)??Infinity;
+            if(delta.lengthSq()>limit*limit){delta.setLength(limit);stats.hairClearanceClamps++;}
+            a[j]+=delta.x;a[j+1]+=delta.y;a[j+2]+=delta.z;
+            maxHair=Math.max(maxHair,Math.min(limit,Math.hypot(dx,dy,dz)));
           }
-          if(collar>.0001){
-            const dx=windX*.0075*strength*collar*flutter,dy=-.0018*strength*collar*Math.abs(Math.sin(phase)),dz=-(.003+.0075*strength*gust)*collar*(.70+.30*Math.sin(phase*1.55));delta.set(dx,dy,dz).applyMatrix3(record.collarInverse);a[j]+=delta.x;a[j+1]+=delta.y;a[j+2]+=delta.z;maxCollar=Math.max(maxCollar,Math.hypot(dx,dy,dz));
+          const tie=record.tieWeights?.[i]||0;
+          if(collar>.0001||tie>.0001){
+            const isTie=tie>.0001;
+            const along=isTie?clamp((.476-y)/.159):clamp((.637-y)/.157);
+            const level=along*4,index=Math.min(3,level|0),f=level-index,links=isTie?ribbon.links:cape.links;
+            const first=links[index],last=links[index+1];
+            const sx=mix(first.x,last.x,f),sz=mix(first.z,last.z,f);
+            const twist=mix(first.twist,last.twist,f),wave=mix(first.ripple,last.ripple,f);
+            let dx,dy,dz;
+            if(isTie){
+              // The knot is sewn down. Both tails swing together near the
+              // centreline and open slightly at the ends. Limit inward travel
+              // against the blouse, including when leaning over the bicycle.
+              const side=clamp(x/.032,-1,1);
+              dx=clamp(.82*sx+.31*twist+.14*side*wave,-.023,.023)*tie;
+              dz=clamp(.48*sz+.24*Math.abs(sx)+.18*wave+.09*side*twist,-.002,.012)*tie;
+              dy=(dx*dx+dz*dz)*3.8+tie*(.13*wave+.063*twist*side);
+              maxTie=Math.max(maxTie,dx*dx+dy*dy+dz*dz);
+            }else{
+              const free=collar*along;
+              dx=(.55*sx+.17*twist)*free;
+              dy=(.18*wave+x*.60*twist)*free;
+              dz=clamp(.46*sz-.15*Math.abs(sx)-.16*twist,-.015,.002)*free;
+              maxCollar=Math.max(maxCollar,dx*dx+dy*dy+dz*dz);
+            }
+            delta.set(dx,dy,dz).applyMatrix3(record.fabricBasis);
+            a[j]+=delta.x;a[j+1]+=delta.y;a[j+2]+=delta.z;
           }
         }
         p.needsUpdate=true;if(normalDue||record.reactivated)updateNormals(record);
       }
       if(normalDue||reactivated)for(const group of crossHairWelds){if(!group[0].record.visibleNow)continue;normalSum.set(0,0,0);for(const entry of group)normalSum.add(normalVector.fromBufferAttribute(entry.record.geometry.attributes.normal,entry.i));if(normalSum.lengthSq()<1e-10)continue;normalSum.normalize();for(const entry of group){entry.record.geometry.attributes.normal.setXYZ(entry.i,normalSum.x,normalSum.y,normalSum.z);entry.record.geometry.attributes.normal.needsUpdate=true;}}
-      maxWind=Math.max(maxHair,maxSkirt,maxCollar);stats.updates++;if(normalDue)stats.normalUpdates++;stats.maxWindMetres=Math.max(stats.maxWindMetres,maxWind);stats.maxWindByRegionMetres.hair=Math.max(stats.maxWindByRegionMetres.hair,maxHair);stats.maxWindByRegionMetres.skirt=Math.max(stats.maxWindByRegionMetres.skirt,maxSkirt);stats.maxWindByRegionMetres.collar=Math.max(stats.maxWindByRegionMetres.collar,maxCollar);stats.maxGarmentCorrectionMetres=Math.max(stats.maxGarmentCorrectionMetres,maxCorrection);stats.lastWind={x:filteredX,z:filteredZ};stats.rideBlend=smoothedRide;
+      maxSkirt=Math.sqrt(maxSkirt);maxCollar=Math.sqrt(maxCollar);maxTie=Math.sqrt(maxTie);
+      maxWind=Math.max(maxHair,maxSkirt,maxCollar,maxTie);stats.updates++;if(normalDue)stats.normalUpdates++;
+      stats.maxWindMetres=Math.max(stats.maxWindMetres,maxWind);
+      const maxima=stats.maxWindByRegionMetres;
+      maxima.hair=Math.max(maxima.hair,maxHair);maxima.skirt=Math.max(maxima.skirt,maxSkirt);
+      maxima.collar=Math.max(maxima.collar,maxCollar);maxima.tie=Math.max(maxima.tie,maxTie);
+      stats.maxGarmentCorrectionMetres=Math.max(stats.maxGarmentCorrectionMetres,maxCorrection);
+      stats.lastWind={x:flow.x,z:flow.z};stats.rideBlend=smoothedRide;
+      stats.currentClothWindMetres={skirt:maxSkirt,collar:maxCollar,tie:maxTie};
     }
     function setQuality(value){quality=['low','medium','high'].includes(value)?value:'medium';stats.quality=quality;}
-    function reset(){for(const record of records){record.geometry.attributes.position.array.set(record.base);record.geometry.attributes.normal.array.set(record.baseNormal);record.geometry.attributes.position.needsUpdate=true;record.geometry.attributes.normal.needsUpdate=true;}filteredX=filteredZ=0;accumulator=normalAccumulator=0;smoothedRide=0;hasPose=false;}
+    function reset(){
+      for(const record of records){record.geometry.attributes.position.array.set(record.base);record.geometry.attributes.normal.array.set(record.baseNormal);record.geometry.attributes.position.needsUpdate=true;record.geometry.attributes.normal.needsUpdate=true;}
+      hairDynamics.reset();hem.reset();ribbon.reset();cape.reset();flutterPhase=0;
+      for(const key of Object.keys(flow))flow[key]=key==='gust'?1:0;
+      accumulator=normalAccumulator=smoothedRide=0;hasPose=false;
+    }
     function dispose(){if(disposed)return;for(const record of records){if(record.mesh.geometry===record.geometry)record.mesh.geometry=record.originalGeometry;record.geometry.dispose();}crossHairWelds.length=0;textures.clear();disposed=true;}
     return{update,setQuality,reset,dispose,metrics:stats,records};
   };
 })();
 
-/* Ricewind XIII — distance-driven walk, run, riding and quiet standing. */
+/* Ricewind XV — distance-driven locomotion, breathing and quiet standing. */
 window.createMeshyRider=function(T,asset,bicycle){
   if(!asset?.rig?.scene)throw new Error('阳菜子的骨骼模型尚未载入。');
   const {group,bike,character,parts:bikeParts,materials,headlight}=bicycle;
@@ -7004,26 +7498,90 @@ window.createMeshyRider=function(T,asset,bicycle){
   let walkCycles=0,walkWeight=0,runWeight=0,mode='ride',modeElapsed=1,transition=null,initialized=false,secondary=null,face=null,headGraft=null,idleElapsed=0,idleBodyBlend=0;
   const transitionDuration=.42,metrics={triangles:meshes.reduce((n,m)=>n+(m.geometry.index?.count||m.geometry.attributes.position.count)/3,0),boneCount:allBones.length,mode:'ride',footErrors:[],handErrors:[],ikClamps:0,walkStride,runStride,footContacts:[],footstepSerial:0,lastFootstepSide:null,idleAction:'standing',idleElapsed:0,gaitOffsets,clipNames:Object.keys(clips).filter(k=>clips[k]),skinMeshes:meshes.length};
   let rideBlend=1;
+  // Keep a single respiratory phase across accelerations, coasting, dismount
+  // and rest. Effort rises promptly and decays over several slower breaths.
+  const breath=metrics.breath={effort:0,phase:0,bpm:60/4.7,expansion:0,jaw:0};
+  const attention=metrics.attention={away:0,smile:0,liftDegrees:0,part:0,inhale:0,turnDegrees:0};
+  function breathe(state,dt){
+    const step=clamp(dt,0,.1),v=Math.abs(state.speed||0),riding=mode==='ride';
+    const demand=riding?(state.pedaling?.56+.22*smoothUnit(v/8)+(state.sprinting?.12:0):.31*smoothUnit(v/3))
+      :.11*smoothUnit(v/1.4)+.89*smoothUnit((v-1.55)/1.45);
+    breath.effort+=(demand-breath.effort)*(1-Math.exp(-step/(demand>breath.effort?.84:3.15)));
+    const e=breath.effort;
+    breath.bpm=60/4.7+21.5*e;
+    breath.phase=(breath.phase+step*breath.bpm/60)%1;
+    const p=breath.phase,fill=smoothUnit(p/.425)*(1-smoothUnit((p-.425)/.575));
+    // Lips part just before peak inhalation and settle during expiration.
+    const draw=smoothUnit((p-.035)/.28)*(1-smoothUnit((p-.33)/.49));
+    const pant=smoothUnit((e-.10)/.24);
+    breath.expansion=(2*fill-1)*(1+1.85*e);
+    breath.jaw=(.12*e+(.15+.60*e)*draw)*pant;
+    // A fresh idle sequence starts after exertion settles. Its first soft
+    // inhalation has a local clock, independent of phase at the dismount.
+    if(step>0){
+      if(v>.08||(riding&&state.pedaling)||state.gesture||e>.22)idleElapsed=0;
+      else idleElapsed+=step;
+    }
+    metrics.idleElapsed=idleElapsed;
+    const t=idleElapsed%31,ease=1-Math.exp(-step*9);
+    const first=gestureEnvelope(t,.44,1.89,.86);
+    const later=gestureEnvelope(t,10.4,2.54,.8)+gestureEnvelope(t,23,6,.92);
+    attention.part+=(.226*Math.max(first,later*draw)-attention.part)*ease;
+    attention.inhale+=(gestureEnvelope(t,.44,2.86,1.35)-attention.inhale)*ease;
+    breath.expansion+=(1-breath.expansion)*.78*attention.inhale;
+    // Let the eyes release the observer, then lift the chin and smile.
+    const look=gestureEnvelope(t,2.24,5.25,.39);
+    const up=gestureEnvelope(t,2.67,4.68,1.10);
+    const smile=gestureEnvelope(t,3.21,4.34,1.22);
+    const away=Math.max(look,gestureEnvelope(t,5.25,5.68,.45),gestureEnvelope(t,12.25,5.53,.49),gestureEnvelope(t,19.4,6.8,.61),gestureEnvelope(t,27.9,2.42,.49));
+    attention.away+=(away-attention.away)*ease;
+    attention.smile+=(smile*.93-attention.smile)*ease;
+    attention.liftDegrees+=(4.6*up-attention.liftDegrees)*ease;
+    const turn=riding?0:gestureEnvelope(t,5.6,5,1.25);
+    const second=gestureEnvelope(t,12.14,5.38,.52);
+    metrics.idleGazeX=look*(.113-.085*turn)-(riding?.105:.018)*second;
+    metrics.idleGazeY=look*.063-up*.042+.024*second;
+    attention.turnDegrees+=((riding?up*5.6-second*5:0)-attention.turnDegrees)*ease;
+    if(riding){
+      metrics.headTurnDegrees=attention.turnDegrees;
+      metrics.idleAction=idleElapsed<=0?'riding':look>.1||second>.1?'looking':'parked';
+    }
+  }
+  function liftShoulders(actorQ,amount){
+    for(const l of limbInfo){
+      const shoulder=bones[l.sideName+'Shoulder'];if(!shoulder)continue;
+      const p=shoulder.getWorldPosition(V());
+      p.add(V(0,amount*.00096,amount*.00025).applyQuaternion(actorQ));
+      setWorldPosition(shoulder,p);rotateActorAxis(shoulder,V(0,0,1),-l.side*amount*.002);
+    }
+  }
   const transitionPosition=V(),transitionRotation=Q(),identityRotation=Q();
-  function setMode(next){next=next==='walk'?'walk':'ride';if(next===mode)return;character.updateWorldMatrix(true,true);transition={worldOrigin:visualRoot.getWorldPosition(V()),worldRotation:visualRoot.getWorldQuaternion(Q()),poses:new Map(allBones.map(b=>[b,{position:b.position.clone(),quaternion:b.quaternion.clone()}])),offsetReady:false,fromRide:rideBlend};mode=next;modeElapsed=0;haveOrigin=false;bodyGroundY=undefined;walkWeight=runWeight=0;stride=walkStride;for(const l of limbInfo){l.plant=null;l.groundY=undefined;l.release.set(0,0,0);l.wasGrounded=undefined;}}
+  function setMode(next){next=next==='walk'?'walk':'ride';if(next===mode)return;character.updateWorldMatrix(true,true);transition={worldOrigin:visualRoot.getWorldPosition(V()),worldRotation:visualRoot.getWorldQuaternion(Q()),poses:new Map(allBones.map(b=>[b,{position:b.position.clone(),quaternion:b.quaternion.clone()}])),offsetReady:false,fromRide:rideBlend};mode=next;modeElapsed=0;idleElapsed=0;haveOrigin=false;bodyGroundY=undefined;walkWeight=runWeight=0;stride=walkStride;for(const l of limbInfo){l.plant=null;l.groundY=undefined;l.release.set(0,0,0);l.wasGrounded=undefined;}}
   function finishPose(dt,time,state){
     const step=clamp(dt,0,.1);modeElapsed+=step;const t=clamp(modeElapsed/transitionDuration,0,1),e=t*t*(3-2*t);rideBlend=transition?T.MathUtils.lerp(transition.fromRide,mode==='ride'?1:0,e):(mode==='ride'?1:0);
     if(transition){if(!transition.offsetReady){character.updateWorldMatrix(true,false);transitionPosition.copy(character.worldToLocal(transition.worldOrigin.clone()));transitionRotation.copy(character.getWorldQuaternion(Q()).invert().multiply(transition.worldRotation));transition.offsetReady=true;}for(const b of allBones){const p=transition.poses.get(b),targetQuaternion=b.quaternion.clone();b.position.lerpVectors(p.position,b.position,e);b.quaternion.slerpQuaternions(p.quaternion,targetQuaternion,e);}visualRoot.position.copy(transitionPosition).multiplyScalar(1-e);visualRoot.quaternion.slerpQuaternions(transitionRotation,identityRotation,e);if(t>=1){transition=null;visualRoot.position.set(0,0,0);visualRoot.quaternion.identity();}}
     character.updateWorldMatrix(true,true);for(const m of meshes)m.skeleton.update();
     headGraft?.setDetail?.(state.cameraDistance,state.quality||'high');
     if(secondary)secondary.update(step,time,{...state,mode,rideBlend,height,walkWeight,runWeight,rideTargets:currentRideTargets});
-    character.updateWorldMatrix(true,true);if(face)face.update(step,time,{...state,mode,rideBlend,height,idleElapsed,idleAction:metrics.idleAction,idleGazeX:metrics.idleGazeX||0,idleGazeY:metrics.idleGazeY||0});metrics.mode=mode;metrics.transitioning=!!transition;metrics.rideBlend=rideBlend;initialized=true;
+    character.updateWorldMatrix(true,true);if(face)face.update(step,time,{...state,mode,rideBlend,height,breath,attention,idleElapsed,idleAction:metrics.idleAction,idleGazeX:metrics.idleGazeX||0,idleGazeY:metrics.idleGazeY||0});metrics.mode=mode;metrics.transitioning=!!transition;metrics.rideBlend=rideBlend;initialized=true;
   }
   let currentRideTargets=null;
   function startPose(){visualRoot.position.set(0,0,0);visualRoot.quaternion.identity();restoreBindPose();character.updateWorldMatrix(true,true);}
   function ridePose(state,dt,time){
-    setMode('ride');startPose();idleElapsed=0;idleBodyBlend=0;metrics.idleBodyWeight=0;metrics.idleBreath=0;metrics.idleSwayMm=0;metrics.idleGazeX=metrics.idleGazeY=metrics.headTurnDegrees=0;metrics.footContacts=[];const angle=Number.isFinite(state.pedalAngle)?state.pedalAngle:0,steer=state.steer||0,bob=state.pedaling?Math.sin(angle*2)*.001:0;
+    setMode('ride');startPose();idleBodyBlend=0;metrics.idleBodyWeight=0;metrics.idleBreath=0;metrics.idleSwayMm=0;metrics.idleGazeX=metrics.idleGazeY=metrics.headTurnDegrees=0;metrics.footContacts=[];const angle=Number.isFinite(state.pedalAngle)?state.pedalAngle:0,steer=state.steer||0,bob=state.pedaling?Math.sin(angle*2)*.001:0;
     bicycle.updateBike(state);character.updateWorldMatrix(true,true);bike.updateWorldMatrix(true,true);
     rotateActorAxis(bones.hips,V(1,0,0),.035);
     const hipCentre=actorToWorld(V(-Math.sin(steer)*.11,.943+bob,-.229)),rootRotation=bones.hips.getWorldQuaternion(Q());setWorldPosition(bones.hips,hipCentre.sub(rotateOffset(bones.hips,hipJointOffset,rootRotation)));
     const torsoLean=.64+Math.abs(steer)*.46,totalLean=torsoLean+.32;
     rotateActorAxis(bones.spine,V(1,0,0),torsoLean);rotateActorAxis(bones.spine,V(0,0,1),steer*.22);rotateActorAxis(bones.spine1,V(1,0,0),.20);rotateActorAxis(bones.spine2,V(1,0,0),.12);rotateActorAxis(bones.spine2,V(0,1,0),steer*1.15);for(const l of limbInfo)rotateActorAxis(bones[l.sideName+'Shoulder'],V(0,1,0),-l.side*.35);rotateActorAxis(bones.neck,V(1,0,0),-(totalLean-.1)*.5);rotateActorAxis(bones.head,V(1,0,0),-(totalLean-.1)*.5);rotateActorAxis(bones.head,V(0,1,0),Math.sin(time*.47)*.018-steer*.35);
     const actorQ=character.getWorldQuaternion(Q()),knees=[],ankles=[],grips=[];metrics.footErrors=[];metrics.handErrors=[];metrics.ikClamps=0;
+    // Apply clavicle and rib-cage motion before solving against the grips.
+    breathe(state,dt);
+    rotateActorAxis(bones.spine1,V(1,0,0),-.0046*breath.expansion);
+    rotateActorAxis(bones.neck,V(1,0,0),.0024*breath.expansion);
+    rotateActorAxis(bones.head,V(1,0,0),-T.MathUtils.degToRad(attention.liftDegrees));
+    rotateActorAxis(bones.head,V(0,1,0),T.MathUtils.degToRad(metrics.headTurnDegrees));
+    liftShoulders(actorQ,breath.expansion*.79);
     for(const l of limbInfo){
       const a=angle+(l.side===-1?Math.PI:0),pitch=.055*Math.sin(a),pedal=bikeParts.pedals[l.side===-1?0:1],contact=pedal.localToWorld(V(0,.0135,0));
       const footQ=actorQ.clone().multiply(Q().setFromAxisAngle(V(1,0,0),pitch)).multiply(l.footNeutral),ankle=contact.clone().sub(rotateOffset(l.foot,l.footContact,footQ));
@@ -7192,7 +7750,6 @@ window.createMeshyRider=function(T,asset,bicycle){
       const walking=T.MathUtils.lerp(.58,walkStride,clamp(speed/1.55,0,1));
       stride+= (T.MathUtils.lerp(walking,runStride,smoothUnit((speed-1.55)/1.38))-stride)*ease;
       walkCycles=(walkCycles+distance/stride)%1;
-      if(speed>.08)idleElapsed=0;else idleElapsed+=step;
     }
     const still=1-walkWeight;
     // Only relaxed standing receives this layer. Filtering the weight, while
@@ -7200,16 +7757,18 @@ window.createMeshyRider=function(T,asset,bicycle){
     // walking frame or snapping when an interaction starts.
     const idleTarget=still*(state.gesture?0:1);
     idleBodyBlend+=(idleTarget-idleBodyBlend)*(1-Math.exp(-step*5));
-    const breath=Math.sin(time*TAU/4.7),sway=Math.sin(time*.46)*.0032+Math.sin(time*.79+.6)*.0007;
-    const idleMotion={weight:idleBodyBlend,breath:breath*idleBodyBlend,x:sway*idleBodyBlend,z:Math.sin(time*.34)*.0013*idleBodyBlend,roll:Math.sin(time*.46)*.0042*idleBodyBlend,yaw:Math.sin(time*.31)*.0048*idleBodyBlend};
-    metrics.idleBodyWeight=idleBodyBlend;metrics.idleBreath=idleMotion.breath;metrics.idleSwayMm=idleMotion.x*1000;
+    breathe(state,step);
+    const sway=Math.sin(time*.46)*.0032+Math.sin(time*.79+.6)*.0007;
+    const idleMotion={weight:idleBodyBlend,breath:breath.expansion*(idleBodyBlend+walkWeight*.72),x:sway*idleBodyBlend,z:Math.sin(time*.34)*.0013*idleBodyBlend,roll:Math.sin(time*.46)*.0042*idleBodyBlend,yaw:Math.sin(time*.31)*.0048*idleBodyBlend};
+    metrics.idleBodyWeight=idleBodyBlend;metrics.idleBreath=breath.expansion*idleBodyBlend;metrics.idleSwayMm=idleMotion.x*1000;
     // A quiet pause, a held left glance, a held right glance, then one hair
     // tuck. Eyes can lead the head by 220 ms; limits remain in the facial rig.
     const idlePhase=idleElapsed%31,hairTime=idlePhase-20.3,hairWeight=gestureEnvelope(idlePhase,20.3,3.9,1.2)*still*(state.gesture?0:1);
     const glanceAt=t=>gestureEnvelope(t,5.6,5,1.25)*T.MathUtils.degToRad(28)-gestureEnvelope(t,12.6,4.8,1.2)*T.MathUtils.degToRad(25);
     const glance=glanceAt(idlePhase)*still;
     const eyeLead=(glanceAt(idlePhase+.22)-glanceAt(idlePhase))*.35;
-    metrics.idleGazeX=clamp((eyeLead+glance*.028)*still,-.030,.030);metrics.idleGazeY=-hairWeight*.010;
+    metrics.idleGazeX+=clamp((eyeLead+glance*.028)*still,-.030,.030);
+    metrics.idleGazeY-=hairWeight*.010;
     const gaitPhase=phaseOf(limbInfo[0])*TAU;
     const pelvisCycle=T.MathUtils.lerp(-Math.cos(gaitPhase*2)*.003,Math.cos(gaitPhase*2-.43*TAU*2)*.012,runWeight);
     const shift=Math.sin(gaitPhase+.24)*walkWeight;
@@ -7232,10 +7791,10 @@ window.createMeshyRider=function(T,asset,bicycle){
     rotateActorAxis(bones.spine2,V(0,1,0),yaw*.8);
     // Small clavicle lifts make inhalation visible without stretching the skin
     // or scaling bones. The arm IK below follows these moving shoulder anchors.
-    for(const l of limbInfo){const shoulderBone=bones[l.sideName+'Shoulder'];if(shoulderBone){const p=shoulderBone.getWorldPosition(V());p.add(V(0,idleMotion.breath*.0008,idleMotion.breath*.00025).applyQuaternion(actorQ));setWorldPosition(shoulderBone,p);rotateActorAxis(shoulderBone,V(0,0,1),-l.side*idleMotion.breath*.002);}}
+    liftShoulders(actorQ,idleMotion.breath);
     rotateActorAxis(bones.neck,V(1,0,0),-lean*.50-idleMotion.breath*.0035);
     rotateActorAxis(bones.neck,V(0,1,0),-yaw*.76);
-    rotateActorAxis(bones.head,V(1,0,0),-lean*.42);
+    rotateActorAxis(bones.head,V(1,0,0),-lean*.42-T.MathUtils.degToRad(attention.liftDegrees));
     rotateActorAxis(bones.neck,V(0,1,0),glance*.35+hairWeight*.022);rotateActorAxis(bones.head,V(0,1,0),glance*.65+hairWeight*.045);
     rotateActorAxis(bones.head,V(0,0,1),-.026*hairWeight);rotateActorAxis(bones.head,V(1,0,0),Math.sin(idleElapsed*.42)*.009*still);
     character.updateWorldMatrix(true,true);
@@ -8237,7 +8796,220 @@ if(typeof module!=='undefined'&&module.exports)module.exports=createCountrysideG
   };
 })();
 
-/* Ricewind 12 · Hinako: unhurried movement beneath the wooded satoyama. */
+/* Light in the valley. Direct and indirect lighting, haze and the sky are
+ * evaluated in linear colour. Phone and desktop share the same AgX look. */
+window.createSummerLight=function(T,{mobile,env,world,scene,renderer,sun,ambient}){
+ const sat=t=>Math.min(1,Math.max(0,t)),ease=(a,b,x)=>{const t=sat((x-a)/(b-a));return t*t*(3-2*t)};
+ const C=new T.Color(),u={
+  sunDir:{value:env.sunDirection},horizon:{value:env.horizonColor},zenith:{value:new T.Color()},
+  disk:{value:new T.Color()},night:{value:0},cloud:{value:.28},time:{value:0},warmth:{value:0},
+  hazeLight:{value:new T.Vector4()},hazeTint:{value:new T.Color()},skyMotion:{value:new T.Vector2()}
+ };
+ // Three r170 shares this chunk between the direct framebuffer and OutputPass.
+ // Add the look once. Keep dark foliage cool and stop white fabric clipping.
+ const chunk=T.ShaderChunk.tonemapping_pars_fragment;
+ if(!chunk.includes('ricewindAgXBase')){
+   T.ShaderChunk.tonemapping_pars_fragment=chunk.replace('vec3 AgXToneMapping(', 'vec3 ricewindAgXBase(')+`
+   vec3 AgXToneMapping(vec3 light){
+    vec3 c=ricewindAgXBase(light);
+    float l=dot(c,vec3(.2126,.7152,.0722));
+    float toe=1.-smoothstep(.0,.21,l);
+    c=mix(vec3(l),c,1.19-.15*smoothstep(.3,.75,l));
+    c*=mix(vec3(1.035,1.024,1.006),vec3(.76,.90,1.0),toe);
+    return clamp(c+vec3(.0007,.0018,.0032)*toe,0.,1.);
+   }`;
+ }
+ // Different inscattering for a view into the light and a look away from it.
+ // Per-vertex angle and height, per-pixel transmittance. No depth texture or
+ // extra scene pass for the landscape, including the direct mobile path.
+ const seen=new Set();
+ world.group.traverse(o=>{
+  if(!o.isMesh)return;
+  for(const m of Array.isArray(o.material)?o.material:[o.material]){
+   if(!m||seen.has(m)||!m.fog||(!m.isMeshStandardMaterial&&!m.isMeshBasicMaterial))continue;
+   seen.add(m);
+   const previous=m.onBeforeCompile,key=m.customProgramCacheKey();
+   m.customProgramCacheKey=()=>key+'-summer';
+   m.onBeforeCompile=function(s,r){
+    previous.call(this,s,r);
+    s.uniforms.hazeLight=u.hazeLight;s.uniforms.hazeTint=u.hazeTint;
+    s.vertexShader='uniform vec4 hazeLight;varying vec2 vAir;\n'+s.vertexShader.replace('#include <fog_vertex>',`#include <fog_vertex>
+    #ifdef USE_FOG
+     vec3 ray=mvPosition.xyz*mat3(viewMatrix);
+     float cosine=max(0.,dot(normalize(ray),hazeLight.xyz));
+     float f=cosine*cosine;f*=f;f*=f;
+     vAir=vec2(f*(.4+.6*f)*hazeLight.w,1.-smoothstep(2.,40.,cameraPosition.y+ray.y));
+    #endif`);
+    s.fragmentShader='uniform vec3 hazeTint;varying vec2 vAir;\n'+s.fragmentShader
+     .replace('#include <fog_fragment>','')
+     .replace('#include <tonemapping_fragment>',`
+     #ifdef USE_FOG
+      float d=max(0.,vFogDepth-2.)*fogDensity;
+      float air=1.-exp(-d*(.21+.30*vAir.y+.42*d));
+      vec3 mist=hazeTint+vec3(1.,.61,.265)*vAir.x*1.8;
+      gl_FragColor.rgb=mix(gl_FragColor.rgb,mist,air);
+     #endif
+     #include <tonemapping_fragment>`);
+   };
+  }
+ });
+ const sky=new T.Mesh(new T.SphereGeometry(1300,32,20),new T.ShaderMaterial({
+  side:T.BackSide,depthWrite:false,uniforms:u,
+  vertexShader:'varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`precision highp float;
+  varying vec3 vDir;
+  uniform vec3 sunDir,horizon,zenith,disk;
+  uniform float time,cloud,night,warmth;
+  uniform vec2 skyMotion;
+  float hash(vec2 p){vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+  float noise(vec2 p){vec2 b=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(b),hash(b+vec2(1,0)),f.x),mix(hash(b+vec2(0,1)),hash(b+vec2(1)),f.x),f.y);}
+  float cloudBank(vec2 p){
+   float c=0.,w=.52;
+   for(int i=0;i<${mobile?3:5};i++){c+=noise(p)*w;p=mat2(1.72,-1.17,1.17,1.72)*p+9.8;w*=.49;}
+   return c;
+  }
+  void main(){
+   vec3 v=normalize(vDir);float y=max(0.,v.y);
+   float d=max(dot(v,sunDir),0.),moon=max(dot(v,-sunDir),0.);
+   float haze=pow(d,8.),veil=pow(d,60.);
+   vec3 sky=mix(horizon,zenith,1.-exp(-y*3.4));
+   float sunlit=(1.-night)*(1.-.92*cloud*cloud);
+   sky+=disk*sunlit*(haze*(.44+warmth)+veil*.86);
+   float cover=0.;
+   if(v.y>.0){
+    vec2 p=v.xz/(y+.085)*vec2(1.05,1.45)-skyMotion;
+    float mass=cloudBank(p);
+    cover=smoothstep(.68-cloud*.33,.80-cloud*.23,mass)*smoothstep(.0,.22,y);
+    float edge=1.-smoothstep(.5,.81,mass);
+    vec3 shadow=mix(vec3(.38,.52,.68),vec3(.42,.215,.20),warmth);
+    vec3 light=mix(vec3(1.95,2.02,2.03),vec3(2.5,1.21,.52),warmth);
+    vec3 clouds=mix(shadow,light,edge*(.9-.56*cloud)+.18*haze);
+    clouds=mix(clouds,vec3(.028,.054,.11),night);
+    sky=mix(sky,clouds,cover*.97);
+    if(night>.05){
+     vec2 cell=v.xz/(y+.48)*340.;float id=hash(floor(cell));
+     float star=smoothstep(.992,1.,id)*(1.-smoothstep(.04,.28,length(fract(cell)-.5)));
+     sky+=vec3(.64,.78,1.)*night*(1.-cover)*(star*(1.+.22*sin(time*1.3+id*98.))+smoothstep(.99984,.99994,moon)*4.+pow(moon,260.)*.3);
+    }
+   }
+   float core=smoothstep(.99978,.99989,d);
+   sky+=disk*sunlit*(1.-cover*.89)*(core*10.+pow(d,510.)*2.25);
+   gl_FragColor=vec4(sky,1.);
+   #include <tonemapping_fragment>
+   #include <colorspace_fragment>
+  }`
+ }));
+ sky.name='Moving cloud banks and sun';sky.renderOrder=-100;scene.add(sky);
+ function update(hours,time,dt,cloud,fog){
+  const arc=(hours-6)*Math.PI/12,h=Math.sin(arc),along=-Math.cos(arc);
+  const day=env.daylight=ease(-.18,.20,h),night=env.night=1-day;
+  const clear=(1-ease(.21,1,cloud)*.93)*(1-fog*.8);
+  const gold=(1-ease(.10,.78,h))*day,peach=gold*clear;
+  env.cloudCover=cloud;env.fogLevel=fog;
+  env.sunDirection.set(along*.93,h+.207*(1-Math.exp(-8*Math.abs(h)))*(1-h)*day,.23-1.06*h).normalize();
+  u.night.value=night;u.time.value=time;u.cloud.value=cloud;u.warmth.value=peach;
+  u.skyMotion.value.x+=dt*env.wind*Math.sin(env.windDirection)*.003;
+  u.skyMotion.value.y+=dt*env.wind*Math.cos(env.windDirection)*.003;
+  u.zenith.value.set('#429ed8').lerp(C.set('#a8bed0'),1-clear).lerp(C.set('#6878ad'),peach).lerp(C.set('#102344'),night);
+  env.horizonColor.set('#bedff5').lerp(C.set('#d1dddf'),1-clear).lerp(C.set('#ffab62'),peach).multiplyScalar(1.26).lerp(C.set('#365582'),night);
+  u.disk.value.set('#fff5cd').lerp(C.set('#ffad53'),peach);
+  u.hazeTint.value.set('#73aad1').lerp(C.set('#9babb9'),1-clear).lerp(C.set('#d99783'),peach*.68).lerp(C.set('#cadbd8'),fog).lerp(C.set('#264367'),night);
+  u.hazeLight.value.set(env.sunDirection.x,env.sunDirection.y,env.sunDirection.z,day*clear*(.08+gold*.47));
+  scene.fog.color.copy(u.hazeTint.value);
+  env.fogDensity=scene.fog.density=.0032+.0014*cloud+gold*.0009+fog*.014;
+  ambient.color.set('#bbdbff').lerp(C.set('#dfebf8'),1-clear).lerp(C.set('#9ab9eb'),night);
+  ambient.groundColor.set('#bbab83').lerp(C.set('#c08a75'),peach).lerp(C.set('#53658b'),night);
+  ambient.intensity=.38+day*(1.62-.87*clear-.22*gold);
+  sun.color.set('#ffefcf').lerp(C.set('#ff9c50'),gold).lerp(C.set('#ebf3ff'),1-clear).lerp(C.set('#8ab0f3'),night);
+  sun.intensity=day*(.64+clear*(5.25-1.08*gold))+night*.54*(1-cloud*.5);
+  scene.environmentIntensity=.09+day*(.65-.23*clear);
+  renderer.toneMappingExposure=1.16+.15*gold+.12*(1-clear)+.28*night;
+  env.warmth=peach;
+ }
+ return {sky,update};
+};
+
+// Desktop uses the resolved depth of the existing HDR pass. Keep the output
+// on screen so only one full-resolution colour/depth target needs allocation.
+window.attachPortraitLens=function(T,composer,output,camera){
+ output.needsSwap=false;
+ const target=composer.readBuffer;
+ target.depthTexture=new T.DepthTexture(target.width,target.height,T.UnsignedIntType);
+ const params={
+  sceneDepth:{value:target.depthTexture},planes:{value:new T.Vector2(camera.near,camera.far)},
+  shafts:{value:new T.Vector3()},invSize:{value:new T.Vector2()},focus:{value:0},aperture:{value:0},softLight:{value:0}
+ };
+ Object.assign(output.uniforms,params);
+ const material=output.material;
+ material.fragmentShader=material.fragmentShader.replace('void main() {',`
+ uniform highp sampler2D sceneDepth;
+ uniform vec3 shafts;
+ uniform vec2 invSize, planes;
+ uniform float aperture,focus,softLight;
+ float distanceToLens(vec2 p){
+  float z=texture2D(sceneDepth,p).r;
+  return planes.x*planes.y/max(.00001,planes.y-z*(planes.y-planes.x));
+ }
+ vec3 lensSample(vec3 source){
+  float sharpEnd=focus+max(.20,focus*.23);
+  if(aperture>.03){
+   float z=distanceToLens(vUv);
+   float blur=smoothstep(sharpEnd,sharpEnd+1.9,z)*aperture;
+   if(blur>.12){
+    // Scatter into a disc behind the focal plane. Reject near taps so the
+    // contours of the eyes, bob and ribbon do not bleed into the hills.
+    float noise=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+    float angle=noise*6.2831853;
+    vec2 p=vec2(cos(angle),sin(angle));
+    vec3 sum=source*.4;
+    float total=.4;
+    for(int i=0;i<20;i++){
+     vec2 uv=vUv+invSize*blur*p*sqrt((float(i)+.48)*.05);
+     float keep=smoothstep(sharpEnd,sharpEnd+.4,distanceToLens(uv));
+     vec3 other=texture2D(tDiffuse,uv).rgb;
+     float weight=keep*(1.+min(dot(other,vec3(.24,.63,.13)),3.)*.36);
+     sum+=weight*other;total+=weight;
+     p=mat2(-.73737,.67549,-.67549,-.73737)*p;
+    }
+    return sum/total;
+   }
+  }
+  return source;
+ }
+ void main() {`).replace('// tone mapping',`
+  vec3 lit=lensSample(gl_FragColor.rgb);
+  // A restrained veil from highlights, sampled in scene-linear light.
+  if(softLight>.001){
+   vec2 px=invSize*2.4;
+   vec3 light=texture2D(tDiffuse,vUv+px).rgb+texture2D(tDiffuse,vUv-px).rgb
+             +texture2D(tDiffuse,vUv+vec2(px.x,-px.y)).rgb+texture2D(tDiffuse,vUv-vec2(px.x,-px.y)).rgb;
+   lit+=min(max(light*.25-.64,0.),vec3(2.5))*softLight;
+  }
+  // Only sky pixels transmit the evening sun through crowns and roofs.
+  // Integrate short rays towards the projected disc in this same pass.
+  if(shafts.z>.004){
+   vec2 ray=shafts.xy-vUv;
+   float fade=1.-smoothstep(.03,.53,length(ray));
+   if(fade>.001){
+    float dither=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+    float air=0.;
+    for(int i=0;i<16;i++){
+     float t=(float(i)+dither)*.061;
+     vec2 uv=vUv+ray*t;
+     float openSky=smoothstep(.999946,.999996,texture2D(sceneDepth,uv).r);
+     air+=openSky*(.42+.58*t);
+    }
+    float depth=distanceToLens(vUv);
+    lit+=vec3(1.,.58,.22)*shafts.z*air*fade*.032*smoothstep(1.2,16.,depth);
+   }
+  }
+  vec2 edge=vUv-.5;
+  gl_FragColor.rgb=lit*(1.-.24*dot(edge,edge));
+  // tone mapping`);
+ return params;
+};
+
+/* Ricewind 15 · Hinako: unhurried movement beneath the wooded satoyama. */
 (function(){'use strict';
 const $=id=>document.getElementById(id),T=window.THREE;
 // Choose GPU budgets before creating the context or allocating the first buffers.
@@ -8246,14 +9018,16 @@ const coarse=window.matchMedia?.('(pointer: coarse), (any-pointer: coarse) and (
 const mobileGPU=!!coarse?.matches||!!window.navigator?.userAgentData?.mobile;
 const compactUI=()=>mobileGPU||innerWidth<=700;
 const entryDevice=mobileGPU&&((window.navigator?.deviceMemory||8)<=3||(window.navigator?.hardwareConcurrency||8)<=4);
-const avatarHeadTarget=new T.Vector3();
+const inverseView=new T.Quaternion();
+const avatarHeadTarget=new T.Vector3(),portraitOffset=new T.Vector3(),motionOrigin=new T.Vector3();
+let trackingPortrait=false;
 const cameraTouches=new Map();
 let contextLost=false,restoreTimer=0,redraw=true,stopped=false;
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 let renderer,scene,camera,world,rider,physics,play,sun,ambient,fillLight,sky,rain,headlamp,lampTarget;
-let composer,reflectionGenerator,reflectionTarget;
+let composer,reflectionGenerator,reflectionTarget,summer,lens;
 let memoryOpen=false,savedGameplay=null,walkingViewYaw=0,lastAvatarMode="ride",gesture="",gestureUntil=0,radioOn=false;
 let weatherBlendRate=.5,portraitLight=0;
 let modelAssets={};
@@ -8283,7 +9057,9 @@ function start(){if(started)return;started=true;document.body.classList.add('pla
 function setWeather(v,manual=true){weather=v;weatherBlendRate=manual?.75:.14;if(manual){autoWeather=false;updateSwitch('autoWeather',false)}for(const b of $('weatherChoices').children)b.classList.toggle('active',b.dataset.weather===v);$('weatherLabel').textContent=weatherNames[v];const source=$('weatherChoices').querySelector('[data-weather="'+v+'"] svg');$('weatherIcon').innerHTML=source.innerHTML;if(manual&&started)toast(v==='rain'?'雨会打湿小路。提前减速，缓缓转弯。':'天空换了一个心情：'+weatherNames[v]);weatherElapsed=0}
 function setTime(v){clockHours=(Number(v)+24)%24;updateClock()}
 function updateClock(){const hours=Math.floor(clockHours),minutes=Math.floor((clockHours-hours)*60);const text=String(hours).padStart(2,'0')+':'+String(minutes).padStart(2,'0');$('clock').textContent=$('settingClock').textContent=text;if(document.activeElement!==$('timeSlider'))$('timeSlider').value=clockHours}
-function cycleCamera(){if(activeActor().indoorId){toast('老屋使用全景镜头，方便在房间里走动。出门后可以继续切换。');return}cameraMode=(cameraMode+1)%4;orbit=0;orbitHeight=0;zoom=1;const s=['跟随镜头','风景镜头','侧拍镜头','人物特写'][cameraMode];$('cameraLabel').textContent=s+' · 拖动可环顾';if(cameraMode===3){clearTimeout(toastTimer);$('toast').classList.remove('show')}else toast(s+(compactUI()?' · 双指缩放，单指环顾':' · 滚轮可拉近或拉远'))}
+function cycleCamera(){if(activeActor().indoorId){toast('老屋使用全景镜头，方便在房间里走动。出门后可以继续切换。');return}cameraMode=(cameraMode+1)%4;
+ if(play.mode==='walk'&&(cameraMode===2||cameraMode===0))walkingViewYaw=play.actor.heading;
+ orbit=0;orbitHeight=0;zoom=1;const s=['跟随镜头','风景镜头','侧拍镜头','人物特写'][cameraMode];$('cameraLabel').textContent=s+' · 拖动可环顾';if(cameraMode===3){clearTimeout(toastTimer);$('toast').classList.remove('show')}else toast(s+(compactUI()?' · 双指缩放，单指环顾':' · 滚轮可拉近或拉远'))}
 function pixelRatioLimit(){
  const dpr=window.devicePixelRatio||1;
  if(!mobileGPU)return quality==='high'?Math.min(dpr,2):quality==='medium'?Math.min(dpr,1.1):.8;
@@ -8401,9 +9177,6 @@ function downloadGame(){
  }
  a.click();toast('请保存稻风离线版，下载后可直接打开。');
 }
-function buildSky(){const uniforms={sunDir:{value:env.sunDirection},topColor:{value:new T.Color('#649fc3')},horizonColor:{value:new T.Color('#e9dfb8')},night:{value:0},time:{value:0},cloud:{value:.28},sunColor:{value:new T.Color('#fff4cc')}};const mat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,toneMapped:false,uniforms,vertexShader:'varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:`precision highp float;varying vec3 vDir;uniform vec3 sunDir,topColor,horizonColor,sunColor;uniform float night,time,cloud;float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<${mobileGPU?3:5};i++){s+=a*noise(p);p=p*2.07+13.2;a*=.5;}return s;}void main(){vec3 d=normalize(vDir);float y=max(0.,d.y);vec3 col=mix(horizonColor,topColor,pow(y,.52));float sd=max(dot(d,sunDir),0.);col+=sunColor*pow(sd,18.)*.14*(1.-night);col+=sunColor*pow(sd,220.)*.25*(1.-night);float disc=smoothstep(.9996,.99984,sd);col+=sunColor*disc*2.*(1.-cloud*.6)*(1.-night);float md=max(dot(d,-sunDir),0.);col+=vec3(.75,.83,.90)*smoothstep(.99955,.9998,md)*night*(1.-cloud*.65);col+=vec3(.22,.31,.48)*pow(md,160.)*night*.25;if(d.y>.01){vec2 p=d.xz/(d.y+.25)*2.4+vec2(time*.0025,time*.0008);float f=fbm(p);float density=smoothstep(.67-cloud*.28,.84-cloud*.22,f)*smoothstep(.01,.16,d.y);vec3 shade=mix(vec3(.65,.72,.70),vec3(1.,.97,.88),smoothstep(.4,.75,fbm(p-vec2(.14,.12))));shade=mix(shade,vec3(.075,.13,.19),night);col=mix(col,shade,density*(.7+cloud*.28));vec2 st=d.xz/(d.y+.4)*420.;vec2 cell=floor(st);float h=hash(cell);float star=smoothstep(.997,1.,h)*pow(max(0.,1.-length(fract(st)-.5)*2.),7.);col+=vec3(.8,.9,1.)*star*night*(1.-density)*(.65+.35*sin(time*1.3+h*60.));}if(d.y<-.02){vec3 ground=mix(vec3(.11,.145,.075),vec3(.012,.02,.026),night);col=mix(ground,horizonColor,smoothstep(-.32,.0,d.y)*.65);}gl_FragColor=vec4(col,1.);
-#include <colorspace_fragment>
-}`});const mesh=new T.Mesh(new T.SphereGeometry(1300,32,20),mat);mesh.renderOrder=-100;scene.add(mesh);return mesh}
 function buildRain(){const count=mobileGPU?900:1600,pos=new Float32Array(count*6),seeds=new Float32Array(count*3);for(let i=0;i<count;i++){seeds[i*3]=Math.random()*70-35;seeds[i*3+1]=Math.random()*27;seeds[i*3+2]=Math.random()*70-35}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));const m=new T.LineBasicMaterial({color:'#dce8e4',transparent:true,opacity:.32,depthWrite:false});const obj=new T.LineSegments(geo,m);obj.frustumCulled=false;scene.add(obj);return{obj,seeds,pos}}
 function buildParticles(){
  function pointMaterial(color,size,maxPixels,isFirefly=false){return new T.ShaderMaterial({
@@ -8469,27 +9242,34 @@ function updateUI(){
 function updateEnvironment(dt){
  const w=weatherSettings[weather],blend=1-Math.exp(-dt*weatherBlendRate);
  wetness=lerp(wetness,w.wet,blend);cloudCover=lerp(cloudCover,w.cloud,blend);fogLevel=lerp(fogLevel,w.fog,blend);env.wind=lerp(env.wind,w.wind,blend);env.wetness=wetness;
- const a=(clockHours-6)/24*Math.PI*2,height=Math.sin(a);env.daylight=smooth(-.16,.24,height);env.night=1-env.daylight;
- env.sunDirection.set(Math.cos(a)*.82,height,Math.cos(a)*.36+.25).normalize();
- const dusk=(1-smooth(.07,.57,Math.max(0,height)))*env.daylight,day=env.daylight;
- const top=new T.Color('#7ba6bf').lerp(new T.Color('#a3adb0'),cloudCover*.65).lerp(new T.Color('#192e48'),env.night);
- const horizon=new T.Color('#dbe0ce').lerp(new T.Color('#e8c4a5'),dusk*(1-cloudCover*.65)).lerp(new T.Color('#b8c4be'),fogLevel*.7).lerp(new T.Color('#435c74'),env.night);
- env.cloudCover=cloudCover;env.fogLevel=fogLevel;env.horizonColor.copy(horizon);
- sky.material.uniforms.topColor.value.copy(top);sky.material.uniforms.horizonColor.value.copy(horizon);sky.material.uniforms.time.value=gameTime;sky.material.uniforms.night.value=env.night;sky.material.uniforms.cloud.value=cloudCover;
- sky.material.uniforms.sunColor.value.set('#fff2d7').lerp(new T.Color('#f7bd8e'),dusk);
- scene.fog.color.copy(horizon);scene.fog.density=.00175+cloudCover*.00048+fogLevel*.008;env.fogDensity=scene.fog.density;
- ambient.color.set('#d8e8ef').lerp(new T.Color('#c6ced0'),cloudCover).lerp(new T.Color('#b6cee9'),env.night);ambient.groundColor.set('#a4a189').lerp(new T.Color('#52647d'),env.night);ambient.intensity=.48+day*1.25;
- sun.color.set('#fff2dd').lerp(new T.Color('#ffd1a0'),dusk*.75).lerp(new T.Color('#bfd0ed'),env.night);
- sun.intensity=day*(3.38-cloudCover*2.38)*(1-fogLevel*.48)+env.night*.62*(1-cloudCover*.4);
- scene.environmentIntensity=.10+day*.68;renderer.toneMappingExposure=1.16;
+ summer.update(clockHours,gameTime,dt,cloudCover,fogLevel);
+ const day=env.daylight;
  // Reuse one directional light for soft sky bounce and the portrait reflector.
  // Follow the active camera with a slight offset; never flatten the sunlit side.
  const portrait=started&&cameraMode===3&&!activeActor().indoorId;
  portraitLight=lerp(portraitLight,portrait?1:!started?.55:0,1-Math.exp(-dt*5));
- fillLight.color.set('#fff6ed').lerp(new T.Color('#becce2'),env.night);
- fillLight.intensity=.10+day*.30+portraitLight*(.27+day*.93);
+ fillLight.color.set('#fff2e5').lerp(new T.Color('#becce2'),env.night);
+ fillLight.intensity=.08+day*.19+portraitLight*(.23+day*.89);
+ if(lens){
+  const w=renderer.domElement.width,h=renderer.domElement.height;
+  lens.invSize.value.set(1/w,1/h);
+  lens.focus.value=portrait?camera.position.distanceTo(rider.getHeadPosition(avatarHeadTarget)):0;
+  lens.aperture.value=portrait&&quality!=='low'?Math.min(12,h*.009)*(quality==='high'?1:.68)*portraitLight:0;
+  lens.softLight.value=quality==='high'?(.072+.075*env.warmth)*(1-wetness):0;
+  const viewSun=tempV.copy(env.sunDirection).applyQuaternion(inverseView.copy(camera.quaternion).invert());
+  const height=2*Math.tan(camera.fov*Math.PI/360)*Math.max(.001,-viewSun.z);
+  const x=.5+viewSun.x/(height*camera.aspect)-camera.filmOffset/camera.getFilmWidth()/height;
+  const y=.5+viewSun.y/height;
+  const edge=Math.max(Math.abs(x-.5),Math.abs(y-.5));
+  const rays=quality==='high'&&!portrait&&!activeActor().indoorId&&viewSun.z<0?
+    (1-smooth(.42,.68,edge))*env.warmth*(1-wetness):0;
+  lens.shafts.value.set(x,y,rays);
+ }
  const s=activeActor(),lightDir=env.night>.8?tempV.set(-.4,.7,-.2).normalize():tempV.copy(env.sunDirection);lightDir.y=Math.max(lightDir.y,.1);lightDir.normalize();
- const closePortrait=portrait,shadowExtent=mobileGPU?(closePortrait?2.5:9):closePortrait?6:22;if(sun.shadow.camera.right!==shadowExtent){Object.assign(sun.shadow.camera,{left:-shadowExtent,right:shadowExtent,top:shadowExtent,bottom:-shadowExtent});sun.shadow.camera.updateProjectionMatrix()}sun.shadow.normalBias=closePortrait?.0008:.006;sun.shadow.bias=closePortrait?-.000002:-.000025;
+ const closePortrait=portrait,shadowExtent=mobileGPU?(closePortrait?2.5:9):closePortrait?6:22;if(sun.shadow.camera.right!==shadowExtent){Object.assign(sun.shadow.camera,{left:-shadowExtent,right:shadowExtent,top:shadowExtent,bottom:-shadowExtent});sun.shadow.camera.updateProjectionMatrix()}sun.shadow.normalBias=closePortrait?(mobileGPU?.0028:.0012):.006;
+ sun.shadow.bias=closePortrait?(mobileGPU?-.000008:-.000003):-.000025;
+ sun.shadow.intensity=.96-portraitLight*.43;
+ sun.intensity*=1-portraitLight*.32;
  const target=new T.Vector3(s.x,s.y,s.z),right=new T.Vector3().crossVectors(new T.Vector3(0,1,0),lightDir).normalize(),up=new T.Vector3().crossVectors(lightDir,right).normalize(),texel=2*shadowExtent/sun.shadow.mapSize.x;
  const tx=target.dot(right),ty=target.dot(up);target.addScaledVector(right,Math.round(tx/texel)*texel-tx).addScaledVector(up,Math.round(ty/texel)*texel-ty);
  sun.position.copy(target).addScaledVector(lightDir,160);sun.target.position.copy(target);sun.target.updateMatrixWorld();fillLight.target.position.set(s.x,s.y+1,s.z);
@@ -8501,7 +9281,7 @@ function updateEnvironment(dt){
  document.body.classList.toggle('night',env.night>.6);rain.obj.visible=weather==='rain'&&wetness>.03&&!s.indoorId;rain.obj.material.opacity=.20*wetness;
  env.cameraPosition.copy(camera.position);camera.getWorldDirection(env.cameraDirection);
  env.halfViewAngle=Math.atan(Math.tan(camera.fov*Math.PI/360)*camera.aspect+2*Math.abs(camera.filmOffset)/camera.getFilmWidth());
- env.playerPosition.set(s.x,s.y,s.z);env.indoorId=s.indoorId||null;
+ env.playerPosition.set(s.x,s.y,s.z);env.indoorId=s.indoorId||null;env.portrait=portrait;
  fireflies.material.uniforms.opacity.value=env.night*(1-wetness)*.48*(s.indoorId?0:1);fireflies.material.uniforms.clock.value=gameTime;
  fireflies.material.uniforms.pixelRatio.value=renderer.getPixelRatio();
  for(const m of markers){m.group.visible=showGuide&&started&&!s.indoorId;m.mat.opacity=visited.includes(m.index)?.22:.42}
@@ -8519,11 +9299,11 @@ function updateFX(dt){
 }
 function updateCamera(dt){
  const s=activeActor(),walking=play&&play.mode==='walk',inside=s.indoorId&&world.houses?.find(h=>h.id===s.indoorId);
- let angle=(walking?walkingViewYaw:s.heading)+orbit,dist=(walking?4.5:5.8)*zoom,height=(walking?2.15:2.3)+orbitHeight,forward=walking?.25:1.5,targetHeight=walking?1.25:1.20;
+ let angle=(walking?walkingViewYaw:s.heading)+orbit,dist=(walking?4.5:5.8)*zoom,height=(walking?1.72:1.84)+orbitHeight,forward=walking?.25:1.5,targetHeight=walking?1.27:1.28;
  const portrait=camera.aspect<1;
  if(!started){angle=s.heading+Math.PI*.86;dist=(portrait?4.65:4.25)*zoom;height=portrait?1.62:2.0;forward=.05;targetHeight=portrait?.49:1.05}
- else if(cameraMode===1){dist=(walking?7.6:8.8)*zoom;height=2.8+orbitHeight;forward=1.5;targetHeight=1.65}
- else if(cameraMode===2){angle+=Math.PI*.46;dist=4.5*zoom;height=2.0+orbitHeight;forward=.45;targetHeight=1.15}
+ else if(cameraMode===1){dist=(walking?7.6:8.8)*zoom;height=2.35+orbitHeight;forward=1.5;targetHeight=1.81}
+ else if(cameraMode===2){angle+=Math.PI*.46;dist=4.5*zoom;height=1.57+orbitHeight;forward=.45;targetHeight=1.12}
  else if(cameraMode===3){angle=s.heading+orbit+Math.PI*.958;dist=(portrait?1.1:.90)*zoom;height=1.65;forward=0}
  desiredCam.set(s.x-Math.sin(angle)*dist,s.y+height,s.z-Math.cos(angle)*dist);
  camTarget.set(s.x+Math.sin(walking?walkingViewYaw:s.heading)*forward,s.y+(cameraMode===3?1.3:targetHeight),s.z+Math.cos(walking?walkingViewYaw:s.heading)*forward);
@@ -8534,9 +9314,34 @@ function updateCamera(dt){
   desiredCam.set(x+(portrait?2:4.4),inside.floorY+7.3,z-7.1);camTarget.set(x,inside.floorY+.75,z+.05);
  }
  else{const ground=world.sampleGround(desiredCam.x,desiredCam.z).height;desiredCam.y=Math.max(desiredCam.y,ground+.55)}
- camera.position.lerp(desiredCam,1-Math.exp(-dt*(started?5:1.6)));lookAt.lerp(camTarget,1-Math.exp(-dt*6));camera.lookAt(lookAt);
+ const close=started&&cameraMode===3&&!inside;
+ if(close){
+  // Follow the actor's translation exactly. Smoothing in world coordinates
+  // makes a moving subject overtake the camera at speed or when zoomed in.
+  // Dampen only bob and rotation, never cut a chord through the face.
+  if(!trackingPortrait)portraitOffset.copy(desiredCam).sub(camTarget);
+  else {
+   const yaw=Math.atan2(portraitOffset.x,portraitOffset.z);
+   const delta=Math.atan2(desiredCam.x-camTarget.x,desiredCam.z-camTarget.z)-yaw;
+   const smoothYaw=yaw+Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-dt*12));
+   const len=lerp(Math.hypot(portraitOffset.x,portraitOffset.z),Math.hypot(desiredCam.x-camTarget.x,desiredCam.z-camTarget.z),1-Math.exp(-dt*14));
+   portraitOffset.set(Math.sin(smoothYaw)*len,lerp(portraitOffset.y,desiredCam.y-camTarget.y,1-Math.exp(-dt*12)),Math.cos(smoothYaw)*len);
+  }
+  if(trackingPortrait){
+   lookAt.x+=s.x-motionOrigin.x;lookAt.z+=s.z-motionOrigin.z;lookAt.y+=s.y-motionOrigin.y;
+   lookAt.lerp(camTarget,1-Math.exp(-dt*24));
+  }else lookAt.copy(camTarget);
+  motionOrigin.set(s.x,s.y,s.z);
+  camera.position.copy(lookAt).add(portraitOffset);
+ }else if(trackingPortrait){
+  camera.position.copy(desiredCam);lookAt.copy(camTarget);
+ }else{
+  camera.position.lerp(desiredCam,1-Math.exp(-dt*(started?5:1.6)));lookAt.lerp(camTarget,1-Math.exp(-dt*6));
+ }
+ trackingPortrait=close;
+ camera.lookAt(lookAt);
  const targetFov=inside?48:!started?44:cameraMode===3?34:cameraMode===1?53:49;
- camera.fov=lerp(camera.fov,targetFov+(!walking&&started?Math.min(s.speed*.5,4):0),1-Math.exp(-dt*3));camera.filmOffset=started||portrait?0:-5.2;camera.updateProjectionMatrix();sky.position.copy(camera.position);
+ camera.fov=lerp(camera.fov,targetFov+(!walking&&started&&cameraMode!==3?Math.min(s.speed*.5,4):0),1-Math.exp(-dt*3));camera.filmOffset=started||portrait?0:-5.2;camera.updateProjectionMatrix();sky.position.copy(camera.position);
  if(!drag&&started&&!walking)orbit*=Math.exp(-dt*.10);
 }
 function frame(now){
@@ -8552,7 +9357,7 @@ function frame(now){
   if(started&&autoWeather){weatherElapsed+=dt;if(weatherElapsed>240){const a=['clear','cloudy','rain','fog'];setWeather(a[(a.indexOf(weather)+1)%a.length],false)}}
   const blocked=settings||memoryOpen,forward=blocked?0:clamp(touch.throttle+(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(touch.brake||keys.has('KeyS')||keys.has('ArrowDown')?1:0),-1,1),right=blocked?0:clamp(touch.steer+(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0),-1,1),sprint=!!held.sprint||keys.has('ShiftLeft')||keys.has('ShiftRight');
   const input={throttle:blocked?0:Math.max(touch.throttle,keys.has('KeyW')||keys.has('ArrowUp')?1:0),brake:blocked?1:Math.max(touch.brake,keys.has('KeyS')||keys.has('ArrowDown')||keys.has('Space')?1:0),steer:right,sprint};
-  if(started){accumulator=Math.min(accumulator+dt,.1);while(accumulator>=1/120){if(play.mode==='ride')physics.step(1/120,input,env);else play.step(1/120,{forward,right,cameraYaw:Math.atan2(lookAt.x-camera.position.x,lookAt.z-camera.position.z),sprint:!blocked&&sprint},env);accumulator-=1/120}}
+  if(started){accumulator=Math.min(accumulator+dt,.1);while(accumulator>=1/120){if(play.mode==='ride')physics.step(1/120,input,env);else play.step(1/120,{forward,right,cameraYaw:cameraMode>=2&&!play.actor.indoorId?walkingViewYaw:Math.atan2(lookAt.x-camera.position.x,lookAt.z-camera.position.z),sprint:!blocked&&sprint},env);accumulator-=1/120}}
   syncAvatar(dt);updateCamera(dt);updateEnvironment(dt);updateFX(dt);processGameplayEvents();if(started)updateAudio(dt);
   uiTimer+=dt;if(uiTimer>.12){updateUI();uiTimer=0}saveAt+=dt;if(saveAt>5&&started){persist();saveAt=0}
  }
@@ -8686,7 +9491,9 @@ function setupPostProcessing(){
  // Avoid float MSAA framebuffers on mobile and GPUs lacking renderable float textures.
  if(mobileGPU||!fx||!renderer.extensions.has('EXT_color_buffer_float'))return;
  const target=new T.WebGLRenderTarget(innerWidth,innerHeight,{type:T.HalfFloatType,samples:Math.min(4,renderer.capabilities.maxSamples||0)});
- composer=new fx.EffectComposer(renderer,target);composer.setPixelRatio(renderer.getPixelRatio());composer.addPass(new fx.RenderPass(scene,camera));composer.addPass(new fx.OutputPass());
+ composer=new fx.EffectComposer(renderer,target);composer.setPixelRatio(renderer.getPixelRatio());composer.addPass(new fx.RenderPass(scene,camera));const output=new fx.OutputPass();
+ lens=window.attachPortraitLens(T,composer,output,camera);
+ composer.addPass(output);
 }
 function buildStableReflections(){
  // A broad, low-contrast sky probe has no moving bright texels or periodic replacement.
@@ -8739,7 +9546,7 @@ function onContextLost(e){
  // a new context; disposing an old framebuffer after restore is invalid.
  if(scene)scene.environment=null;
  if(sun)sun.shadow.map=null;
- reflectionTarget=reflectionGenerator=composer=null;
+ reflectionTarget=reflectionGenerator=composer=lens=null;
  if(play)persist();
  if(started&&!memoryOpen)setPause(true);
  syncAudioGate();
@@ -8785,10 +9592,10 @@ async function init(){try{
  $('loadDetail').textContent='点亮夏日的田野…';
  scene.traverse(o=>{if(!o.isMesh)return;for(const m of(Array.isArray(o.material)?o.material:[o.material])){if(m.alphaTest>0)m.alphaToCoverage=!entryDevice;if(m.isMeshStandardMaterial)m.envMapIntensity=Math.min(m.metalness>.4?.8:.45,m.envMapIntensity??1);}});
  headlamp=new T.SpotLight('#fff0d0',0,26,.51,.75,2);headlamp.position.set(0,.09,.448);lampTarget=new T.Object3D();lampTarget.position.set(0,-.5,14);rider.parts.steering.add(headlamp,lampTarget);headlamp.target=lampTarget;
- sky=buildSky();rain=buildRain();buildParticles();buildBirds();makeMarkers();buildStableReflections();setupPostProcessing();
+ summer=window.createSummerLight(T,{mobile:mobileGPU,env,world,scene,renderer,sun,ambient});sky=summer.sky;rain=buildRain();buildParticles();buildBirds();makeMarkers();buildStableReflections();setupPostProcessing();
  visited=visited.filter(i=>i>=0&&i<world.landmarks.length);finished=visited.length>=world.landmarks.length;const s=activeActor();camera.position.set(s.x-3,s.y+2.1,s.z+4);lookAt.set(s.x,s.y+1.05,s.z);
  bind();syncAvatar(0);updateCamera(3);updateEnvironment(1);updateUI();lastFrame=performance.now();requestAnimationFrame(frame);
- window.Ricewind={version:modelAssets.ricewindPackage.version,heroine:'阳菜子',age:16,getState:()=>({...activeActor(),mode:play.mode,bikePark:{...play.bikePark},weather,clockHours,visited:[...visited],memories:play.memories,progress:play.progress,fps,quality,character:'meshy-refined-head-independent-eyes-pbr-lod',characterDiagnostics:rider.getDiagnostics?.(),face:rider.parts.face?.metrics||null,soundscape:audioSys?.soundscape?.metrics||null,vegetation:world.getVegetationDiagnostics?.(),landscape:world.getLandscapeDiagnostics?.(),embeddedTextures:modelAssets.ricewindPackage.textures,assetProfile:modelAssets.ricewindPackage.profile,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,render:{...renderer.info.render,mobile:mobileGPU,shadows:renderer.shadowMap.enabled,postProcessing:!!composer,paused,contextLost,cameraMode,zoom,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,pixelRatio:renderer.getPixelRatio(),width:renderer.domElement.width,height:renderer.domElement.height,resolutionScale:adaptive.scale,smoothedFrameMs:adaptive.frameMs,adaptiveAdjustments:adaptive.adjustments,adaptiveReason:adaptive.lastReason},gesture:gameTime<gestureUntil?gesture:'',audioAudible:!!audioSys?.audible})};
+ window.Ricewind={version:modelAssets.ricewindPackage.version,heroine:'阳菜子',age:16,getState:()=>({...activeActor(),mode:play.mode,bikePark:{...play.bikePark},weather,clockHours,visited:[...visited],memories:play.memories,progress:play.progress,fps,quality,character:'meshy-refined-head-independent-eyes-pbr-lod',characterDiagnostics:rider.getDiagnostics?.(),face:rider.parts.face?.metrics||null,soundscape:audioSys?.soundscape?.metrics||null,vegetation:world.getVegetationDiagnostics?.(),landscape:world.getLandscapeDiagnostics?.(),embeddedTextures:modelAssets.ricewindPackage.textures,assetProfile:modelAssets.ricewindPackage.profile,atmosphere:{warmth:env.warmth,daylight:env.daylight,wind:env.wind,night:env.night,fogDensity:env.fogDensity,shafts:lens?.shafts.value.z||0,skyLight:ambient.intensity,sun:sun.intensity,exposure:renderer.toneMappingExposure,focus:env.portrait?camera.position.distanceTo(rider.getHeadPosition(avatarHeadTarget)):0},drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,render:{...renderer.info.render,mobile:mobileGPU,shadows:renderer.shadowMap.enabled,postProcessing:!!composer,paused,contextLost,cameraMode,zoom,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,pixelRatio:renderer.getPixelRatio(),width:renderer.domElement.width,height:renderer.domElement.height,resolutionScale:adaptive.scale,smoothedFrameMs:adaptive.frameMs,adaptiveAdjustments:adaptive.adjustments,adaptiveReason:adaptive.lastReason},gesture:gameTime<gestureUntil?gesture:'',audioAudible:!!audioSys?.audible})};
  }catch(e){fatal(e)}
 }
 requestAnimationFrame(init);

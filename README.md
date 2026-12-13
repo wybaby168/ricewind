@@ -1,10 +1,10 @@
 # 稻风 · 阳菜子的夏日
 
-**[直接游玩](https://wybaby168.github.io/ricewind/)**　·　[下载离线版](https://github.com/wybaby168/ricewind/raw/main/standalone/ricewind.html)　·　[头部建模工程](art/hinako-v14.blend)　·　[实测记录](validation-v14/README.md)
+**[直接游玩](https://wybaby168.github.io/ricewind/)**　·　[下载离线版](https://github.com/wybaby168/ricewind/raw/main/standalone/ricewind.html)　·　[头部建模工程](art/hinako-v15.blend)　·　[实测记录](validation-v15/README.md)
 
 在水田与山林之间骑行，在外婆的老屋门口停下车，翻翻相册，听一会儿风铃。沿途有五张明信片可以收集。天气和光线随时间改变，也可以在旅途设置里选择清晨、晴空或一场阵雨。
 
-[![稻风 · 乡间骑行实机画面](validation-v14/riding.jpg)](https://wybaby168.github.io/ricewind/)
+[![稻风 · 日落时分的游戏画面](validation-v15/sunset.jpg)](https://wybaby168.github.io/ricewind/)
 
 ## 开始游玩
 
@@ -18,7 +18,19 @@
 
 <br clear="right">
 
-## 阳菜子 · V14
+## 阳菜子 · V15
+
+[![吸气、微笑、转头、骑行与跑步的游戏画面](art/hinako-v15-motion.jpg)](https://github.com/wybaby168/ricewind/raw/main/validation-v15/summer.mp4)
+
+[看 22 秒游戏短片](https://github.com/wybaby168/ricewind/raw/main/validation-v15/summer.mp4)　·　[查看各时段与动作记录](validation-v15/README.md)
+
+把时间调到「日落」，沿着水渠骑一段路。停稳后切到人物特写，等阳菜子缓过气来。她会轻轻张口吸气，视线先移向远处，接着抬起下巴，嘴角慢慢扬起。坐在车上和下车站立都能看到这组动作。
+
+跑起来时注意她的肩膀和嘴唇。跑步时换气比骑车更快，松开按键后呼吸逐渐放缓。风向改变时，刘海、发尾、领结和裙摆先后转向。侧拍和特写时按前进仍沿原来的方向移动。
+
+细腻画质下，桌面版能看到夕阳穿过树冠。切到特写，焦点落在脸上，远处的田野变柔。手机保留分时光照、山雾、风动和水面反光，省去景深和光束的额外采样。
+
+### 头发和双眼 · V14
 
 [![原画、V13 与 V14 的刘海和双眼特写](art/hinako-v14-eyes.jpg)](art/hinako-v14-eyes.jpg)
 
@@ -35,14 +47,16 @@
 
 ## 性能与验证
 
-| 文件合计 | V13 | V14 |
+[![V14 与 V15 日落对照](art/hinako-v15-light.jpg)](art/hinako-v15-light.jpg)
+
+| 文件合计 | V14 | V15 |
 | --- | ---: | ---: |
-| 手机网页首载 | 7.26 MB | 7.28 MB |
-| 完整离线 HTML | 13.42 MB | 13.45 MB |
+| 手机网页首载 | 7.28 MB | 7.32 MB |
+| 完整离线 HTML | 13.45 MB | 13.49 MB |
 
 网页加载发根、发束范围和 Blender 引导曲线，再按距离生成 503 束或 146 束头发。压缩前后两档共十个模块的渲染数据完全一致。桌面和移动版分别使用不同尺寸的纹理。首载为浏览器选择的文件总大小，实际网络流量受缓存和传输压缩影响。
 
-[角色与动作检查、手机测试范围和网页验证](validation-v14/README.md)　·　[移动版人物特写](validation-v14/mobile-face.jpg)
+[角色与动作检查、手机测试范围和网页验证](validation-v15/README.md)　·　[移动版人物特写](validation-v15/mobile-face.jpg)
 
 ## 开发与美术
 

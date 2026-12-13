@@ -191,16 +191,21 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
     .replace('normal *= faceDirection;','vec3 hinakoView=normalize(vViewPosition); normal=normalize(normal-2.0*min(0.0,dot(normal,hinakoView))*hinakoView);')
     .replace('tbn[0] *= faceDirection;','').replace('tbn[1] *= faceDirection;',''))
    .replace('#include <color_fragment>',`#include <color_fragment>
-    ${atlas?`vec4 fibres=texture2D(hinakoFibreMap,vHinakoLock);
+    ${atlas?`// Filtering by projected strand width damps specular sparkle on moving
+    // subpixel hairs. A single anisotropic sample also serves low detail.
+    float footprint=fwidth(vHinakoLock.x)*1024.;
+    float unresolved=smoothstep(1.2,8.,footprint);
+    vec4 fibres=texture2D(hinakoFibreMap,vHinakoLock,.14+.20*unresolved);
     float layer=floor(vHinakoLock.x*4.);
     float tail=smoothstep(.76,1.,vHinakoLock.y);
     float body=1.-smoothstep(.66,.88,vHinakoLock.y);
     float coverage=min(1.,fibres.a*(1.38-.095*layer-.38*tail));
     coverage=mix(coverage,smoothstep(.04,.87,fibres.a),body*.48);
-    if(coverage<.022) discard;
+    coverage*=smoothstep(.012,.105,coverage);
+    if(coverage<.012) discard;
     diffuseColor.a=coverage;
     diffuseColor.rgb*=fibres.rgb*vec3(1.16,1.13,1.04);
-    float grain=fibres.g-0.47;
+    float grain=(fibres.g-0.47)*(1.-.55*unresolved);
     diffuseColor.rgb*=vec3(1.0)+grain*vec3(.53,.45,.42);`:`float grain=0.;
     diffuseColor.a=vHinakoLock.x;
     if(diffuseColor.a<.025)discard;`}
@@ -232,7 +237,7 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
      reflectedLight.directSpecular+=reflectedLight.directDiffuse*(sheen+rim)*(1.0+grain*1.35);
     #endif`);
  };
- m.customProgramCacheKey=()=>atlas?'hinako-chestnut-v14':'hinako-roots-v14';
+ m.customProgramCacheKey=()=>atlas?'hinako-chestnut-v15':'hinako-roots-v14';
  m.userData.hinakoHair={lod,anisotropy:m.anisotropy,roughness:m.roughness,attribute:'hinakoHairData',version:14,independentMesh:true,faceAtlasUsed:false,proceduralStrandUV:!!atlas,groomVolumeNormalTwoSided:true};return m;
 };
 })();

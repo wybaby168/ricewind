@@ -1,3 +1,13 @@
+# 阳菜子 V15 · 编辑入口
+
+[Blender 工程](hinako-v15.blend)　·　[静态装配](hinako-head-modules-v15.glb)　·　[装配清单](hinako-head-modules-v15.json)　·　[棚拍](../validation-v15/blender-preview.png)　·　[游戏动作](../validation-v15/review.html)
+
+V15 保留 V14 的贝塞尔曲线与双眼装配，更新了牙弓后方的口腔内衬。Blender 工程包含 18 个中性姿态部件、高低两级造型、四组可编辑的头发和打包原画。集合与操作方式沿用下方 V14 的说明。
+
+游戏里由动作控制器驱动眨眼、呼吸和微笑。发丝、领结和裙摆随风运动。检查这些动作可用[游戏短片](../validation-v15/summer.mp4)或运行游戏，制作流程见[开发说明](../START_HERE_中文.md)。
+
+---
+
 # 阳菜子 V14 · 编辑入口
 
 [Blender 工程](hinako-v14.blend)　·　[发型引导线](hinako-v14-guides.blend)　·　[人像渲染](../validation-v14/blender-preview.png)　·　[局部特写](hinako-v14-eyes.jpg)　·　[交互对照](../validation-v14/review.html)　·　[静态模型 GLB](hinako-head-modules-v14.glb)　·　[文件清单](hinako-head-modules-v14.json)
