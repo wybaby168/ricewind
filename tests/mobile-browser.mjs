@@ -63,6 +63,18 @@ try{
  await page.waitForFunction(()=>Ricewind.getState().mode==='walk');
  check((await state()).mode==='walk','brake and dismount');
  await wait(900);
+ const foot=await center('#touchGas');
+ await touch('Start',[foot]);await wait(330);
+ await touch('Move',[[foot[0],foot[1]-57]]);
+ await page.waitForFunction(()=>{const s=Ricewind.getState();return s.mode==='walk'&&s.sprinting&&s.speed>2.;});
+ await wait(510);
+ report.jog=await state();
+ check(report.jog.mode==='walk'&&report.jog.speed>2.0,'upward swipe triggers a real run on foot');
+ await shot('run');
+ await touch('End');
+ await page.waitForFunction(()=>Ricewind.getState().speed<.02);
+ check(!(await state()).sprinting,'releasing the sprint settles into an idle pose');
+ await wait(350);
  for(let n=0;n<3;n++)await page.tap('#cameraBtn');
  await wait(1350);
  check((await state()).render.cameraMode===3,'portrait camera available on narrow screens');

@@ -158,14 +158,15 @@ window.graftHinakoMeshyHead=function(T,options){
   const previousCompile=material.onBeforeCompile,previousKey=material.customProgramCacheKey.bind(material);
   const neckTint=new T.Vector3(...(bodyMaterial.userData.hinakoNeckTint||[1,1,1]));
   material.userData.hinakoNeckVertexColour=!!bodyMaterial.map;
-  material.userData.hinakoComplexion={version:12,neckTint:neckTint.toArray(),restSpace:true};
+  material.userData.hinakoComplexion={version:13,neckTint:neckTint.toArray(),restSpace:true};
   material.onBeforeCompile=function(shader,renderer){
    previousCompile.call(this,shader,renderer);
    shader.uniforms.hinakoNeckTint={value:neckTint};
    const varyings=`varying vec3 vHinakoNeckColor;
     varying float vHinakoNeckBlend;
     varying vec4 vHinakoComplexion;
-    varying vec2 vHinakoSkinUV;\n`;
+    varying vec2 vHinakoSkinUV;
+    varying vec2 vHinakoSheen;\n`;
    shader.vertexShader=varyings+`attribute vec3 hinakoNeckColor;
     attribute float hinakoNeckBlend;
     attribute vec3 hinakoCanonical;
@@ -189,14 +190,17 @@ window.graftHinakoMeshyHead=function(T,options){
     float smile=.73365+4.38*face.x*face.x;
     float crease=(1.0-smoothstep(.00015,.0019,abs(face.y-smile)))*(1.0-smoothstep(.025,.032,face.x));
     vHinakoComplexion=front*vec4(trough,cheek,lips,.83*nostril+.33*crease);
+    float nasal=hinakoRegion(face-vec2(.002,.770),vec2(.012,.021));
+    float orbit=hinakoRegion(face-vec2(.032,.801),vec2(.022,.007));
+    vHinakoSheen=front*vec2(nasal,orbit);
     vHinakoSkinUV=hinakoCanonical.xy+vec2(.38,.17)*hinakoCanonical.z;`);
    shader.fragmentShader=varyings+shader.fragmentShader;
    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
     float trough=vHinakoComplexion.x;
     float cheek=vHinakoComplexion.y;
     float lips=vHinakoComplexion.z;
-    vec3 warmth=vec3(1.11,1.078,1.13)+vec3(.105,-.017,.015)*cheek;
-    warmth+=vec3(.39,.52,.53)*trough+vec3(.075,.022,.060)*lips;
+    vec3 warmth=vec3(1.25,1.16,1.18)+vec3(.105,-.020,.018)*cheek;
+    warmth+=vec3(.19,.23,.22)*trough+vec3(.17,.033,.124)*lips;
     // Subtle, band-limited grain in facial rest space. Fade it out well
     // before a cell becomes a subpixel, especially during camera motion.
     vec2 cell=vHinakoSkinUV*1440.0;
@@ -204,16 +208,17 @@ window.graftHinakoMeshyHead=function(T,options){
     vec3 h=fract(floor(cell).xyx*vec3(.1031,.1030,.0973));
     h+=dot(h,h.yzx+33.33);
     float pore=(fract((h.x+h.y)*h.z)-.5)*area;
-    warmth+=pore*.084*(cheek+trough*.3);
+    warmth+=pore*.115*(cheek+trough*.3+vHinakoSheen.x*.35);
+    warmth-=vec3(.10,.12,.11)*vHinakoSheen.y;
     warmth*=vec3(1.0)-vHinakoComplexion.w*vec3(.95,1.05,1.03);
     float seam=clamp(vHinakoNeckBlend,.0,1.0);
     diffuseColor.rgb=mix(diffuseColor.rgb*warmth,vHinakoNeckColor,seam);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-    roughnessFactor=mix(clamp(roughnessFactor*(.925-.13*lips)+pore*.048*cheek,.36,.95),roughnessFactor,seam);`);
+    roughnessFactor=mix(clamp(roughnessFactor*(.858-.156*lips-.135*vHinakoSheen.x-.085*vHinakoSheen.y)+pore*.059*cheek,.325,.91),roughnessFactor,seam);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',
     'vec3 hinakoNeckGeometricNormal=normal;\n#include <normal_fragment_maps>\nnormal=normalize(mix(normal,hinakoNeckGeometricNormal,seam));');
   };
-  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v12';material.needsUpdate=true;
+  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v13';material.needsUpdate=true;
  }
 
  // Local diffusion approximation for skin under a directional sun. The

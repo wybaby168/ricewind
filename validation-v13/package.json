@@ -1,0 +1,179 @@
+{
+  "version": "13.0.0",
+  "passed": true,
+  "hostBytes": 42036,
+  "indexSHA256": "3bda08a3b50315b04635fbe3d7491ee3a3ff737b8e0869b7833984ca371221fc",
+  "profiles": {
+    "desktop": {
+      "bytes": 10390699,
+      "models": {
+        "rig": {
+          "sourceSHA256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+          "imageSizes": [
+            [
+              1024,
+              1024
+            ],
+            [
+              2048,
+              2048
+            ]
+          ],
+          "preservedViews": 635
+        },
+        "head": {
+          "sourceSHA256": "37f22ae43e4f894b4eaa1605ae9e363c078ea436380232b16c530f913b19fbf2",
+          "imageSizes": [
+            [
+              2048,
+              2048
+            ],
+            [
+              2048,
+              2048
+            ],
+            [
+              2048,
+              2048
+            ]
+          ],
+          "preservedViews": 8
+        },
+        "hair": {
+          "sourceSHA256": "50be6c6c38b830af8316f0fae3d6112f8d520cfbfd091a645a21c1ebc93bc739",
+          "preservedViews": 20,
+          "guideBounds": 8
+        },
+        "oral": {
+          "sourceSHA256": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31",
+          "imageSizes": [
+            [
+              512,
+              512
+            ]
+          ],
+          "preservedViews": 8
+        }
+      }
+    },
+    "mobile": {
+      "bytes": 7258707,
+      "models": {
+        "rig": {
+          "sourceSHA256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+          "imageSizes": [
+            [
+              768,
+              768
+            ],
+            [
+              1536,
+              1536
+            ]
+          ],
+          "preservedViews": 635
+        },
+        "head": {
+          "sourceSHA256": "37f22ae43e4f894b4eaa1605ae9e363c078ea436380232b16c530f913b19fbf2",
+          "imageSizes": [
+            [
+              1536,
+              1536
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "preservedViews": 8
+        },
+        "hair": {
+          "sourceSHA256": "50be6c6c38b830af8316f0fae3d6112f8d520cfbfd091a645a21c1ebc93bc739",
+          "preservedViews": 20,
+          "guideBounds": 8
+        },
+        "oral": {
+          "sourceSHA256": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31",
+          "imageSizes": [
+            [
+              512,
+              512
+            ]
+          ],
+          "preservedViews": 8
+        }
+      }
+    }
+  },
+  "offline": {
+    "bytes": 13423454,
+    "sha256": "c64025e0d269c02d503cb9aee9ea598b287ac37ddf0d8a100fa1678ad60b6439"
+  },
+  "sourceModules": 18,
+  "artifacts": {
+    "./assets/ricewind-ee0d0262c143.js": {
+      "bytes": 1248258,
+      "sha256": "ee0d0262c14303faf54d8868177b8dfff6adc5d296f7d72012dca2bc99da70b9"
+    },
+    "./assets/bark-0fbc49b723d8.webp": {
+      "bytes": 131574,
+      "sha256": "0fbc49b723d85124168371ff8c4d10c3cfb6134be7573550abb3ccf910e28205"
+    },
+    "./assets/road-cc6ffdf5deec.webp": {
+      "bytes": 124134,
+      "sha256": "cc6ffdf5deec4857ecb2058037f5fdb651d5367f609074f4cb76da04ae23a09e"
+    },
+    "./assets/wood-38c38818716f.webp": {
+      "bytes": 78582,
+      "sha256": "38c38818716ff3b2c83b566790375c9c48f43dca3b3603f91187529ac538f87a"
+    },
+    "./assets/roof-fcbaa0c579a7.webp": {
+      "bytes": 83746,
+      "sha256": "fcbaa0c579a7236fd67654efc13ec45f079477ea917810a8e4bea8eb5825b24e"
+    },
+    "./assets/ground-1b2eb82625a0.webp": {
+      "bytes": 129678,
+      "sha256": "1b2eb82625a0b781794d7badff48689e0bde8a1e2ac6bf420cad57ac6b060d93"
+    },
+    "./assets/fabric-2f25d1470809.webp": {
+      "bytes": 102380,
+      "sha256": "2f25d1470809942eaa6893a945c43757488f1a3f855d4f5520b64d508f5cb2e0"
+    },
+    "./assets/hair-ce7e1dd25bda.webp": {
+      "bytes": 37178,
+      "sha256": "ce7e1dd25bda80b3a3df0774b92672694893e7aa04373e7afbec49709f41e601"
+    },
+    "./assets/mountainPanorama-ecb0c8407143.webp": {
+      "bytes": 488586,
+      "sha256": "ecb0c8407143e7aac73015bc42c3bdacf6b5c085ed83333d52b69937a14de3ec"
+    },
+    "./assets/rig-70b43f9f0dc7.bin": {
+      "bytes": 3424486,
+      "sha256": "70b43f9f0dc7ef3e0279e9c902719e1ab7a2a75ac2957c26200c1678843576bd"
+    },
+    "./assets/head-19e4f7374b9f.bin": {
+      "bytes": 3980781,
+      "sha256": "19e4f7374b9f21abe690dc4a22b9f025525bac338e9dc7a329020bbeb191d5b4"
+    },
+    "./assets/hair-933ace6ec167.bin": {
+      "bytes": 160258,
+      "sha256": "933ace6ec16781a7fca752cc70bf770d2bc44b31418003ffa49c700493c511d7"
+    },
+    "./assets/oral-2423e8b4df55.bin": {
+      "bytes": 359022,
+      "sha256": "2423e8b4df5515687a5afe6a368852970cab84636979d29876e3aa94322716b3"
+    },
+    "./assets/rig-a1cea00d94b0.bin": {
+      "bytes": 2441572,
+      "sha256": "a1cea00d94b0f7abf04197ebfce97bf9487876d25ff8a2eb9e68abdab718c8d6"
+    },
+    "./assets/head-9b8c51e2dcf3.bin": {
+      "bytes": 1831703,
+      "sha256": "9b8c51e2dcf3eea7f81c6d20545660985a1850e873a6629caeaa6b9909d811eb"
+    }
+  }
+}

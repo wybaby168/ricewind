@@ -207,7 +207,7 @@ function setLabel(id,text){const node=$(id);if(node.textContent!==text)node.text
 function updateUI(){
  const s=activeActor(),walking=play.mode==='walk',compact=compactUI();
  document.body.classList.toggle('compact',compact);$('speed').textContent=(Math.abs(s.speed||0)*(walking?1:3.6)).toFixed(1);$('speedUnit').textContent=walking?'m/s':'km/h';
- const indoor=world.houses?.find(h=>h.id===s.indoorId);$('surface').textContent=indoor?indoor.name:walking?'阳菜子 · 散步':surfaces[s.surface]||'田野';
+ const indoor=world.houses?.find(h=>h.id===s.indoorId);$('surface').textContent=indoor?indoor.name:walking?(s.sprinting&&s.speed>1.8?'阳菜子 · 跑步':'阳菜子 · 散步'):surfaces[s.surface]||'田野';
  $('grade').textContent=walking?(indoor?'屋里坐坐':'听听田野的声音'):(((s.grade||0)*100>=0?'+':'')+Math.round((s.grade||0)*100)+'% 坡度');
  $('staminaFill').style.width=(s.stamina*100)+'%';totalDistance=baselineDistance+physics.state.distance;$('distance').textContent=(totalDistance/1000).toFixed(2)+' km';
  $('stampCount').textContent=visited.length+' / '+world.landmarks.length;[...$('pips').children].forEach((p,i)=>p.classList.toggle('done',visited.includes(i)));
@@ -218,7 +218,7 @@ function updateUI(){
  const bikeDistance=Math.hypot(s.x-play.bikePark.x,s.z-play.bikePark.z);$('mapfooter').textContent=walking?'自行车在 '+Math.round(bikeDistance)+' m 外':next?'下一处风景，'+Math.round(d)+' m':'好风景，不止这五处';
  let note='';if(!walking){if(s.slip>.22&&s.speed>2)note='轮胎正在打滑 · 松开加速，缓缓回正';else if(s.surface==='water')note=compact?'水田阻力大，可从设置回到小路':'浅水田阻力较大 · 按 R 可回到小路';else if(s.surface==='mud'||s.surface==='grass')note=compact?'草地泥泞，停稳后可下车':'草地与泥地更费力 · 可以停车后按 F 下车';else if(s.stamina<.15)note='松一松脚踏，让体力恢复'}
  $('surface-note').textContent=note;$('surface-note').classList.toggle('visible',!!note&&started&&cameraMode!==3);
- $('windlabel').textContent='东南风 '+env.wind.toFixed(1)+' m/s';$('modeBadge').textContent=walking?'散步中':'骑行中';$('memoryCount').textContent=play.progress.collected;
+ $('windlabel').textContent='东南风 '+env.wind.toFixed(1)+' m/s';$('modeBadge').textContent=walking?(s.sprinting&&s.speed>1.8?'跑步中':'散步中'):'骑行中';$('memoryCount').textContent=play.progress.collected;
  $('cameraLabel').textContent=indoor?'老屋全景 · WASD 散步':['跟随镜头','风景镜头','侧拍镜头','人物特写'][cameraMode]+' · 拖动可环顾';
  setLabel('mountBtn',compact?(walking?'上车':Math.abs(s.speed)>.6?'停稳下车':'下车'):walking?'F · 回到车上':Math.abs(s.speed)>.6?'F · 停稳后下车':'F · 下车走走');
  $('greetBtn').disabled=!walking||Math.abs(s.speed||0)>.12||rider.transitioning||gameTime<gestureUntil;$('greetBtn').title=walking?'站定后，和阳菜子打个招呼 · G':'停稳下车后可以打招呼 · G';
@@ -465,8 +465,9 @@ function syncAvatar(dt){
  rider.character.position.set(s.x,s.y,s.z);rider.character.rotation.order='YXZ';rider.character.rotation.set(mode==='ride'?(s.pitch||0):0,s.heading,mode==='ride'?(s.lean||0):0);
  if(gesture==='greet'&&Math.abs(s.speed||0)>.14){gesture='';gestureUntil=0;}
  const cameraDistance=camera&&rider.getHeadPosition?camera.position.distanceTo(rider.getHeadPosition(avatarHeadTarget)):1;
- const motionState={...s,windDirection:env.windDirection,windSpeed:s.indoorId?env.wind*.12:env.wind,quality,cameraDistance};
- if(mode==='ride')rider.update(motionState,dt,gameTime);else{rider.updateBike?.(b);rider.updateWalk({...motionState,gesture:gameTime<gestureUntil?gesture:''},dt,gameTime);}
+ const motionState={...s,windDirection:env.windDirection,windSpeed:s.indoorId?env.wind*.12:env.wind,quality,cameraDistance,
+   gazeTarget:started&&cameraMode===3&&!s.indoorId?camera.position:null};
+ if(mode==='ride')rider.update(motionState,dt,gameTime);else{rider.updateBike?.(b);rider.updateWalk({...motionState,getWalkGround:world.getWalkGround,gesture:gameTime<gestureUntil?gesture:''},dt,gameTime);}
 }
 function toggleMount(){if(!started)start();if(paused||settings||memoryOpen)return;const result=play.toggleMount();if(result.ok)clearInputs();processGameplayEvents();syncAvatar(0);updateUI();persist()}
 function greet(){

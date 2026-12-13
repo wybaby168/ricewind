@@ -17,7 +17,7 @@ args = parser.parse_args()
 output = args.out.resolve()
 output.mkdir(parents=True, exist_ok=True)
 records = []
-for name in ['hinako-game.glb', 'hinako-head-v12.glb', 'hinako-bob-v12.glb', 'hinako-oral.glb']:
+for name in ['hinako-game.glb', 'hinako-head-v13.glb', 'hinako-bob-v13.glb', 'hinako-oral.glb']:
     source = root / 'src/assets' / name
     blob = source.read_bytes()
     magic, version, length = struct.unpack_from('<III', blob)

@@ -8,7 +8,7 @@ const rider=await createCharacter(),{headGraft:graft,face,secondary,meshes,bones
 const checks=[],check=(name,passed,detail={})=>checks.push({name,passed,...detail});
 const modules=graft.hairModules;
 check('head and hair are real independent meshes',!!modules&&modules.meshes.length>=10,{modules:modules?.metrics.modules,meshCount:modules?.meshes.length});
-if(artVersion===12){
+if(artVersion>=12){
  const clip=modules.clip;
  check('temple barrette has its own mesh and stays attached to the head skeleton',
     clip?.isSkinnedMesh&&clip.geometry.index.count>=60&&clip.skeleton===graft.root.skeleton&&clip.bindMatrix.equals(graft.root.bindMatrix));

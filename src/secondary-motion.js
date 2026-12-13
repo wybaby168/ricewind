@@ -183,7 +183,7 @@
       if(!(dt>0)&&!reactivated)return;
       const step=clamp(dt,0,.1);accumulator+=step;normalAccumulator+=step;if(state.quality&&state.quality!==quality)setQuality(state.quality);
       const interval=quality==='low'?1/15:quality==='medium'?1/24:1/30,windDue=accumulator>=interval;
-      const ride=clamp(Number.isFinite(state.rideBlend)?state.rideBlend:state.mode==='ride'?1:0),poseActive=ride>.001||smoothedRide>.001||Math.abs(finite(state.speed))>.05;
+      const ride=clamp(Number.isFinite(state.rideBlend)?state.rideBlend:state.mode==='ride'?1:0),poseActive=ride>.001||smoothedRide>.001||Math.abs(finite(state.speed))>.05||state.walkWeight>.015;
       // Knee clearance follows every articulated pose. Quality throttles the
       // free wind motion, never the skirt's contact with a moving leg.
       if(!windDue&&!poseActive&&!reactivated)return;
@@ -192,6 +192,7 @@
       const direction=finite(state.windDirection,.8)-finite(state.heading),ambient=Math.max(0,finite(state.windSpeed,2.4)),speed=clamp(finite(state.speed),-3,15);
       const wx=Math.sin(direction)*ambient,wz=Math.cos(direction)*ambient-speed*.65,windBlend=1-Math.exp(-elapsed*4.2);filteredX=mix(filteredX,wx,windBlend);filteredZ=mix(filteredZ,wz,windBlend);
       const strength=clamp(Math.hypot(filteredX,filteredZ)/7,0,1.8),length=Math.max(.2,Math.hypot(filteredX,filteredZ)),windX=filteredX/length,windZ=filteredZ/length,gust=.79+.14*Math.sin(time*.79)+.07*Math.sin(time*1.73);
+      const running=(1-smoothedRide)*(state.runWeight??smooth(1.65,2.7,Math.abs(speed)));
       actor.updateWorldMatrix(true,true);actorInverse.copy(actor.matrixWorld).invert();for(const record of records)if(record.visibleNow){record.mesh.updateMatrixWorld(true);record.mesh.skeleton?.update();}currentCapsules(speed);
       const normalDue=normalAccumulator>=(quality==='low'?1/6:quality==='medium'?1/10:1/15);if(normalDue)normalAccumulator=0;
       let maxWind=0,maxCorrection=0,maxHair=0,maxSkirt=0,maxCollar=0;stats.updatedRecords=0;stats.skippedHiddenRecords=0;stats.visibleActiveVertices=0;stats.reactivatedRecords=0;
@@ -224,6 +225,8 @@
         let positiveY=waist.y-.4,negativeY=waist.y-.4,positiveZ=waist.z,negativeZ=waist.z,kneeX=.14;
         for(const entry of knees){const q=entry.position;if(!q)continue;const qx=q.x??q[0],qy=q.y??q[1],qz=q.z??q[2];if(qx>=waist.x){positiveY=qy;positiveZ=qz;}else{negativeY=qy;negativeZ=qz;}kneeX=Math.max(kneeX,Math.abs(qx-waist.x));}
         const positiveHemY=clamp(positiveY+.05,waist.y-.23,waist.y+.13),negativeHemY=clamp(negativeY+.05,waist.y-.23,waist.y+.13),positiveHemZ=clamp(positiveZ+.065,waist.z+.22,waist.z+.52),negativeHemZ=clamp(negativeZ+.065,waist.z+.22,waist.z+.52),skirtLength=.469*metresPerCanonical;
+        const leadingZ=Math.max(positiveZ,negativeZ),leadingY=positiveZ>negativeZ?positiveY:negativeY;
+        const liftFront=smooth(.11,.31,leadingZ-waist.z)*running;
         for(const i of record.active){
           if(!recordWindDue&&record.regions[i]<=.35)continue;
           const j=i*3,x=c[j],y=c[j+1],z=c[j+2],h=w[j],s=w[j+1],collar=w[j+2],v=record.progress[i],pk=i*9,pp=record.poseParameters;
@@ -234,9 +237,16 @@
             const front=pp[pk],back=pp[pk+1],sin=pp[pk+2],sideBlend=clamp(.5+sin*.72);
             if(smoothedRide<.999&&v>.015){
               const legY=mix(negativeY,positiveY,sideBlend),legZ=mix(negativeZ,positiveZ,sideBlend),forward=smooth(.13,.29,legZ-waist.z),backward=smooth(.13,.29,waist.z-legZ);
+              // Carry the pleats across the leading thigh. Lifting only the
+              // vertices directly over the knee makes a stretched pocket at
+              // the hem and lets the cloth intersect the other leg.
+              const across=positiveZ>negativeZ?sideBlend:1-sideBlend;
+              const drape=liftFront*(.61+.39*across);
               const lift=Math.max(0,legY+.065-(waist.y-skirtLength));
-              target.y+=(front*forward+back*backward)*lift*pp[pk+4];
-              target.z+=(front*forward*Math.max(0,legZ+.11-waist.z-.18*metresPerCanonical)-back*backward*Math.max(0,waist.z-.18*metresPerCanonical-legZ+.09))*pp[pk+5];
+              const frontLift=mix(forward*lift,Math.max(0,leadingY+.102-(waist.y-skirtLength)),drape);
+              const hemZ=mix(forward*Math.max(0,legZ+.11-waist.z-.18*metresPerCanonical),Math.max(0,leadingZ+.064-waist.z-.18*metresPerCanonical),drape);
+              target.y+=(front*frontLift+back*(backward*lift+.024*running))*pp[pk+4];
+              target.z+=(front*hemZ-back*(backward*Math.max(0,waist.z-.18*metresPerCanonical-legZ+.09)+.054*running))*pp[pk+5];
             }
             if(smoothedRide>.001&&v>.015){
               const frontHemY=mix(negativeHemY,positiveHemY,sideBlend),frontHemZ=mix(negativeHemZ,positiveHemZ,sideBlend);

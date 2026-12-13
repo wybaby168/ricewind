@@ -53,7 +53,41 @@ function assemble(doc, views) {
   bin.writeUInt32LE(size);bin.write('BIN',4);
   return Buffer.concat([head,json,bin,...chunks]);
 }
+// V13 re-combs the eight outer Meshy shells into curved fibre panels. The
+// solver samples only their AABBs. Keep the ordered transform nodes and
+// bounds, plus both complete scalp meshes and all their original attributes.
+// Never discard the source from art/ or the authoring GLBs.
+function packGroom(source) {
+  const {doc,views}=inspect(source);
+  assert.equal(doc.extras.hinakoPreparedWig.version,13);
+  assert.equal(doc.nodes.length,10);
+  const meshes=[],accessors=[],bufferViews=[],payload=[];
+  const keep=index=>{
+    const a=doc.accessors[index],v=a.bufferView;
+    const bufferView=bufferViews.push(doc.bufferViews[v])-1;
+    payload.push(views[v]);
+    return accessors.push({...a,bufferView})-1;
+  };
+  for(const node of doc.nodes) {
+    const mesh=doc.meshes[node.mesh],p=mesh.primitives[0];
+    assert.equal(mesh.primitives.length,1);
+    if(node.extras.hinakoHairModule==='roots') {
+      const attributes=Object.fromEntries(Object.entries(p.attributes).map(([k,i])=>[k,keep(i)]));
+      const indices=keep(p.indices);
+      node.mesh=meshes.push({...mesh,primitives:[{...p,attributes,indices}]})-1;
+    }else{
+      const {min,max}=doc.accessors[p.attributes.POSITION];
+      assert(min.length===3&&max.length===3&&[...min,...max].every(Number.isFinite));
+      node.extras.hinakoGuideBounds={min,max};
+      delete node.mesh;
+    }
+  }
+  assert.equal(meshes.length,2);
+  Object.assign(doc,{meshes,accessors,bufferViews});
+  return gzipSync(assemble(doc,payload),{level:9});
+}
 export async function packModel(name,source,profile) {
+  if(name==='hair')return packGroom(source);
   const rules=profiles[profile][name];
   if(!rules) return gzipSync(source,{level:9});
   const {doc,views}=inspect(source);

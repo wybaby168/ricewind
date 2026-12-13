@@ -1,6 +1,6 @@
 // Run the production assembly with its actual skeleton, without a renderer.
 import assert from 'node:assert/strict';
-process.env.RICEWIND_ART_VERSION='12';
+process.env.RICEWIND_ART_VERSION??='12';
 const {THREE:T,createCharacter}=await import('./character-runtime.mjs');
 const rider=await createCharacter();
 const {headGraft:graft,bones}=rider.parts,hair=graft.hairModules,{clip}=hair;

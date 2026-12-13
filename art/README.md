@@ -1,10 +1,20 @@
-# 阳菜子 V12 · 编辑入口
+# 阳菜子 V13 · 编辑入口
+
+[交互对照页](../validation-v13/review.html)　·　[游戏模型对照图](hinako-v13-review.jpg)　·　[Blender 棚拍](../validation-v13/blender-preview.png)　·　[Blender 工程](hinako-v13.blend)　·　[静态 GLB](hinako-head-modules-v13.glb)　·　[模型清单](hinako-head-modules-v13.json)
+
+V13 工程有 18 个游戏部件、两级可编辑头模和 4 组发丝曲线。打开后按 F12 查看 Cycles 效果。两级头模各有 8 个造型形态键和一个用于保护薄三角面的修正键。集合 01 的刘海、左右侧发和后发各有 `Sweep` 和 `Lift`，默认值为零。
+
+WebGL 使用与静态 GLB 相同的中性装配和发丝图集，另由游戏驱动注视、眨眼、表情和风动。集合 04 的 1,839 条细发仅在 Blender 中渲染。游戏的各向异性高光和眼部着色使用自定义着色器，灯光和材质效果与棚拍有差别。体积较小的发型传输文件由制作资源自动生成，原模型仍在 `src/assets/`。
+
+[制作与验证步骤](../START_HERE_中文.md)包含文件位置、重建命令和动作测试。保留自己的手工修改副本后再运行重建命令，脚本会重新写入同名输出文件。
+
+## V12 留档
 
 [原画对照](hinako-v12-review.jpg)　·　[Blender 工程](hinako-v12.blend)　·　[静态 GLB](hinako-head-modules-v12.glb)　·　[模型清单](hinako-head-modules-v12.json)
 
 V12 从运行时装配导出 18 个可分别选择的网格。独立发夹名为 `Hair_Clip`，新增的 68 束微睫毛与眼睑内缘共用一个网格。左右眼、口腔、头颈和五组发片保留各自的材质与装配关系。工程里另有两级带形态键的头部编辑副本，默认隐藏。
 
-请按[开发与模型制作说明](../START_HERE_中文.md)中的顺序重建。下文保留上一版的网格分组与导出方式，只适用于 V11 快照。
+下文保留 V11 的网格分组与导出方式。
 
 ---
 

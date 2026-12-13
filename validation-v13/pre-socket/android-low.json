@@ -1,0 +1,176 @@
+{
+  "platform": "Android 15",
+  "browser": "Kiwi 137.0.7337.0",
+  "connection": "Local HTTP over USB",
+  "measurement": "requestAnimationFrame delivery while visible, after warmup",
+  "tests": {
+    "ride": {
+      "before": {
+        "mode": "ride",
+        "quality": "low",
+        "asset": "mobile",
+        "x": 8.309531445148366,
+        "z": -110.19652038272794,
+        "speed": 3.023883713841848,
+        "sprint": false,
+        "camera": 0,
+        "lost": false,
+        "scale": 1,
+        "screen": [
+          412,
+          804
+        ],
+        "version": "13.0.0",
+        "isVisible": true
+      },
+      "sample": {
+        "seconds": 4.007909,
+        "renderedFPS": 45.16070599407322,
+        "frames": 181,
+        "rafFPS": 45.16070599407322,
+        "p95IntervalMs": 32.983000000000175,
+        "avgTriangles": 450333
+      },
+      "after": {
+        "mode": "ride",
+        "quality": "low",
+        "asset": "mobile",
+        "x": 19.220500796370683,
+        "z": -110.34904100999455,
+        "speed": 1.6709564356749658,
+        "sprint": false,
+        "camera": 0,
+        "lost": false,
+        "scale": 1,
+        "screen": [
+          412,
+          804
+        ],
+        "version": "13.0.0",
+        "isVisible": true
+      }
+    },
+    "run": {
+      "before": {
+        "mode": "walk",
+        "quality": "low",
+        "asset": "mobile",
+        "x": 22.89738652584136,
+        "z": -109.54031660581745,
+        "speed": 3.050000000000199,
+        "sprint": true,
+        "cycle": 0.7500349017510218,
+        "runWeight": 0.9999061850631183,
+        "camera": 0,
+        "lost": false,
+        "scale": 1,
+        "screen": [
+          412,
+          804
+        ],
+        "version": "13.0.0",
+        "isVisible": true
+      },
+      "sample": {
+        "seconds": 5.418031999999999,
+        "renderedFPS": 46.88049092364165,
+        "frames": 254,
+        "rafFPS": 46.88049092364165,
+        "p95IntervalMs": 32.983000000000175,
+        "avgTriangles": 342534
+      },
+      "after": {
+        "mode": "walk",
+        "quality": "low",
+        "asset": "mobile",
+        "x": 39.645333644968574,
+        "z": -109.77443011498298,
+        "speed": 3.049999999999718,
+        "sprint": true,
+        "cycle": 0.009350563171840687,
+        "runWeight": 0.9999999999999999,
+        "camera": 0,
+        "lost": false,
+        "scale": 1,
+        "screen": [
+          412,
+          804
+        ],
+        "version": "13.0.0",
+        "isVisible": true
+      }
+    },
+    "portrait": {
+      "before": {
+        "mode": "walk",
+        "quality": "low",
+        "asset": "mobile",
+        "x": 41.859908955238964,
+        "z": -109.80538688926967,
+        "speed": 0,
+        "sprint": false,
+        "cycle": 0.15833881583287923,
+        "runWeight": 1.735141237365955e-27,
+        "camera": 3,
+        "lost": false,
+        "scale": 1,
+        "screen": [
+          412,
+          804
+        ],
+        "version": "13.0.0",
+        "isVisible": true
+      },
+      "sample": {
+        "seconds": 4.205957000000002,
+        "renderedFPS": 87.97046665003941,
+        "frames": 370,
+        "rafFPS": 87.97046665003941,
+        "p95IntervalMs": 32.98399999999674,
+        "avgTriangles": 441269
+      },
+      "after": {
+        "mode": "walk",
+        "quality": "low",
+        "asset": "mobile",
+        "x": 41.859908955238964,
+        "z": -109.80538688926967,
+        "speed": 0,
+        "sprint": false,
+        "cycle": 0.15833881583287923,
+        "runWeight": 2.9243470726865386e-53,
+        "camera": 3,
+        "lost": false,
+        "scale": 1,
+        "screen": [
+          412,
+          804
+        ],
+        "version": "13.0.0",
+        "isVisible": true
+      }
+    }
+  },
+  "runtime": "/assets/ricewind-5ed0d90c2268.js",
+  "stopped": {
+    "mode": "walk",
+    "quality": "low",
+    "asset": "mobile",
+    "x": 41.859908955238964,
+    "z": -109.80538688926967,
+    "speed": 0,
+    "sprint": false,
+    "cycle": 0.15833881583287923,
+    "runWeight": 6.90246251391159e-10,
+    "camera": 0,
+    "lost": false,
+    "scale": 1,
+    "screen": [
+      412,
+      804
+    ],
+    "version": "13.0.0",
+    "isVisible": true
+  },
+  "passed": true
+}

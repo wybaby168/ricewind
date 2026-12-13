@@ -4757,73 +4757,100 @@ window.applyHinakoHairMaterial=function(T,options){
 window.HinakoHairFinish={hairMask,finishColour};
 })();
 
-/* V12 chestnut bob. Angular waves are band-limited in screen space so
- * the fine strands subside into the lock colour as the camera pulls back. */
+/* V13 fibre atlas. Each strip follows one curve in the groom. The eight
+ * patterns run from dense undercoat to broken, backlit outer wisps. */
 (function(){
 'use strict';
-window.createHinakoIndependentHairMaterial=function(T,{lod='high'}={}){
- const material=new T.MeshPhysicalMaterial({color:0x30241f,roughness:.54,metalness:0,anisotropy:.55,clearcoat:0,specularIntensity:.46,side:T.DoubleSide});
- material.name='阳菜子 · 独立棕发纤维 · '+lod;material.anisotropyRotation=0;
- const settings={gain:1,roughness:.54,anisotropy:.55,normalStrength:1,specular:[.019,.0175,.016],specularF90:.42};
- material.onBeforeCompile=function(shader){
-  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 hinakoHairData; attribute vec3 hinakoCanonical;\nvarying vec4 vHinakoIndependentFlow;\nvarying vec3 vHinakoFibreUV;')
-   .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvec3 hinakoFibreDirection=hinakoHairData.yzw;')
-   .replace('#include <skinnormal_vertex>','#include <skinnormal_vertex>\n#ifdef USE_SKINNING\nhinakoFibreDirection=(skinMatrix*vec4(hinakoFibreDirection,0.0)).xyz;\n#endif')
-   .replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\nvHinakoIndependentFlow=vec4(normalize((modelViewMatrix*vec4(hinakoFibreDirection,0.0)).xyz),hinakoHairData.x);\nvHinakoFibreUV=hinakoCanonical;');
-  shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vHinakoIndependentFlow;\nvarying vec3 vHinakoFibreUV;')
-   // These open sheets already carry outward groom-volume normals. Applying
-   // Three's per-sheet backface flip breaks that field into dark slivers where
-   // a thin generated lock folds over. Reflect only a back-facing view
-   // component so the groom's upward lobe is not inverted into black stripes.
-   // This is a thin-sheet shading approximation, not a physical strand BSDF.
-   // Index winding is still audited in the offline groom bake.
+window.createHinakoFibreMap=function(T){
+ const stripe=128,width=stripe*8,height=128,data=new Uint8Array(width*height*4);
+ let seed=136779;
+ function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ for(let tile=0;tile<8;tile++){
+  const group=tile>>1,count=[176,106,43,17][group];
+  for(let j=0;j<height;j++){
+   for(let x=0;x<stripe;x++){
+    const k=(j*width+tile*stripe+x)*4;
+    data[k]=185;data[k+1]=184;data[k+2]=182;
+   }
+  }
+  for(let i=0;i<count;i++){
+   const centre=(i+random())/count,base=5+(stripe-10)*centre;
+   const stop=1-[.052,.091,.100,.108][group]*random()-.027*(2*centre-1)**2;
+   const curl=(random()-.5)*.084,shift=random()*6;
+   const colour=135+random()*92,highlight=22*random(),radius=[1.8,1.42,1.28,1.19][group]*(.75+.53*random());
+   for(let y=0;y<height;y++){
+    const t=y/(height-1),u=t/stop;
+    if(u>=1)break;
+    const p=base+Math.sin(5*t+shift)*1.4+t*t*stripe*curl+2.6*Math.sin(3*t+tile+centre*9);
+    const span=radius*(1-.90*clamp((u-.90)*10));
+    const rootFade=clamp(t*99),opacity=clamp((1-u)*65)*rootFade;
+    for(let x=Math.max(1,Math.floor(p-span));x<=Math.min(stripe-2,Math.ceil(p+span));x++){
+     const alpha=clamp(span+.55-Math.abs(x-p))*opacity;
+     const k=(y*width+tile*stripe+x)*4;
+     const brightness=colour+highlight*(1-Math.abs(x-p)/radius);
+     data[k]+=Math.round((brightness-data[k])*alpha);
+     data[k+1]+=Math.round((brightness*.988-data[k+1])*alpha);
+     data[k+2]+=Math.round((brightness*.965-data[k+2])*alpha);
+     data[k+3]+=Math.round((255-data[k+3])*alpha);
+    }
+   }
+  }
+ }
+ const tex=new T.DataTexture(data,width,height,T.RGBAFormat);
+ tex.colorSpace=T.SRGBColorSpace;tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearMipmapLinearFilter;
+ tex.anisotropy=4;tex.generateMipmaps=true;tex.flipY=false;tex.needsUpdate=true;
+ tex.name='阳菜子 · 分束发丝';return tex;
+};
+window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}){
+ const m=new T.MeshPhysicalMaterial({color:atlas?0x3c3030:0x241c1c,roughness:.49,metalness:0,anisotropy:.55,clearcoat:0,specularIntensity:.48,side:T.DoubleSide,vertexColors:!!atlas,alphaToCoverage:!!atlas});
+ if(atlas)m.color.multiplyScalar(3);
+ m.name=atlas?'阳菜子 · 轻透栗发 · '+lod:'阳菜子 · 发根层 · '+lod;
+ m.hinakoFibreMap=atlas;
+ m.onBeforeCompile=function(shader,renderer){
+  if(atlas)shader.uniforms.hinakoFibreMap={value:atlas};
+  // Maintain a dense core when the mip chain averages thin fibres over
+  // several MSAA samples. Sparse ends retain continuous edge coverage.
+  const aa=!!renderer?.getContext?.()?.getContextAttributes?.()?.antialias;
+  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 hinakoHairData;\nvarying vec4 vHinakoFlow;\nvarying vec2 vHinakoLock;')
+   .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvec3 hinakoDirection=hinakoHairData.yzw;')
+   .replace('#include <skinnormal_vertex>','#include <skinnormal_vertex>\n#ifdef USE_SKINNING\nhinakoDirection=(skinMatrix*vec4(hinakoDirection,0.0)).xyz;\n#endif')
+   .replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\nvHinakoFlow=vec4(normalize((modelViewMatrix*vec4(hinakoDirection,0.0)).xyz),hinakoHairData.x);\nvHinakoLock=uv;');
+  shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vHinakoFlow;\nvarying vec2 vHinakoLock;'+(atlas?'\nuniform sampler2D hinakoFibreMap;':''))
    .replace('#include <normal_fragment_begin>',T.ShaderChunk.normal_fragment_begin
-    .replace('normal *= faceDirection;','vec3 hinakoVolumeView=normalize(vViewPosition); normal=normalize(normal-2.0*min(0.0,dot(normal,hinakoVolumeView))*hinakoVolumeView);')
-    .replace('tbn[0] *= faceDirection;','tbn[0] *= 1.0;')
-    .replace('tbn[1] *= faceDirection;','tbn[1] *= 1.0;'))
+    .replace('normal *= faceDirection;','vec3 hinakoView=normalize(vViewPosition); normal=normalize(normal-2.0*min(0.0,dot(normal,hinakoView))*hinakoView);')
+    .replace('tbn[0] *= faceDirection;','').replace('tbn[1] *= faceDirection;',''))
    .replace('#include <color_fragment>',`#include <color_fragment>
-    // Use the bind surface so neighbouring sheets agree even at the UV
-    // seam. Integer angular frequencies also meet at the back of the bob.
-    vec3 groom=vHinakoFibreUV;
-    float ang=atan(groom.x,groom.z+0.025);
-    float lengthwise=(groom.y-0.82)*23.0;
-    float turn=ang-0.044*sin(ang*3.0+lengthwise);
-    float along=turn+0.016*sin(12.0*turn+lengthwise)+0.011*sin(17.0*turn-lengthwise);
-    vec4 phase=along*vec4(39.0,102.0,283.0,473.0);
-    vec4 wave=sin(phase)*(1.0-smoothstep(vec4(1.1),vec4(3.65),fwidth(phase)));
-    float bundle=wave.x+0.85*wave.y;
-    float fibre=wave.z+0.87*wave.w;
-    float tint=vHinakoIndependentFlow.w;
-    float lift=clamp(0.95+0.069*bundle+0.163*fibre,0.55,1.47);
-    diffuseColor.rgb*=lift*tint;`)
+    ${atlas?`vec4 fibres=texture2D(hinakoFibreMap,vHinakoLock);
+    ${aa?'if(fibres.a<0.065)discard;float endFade=smoothstep(.63,.99,vHinakoLock.y);diffuseColor.a=smoothstep(.348-.09*endFade,.43+.28*endFade,fibres.a);':'if(fibres.a<0.51)discard;'}
+    diffuseColor.rgb*=fibres.rgb*vec3(1.14,1.12,1.045);
+    float grain=fibres.g-0.47;`:'float grain=0.0;'}
+    diffuseColor.rgb*=vHinakoFlow.w;`)
    .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-    roughnessFactor=clamp(roughnessFactor-0.03*bundle-0.055*fibre,0.41,0.68);`)
+    roughnessFactor=clamp(roughnessFactor-0.25*grain,0.38,0.65);`)
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-    vec3 across=cross(normal,vHinakoIndependentFlow.xyz);
-    normal=normalize(normal+across*(0.037*bundle+0.065*fibre));`)
+    normal=normalize(normal+cross(normal,vHinakoFlow.xyz)*(grain*0.22));`)
    .replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
-    material.specularColor=vec3(0.019,0.0175,0.016);
-    material.specularF90=0.42;
+    material.specularColor=vec3(0.017,0.0160,0.0155);
+    material.specularF90=0.45;
     #ifdef USE_ANISOTROPY
-     vec3 flow=vHinakoIndependentFlow.xyz;
-     vec3 fibreT=flow-normal*dot(normal,flow);
+     vec3 fibreT=vHinakoFlow.xyz-normal*dot(normal,vHinakoFlow.xyz);
      fibreT=length(fibreT)>0.0001?normalize(fibreT):tbn[0];
      material.anisotropyT=fibreT;material.anisotropyB=normalize(cross(normal,fibreT));
     #endif`)
-   // Shifted longitudinal sheen follows the sun. The incoming diffuse term
-   // already contains shadow visibility, attenuation and the light colour.
    .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
     #if NUM_DIR_LIGHTS > 0 && defined(USE_ANISOTROPY)
      vec3 halfLight=directionalLights[0].direction+geometryViewDir;
      halfLight*=inversesqrt(max(0.0001,dot(halfLight,halfLight)));
-     float incidence=dot(fibreT,halfLight)+0.024*bundle+0.027*fibre;
-     float mainGlint=exp2(-78.0*pow2(incidence+0.026));
-     float warmGlint=exp2(-27.0*pow2(incidence-0.18));
-     vec3 sheen=(mainGlint*vec3(0.87,1.03,1.20)+warmGlint*vec3(0.56,0.44,0.37));
-     reflectedLight.directSpecular+=reflectedLight.directDiffuse*sheen*lift;
+     float incidence=dot(fibreT,halfLight)+0.11*grain;
+     float mainGlint=exp2(-90.0*pow2(incidence+0.043));
+     float warmGlint=exp2(-30.0*pow2(incidence-0.156));
+     vec3 sheen=(mainGlint*vec3(0.89,1.24,1.47)+warmGlint*vec3(0.48,0.45,0.46));
+     reflectedLight.directSpecular+=reflectedLight.directDiffuse*sheen*(1.0+grain);
     #endif`);
  };
- material.customProgramCacheKey=()=> 'hinako-independent-fibre-v12';material.userData.hinakoHair={...settings,lod,attribute:'hinakoHairData',version:12,independentMesh:true,faceAtlasUsed:false,proceduralStrandUV:true,groomVolumeNormalTwoSided:true};return material;
+ m.customProgramCacheKey=()=>atlas?'hinako-chestnut-v13':'hinako-roots-v13';
+ m.userData.hinakoHair={lod,anisotropy:m.anisotropy,roughness:m.roughness,attribute:'hinakoHairData',version:13,independentMesh:true,faceAtlasUsed:false,proceduralStrandUV:!!atlas,groomVolumeNormalTwoSided:true};return m;
 };
 })();
 
@@ -4931,7 +4958,7 @@ function makeRootCap(T,head,collider,clearance){
 // Confirmed on both LODs by the full triangle-to-triangle clearance audit.
 const finishClearance=.001;
 
-/* V12 finishing pass for the prepared, canonical bob. The cap remains the
+/* V13 finishing pass for the prepared, canonical bob. The cap remains the
  * fitted root surface. Raising its upper volume fills the see-through crown
  * while preserving the overlying flyaways and the original hairline fit. */
 function liftCrown(T,g){
@@ -4942,10 +4969,10 @@ function liftCrown(T,g){
   // Break up the straight front rim along the part and the temple sweep.
   const front=smooth(.040,.085,z)*(1-smooth(.858,.893,y));
   const part=Math.exp(-Math.pow((x-.030)/.014,2));
-  const offset=front*(.001+.005*part+.0024*Math.sin(x*254)+.0016*Math.cos(x*417))*smooth(-.026,.02,x);
+  const offset=front*(.007+.019*part+.0024*Math.sin(x*254)+.0016*Math.cos(x*417))*smooth(-.026,.02,x);
   const lift=w*w*(.26+.74*rear);
   const back=w*(1-smooth(-.035,-.006,z)),crest=back*(.0038+.002*smooth(0,.05,x));
-  p.setXYZ(i,x*(1+.23*lift+.044*back),y+.0140*lift+offset+crest,z+(z+.025)*.14*lift-.17*offset-.008*back);
+  p.setXYZ(i,x*(1+.23*lift+.044*back),y+.0100*lift+offset+.37*crest,z+(z+.025)*.14*lift-.13*offset-.008*back);
   normal.set(p.getX(i)/.12,(p.getY(i)-.830)/.14*(p.getY(i)>.84?1.35:.24),(p.getZ(i)+.025)/.13).normalize();
   g.attributes.normal.setXYZ(i,normal.x,normal.y,normal.z);
   if(lift||offset)g.attributes.hinakoHairRestClearance.setX(i,finishClearance);
@@ -4955,99 +4982,190 @@ function liftCrown(T,g){
  }
 }
 
-// Fine overlapping tapered locks soften the sharp edge of the generated
-// fringe. Authoring guides are in millimetres in the same canonical frame as
-// the skull. The new ribbons share the fringe material, draw and wind path.
-function featherFringe(T,g,lod){
- const guides=[
-  // root x, tip x/y, arch, half width, lift
-  [-30,-63,800,-3,.36,1],[-29,-60,807,0,.85,1],[-25,-55,815,3,1.40,2],
-  [-21,-49,818,3,.75,1],[-19,-45,821,4,.39,3],[-15,-41,819,6,.48,2],
-  [-12,-32,818,6,1.27,3],[-9,-31,824,7,.36,2],[-7,-24,819,8,.63,2],
-  [-4,-21,823,7,.33,3],[-2,-15,822,7,.36,3],[0,-12,822,8,.25,4],
-  [2,-10,817,8,1.07,3],[4,-8,815,7,.33,3],[5,-4,820,7,.24,2],
-  [8,2,819,6,.50,3],[11,6,817,6,.66,3],[13,11,824,6,.35,2],
-  [15,15,819,6,1.6,2],[17,18,825,4,.59,3],[18,19,827,4,.44,2],
-  [20,22,820,3,.53,2],[24,44,825,-4,1.66,1],[26,50,813,-4,.68,1],
-  [29,56,809,-5,.34,1],[33,61,801,-3,.74,1]
- ];
- // Minor sister strands stay within the lock, breaking up uniform tips.
- const guideCount=guides.length;
- guides.push(...guides.filter((_,i)=>i%2===0).map(([a,b,h,bow],i)=>[a-1.3,b+1.4,h+1.1*Math.sin(i),bow+.22,.25,2.1]));
- const near=lod==='high',steps=near?13:8;
- const profile=[[790,117],[810,120],[828,120],[840,119],[855,115.5],[870,109.5],[885,101],[900,89],[910,78]];
- function point(t,guide){
-  const [a,b,h,arc,,lift]=guide,y=901+(h-901)*t,x=a+(b-a)*t+6.75*t*t*(1-t)*arc;
-  const k=profile.findIndex(row=>row[0]>=y),[p,z0]=profile[k-1],[q,z1]=profile[k];
-  const r=89-8*smooth(870,901,y),sag=(122-14*smooth(870,901,y))*(1-Math.sqrt(1-(x/r)**2));
-  const z=z0+(z1-z0)*(y-p)/(q-p)-sag+lift+smooth(.68,1,t)*1.8;
-  return new T.Vector3(x,y,z).multiplyScalar(.001);
- }
- const base=g.attributes.hinakoCanonical.count,indices=Array.from(g.index.array);
- const values={position:[],hinakoCanonical:[],normal:[],uv:[],hinakoHairData:[],hinakoHairRootWeight:[],hinakoHairTipWeight:[],hinakoHairRestClearance:[],hinakoHairCollisionBudget:[]};
- for(const [i,guide] of guides.entries()){
-  if(!near&&(i%2||i>=guideCount))continue;
-  const start=base+values.position.length/3;
-  for(let k=0;k<=steps;k++){
-   const t=k/steps,v=point(t,guide),next=point(Math.min(1,t+.002),guide),prev=point(Math.max(0,t-.002),guide);
-   const tangent=next.sub(prev).normalize(),outward=new T.Vector3(v.x*1.6,Math.max(.002,v.y-.822)*1.25,v.z+.018).normalize();
-   const width=new T.Vector3().crossVectors(outward,tangent).normalize(),normal=new T.Vector3().crossVectors(tangent,width).normalize();
-   const span=.001*guide[4]*(near?1:1.38)*(.055+.945*(1-smooth(.56,1,t)))*(.085+.915*smooth(.0,.24,t));
-   const weight=.46*smooth(.06,1,t);
-   for(const side of [-1,1]){
-    const p=v.clone().addScaledVector(width,span*side);
-    values.hinakoCanonical.push(...p.toArray());values.position.push(...p.toArray());
-    values.normal.push(...normal.clone().addScaledVector(width,side*.09).normalize().toArray());
-    values.hinakoHairData.push(1+t*(-.06+.32*Math.sin(i*1.71)),...tangent.toArray());
-    values.hinakoHairTipWeight.push(weight);values.hinakoHairRootWeight.push(1-weight);
-    values.hinakoHairCollisionBudget.push(.00125*weight);values.hinakoHairRestClearance.push(finishClearance);
-    values.uv.push(.5+Math.atan2(p.x,p.z+.025)/(2*Math.PI)+.018*Math.sin((p.y-.80)*7),(p.y-.710)/.250);
-   }
-   if(k>0){const b=start+k*2;indices.push(b-2,b,b-1,b,b+1,b-1);}
+// The fitted Meshy bob supplies the silhouette dimensions and complete root
+// surface. Recomb the old sheet faces into longitudinal strips on that volume.
+// Distances below are canonical metres. The off-centre part runs front to back.
+function groomProfile(T,parts){
+ const b=new T.Box3();
+ for(const part of parts)if(part.userData.hinakoHeadLod==='high'&&part.userData.hinakoHairModule!=='roots'){
+  const bounds=part.userData.hinakoGuideBounds;
+  if(bounds){
+   b.expandByPoint(new T.Vector3().fromArray(bounds.min));
+   b.expandByPoint(new T.Vector3().fromArray(bounds.max));
+   continue;
   }
+  const g=part.geometry;
+  if(!g.boundingBox)g.computeBoundingBox();
+  b.union(g.boundingBox);
  }
- // The temple underlayer fans into soft points above the ears. Overlapping
- // locks close gaps between the original sheets without covering the eyes.
- for(const side of [-1,1]){
-  const count=near?40:22,rows=near?9:6;
-  for(let i=0;i<count;i++){
-   const s=i/(count-1),centre=.204+s*1.50,seed=Math.sin(i*13.4+side);
-   const temple=smooth(.208,.86,centre),ear=smooth(.91,1.44,centre);
-   const end=.850-.072*temple+.026*ear+.003*seed-.003*Math.cos(2.75*i)-.010*Math.exp(-Math.pow((centre-.61)/.14,2))+(side>0?.016:.002)*(1-smooth(.26,.62,centre));
-   const start=base+values.position.length/3;
-   for(let k=0;k<=rows;k++){
-    const t=k/rows,top=.871+.005*Math.sin(i*2.32+side);
-    const y=top+(end-top)*t;
-    const curve=centre+(.088+.021*seed)*t*t-.087*(1-t);
-    const half=1.58/(count-1)*(1-.97*smooth(.61,1,t))*(.035+.965*smooth(0,.30,t));
-    for(const edge of [-1,1]){
-     const ang=curve+edge*half,sin=Math.sin(ang),cos=Math.cos(ang);
-     const tuck=(.0036*(1-smooth(.38,.82,ang))+.00046)*(1-smooth(0,.47,t));
-     const r=1/Math.hypot(sin/.095,cos/.143)-tuck+.012*smooth(1.09,1.45,ang)-.007*smooth(.832,.878,y)+.00068*seed+.0010;
-     const x=side*sin*r,z=cos*r-.025;
-     const n=new T.Vector3(x/.12,(y-.83)/.14*(.24+1.11*smooth(.823,.85,y)),(z+.025)/.13).normalize();
-     const tangent=new T.Vector3(x*.10+t*side*cos*.13,-1,(z+.025)*.38-t*sin*.13);
-     tangent.addScaledVector(n,-tangent.dot(n)).normalize();
-     values.hinakoCanonical.push(x,y,z);values.position.push(x,y,z);
-     values.normal.push(...n.toArray());values.hinakoHairData.push(1+t*(-.09+.13*seed),...tangent.toArray());
-     const weight=.21*smooth(.20,1,t);
-     values.hinakoHairTipWeight.push(weight);values.hinakoHairRootWeight.push(1-weight);
-     values.hinakoHairCollisionBudget.push(.0015*weight);values.hinakoHairRestClearance.push(finishClearance);
-     values.uv.push(.5+side*ang/(2*Math.PI)+.018*Math.sin((y-.80)*7),(y-.710)/.250);
+ return {width:(b.max.x-b.min.x)*.435,front:b.max.z+.0265,back:-b.min.z-.026,high:b.max.y,low:b.min.y};
+}
+
+function groomLocks(T,part,lod,profile){
+ const near=lod==='high',locks=[];
+ // Each lock lies on a great-circle arc from the part, finishing in a free
+ // length below the temple. Narrow cards carry the broken edge and flyaways.
+ const add=(angle,tip,width,sweep,layer,seed)=>locks.push({angle,tip,width,sweep,layer,seed});
+ const wave=k=>Math.sin(k*2.39996);
+ if(part==='fringe'){
+  // Asymmetric swept fringe. Leave an opening above the outer brow on the
+  // clasp side, then run the temple locks down just in front of the ear.
+  // tip angle, height, angular half-width, bend towards the part.
+  const groups=[
+   [-1.225,.799,.177,.225],[-1.044,.782,.135,.213],[-.920,.776,.100,.228],[-.793,.766,.104,.218],
+   [-.687,.790,.109,.230],[-.558,.804,.122,.249],[-.463,.811,.104,.232],
+   [-.372,.819,.073,.225],[-.224,.807,.080,.229],[-.147,.812,.051,.188],
+   [-.047,.806,.042,.192],[.044,.810,.036,.143],[.106,.814,.028,.107],
+   [.582,.797,.086,-.300],[.694,.787,.103,-.289],[.790,.770,.099,-.244],
+   [.941,.789,.104,-.220],[1.202,.805,.137,-.302],[1.355,.813,.147,-.354],[1.470,.818,.154,-.331]
+  ];
+  for(const [i,[a,h,w,bend]]of groups.entries()){
+   const centre=i>=7&&i<=12,temple=Math.abs(a)>.60&&Math.abs(a)<1.07;
+   add(a,h+(centre?.006:temple?.010:.004),w,bend,0,21+i);
+   add(a+.025*wave(i),h+.001+.003*wave(2*i+34),w*(centre?.75:.73),bend+.018,1,41+i);
+   if(near){
+    for(let j=0;j<5;j++){
+     const r=wave(i*13+j+51);
+     add(a+w*((j-2)*(centre?.37:.47)+.18*r),h-.002+.005*wave(i*11+j+7)-.003*r,w*(.34+.10*r),bend+.052*wave(i*11+j+120),2,51+i*5+j);
     }
-    if(k>0){
-     const b=start+k*2;
-     if(side>0)indices.push(b-2,b,b-1,b,b+1,b-1);
-     else indices.push(b-2,b-1,b,b,b-1,b+1);
-    }
+    add(a+.032*wave(i+3),h-.003,w*.37,bend+.020,3,165+i);
+   }
+  }
+  // Split the small locks at the temples. The fine tails bend outwards
+  // just past the eye, then inward towards the cheek.
+  for(const sign of [-1,1]){
+   for(let i=0;i<(near?13:3);i++){
+    add(sign*(.864+.135*wave(i+3)),.748+.011*wave(i+33),.023+.006*wave(i+7),-sign*(.224+.054*wave(i+5)),2,i+187);
+   }
+  }
+  // Short broken hairs soften the two windows above the brows.
+  for(let i=0;i<(near?6:2);i++)add(-.301+.043*wave(i+7),.841+.010*wave(i+2),.042,.182+.029*wave(i+9),2,270+i);
+  for(let i=0;i<(near?9:2);i++)add(.276+.084*wave(i+7),.843+.012*wave(i+3),.035,-.098,2,207+i);
+  for(let i=0;i<(near?18:5);i++){
+   const a=.918+i/(near?18:5)*.548;
+   add(a,.783+.017*Math.sin(i*1.85)+.023*(a-.918),.039+.016*wave(i+8),-.320-.079*wave(i+2),2,237+i);
+  }
+ }else{
+  const rear=part==='rear',side=part==='side-left'?-1:1;
+  const start=rear?2.17:1.190,end=rear?2*Math.PI-2.17:2.17;
+  const count=rear?13:9;
+  for(let layer=0;layer<(near?4:2);layer++){
+   const n=layer===0?count:layer===1?count*2:layer===2?count*3:count*2;
+   const step=(end-start)/n;
+   for(let i=0;i<n;i++){
+    const seed=i+layer*57+side*9;
+    const a=start+step*(i+.48+.13*wave(seed));
+    const frontTie=1-smooth(1.16,1.59,a);
+    const tip=profile.low-.019+.004*wave(seed+18)+.003*wave(seed*.66)+frontTie*.017+.002*layer+(rear?.003:0);
+    const sweep=.120*wave(seed+9)-.256*frontTie;
+    add(a*side,tip,step*[1.23,1.60,.93,.14][layer],sweep*side,layer,seed);
    }
   }
  }
- for(const [name,data]of Object.entries(values)){
-  const original=g.attributes[name],joined=new Float32Array(original.array.length+data.length);
-  joined.set(original.array);joined.set(data,original.array.length);g.setAttribute(name,new T.BufferAttribute(joined,original.itemSize));
+ const arrays={position:[],normal:[],color:[],uv:[],hinakoHairData:[],hinakoHairRootWeight:[],hinakoHairTipWeight:[],hinakoHairRestClearance:[],hinakoHairCollisionBudget:[]};
+ const indices=[],V=()=>new T.Vector3(),up=V(),flow=V(),normal=V(),edgeDir=V(),a=V(),b=V(),c=V();
+ for(const lock of locks){
+  const {angle,tip,width,sweep,layer,seed}=lock;
+  const fine=layer===3,start=arrays.position.length/3,rows=near?19:11,cols=layer===0?(near?5:3):layer===1?2:1;
+  const side=angle<0?-1:1,ridge=wave(seed+1.28),phase=wave(seed+2.61);
+  const tile=layer*2+(Math.abs(seed)%2);
+  const tint=.94+.11*wave(seed+2.0)+.10*wave(seed*.91)+.043*layer;
+  const centre=.831,depth=Math.max(.001,centre-tip),reach=1+depth/.175;
+  function surface(t,e,p){
+   const taper=smooth(.70,1,t);
+   t-=taper*(.029*e*e+.018*e*phase);
+   const q=t*reach,h=Math.min(q,1),fall=Math.max(q-1,0)*.175;
+   const fringe=part==='fringe';
+   const nearTemple=smooth(.24,.54,Math.abs(angle));
+   const parting=1-t**5*(1-nearTemple)-t**3*(2.20-1.20*t)*nearTemple;
+   let angular=angle+sweep*(fringe?parting*(.98-.12*t):1-smooth(.22,1,t))+.023*ridge*Math.sin(t*6.3+phase);
+   if(fringe&&Math.abs(angle)>.66&&Math.abs(angle)<1.08){
+    angular+=side*(.018+.039*phase)*Math.sin(Math.PI*smooth(.52,1,t));
+   }else if(!fringe){
+    const tuck=smooth(-.006,.043,fall)*(1-smooth(.058,.146,fall));
+    angular+=side*.343*tuck*(1-smooth(1.17,1.87,Math.abs(angle)))+.068*phase*Math.sin(Math.PI*smooth(.001,.146,fall));
+   }
+   const theta=angular+width*e*(1-(fringe?(layer<2?.81:.40):.26)*smooth(.75,1,t));
+   const beta=.54*Math.cos(theta)+.106+.015*phase;
+   const arc=Math.acos(Math.cos(theta)*Math.sin(beta));
+   const w=Math.sin(arc*h)/Math.sin(arc),r=Math.sin(arc*(1-h))/Math.sin(arc);
+   const ux=Math.sin(theta)*w,uy=Math.cos(beta)*r,uz=Math.cos(theta)*w+Math.sin(beta)*r;
+   const radius=fringe?1+.021*Math.sin(42*fall):1+.047*Math.sin(20*fall)-(.322+.040*phase)*smooth(.043,.152,fall)+.016*phase*Math.sin(48*fall);
+   const bow=.0015*ridge+.0012*(1-e*e)+[0,.0025,.0047,.0064][layer];
+   const loft=bow*smooth(.02,.23,t)+.0024*phase*Math.sin(5*t);
+   const partX=.009+.004*uz+.0009*Math.sin(19*uz);
+   let x=partX*uy*uy+ux*((profile.width-.005*smooth(.12,.79,uz))*radius+loft);
+   let y=centre+uy*(profile.high-centre-.003+loft)-fall;
+   let z=-.025+uz*((uz>0?profile.front:profile.back)*radius+loft);
+   // A narrow dip along the part, with sprung roots rising to either side.
+   y-=.0031*uy*uy*Math.exp(-Math.pow((x-partX)/.006,2));
+   if(fine)y+=.0048*uy*Math.sin(5*t)*(1-smooth(.11,.47,uz));
+   // Let the temple wisps follow the cheekbone instead of projecting in
+   // front of the face. Pull mostly in depth to preserve a clear eye line.
+   if(fringe){
+    const wrap=smooth(.45,.94,Math.abs(theta))*smooth(.849,.763,y);
+    z-=wrap*.019;
+    x*=1-.035*wrap;
+   }
+   // Bend inward above the ear where the rigid barrette grips this side.
+   if(x>.04&&z>-.008){
+    const radial=Math.hypot(x,z+.025);
+    const mask=(1-smooth(.13,.44,Math.abs(Math.atan2(x,z+.025)-.876)))*(1-smooth(.014,.053,Math.abs(y-.845)));
+    const limit=Math.min(1,(.110+.0008*ridge+.0006*layer)/radial);
+    const pull=1-mask*(1-limit);
+    x*=pull;z=(z+.025)*pull-.025;
+   }
+   return p.set(x,y,z);
+  }
+  const p=V(),left=V(),right=V();
+  for(let j=0;j<=rows;j++){
+   const t=j/rows;
+   surface(t,-1,left);surface(t,1,right);edgeDir.subVectors(right,left).normalize();
+   for(let col=0;col<=cols;col++){
+    const e=2*col/cols-1;
+    surface(t,e,p);
+    surface(Math.min(1,t+.001),e,a);surface(Math.max(0,t-.001),e,b);
+    flow.subVectors(a,b).normalize();
+    up.set(p.x/.111,(p.y-centre)/.13*(p.y>centre?1:.53),(p.z+.025)/.128).normalize();
+    normal.crossVectors(flow,edgeDir);
+    if(normal.dot(up)<0)normal.negate();
+    normal.multiplyScalar(.38).addScaledVector(up,.62).addScaledVector(edgeDir,.14*e).normalize();
+    flow.addScaledVector(normal,-normal.dot(flow)).normalize();
+    const motion=(part==='fringe'?.49:1)*smooth(.928,.72,p.y);
+    const budget=(part==='fringe'?.0027:.0062)*motion;
+    arrays.position.push(p.x,p.y,p.z);arrays.normal.push(normal.x,normal.y,normal.z);
+    arrays.uv.push((tile+.012+.976*col/cols)/8,.005+.99*t);
+    arrays.hinakoHairData.push(1,flow.x,flow.y,flow.z);
+    arrays.hinakoHairRootWeight.push(1-motion);arrays.hinakoHairTipWeight.push(motion);
+    arrays.hinakoHairRestClearance.push(finishClearance);arrays.hinakoHairCollisionBudget.push(budget);
+    const bounce=part==='fringe'?.75:.29;
+    // Keep COLOR_0 in glTF's unit interval. The shared material restores
+    // this scale in linear space, including the reflected light at the tips.
+    const gain=tint*(.72+.28*smooth(0,.16,t)+.08*t+bounce*smooth(.62,1,t))/3;
+    arrays.color.push(gain,gain*(.99+.035*ridge),gain*(.98+.047*ridge));
+   }
+   if(j>0)for(let i=0;i<cols;i++){
+    const l=start+j*(cols+1)+i,k=l-cols-1;
+    indices.push(k,l,k+1,l,l+1,k+1);
+   }
+  }
  }
- g.setIndex(indices);
+ const g=new T.BufferGeometry();
+ for(const [name,data]of Object.entries(arrays)){
+  const size=name==='hinakoHairData'?4:name==='uv'?2:['position','normal','color'].includes(name)?3:1;
+  g.setAttribute(name,new T.Float32BufferAttribute(data,size));
+ }
+ const p=g.attributes.position,n=g.attributes.normal;
+ // The strips turn around the part. Keep their authored normals outward
+ // even at a folded tip or where the parameterization reverses direction.
+ for(let k=0;k<indices.length;k+=3){
+  const i=indices[k],j=indices[k+1],l=indices[k+2];
+  a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,j);c.fromBufferAttribute(p,l);
+  normal.crossVectors(b.sub(a),c.sub(a));up.fromBufferAttribute(n,i);
+  if(normal.dot(up)<0){indices[k+1]=l;indices[k+2]=j;}
+ }
+ g.setAttribute('hinakoCanonical',p.clone());g.setIndex(indices);g.userData.guides=locks.length;
+ return g;
 }
 
 // Restrain just the hair caught by the clasp. Wind in loose locks on either
@@ -5108,20 +5226,26 @@ function buildPrepared(T,options,asset,sourceRoot){
  const heads=options.meshes||[],toMesh=options.canonicalToMesh||new T.Matrix4(),normalMatrix=new T.Matrix3().getNormalMatrix(toMesh),direction=new T.Matrix3().setFromMatrix4(toMesh),meshes=[],geometries=[],materials=[],levels=[],states=new Map(),point=new T.Vector3(),normal=new T.Vector3(),flow=new T.Vector3();
  const metadata=asset.userData?.hinakoPreparedWig||sourceRoot.userData?.hinakoPreparedWig,report={...JSON.parse(JSON.stringify(metadata.metrics)),preprocessed:true,runtimeCollisionQueries:0};
  const aliases={_hinako_canonical:'hinakoCanonical',_hinako_hair_root:'hinakoHairRootWeight',_hinako_hair_tip:'hinakoHairTipWeight',_hinako_hair_budget:'hinakoHairCollisionBudget',_hinako_hair_clearance:'hinakoHairRestClearance',_hinako_hair_data:'hinakoHairData'};
- const sourceParts=[];sourceRoot.traverse(m=>{if(m.isMesh&&m.userData.hinakoHairModule)sourceParts.push(m);});
+ const sourceParts=[];sourceRoot.traverse(m=>{if((m.isMesh||m.userData.hinakoGuideBounds)&&m.userData.hinakoHairModule)sourceParts.push(m);});
+ const profile=groomProfile(T,sourceParts),atlas=window.createHinakoFibreMap(T);
+ const baseMaterial=window.createHinakoIndependentHairMaterial(T);
+ const depth=new T.MeshDepthMaterial({map:atlas,alphaTest:.34,side:T.DoubleSide,depthPacking:T.RGBADepthPacking});
+ materials.push(baseMaterial,depth);
  const minimumScale=Math.min(point.set(1,0,0).applyMatrix3(direction).length(),point.set(0,1,0).applyMatrix3(direction).length(),point.set(0,0,1).applyMatrix3(direction).length());
- for(const head of heads){const lod=head.userData.hinakoHeadLod||'high',material=window.createHinakoIndependentHairMaterial(T,{lod}),headIndex=head.skeleton.bones.findIndex(b=>/head$/i.test(b.name)),level={lod,skin:head,modules:[]};if(headIndex<0)throw new Error('Prepared hair requires the Head joint.');materials.push(material);
+ for(const head of heads){const lod=head.userData.hinakoHeadLod||'high',material=window.createHinakoIndependentHairMaterial(T,{lod,atlas}),headIndex=head.skeleton.bones.findIndex(b=>/head$/i.test(b.name)),level={lod,skin:head,modules:[]};if(headIndex<0)throw new Error('Prepared hair requires the Head joint.');materials.push(material);
   for(const source of sourceParts.filter(m=>m.userData.hinakoHeadLod===lod)){
-   const g=source.geometry.clone();for(const [from,to]of Object.entries(aliases))if(g.attributes[from]){g.setAttribute(to,g.attributes[from]);g.deleteAttribute(from);}
    const part=source.userData.hinakoHairModule;
-   if(!g.attributes.hinakoCanonical)g.setAttribute('hinakoCanonical',g.attributes.position.clone());
-   if(part==='roots')liftCrown(T,g);
-   if(part==='fringe')featherFringe(T,g,lod);
+   const g=part==='roots'?source.geometry.clone():groomLocks(T,part,lod,profile);
+   if(part==='roots'){
+    for(const [from,to]of Object.entries(aliases))if(g.attributes[from]){g.setAttribute(to,g.attributes[from]);g.deleteAttribute(from);}
+    if(!g.attributes.hinakoCanonical)g.setAttribute('hinakoCanonical',g.attributes.position.clone());
+    liftCrown(T,g);
+   }
    if(part==='fringe'||part==='side-right')holdTemple(g);
    const c=g.attributes.hinakoCanonical,p=g.attributes.position,n=g.attributes.normal,f=g.attributes.hinakoHairData,budget=g.attributes.hinakoHairCollisionBudget,skinI=new Uint16Array(p.count*4),skinW=new Float32Array(p.count*4);
    if(!f||!budget||!g.attributes.hinakoHairTipWeight)throw new Error('Prepared wig lost its strand weights or clearance bounds.');
    for(let i=0;i<p.count;i++){point.fromBufferAttribute(c,i).applyMatrix4(toMesh);p.setXYZ(i,point.x,point.y,point.z);normal.fromBufferAttribute(n,i).applyMatrix3(normalMatrix).normalize();n.setXYZ(i,normal.x,normal.y,normal.z);flow.set(f.getY(i),f.getZ(i),f.getW(i)).applyMatrix3(direction).normalize();f.setY(i,flow.x);f.setZ(i,flow.y);f.setW(i,flow.z);budget.setX(i,budget.getX(i)*minimumScale);skinI[i*4]=headIndex;skinW[i*4]=1;}
-   g.setAttribute('skinIndex',new T.BufferAttribute(skinI,4));g.setAttribute('skinWeight',new T.BufferAttribute(skinW,4));g.computeBoundingBox();g.computeBoundingSphere();const m=new T.SkinnedMesh(g,material);m.name='阳菜子 · '+source.userData.hinakoHairModule+' · '+lod;m.position.copy(head.position);m.quaternion.copy(head.quaternion);m.scale.copy(head.scale);m.bindMode=head.bindMode;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;head.parent.add(m);m.bind(head.skeleton,head.bindMatrix.clone());Object.assign(m.userData,{hinakoHeadLod:lod,hinakoMeshyHead:true,hinakoHairModule:source.userData.hinakoHairModule,hinakoHairMaterial:true,hinakoHairRootsPinned:true,hinakoIndependentWig:true});meshes.push(m);geometries.push(g);level.modules.push(m);
+   g.setAttribute('skinIndex',new T.BufferAttribute(skinI,4));g.setAttribute('skinWeight',new T.BufferAttribute(skinW,4));g.computeBoundingBox();g.computeBoundingSphere();const m=new T.SkinnedMesh(g,part==='roots'?baseMaterial:material);if(part!=='roots')m.customDepthMaterial=depth;m.name='阳菜子 · '+source.userData.hinakoHairModule+' · '+lod;m.position.copy(head.position);m.quaternion.copy(head.quaternion);m.scale.copy(head.scale);m.bindMode=head.bindMode;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;head.parent.add(m);m.bind(head.skeleton,head.bindMatrix.clone());Object.assign(m.userData,{hinakoHeadLod:lod,hinakoMeshyHead:true,hinakoHairModule:source.userData.hinakoHairModule,hinakoHairMaterial:true,hinakoHairRootsPinned:true,hinakoIndependentWig:true});meshes.push(m);geometries.push(g);level.modules.push(m);
   }
   head.userData.hinakoSkinOnly=true;head.userData.hinakoHairMaterial=false;level.hairTriangles=level.modules.reduce((s,m)=>s+m.geometry.index.count/3,0);level.skinTriangles=head.geometry.index.count/3;levels.push(level);
  }
@@ -5130,6 +5254,7 @@ function buildPrepared(T,options,asset,sourceRoot){
  materials.push(clip.material);geometries.push(clip.geometry);
  report.clasp={material:clip.material.name,triangles:clip.geometry.index.count/3,sharedBetweenLevels:true};
  report.finishedLevels=levels.map(level=>({lod:level.lod,hairTriangles:level.hairTriangles,totalWithClasp:level.hairTriangles+report.clasp.triangles}));
+ report.groom={version:13,atlas:[atlas.image.width,atlas.image.height],sharedAcrossLods:true,levels:levels.map(l=>({lod:l.lod,locks:l.modules.reduce((sum,m)=>sum+(m.geometry.userData.guides||0),0)}))};
  report.addedDrawCalls=Math.max(...levels.map(l=>l.modules.length))+1;
  let active='high';
  function setDetail(lod){
@@ -5140,7 +5265,7 @@ function buildPrepared(T,options,asset,sourceRoot){
  }
  function setModuleVisible(name,visible){states.set(name,!!visible);setDetail(active);return name==='clip'?1:meshes.filter(m=>m.userData.hinakoHairModule===name).length;}
  setDetail('high');
- return{meshes,clip,materials,geometries,levels,metrics:report,setDetail,setModuleVisible,dispose(){clip.removeFromParent();for(const m of meshes)m.removeFromParent();for(const g of geometries)g.dispose();for(const m of materials)m.dispose();}};
+ return{meshes,clip,materials,geometries,levels,metrics:report,setDetail,setModuleVisible,dispose(){atlas.dispose();clip.removeFromParent();for(const m of meshes)m.removeFromParent();for(const g of geometries)g.dispose();for(const m of materials)m.dispose();}};
 }
 
 window.buildHinakoHairModules=function(T,options={}){
@@ -5336,14 +5461,15 @@ window.graftHinakoMeshyHead=function(T,options){
   const previousCompile=material.onBeforeCompile,previousKey=material.customProgramCacheKey.bind(material);
   const neckTint=new T.Vector3(...(bodyMaterial.userData.hinakoNeckTint||[1,1,1]));
   material.userData.hinakoNeckVertexColour=!!bodyMaterial.map;
-  material.userData.hinakoComplexion={version:12,neckTint:neckTint.toArray(),restSpace:true};
+  material.userData.hinakoComplexion={version:13,neckTint:neckTint.toArray(),restSpace:true};
   material.onBeforeCompile=function(shader,renderer){
    previousCompile.call(this,shader,renderer);
    shader.uniforms.hinakoNeckTint={value:neckTint};
    const varyings=`varying vec3 vHinakoNeckColor;
     varying float vHinakoNeckBlend;
     varying vec4 vHinakoComplexion;
-    varying vec2 vHinakoSkinUV;\n`;
+    varying vec2 vHinakoSkinUV;
+    varying vec2 vHinakoSheen;\n`;
    shader.vertexShader=varyings+`attribute vec3 hinakoNeckColor;
     attribute float hinakoNeckBlend;
     attribute vec3 hinakoCanonical;
@@ -5367,14 +5493,17 @@ window.graftHinakoMeshyHead=function(T,options){
     float smile=.73365+4.38*face.x*face.x;
     float crease=(1.0-smoothstep(.00015,.0019,abs(face.y-smile)))*(1.0-smoothstep(.025,.032,face.x));
     vHinakoComplexion=front*vec4(trough,cheek,lips,.83*nostril+.33*crease);
+    float nasal=hinakoRegion(face-vec2(.002,.770),vec2(.012,.021));
+    float orbit=hinakoRegion(face-vec2(.032,.801),vec2(.022,.007));
+    vHinakoSheen=front*vec2(nasal,orbit);
     vHinakoSkinUV=hinakoCanonical.xy+vec2(.38,.17)*hinakoCanonical.z;`);
    shader.fragmentShader=varyings+shader.fragmentShader;
    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
     float trough=vHinakoComplexion.x;
     float cheek=vHinakoComplexion.y;
     float lips=vHinakoComplexion.z;
-    vec3 warmth=vec3(1.11,1.078,1.13)+vec3(.105,-.017,.015)*cheek;
-    warmth+=vec3(.39,.52,.53)*trough+vec3(.075,.022,.060)*lips;
+    vec3 warmth=vec3(1.25,1.16,1.18)+vec3(.105,-.020,.018)*cheek;
+    warmth+=vec3(.19,.23,.22)*trough+vec3(.17,.033,.124)*lips;
     // Subtle, band-limited grain in facial rest space. Fade it out well
     // before a cell becomes a subpixel, especially during camera motion.
     vec2 cell=vHinakoSkinUV*1440.0;
@@ -5382,16 +5511,17 @@ window.graftHinakoMeshyHead=function(T,options){
     vec3 h=fract(floor(cell).xyx*vec3(.1031,.1030,.0973));
     h+=dot(h,h.yzx+33.33);
     float pore=(fract((h.x+h.y)*h.z)-.5)*area;
-    warmth+=pore*.084*(cheek+trough*.3);
+    warmth+=pore*.115*(cheek+trough*.3+vHinakoSheen.x*.35);
+    warmth-=vec3(.10,.12,.11)*vHinakoSheen.y;
     warmth*=vec3(1.0)-vHinakoComplexion.w*vec3(.95,1.05,1.03);
     float seam=clamp(vHinakoNeckBlend,.0,1.0);
     diffuseColor.rgb=mix(diffuseColor.rgb*warmth,vHinakoNeckColor,seam);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-    roughnessFactor=mix(clamp(roughnessFactor*(.925-.13*lips)+pore*.048*cheek,.36,.95),roughnessFactor,seam);`);
+    roughnessFactor=mix(clamp(roughnessFactor*(.858-.156*lips-.135*vHinakoSheen.x-.085*vHinakoSheen.y)+pore*.059*cheek,.325,.91),roughnessFactor,seam);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',
     'vec3 hinakoNeckGeometricNormal=normal;\n#include <normal_fragment_maps>\nnormal=normalize(mix(normal,hinakoNeckGeometricNormal,seam));');
   };
-  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v12';material.needsUpdate=true;
+  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v13';material.needsUpdate=true;
  }
 
  // Local diffusion approximation for skin under a directional sun. The
@@ -5566,7 +5696,7 @@ window.createHinakoOralParts=function(T,{asset,parent,landmarks,jawPivot}={}){
 };
 })();
 
-/* Hinako V12 — complete independent ocular assemblies.
+/* Hinako V13 — complete independent ocular assemblies.
  * Each side owns a closed scleral globe, an annular iris cup, a recessed pupil
  * and a thin corneal cap. Gaze rotates the complete assembly about its centre.
  * Dimensions are fitted from the supplied eyelid landmarks, not a face atlas.
@@ -5578,14 +5708,17 @@ window.createHinakoEyeParts=function(T,options={}){
  if(!parent||regions.length!==2)throw new Error('Independent eyes require two measured eyelid apertures.');
  const clamp=T.MathUtils.clamp,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),TAU=Math.PI*2;
  const geometries=[],materials=[],eyes=[];
- const report={version:12,method:'Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots',eyeCount:2,completeGlobes:2,sourceFaceTextureUsed:false,triangles:0,drawCalls:0,eyes:[]};
+ const report={version:13,method:'Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots',eyeCount:2,completeGlobes:2,sourceFaceTextureUsed:false,triangles:0,drawCalls:0,eyes:[]};
  function geometry(p,uv,indices){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();geometries.push(g);return g;}
  function globeGeometry(radius,irisRadius,detail='high'){
   const segments=detail==='low'?24:64,globeRings=detail==='low'?16:40;
   const p=[],uv=[],indices=[],baseZ=Math.sqrt(radius*radius-irisRadius*irisRadius),dent=radius*.060;
+  // Make the transition from convex sclera to the iris cup an actual ring
+  // on both LODs. Otherwise an interpolated globe triangle can cover the rim.
+  const rim=Math.asin(irisRadius/radius),frontRings=Math.max(3,Math.round(globeRings*rim/Math.PI));
   function depth(r,z){return z>0&&r<irisRadius?baseZ-dent*(1-r*r/(irisRadius*irisRadius)):z;}
   p.push(0,0,depth(0,radius));uv.push(.5,0);
-  for(let k=1;k<globeRings;k++){const angle=Math.PI*k/globeRings,r=radius*Math.sin(angle),z=depth(r,radius*Math.cos(angle));for(let j=0;j<segments;j++){const a=TAU*j/segments;p.push(r*Math.cos(a),r*Math.sin(a),z);uv.push(j/segments,k/globeRings);}}
+  for(let k=1;k<globeRings;k++){const angle=k<=frontRings?rim*k/frontRings:rim+(Math.PI-rim)*(k-frontRings)/(globeRings-frontRings),r=radius*Math.sin(angle),z=depth(r,radius*Math.cos(angle));for(let j=0;j<segments;j++){const a=TAU*j/segments;p.push(r*Math.cos(a),r*Math.sin(a),z);uv.push(j/segments,k/globeRings);}}
   const south=p.length/3;p.push(0,0,-radius);uv.push(.5,1);
   for(let j=0;j<segments;j++)indices.push(0,1+j,1+(j+1)%segments);
   for(let k=0;k<globeRings-2;k++)for(let j=0;j<segments;j++){const a=1+k*segments+j,b=a+segments,c=1+(k+1)*segments+(j+1)%segments,d=1+k*segments+(j+1)%segments;indices.push(a,b,c,a,c,d);}
@@ -5602,62 +5735,100 @@ window.createHinakoEyeParts=function(T,options={}){
   for(let k=0;k<ringCount-1;k++)for(let j=0;j<segments;j++){const a=offset+k*(segments+1)+j,b=a+segments+1;indices.push(a,b,b+1,a,b+1,a+1);}
   return geometry(p,uv,indices);
  }
- // Eyelids stay attached to the head, not the rotating iris. Express each
- // point in socket space (in globe radii) and let the shadow follow the blink.
- // Sharing these values between both eyes costs no new draw calls or textures.
- const socket={value:new T.Matrix3()},blink={value:0},rotation=new T.Matrix4();
+ // The lids are measured in the head frame while the optics rotate inside
+ // them. Both eyes share materials but carry separate orientation matrices.
+ const sockets=[new T.Matrix3(),new T.Matrix3()],blink={value:0},rotation=new T.Matrix4();
+ // Sample both lid arcs in canonical, inner-to-outer order. Use a quartic
+ // interpolant at the vertices instead of sampling another texture per pixel.
+ function lidPolynomial(region,radius,curve){
+  const knots=region[curve],left=knots[0][0],right=knots.at(-1)[0],positive=region.centre[0]>0;
+  const samples=[0,.25,.5,.75,1].map(u=>{
+   const x=left+(right-left)*(positive?u:1-u);
+   let i=1;while(i<knots.length-1&&knots[i][0]<x)i++;
+   const a=knots[i-1],b=knots[i],t=(x-a[0])/(b[0]-a[0]);
+   return (a[1]+(b[1]-a[1])*t-region.centre[1])/radius;
+  });
+  const coefs=[];
+  for(let degree=0,factorial=1;degree<5;degree++){
+   coefs.push(samples[0]/factorial);
+   for(let j=0;j<4-degree;j++)samples[j]=samples[j+1]-samples[j];
+   factorial*=degree+1;
+  }
+  return coefs;
+ }
+ function socketShader(shader){
+  shader.uniforms.hinakoLeftSocket={value:sockets[0]};
+  shader.uniforms.hinakoRightSocket={value:sockets[1]};
+  shader.uniforms.hinakoBlink=blink;
+  shader.uniforms.hinakoLidFit={value:eyes[0].lidFit.map((c,i)=>c.clone().lerp(eyes[1].lidFit[i],.5))};
+  shader.vertexShader=`uniform mat3 hinakoLeftSocket,hinakoRightSocket;
+   uniform vec2 hinakoLidFit[5];
+   uniform float hinakoBlink;
+   attribute vec3 hinakoOrbit;
+   varying vec3 vHinakoMargin;
+   varying vec2 vHinakoPolar;\n`+shader.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
+   vec3 inSocket=(hinakoOrbit.x<0.0?hinakoLeftSocket:hinakoRightSocket)*position;
+   float along=clamp(inSocket.x*hinakoOrbit.x+hinakoOrbit.y,0.0,1.0);
+   float q=along*4.0;
+   vec2 lids=hinakoLidFit[0]+q*(hinakoLidFit[1]+(q-1.0)*(hinakoLidFit[2]
+            +(q-2.0)*(hinakoLidFit[3]+(q-3.0)*hinakoLidFit[4])));
+   lids=mix(lids,vec2(mix(lids.y,lids.x,.16)),hinakoBlink);
+   vHinakoMargin=vec3(lids.x-inSocket.y*hinakoOrbit.z,inSocket.y*hinakoOrbit.z-lids.y,along);
+   vHinakoPolar=uv;`);
+  shader.fragmentShader='varying vec3 vHinakoMargin;\nvarying vec2 vHinakoPolar;\n'+shader.fragmentShader;
+ }
  function shadeEye(m,iris=false){
   m.onBeforeCompile=shader=>{
-   shader.uniforms.hinakoSocket=socket;
-   shader.uniforms.hinakoBlink=blink;
+   socketShader(shader);
    if(!iris){
-    // Globe UV.y is angular latitude. Use the actual fitted iris/globe ratio.
     const angles=eyes.map(e=>Math.asin(e.irisRadius/e.radius)/Math.PI);
     shader.uniforms.hinakoLimbus={value:(angles[0]+angles[1])*.5};
     shader.fragmentShader='uniform float hinakoLimbus;\n'+shader.fragmentShader;
    }
-   shader.vertexShader=`uniform mat3 hinakoSocket;
-    varying vec4 vHinakoEye;\n`+shader.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
-    vHinakoEye=vec4((hinakoSocket*position).xy,uv);`);
-   shader.fragmentShader=`uniform float hinakoBlink;
-    varying vec4 vHinakoEye;\n`+shader.fragmentShader;
-   // The dominant iris structure is baked into the vertex colours for DCC
-   // export. Only add the finer, footprint-filtered radial strands up close.
    if(iris)shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-    float a=vHinakoEye.z*6.28318530718;
-    float r=clamp(vHinakoEye.w,0.0,1.0);
+    float a=vHinakoPolar.x*6.28318530718;
+    float r=clamp(vHinakoPolar.y,0.0,1.0);
     float arc=fwidth(a);
-    float fibres=sin(a*33.0+r*7.0+1.2*sin(9.0*a))*0.17*(1.0-smoothstep(.023,.11,arc))
-                +sin(a*72.0-r*8.0+sin(17.0*a))*0.12*(1.0-smoothstep(.012,.047,arc));
-    float collarette=r-.59+.027*sin(12.0*a)+.014*sin(21.0*a);
-    diffuseColor.rgb*=1.0+fibres+.17*(1.0-smoothstep(.00,.08,abs(collarette)));`);
+    float fibres=sin(a*37.0+r*5.0+1.2*sin(9.0*a))*.084*(1.0-smoothstep(.023,.11,arc))
+                +sin(a*82.0-r*7.0+sin(17.0*a))*.105*(1.0-smoothstep(.012,.047,arc));
+    float crypt=.5+.5*sin(a*13.0-1.65*sin(r*23.0)+.5*sin(a*22.0));
+    fibres+=.12*(crypt-.5)*smoothstep(.32,.58,r)*(1.0-smoothstep(.68,.90,r))*(1.0-smoothstep(.09,.34,arc));
+    float collarette=r-.52+.027*sin(12.0*a)+.014*sin(21.0*a);
+    float glintRing=(1.0-smoothstep(.00,.078,abs(collarette)))*(1.0-smoothstep(.12,.45,arc));
+    diffuseColor.rgb*=1.0+fibres+glintRing*vec3(.25,.18,.07);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
-    vec2 socket=vHinakoEye.xy;
-    float side=socket.x*socket.x;
-    float upper=mix(.22-.47*side,-.28+.105*side,hinakoBlink);
-    float lower=mix(-.35+.215*side,-.28+.105*side,hinakoBlink);
-    float occlusion=mix(.39,1.0,smoothstep(-.055,.29,upper-socket.y))
-                    *mix(.68,1.0,smoothstep(-.055,.11,socket.y-lower));
+    float top=vHinakoMargin.x,bottom=vHinakoMargin.y;
+    float horizontal=vHinakoMargin.z;
+    float lidShadow=mix(.25,1.0,smoothstep(-.048,.32,top))*mix(.57,1.0,smoothstep(-.03,.16,bottom));
     ${iris?
-      'outgoingLight=(totalDiffuse+.12*totalSpecular)*occlusion;':
-      `float canthus=smoothstep(.38,.83,abs(socket.x));
-       vec3 corner=mix(vec3(1.0),vec3(.80,.49,.42),canthus);
-       float edge=smoothstep(hinakoLimbus-.005,hinakoLimbus+.022,vHinakoEye.w);
-       outgoingLight=(totalDiffuse*corner+.44*totalSpecular)*occlusion*mix(.55,1.0,edge);`}
+      'outgoingLight=(totalDiffuse+.13*totalSpecular)*lidShadow;':
+      `float along=horizontal;
+       float canthus=1.0-smoothstep(.065,.365,along);
+       float corner=max(canthus,.98*smoothstep(.62,.995,along));
+       vec3 vascular=mix(vec3(1.0),vec3(.82,.43,.39),corner);
+       float edge=smoothstep(hinakoLimbus-.005,hinakoLimbus+.027,vHinakoPolar.y);
+       // A thin peach transition into the tarsal surfaces, with deeper
+       // occlusion where the upper lid overhangs the eye white.
+       float upperFold=1.0-smoothstep(-.06,.34,top);
+       float wetRim=1.0-smoothstep(-.025,.134,bottom);
+       vec3 fold=mix(vec3(1.0),vec3(.51,.37,.37),upperFold);
+       fold*=mix(vec3(1.0),vec3(.91,.64,.59),wetRim);
+       outgoingLight=(totalDiffuse*vascular+.33*totalSpecular)*fold*lidShadow*mix(.38,.92,edge);`}
     #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey=()=>iris?'hinako-iris-v12':'hinako-sclera-v12';
+  m.customProgramCacheKey=()=>iris?'hinako-iris-v13':'hinako-sclera-v13';
   return m;
  }
  function colourIris(g){
   const uv=g.attributes.uv,colours=new Float32Array(uv.count*3);
   const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
-  // Linear RGB. Chestnut stroma, amber fibres, soft near-black limbal ring.
-  const core=[.016,.006,.003],stroma=[.072,.033,.019],limbus=[.016,.008,.006];
+  // Linear reflectance. A warm pupillary zone, an umber collarette and a
+  // narrow dark limbus are preserved as vertex colours in the editable GLB.
+  const core=[.031,.014,.011],stroma=[.091,.043,.029],limbus=[.021,.012,.010];
   for(let i=0;i<uv.count;i++){
    const a=uv.getX(i)*TAU,r=uv.getY(i);
-   const fibre=.25*Math.sin(17*a+Math.sin(10*r))+.18*Math.sin(9*a-8*r)+.13*Math.sin(5*a+11*r);
-   const scatter=smooth(.38,.64,r)*(1-.16*Math.sin(a)),rim=smooth(.75,1,r);
+   const fibre=.12*Math.sin(17*a+Math.sin(10*r))+.11*Math.sin(9*a-8*r)+.07*Math.sin(5*a+11*r);
+   const scatter=smooth(.34,.60,r)*(1-.11*Math.sin(a)),rim=smooth(.77,1,r);
    for(let c=0;c<3;c++){
     const brown=core[c]+(stroma[c]-core[c])*scatter*(1+fibre);
     colours[i*3+c]=brown*(1-rim)+limbus[c]*rim;
@@ -5665,61 +5836,84 @@ window.createHinakoEyeParts=function(T,options={}){
   }
   g.setAttribute('color',new T.BufferAttribute(colours,3));return g;
  }
- const scleraMat=shadeEye(new T.MeshStandardMaterial({name:'阳菜子 · 完整巩膜球',color:0xd8d3cc,roughness:.48,metalness:0,envMapIntensity:.33}));
- const irisMat=shadeEye(new T.MeshStandardMaterial({name:'阳菜子 · 独立虹膜纤维',color:0xffffff,vertexColors:true,roughness:.58,metalness:0,envMapIntensity:.36}),true);
- const pupilMat=new T.MeshStandardMaterial({name:'阳菜子 · 独立瞳孔',color:0x181312,roughness:.88,metalness:0,envMapIntensity:.02});
+ const scleraMat=shadeEye(new T.MeshStandardMaterial({name:'阳菜子 · 完整巩膜球',color:0xd8cbcb,roughness:.43,metalness:0,envMapIntensity:.33}));
+ const irisMat=shadeEye(new T.MeshStandardMaterial({name:'阳菜子 · 独立虹膜纤维',color:0xffffff,vertexColors:true,roughness:.59,metalness:0,envMapIntensity:.43}),true);
+ const pupilMat=new T.MeshStandardMaterial({name:'阳菜子 · 独立瞳孔',color:0x211b1a,roughness:.89,metalness:0,envMapIntensity:.09});
  pupilMat.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','outgoingLight=totalDiffuse+.18*totalSpecular;\n#include <opaque_fragment>');};
- pupilMat.customProgramCacheKey=()=> 'hinako-pupil-v12';
- const corneaMat=new T.MeshPhysicalMaterial({name:'阳菜子 · 独立角膜',color:0x000000,transparent:true,opacity:.085,roughness:.115,metalness:0,clearcoat:1,clearcoatRoughness:.09,ior:1.376,specularIntensity:.65,envMapIntensity:.38,depthWrite:false});
- // The stable sky probe deliberately lacks bright texels. Approximate two
- // reflected sky openings on the existing corneal surface. Analytic normals
- // follow the eye curvature, even on the coarse LOD. No emissive component.
+ pupilMat.customProgramCacheKey=()=> 'hinako-pupil-v13';
+ const corneaMat=new T.MeshPhysicalMaterial({name:'阳菜子 · 独立角膜',color:0x000000,transparent:true,opacity:.095,roughness:.115,metalness:0,clearcoat:1,clearcoatRoughness:.09,ior:1.376,specularIntensity:.65,envMapIntensity:.38,depthWrite:false});
+ // The stable game probe has no bright texels. Approximate an area reflection
+ // of that sky using the corneal normal and the scene lights. The reflected
+ // image moves with gaze and the viewer, and fades behind the upper lid.
  corneaMat.onBeforeCompile=shader=>{
-  shader.vertexShader='varying vec3 vHinakoCornea;\n'+shader.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
+  socketShader(shader);
+  shader.vertexShader='varying vec4 vHinakoCornea;\n'+shader.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
    vec3 capNormal=position;
-   capNormal.z-=.49*length(position);
-   vHinakoCornea=normalMatrix*capNormal;`);
-  shader.fragmentShader='varying vec3 vHinakoCornea;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
-   vec3 reflected=reflect(-geometryViewDir,normalize(vHinakoCornea));
-   vec3 opening=vec3(-.38,.245,1.0);
+   capNormal.z-=.565*length(position);
+   vHinakoCornea=vec4(normalMatrix*capNormal,normalize(normalMatrix[2]).x);`);
+  shader.fragmentShader='varying vec4 vHinakoCornea;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+   vec3 reflected=reflect(-geometryViewDir,normalize(vHinakoCornea.xyz));
+   vec3 opening=vec3(.15,.31,1.0);
    vec3 skyRadiance=vec3(0.0);
    #if NUM_HEMI_LIGHTS > 0
     skyRadiance=hemisphereLights[0].skyColor;
    #endif
    #if NUM_DIR_LIGHTS > 0
-    opening+=.105*directionalLights[0].direction;
-    skyRadiance+=.27*directionalLights[0].color;
+    opening+=.14*directionalLights[0].direction;
+    skyRadiance+=.22*directionalLights[0].color;
    #endif
-   vec2 uvLight=reflected.xy-normalize(opening).xy;
-   vec2 footprint=fwidth(uvLight);
-   float blur=clamp(max(footprint.x,footprint.y),.015,.48);
-   float glint=1.0-smoothstep(.04-blur*.3,.147+blur*.45,length(uvLight*vec2(.84,1.08)));
-   float satellite=1.0-smoothstep(.01,.07+blur*.3,length(uvLight-vec2(.235,-.038)));
-   float lightMask=clamp(glint+.43*satellite,0.0,1.0)*smoothstep(.36,.87,reflected.z);
-   lightMask*=smoothstep(.03,.92,skyRadiance.g)*(1.0-smoothstep(.10,.48,blur));
-   float skyBand=smoothstep(-.08,.28,reflected.y)*(1.0-smoothstep(.32,.75,reflected.y));
-   outgoingLight+=skyRadiance*vec3(.095,.103,.128)*skyBand;
-   outgoingLight=mix(outgoingLight,skyRadiance*2.55,lightMask);
-   diffuseColor.a=mix(diffuseColor.a,.88,lightMask);
+   vec2 delta=reflected.xy-normalize(opening).xy;
+   vec2 footprint=fwidth(delta);
+   float blur=clamp(max(footprint.x,footprint.y),.012,.55);
+   // Rounded, broken sky reflection. A small bright core and a broad,
+   // tinted penumbra resolve differently at portrait and gameplay scales.
+   vec2 d=delta*vec2(.89,1.14);
+   float panel=1.0-smoothstep(.046-blur*.24,.167+blur*.34,length(d));
+   float crest=1.0-smoothstep(.006,.068+blur*.36,length(d-vec2(.052,.04)));
+   float satellite=1.0-smoothstep(.008,.068+blur*.31,length(delta-vec2(-.175,.026)));
+   panel=clamp(.83*panel+.52*crest,0.0,1.0);
+   // At glancing angles the main opening is hidden by the upper lid.
+   // A dimmer side reflection becomes visible on the curved peripheral cap.
+   float oblique=smoothstep(.12,.49,abs(vHinakoCornea.w));
+   vec2 sideDelta=reflected.xy-vec2(sign(vHinakoCornea.w)*.548,.232);
+   float sidelight=1.0-smoothstep(.047-blur*.19,.169+blur*.28,length(sideDelta*vec2(.89,1.12)));
+   float reflectedSky=smoothstep(-.32,.38,reflected.y)*(1.0-smoothstep(.56,.94,reflected.y));
+   float facing=smoothstep(.21,.75,reflected.z);
+   float visibility=smoothstep(-.01,.095,vHinakoMargin.x)*smoothstep(-.01,.08,vHinakoMargin.y);
+   float lightMask=clamp(panel+.56*satellite+.94*sidelight*oblique,0.0,1.0)*visibility*facing;
+   lightMask*=smoothstep(.015,.95,skyRadiance.g)*(1.0-smoothstep(.15,.55,blur));
+   outgoingLight=min(outgoingLight,vec3(3.0))+skyRadiance*vec3(.115,.142,.191)*reflectedSky*facing;
+   outgoingLight=mix(outgoingLight,skyRadiance*2.70,lightMask);
+   diffuseColor.a=mix(diffuseColor.a+.085*reflectedSky*facing,.85,lightMask);
    #include <opaque_fragment>`);
  };
- corneaMat.customProgramCacheKey=()=> 'hinako-cornea-v12';
+ corneaMat.customProgramCacheKey=()=> 'hinako-cornea-v13';
  for(const m of[scleraMat,irisMat,pupilMat,corneaMat]){m.userData.hinakoIndependentEye=true;materials.push(m);}
  const fitCandidates=regions.map(r=>{const width=r.upper.at(-1)[0]-r.upper[0][0],cx=r.centre[0],cy=r.centre[1],furthest=Math.max(...r.upper.concat(r.lower).map(p=>Math.hypot(p[0]-cx,p[1]-cy)));return{width,cx,cy,radius:clamp(Math.max(width*.52,furthest*1.035),.0125,.0210)};});
  const sharedRadius=(fitCandidates[0].radius+fitCandidates[1].radius)*.5;
  for(let side=0;side<regions.length;side++){
-  const region=regions[side],fit=fitCandidates[side],explicit=region.globe||{},radius=explicit.radius??Math.max(sharedRadius,fit.radius),irisRadius=explicit.irisRadius??clamp((fitCandidates[0].width+fitCandidates[1].width)*.122,radius*.32,radius*.45),pupilRadius=irisRadius*.415;
+  const region=regions[side],fit=fitCandidates[side],explicit=region.globe||{},radius=explicit.radius??Math.max(sharedRadius,fit.radius),irisRadius=explicit.irisRadius??clamp((fitCandidates[0].width+fitCandidates[1].width)*.105,radius*.32,radius*.45),pupilRadius=irisRadius*.36;
   const cx=explicit.centre?.[0]??fit.cx,cy=explicit.centre?.[1]??fit.cy,cover=.00035,envelope=radius+.00022;
   const candidates=region.upper.concat(region.lower).map(p=>{const d2=(p[0]-cx)**2+(p[1]-cy)**2;return d2<envelope*envelope?p[2]-Math.sqrt(envelope*envelope-d2)-cover:Infinity;}).filter(Number.isFinite);
-  const centreZ=explicit.centre?.[2]??Math.min(...candidates),centre=V(cx,cy,centreZ);
+  // Fit the globe just inside the moving lids. The old minimum came
+  // from the most recessed scan sample, even at the tear duct.
+  const centreZ=explicit.centre?.[2]??(Math.min(...candidates)+.00084),centre=V(cx,cy,centreZ);
   if(!Number.isFinite(centreZ))throw new Error('Independent eye has no valid orbital fit: '+region.name);
   const pivot=new T.Group();pivot.name='阳菜子 · '+region.name+' · 眼球转动中心';pivot.position.copy(centre);parent.add(pivot);
   const baseZ=Math.sqrt(radius*radius-irisRadius*irisRadius),pupilBase=baseZ-radius*.048,pupilRim=baseZ-radius*.031*(1-pupilRadius*pupilRadius/(irisRadius*irisRadius))+.00004;
   function shapes(detail){const high=detail==='high',segments=high?64:24;return{globe:globeGeometry(radius,irisRadius,detail),iris:colourIris(radialSurface(irisRadius,pupilRadius,high?10:4,r=>baseZ-radius*.031*(1-r*r/(irisRadius*irisRadius))+.00006,segments)),pupil:radialSurface(pupilRadius,0,high?4:2,r=>pupilBase+(pupilRim-pupilBase)*(r/pupilRadius)**2,segments),cornea:radialSurface(irisRadius*1.035,0,high?12:6,r=>Math.sqrt(Math.max(0,radius*radius-r*r))+.00018*(1-(r/(irisRadius*1.035))**2),segments)};}
   const lodGeometry={high:shapes('high'),low:shapes('low')},initial=lodGeometry[options.detail==='low'?'low':'high'],globeG=initial.globe,irisG=initial.iris,pupilG=initial.pupil,corneaG=initial.cornea;
+  const upper=lidPolynomial(region,radius,'upper'),lower=lidPolynomial(region,radius,'lower');
+  const lidFit=upper.map((y,i)=>new T.Vector2(y,lower[i]));
+  const inner=cx<0?region.upper.at(-1)[0]:region.upper[0][0],scale=Math.sign(cx)/fit.width;
+  for(const level of Object.values(lodGeometry))for(const g of [level.globe,level.iris,level.cornea]){
+   const orbit=new T.BufferAttribute(new Float32Array(g.attributes.position.count*3),3);
+   for(let i=0;i<orbit.count;i++)orbit.setXYZ(i,scale,(cx-inner)*scale,1/radius);
+   g.setAttribute('hinakoOrbit',orbit);
+  }
   function part(g,material,suffix){const mesh=new T.Mesh(g,material);mesh.name='阳菜子 · '+region.name+' · '+suffix;mesh.castShadow=suffix!=='角膜';mesh.receiveShadow=true;mesh.frustumCulled=false;mesh.userData.hinakoIndependentEye=true;mesh.userData.hinakoEyePart=suffix;pivot.add(mesh);report.triangles+=g.index.count/3;report.drawCalls++;return mesh;}
   const globe=part(globeG,scleraMat,'完整眼球'),iris=part(irisG,irisMat,'虹膜'),pupil=part(pupilG,pupilMat,'瞳孔'),cornea=part(corneaG,corneaMat,'角膜');cornea.renderOrder=2;
-  const eye={r:region,region,pivot,centre,radius,irisRadius,pupilRadius,envelopeRadius:envelope,mesh:globe,eye:globe,g:globeG,iris,pupil,cornea,lodGeometry,meshes:[globe,iris,pupil,cornea]};eyes.push(eye);
+  const eye={r:region,region,lidFit,pivot,centre,radius,irisRadius,pupilRadius,envelopeRadius:envelope,mesh:globe,eye:globe,g:globeG,iris,pupil,cornea,lodGeometry,meshes:[globe,iris,pupil,cornea]};eyes.push(eye);
   report.eyes.push({name:region.name,centre:centre.toArray(),radius,irisRadius,pupilRadius,globeVertices:globeG.attributes.position.count,globeTriangles:globeG.index.count/3,parts:eye.meshes.map(m=>({name:m.userData.hinakoEyePart,vertices:m.geometry.attributes.position.count,triangles:m.geometry.index.count/3})),closedGlobe:true,faceAtlasUsed:false});
  }
  function envelopeDepth(region,x,y){const eye=eyes.find(e=>e.r===region||e.r.name===region.name);if(!eye)return -Infinity;const d2=(x-eye.centre.x)**2+(y-eye.centre.y)**2,r2=eye.envelopeRadius**2;return d2>=r2?-Infinity:eye.centre.z+Math.sqrt(r2-d2);}
@@ -5728,20 +5922,34 @@ window.createHinakoEyeParts=function(T,options={}){
   const nearest=curve=>curve.reduce((a,b)=>Math.abs(a[0]-r.centre[0])<Math.abs(b[0]-r.centre[0])?a:b);
   return sum+(r.centre[1]-(nearest(r.upper)[1]+nearest(r.lower)[1])*.5)/sharedRadius;
  },0)/regions.length;
- function setGaze(x=0,y=0){
-  x=clamp(x,-.16,.16);y=clamp(y,-.10,.10);
-  for(const eye of eyes)eye.pivot.rotation.set(neutralPitch*.68-y,x,0,'YXZ');
-  socket.value.setFromMatrix4(rotation.makeRotationFromQuaternion(eyes[0].pivot.quaternion)).multiplyScalar(1/sharedRadius);
+ // The optical axis through the pupil is pitched down slightly relative
+ // to the visual axis. Calibrate the offset from the measured lid centres.
+ const restPitch=neutralPitch*.96;
+ const midpoint=eyes[0].centre.clone().lerp(eyes[1].centre,.5);
+ // A single fixation point gives both eyes the same subject. At infinity the
+ // two axes are parallel. Close subjects have a bounded, symmetric vergence.
+ function setGaze(x=0,y=0,focus=0){
+  x=clamp(x,-.16,.16);y=clamp(y,-.10,.10);focus=clamp(focus,0,1/.72);
+  const yaw=Math.tan(x),pitch=Math.tan(y);
+  for(let i=0;i<eyes.length;i++){
+   const eye=eyes[i],d=eye.centre,z=1+(midpoint.z-d.z)*focus;
+   const dx=yaw+(midpoint.x-d.x)*focus;
+   const dy=pitch*Math.hypot(1,yaw)+(midpoint.y-d.y)*focus;
+   const horizontal=focus>0?Math.atan2(dx,z):x,vertical=focus>0?Math.atan2(dy,Math.hypot(dx,z)):y;
+   eye.pivot.rotation.set(restPitch-vertical,horizontal,0,'YXZ');
+   sockets[i].setFromMatrix4(rotation.makeRotationFromQuaternion(eye.pivot.quaternion));
+  }
   report.gaze=[x,y];
+  report.vergence=eyes[0].pivot.rotation.y-eyes[1].pivot.rotation.y;
  }
  function setBlink(amount){blink.value=clamp(amount,0,1);}
  function setDetail(value){const lod=value==='low'?'low':'high';if(report.activeLod===lod)return;report.activeLod=lod;report.triangles=0;for(const eye of eyes){const geometry=eye.lodGeometry[lod];eye.mesh.geometry=geometry.globe;eye.g=geometry.globe;eye.iris.geometry=geometry.iris;eye.pupil.geometry=geometry.pupil;eye.cornea.geometry=geometry.cornea;for(const mesh of eye.meshes)report.triangles+=mesh.geometry.index.count/3;}}
  function dispose(){for(const eye of eyes)eye.pivot.removeFromParent();for(const g of geometries)g.dispose();for(const m of materials)m.dispose();}
- setGaze(0,0);setDetail(options.detail);return{eyes,metrics:report,envelopeDepth,setGaze,setBlink,setDetail,dispose};
+ setGaze(0,0);setDetail(options.detail);return{eyes,metrics:report,envelopeDepth,midpoint,restPitch,setGaze,setBlink,setDetail,dispose};
 };
 })();
 
-/* Hinako V12: independent complete eyes with fitted native eyelid and lip skin.
+/* Hinako V13: independent complete eyes with fitted native eyelid and lip skin.
  * Both near and far heads have real apertures. A far LOD never restores painted
  * eyeballs; only the independent ocular geometry changes detail.
  */
@@ -5753,7 +5961,7 @@ window.createHinakoFacialRig=function(T,options={}){
  if(!window.createHinakoEyeParts)throw new Error('Load the independent ocular module before the facial rig.');
  const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp;
  const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
- const report={version:12,method:'Independent complete ocular assemblies and conforming native eyelids at both LODs',eyeCount:2,completeIndependentEyes:true,articulatedLids:4,teethSource:'Meshy mouth-interior asset',sourceFaceTextureUsedByEyes:false,overlaidSkinPatches:0,skullPreserved:true,blink:0,mouthOpen:0,gaze:[0,0],quality:'high',poseUpdates:0,geometryUpdates:0,cutEyeTriangles:0,cutLipTriangles:0,triangles:0,drawCalls:0,visible:true,levels:[]};
+ const report={version:13,method:'Independent complete ocular assemblies and conforming native eyelids at both LODs',eyeCount:2,completeIndependentEyes:true,articulatedLids:4,teethSource:'Meshy mouth-interior asset',sourceFaceTextureUsedByEyes:false,overlaidSkinPatches:0,skullPreserved:true,blink:0,mouthOpen:0,gaze:[0,0],quality:'high',poseUpdates:0,geometryUpdates:0,cutEyeTriangles:0,cutLipTriangles:0,triangles:0,drawCalls:0,visible:true,levels:[]};
  const root=new T.Group();root.name='阳菜子 · 独立眼球与面部动作';bones.head.add(root);root.matrixAutoUpdate=false;
  head.updateWorldMatrix(true,false);bones.head.updateWorldMatrix(true,false);
  root.matrix.copy(bones.head.matrixWorld).invert().multiply(head.matrixWorld).multiply(graft.canonicalToMesh);
@@ -5763,9 +5971,15 @@ window.createHinakoFacialRig=function(T,options={}){
  const jawPivot=V(...(data.jawPivot||[mouthCentre.x,mouthCentre.y+.023,mouthCentre.z-.120]));report.jawPivot=jawPivot.toArray();
  function curveAt(curve,x){if(x<=curve[0][0])return curve[0].slice(1);if(x>=curve.at(-1)[0])return curve.at(-1).slice(1);for(let i=1;i<curve.length;i++)if(x<=curve[i][0]){const a=curve[i-1],b=curve[i],t=(x-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}}
  function jawWeightAt(x,y,lowerSide){const lip=curveAt(mouthCurve,x)[0],distance=Math.abs(x-mouthCentre.x),horizontal=1-smooth(mouthHalfWidth*1.6,mouthHalfWidth*2.8,distance),vertical=smooth(mouthCentre.y-.052,mouthCentre.y-.024,y)*(1-smooth(lip+.005,lip+.014,y)),width=clamp(distance/mouthHalfWidth,0,1),corner=width**3*.16,lower=lowerSide??(y<lip),lipBand=1-smooth(0,.009,Math.abs(y-lip));let weight=(lower?1:(1-smooth(lip,lip+.006,y))*.05)*horizontal*vertical;if(lower)weight*=1-.82*width**5*lipBand;else weight=Math.max(weight,corner*lipBand*horizontal);return weight;}
+ // Fit a continuous arc to the two canthi and the crease. In the source
+ // scan the separately painted lid surfaces can be several mm apart.
+ function rimArc(r,x,upper){
+  const f=clamp((x-r.xmin)/(r.xmax-r.xmin),0,1),u=r.centre[0]<0?1-f:f;
+  return r.centre[2]+.00038+.0050*u-.0175*u*u+.00145*smooth(.53,.86,u)+(upper?.00135:-.00028)*Math.sin(Math.PI*u);
+ }
  function regionSpecs(){
   const regions=data.eyes.map(e=>({...e,kind:'eye',xmin:e.upper[0][0],xmax:e.upper.at(-1)[0],ymin:Math.min(...e.lower.map(p=>p[1])),ymax:Math.max(...e.upper.map(p=>p[1]))}));
-  for(const r of regions){let numerator=0,denominator=0;for(let j=1;j<r.upper.length-1;j++){const u=(r.upper[j][0]-r.xmin)/(r.xmax-r.xmin),shape=4*u*(1-u),line=r.upper[0][1]*(1-u)+r.upper.at(-1)[1]*u,target=curveAt(r.lower,r.upper[j][0])[0]+.20*(r.upper[j][1]-curveAt(r.lower,r.upper[j][0])[0]);numerator+=shape*(line-target);denominator+=shape*shape;}r.closedSag=clamp(numerator/(denominator||1),.0004,.0024);r.upperBand=(r.xmax-r.xmin)*.34;r.lowerBand=(r.xmax-r.xmin)*.20;r.closedCurve=r.upper.map(p=>{const u=(p[0]-r.xmin)/(r.xmax-r.xmin),y=r.upper[0][1]*(1-u)+r.upper.at(-1)[1]*u-r.closedSag*4*u*(1-u),z=eyeAssemblies.envelopeDepth(r,p[0],y)+.00055;return[p[0],y,z];});}
+  for(const r of regions){let numerator=0,denominator=0;for(let j=1;j<r.upper.length-1;j++){const u=(r.upper[j][0]-r.xmin)/(r.xmax-r.xmin),shape=4*u*(1-u),line=r.upper[0][1]*(1-u)+r.upper.at(-1)[1]*u,target=curveAt(r.lower,r.upper[j][0])[0]+.20*(r.upper[j][1]-curveAt(r.lower,r.upper[j][0])[0]);numerator+=shape*(line-target);denominator+=shape*shape;}r.closedSag=clamp(numerator/(denominator||1),.0004,.0024);r.upperBand=(r.xmax-r.xmin)*.34;r.lowerBand=(r.xmax-r.xmin)*.20;r.closedCurve=r.upper.map(p=>{const u=(p[0]-r.xmin)/(r.xmax-r.xmin),y=r.upper[0][1]*(1-u)+r.upper.at(-1)[1]*u-r.closedSag*4*u*(1-u),z=Math.max(eyeAssemblies.envelopeDepth(r,p[0],y)+.00055,rimArc(r,p[0],false)-.00017);return[p[0],y,z];});}
   regions.push({kind:'mouth',name:'lips',upper:mouthCurve.map(p=>[p[0],p[1]+.000012,p[2]]),lower:mouthCurve.map(p=>[p[0],p[1]-.000012,p[2]]),xmin:mouthCurve[0][0],xmax:mouthCurve.at(-1)[0],ymin:Math.min(...mouthCurve.map(p=>p[1]))-.000012,ymax:Math.max(...mouthCurve.map(p=>p[1]))+.000012});
   for(const r of regions){r.zmin=Math.min(...r.upper.concat(r.lower).map(p=>p[2]))-.018;r.zmax=Math.max(...r.upper.concat(r.lower).map(p=>p[2]))+.022;r.slices=[];for(let i=0;i<r.upper.length-1;i++){const a=r.upper[i],b=r.upper[i+1],c=curveAt(r.lower,b[0]),d=curveAt(r.lower,a[0]);r.slices.push([[a[0],a[1]],[b[0],b[1]],[b[0],c[0]],[a[0],d[0]]]);}r.front=[];}
   return regions;
@@ -5790,13 +6004,96 @@ window.createHinakoFacialRig=function(T,options={}){
    for(const r of candidates)for(const shape of r.slices){if(Math.max(...a.map(p=>p[0]))<shape[0][0]||Math.min(...a.map(p=>p[0]))>shape[1][0])continue;const next=[];for(const poly of polys){const split=subtract(poly,shape);if(split.inside.length>=3)metrics[r.kind==='eye'?'cutEyeTriangles':'cutLipTriangles']++;next.push(...split.outside);}polys=next;}
    for(const poly of polys)addSkin(poly);
   }
+  // Cutting each UV triangle separately leaves T-junctions on the next
+  // triangle. They are invisible until a blink moves the inserted points.
+  // Split the neighbouring faces at the same cuts, retaining UV seams.
+  const orbits=regions.filter(r=>r.kind==='eye');
+  function stitchOrbit(){
+   const xyz=values.hinakoCanonical,uv=values.uv,slots=new Map(),eps=2e-8;
+   const width=.0025,tile=(x,y)=>Math.floor(x/width)*4096+Math.floor(y/width);
+   for(let i=canonical.count;i<xyz.length/3;i++){
+    const x=xyz[3*i],y=xyz[3*i+1],z=xyz[3*i+2];
+    if(!orbits.some(r=>x>=r.xmin-.006&&x<=r.xmax+.006&&y>=r.ymin-.008&&y<=r.ymax+.009&&z>=r.zmin&&z<=r.zmax))continue;
+    const k=tile(x,y);if(!slots.has(k))slots.set(k,[]);
+    slots.get(k).push(i);
+   }
+   function split(i,j){
+    const a=3*i,b=3*j,x=xyz[a],y=xyz[a+1],z=xyz[a+2];
+    if(y<.777||y>.828||z<.060||Math.abs(x)>.064)return -1;
+    const dx=xyz[b]-x,dy=xyz[b+1]-y,dz=xyz[b+2]-z;
+    const length=dx*dx+dy*dy+dz*dz;
+    if(length<16*eps*eps)return -1;
+    const l=Math.floor((Math.min(x,xyz[b])-eps)/width),r=Math.floor((Math.max(x,xyz[b])+eps)/width);
+    const m=Math.floor((Math.min(y,xyz[b+1])-eps)/width),n=Math.floor((Math.max(y,xyz[b+1])+eps)/width);
+    for(let u=l;u<=r;u++)for(let v=m;v<=n;v++){
+     const pool=slots.get(u*4096+v);if(!pool)continue;
+     for(const id of pool){
+      if(id===i||id===j)continue;
+      const px=xyz[3*id]-x,py=xyz[3*id+1]-y,pz=xyz[3*id+2]-z;
+      const f=(px*dx+py*dy+pz*dz)/length;
+      if(f<=0||f>=1||Math.min(f,1-f)**2*length<eps*eps)continue;
+      if((px-f*dx)**2+(py-f*dy)**2+(pz-f*dz)**2>eps*eps)continue;
+      const au=uv[i*2]+(uv[j*2]-uv[i*2])*f,av=uv[i*2+1]+(uv[j*2+1]-uv[i*2+1])*f;
+      if(Math.abs(au-uv[id*2])+Math.abs(av-uv[id*2+1])<1e-5)return id;
+      // Duplicate across an island boundary with this triangle's UV.
+      const idx=xyz.length/3;
+      for(const name of names){
+       const a=values[name],d=attributes[name].itemSize;
+       for(let k=0;k<d;k++)a.push(name==='uv'?(k?av:au):a[id*d+k]);
+      }
+      return idx;
+     }
+    }
+    return -1;
+   }
+   const initial=out.length;
+   for(let k=0;k<out.length;k+=3){
+    let [a,b,c]=[out[k],out[k+1],out[k+2]];
+    for(let j=0;j<3;j++){
+     const mid=split(a,b);
+     if(mid>=0&&mid!==c){
+      out[k]=a;out[k+1]=mid;out[k+2]=c;
+      out.push(mid,b,c);k-=3;break;
+     }
+     [a,b,c]=[b,c,a];
+    }
+    if(out.length>initial+slots.size*2000)throw new Error('Eyelid edge subdivision failed');
+   }
+   metrics.stitchedTriangles=(out.length-initial)/3;
+  }
+  stitchOrbit();
   const geometry=original.clone();for(const k of names)geometry.setAttribute(k,new T.BufferAttribute(new attributes[k].array.constructor(values[k]),attributes[k].itemSize,attributes[k].normalized));geometry.setIndex(out);geometry.computeBoundingBox();geometry.computeBoundingSphere();mesh.geometry=geometry;
   const canon=geometry.attributes.hinakoCanonical,basePosition=new Float32Array(geometry.attributes.position.array),baseNormal=new Float32Array(geometry.attributes.normal.array),active=new Uint8Array(canon.count),records=[];
   for(let i=0;i<canon.count;i++){const x=canon.getX(i),y=canon.getY(i),z=canon.getZ(i);let found=false;
-   for(const r of regions.filter(r=>r.kind==='eye')){if(x<r.xmin||x>r.xmax||z<r.zmin||z>r.zmax)continue;const up=curveAt(r.upper,x)[0],lo=curveAt(r.lower,x)[0],onAperture=Math.min(Math.abs(y-up),Math.abs(y-lo))<.000002;const surfaceZ=front(r,x,y);if(!Number.isFinite(surfaceZ)||Math.abs(z-surfaceZ)>.0025)continue;const above=y>=up-3e-7,below=y<=lo+3e-7;if(!above&&!below)continue;const edge=above?up:lo,band=above?r.upperBand:r.lowerBand,d=Math.abs(y-edge);if(d>band)continue;const w=1-smooth(0,band,d),envelope=eyeAssemblies.envelopeDepth(r,x,y),neutralZ=Number.isFinite(envelope)?Math.max(z,envelope+.00055):z;metrics.neutralLidFitMax=Math.max(metrics.neutralLidFitMax,neutralZ-z);records.push({i,kind:'lid',r,x,y,z:neutralZ,upper:above,up,lo,w,edge:onAperture});active[i]=1;found=true;break;}
+   for(const r of orbits){
+    if(x<r.xmin||x>r.xmax||z<r.zmin||z>r.zmax)continue;
+    const up=curveAt(r.upper,x)[0],lo=curveAt(r.lower,x)[0];
+    const onAperture=Math.min(Math.abs(y-up),Math.abs(y-lo))<.000002;
+    const surfaceZ=front(r,x,y);
+    if(!Number.isFinite(surfaceZ)||Math.abs(z-surfaceZ)>.0025)continue;
+    const above=y>=up-3e-7,below=y<=lo+3e-7;
+    if(!above&&!below)continue;
+    const edge=above?up:lo,band=above?r.upperBand:r.lowerBand,d=Math.abs(y-edge);
+    if(d>band)continue;
+    // Preserve the silhouette as the outer canthus turns away from the
+    // camera. Pulling that corner inward exposes the cut from the far side.
+    const w=1-smooth(0,band,d),envelope=eyeAssemblies.envelopeDepth(r,x,y);
+    const retreat=.003*(1-smooth(.003,.011,Math.abs(x)-Math.abs(r.centre[0])));
+    const soft=z+clamp(rimArc(r,x,above)-z,-retreat,.00285)*(1-smooth(.0001,.0045,d));
+    const neutralZ=Number.isFinite(envelope)?Math.max(soft,envelope+.00055):soft;
+    metrics.neutralLidFitMax=Math.max(metrics.neutralLidFitMax,neutralZ-z);
+    records.push({i,kind:'lid',r,x,y,z:neutralZ,upper:above,up,lo,w,edge:onAperture});
+    active[i]=1;found=true;break;
+   }
    if(found)continue;
    const horizontalDistance=Math.abs(x-mouthCentre.x);
-   if(y>mouthCentre.y-.052&&y<mouthCentre.y+.019&&horizontalDistance<mouthHalfWidth*2.8&&z>mouthCentre.z-.052&&z<mouthCentre.z+.028){const lip=curveAt(mouthCurve,x)[0],horizontal=1-smooth(mouthHalfWidth*1.6,mouthHalfWidth*2.8,horizontalDistance),vertical=smooth(mouthCentre.y-.052,mouthCentre.y-.024,y)*(1-smooth(lip+.005,lip+.014,y));if(horizontal*vertical>.00001){records.push({i,kind:'jaw',x,y,z,lip,horizontal,vertical});active[i]=1;}}
+   if(y>mouthCentre.y-.052&&y<mouthCentre.y+.019&&horizontalDistance<mouthHalfWidth*2.8&&z>mouthCentre.z-.052&&z<mouthCentre.z+.028){const lip=curveAt(mouthCurve,x)[0],horizontal=1-smooth(mouthHalfWidth*1.6,mouthHalfWidth*2.8,horizontalDistance),vertical=smooth(mouthCentre.y-.052,mouthCentre.y-.024,y)*(1-smooth(lip+.005,lip+.014,y));if(horizontal*vertical>.00001){// The cut leaves two separate edges for jaw animation. Bring the
+     // soft lip margins into contact at rest. Feather compression across
+     // the first 0.55 mm of tissue and release it as the jaw opens.
+     const rim=Math.abs(y-lip);
+     const seal=Math.sign(lip-y)*.000053*(1-smooth(.000014,.00055,rim))*
+       (1-smooth(mouthHalfWidth,mouthHalfWidth+.0015,horizontalDistance));
+     records.push({i,kind:'jaw',x,y,z,lip,horizontal,vertical,seal});active[i]=1;}}
   }
   // Aperture cuts can also cross hidden inner head surfaces. Only the front
   // skin layer becomes an eyelid; pulling those inner cuts onto the eye would
@@ -5834,8 +6131,22 @@ window.createHinakoFacialRig=function(T,options={}){
   let lastBlink=-1,lastOpen=-1;
   function deform(blink,open){if(Math.abs(blink-lastBlink)<1e-5&&Math.abs(open-lastOpen)<1e-5)return;const g=mesh.geometry,p=g.attributes.position;
    for(const r of records){point.set(r.x,r.y,r.z);
-    if(r.kind==='lid'){const closed=closedLidAt(r.r,r.x);point.y+=(closed-(r.upper?r.up:r.lo))*blink*r.w;const envelope=eyeAssemblies.envelopeDepth(r.r,r.x,point.y);if(Number.isFinite(envelope)){const target=envelope+.00055;point.z=r.edge?r.z+(curveAt(r.r.closedCurve,r.x)[1]-r.z)*blink:Math.max(point.z,target);}}
-    else{q.setFromAxisAngle(V(1,0,0),.065*open*r.weight);point.sub(jawPivot).applyQuaternion(q).add(jawPivot);}
+    if(r.kind==='lid'){
+     const closed=closedLidAt(r.r,r.x),edge=r.upper?r.up:r.lo;
+     point.y+=(closed-edge)*blink*r.w;
+     const envelope=eyeAssemblies.envelopeDepth(r.r,r.x,point.y);
+     if(Number.isFinite(envelope)){
+      // Blend the narrow tarsal band into the closing arc as well as the
+      // cut edge. A static second row can fold over a moving edge on blinks.
+      const target=Math.max(envelope+.00055,curveAt(r.r.closedCurve,r.x)[1]);
+      if(r.edge)point.z=r.z+(curveAt(r.r.closedCurve,r.x)[1]-r.z)*blink;
+      else {
+       const blend=r.upper?.93*blink:.79*smooth(.50,1,blink);
+       point.z=Math.max(target,r.z+(target-r.z)*blend*(1-smooth(0,.0035,Math.abs(r.y-edge))));
+      }
+     }
+    }
+    else{point.y+=r.seal*(1-smooth(0,.048,open));q.setFromAxisAngle(V(1,0,0),.065*open*r.weight);point.sub(jawPivot).applyQuaternion(q).add(jawPivot);}
     point.applyMatrix4(graft.canonicalToMesh);p.setXYZ(r.i,point.x,point.y,point.z);
    }
    p.needsUpdate=true;updateNormals(g,blink,open);lastBlink=blink;lastOpen=open;metrics.geometryUpdates++;report.geometryUpdates++;
@@ -5849,63 +6160,163 @@ window.createHinakoFacialRig=function(T,options={}){
  // the shared closed crease. This is actual moving geometry at the rim.
  function createLidMargins(){
   const regions=regionSpecs().filter(r=>r.kind==='eye'),steps=64;
-  const positions=[],indices=[],samples=[],lining=[],lashes=[],colours=[];
-  const rimTop=new T.Color(0x4a322a),rimBottom=new T.Color(0xbe8474);
-  const lashBase=new T.Color(0x341f1a),lashTip=new T.Color(0x6e4b38);
-  for(const r of regions)for(const upper of[true,false]){
-   const offset=positions.length/3;
-   for(let j=0;j<=steps;j++){
-    const u=j/steps,x=r.xmin+(r.xmax-r.xmin)*u,[y,z]=curveAt(upper?r.upper:r.lower,x);
-    const closed=curveAt(r.closedCurve,x),envelope=eyeAssemblies.envelopeDepth(r,x,y);
-    const span=Math.sin(Math.PI*u)**.65,side=Math.sign(r.xmin);
-    samples.push({x,y,z:Math.max(z,envelope+.00055),closedY:closed[0],closedZ:closed[1],upper,
-     width:(upper?.00044:.00028)*span,side,outer:side<0?1-u:u});
-    positions.push(x,y,z,x,y,z);
-    for(let k=0;k<2;k++)(upper?rimTop:rimBottom).toArray(colours,colours.length);
+  const positions=[],indices=[],samples=[],lining=[],lashes=[],colours=[],moisture=[];
+  const rimTop=new T.Color(0x4a2920),rimOuter=new T.Color(0x946656),rimBottom=new T.Color(0xaa7066);
+  const tearDuct=new T.Color(0x904e49),lashBase=new T.Color(0x311c17),lashTip=new T.Color(0x624736);
+  const lowerBase=new T.Color(0x664338),lowerTip=new T.Color(0x9d7163);
+  // Measure the actual cut skin on the visible layer, including any authored
+  // brow edits. The source landmark alone may sit behind the resulting edge.
+  function measureRim(r,upper){
+   const samples=levels[0].records.filter(s=>s.kind==='lid'&&s.edge&&s.r.name===r.name&&s.upper===upper)
+    .sort((a,b)=>a.x-b.x);
+   const profile=[];
+   for(const {x,z} of samples){
+    const prev=profile.at(-1);
+    if(prev&&x-prev[0]<.00004)prev[1]=Math.max(prev[1],z);
+    else profile.push([x,z,z]);
    }
-   for(let j=0;j<steps;j++){
-    const a=offset+j*2,b=a+1,c=a+2,d=a+3;
+   return profile.length>1?profile:(upper?r.upper:r.lower).map(([x,y,z])=>[x,z,z]);
+  }
+  for(const r of regions)for(const upper of[true,false]){
+   const offset=positions.length/3,profile=measureRim(r,upper);
+   const lowerProfile=upper?measureRim(r,false):profile;
+   for(let j=0;j<=steps;j++){
+    const u=j/steps,x=r.xmin+(r.xmax-r.xmin)*u,y=curveAt(upper?r.upper:r.lower,x)[0];
+    const closed=curveAt(r.closedCurve,x),envelope=eyeAssemblies.envelopeDepth(r,x,y);
+    const span=Math.sin(Math.PI*u)**.65,side=Math.sign(r.xmin),outer=side<0?1-u:u;
+    const nasal=(1-smooth(.035,.185,outer))*smooth(0,.067,outer);
+    const step=(r.xmax-r.xmin)/steps;
+    const pz=curveAt(profile,x)[0];
+    const z=Math.max(.78*rimArc(r,x,upper)+.22*pz,envelope+.00055)-.00015*smooth(.86,1,outer);
+    const width=(upper?.00049:.00044)*span+(upper?.00016:.00078)*nasal;
+    const sweep=upper?(.00061+.00067*smooth(.41,.75,outer))*span:.00014*span;
+    const curl=upper?0:(curveAt(r.lower,x-step*1.5)[0]+curveAt(r.lower,x+step*1.5)[0]-2*y)*.26;
+    // Preserve a little front thickness over the lower lid when the
+    // lashes rotate down over the closed seam.
+    const thickness=upper?clamp((curveAt(lowerProfile,x)[0]-closed[1])*.48+.00042,0,.0018)*span:0;
+    samples.push({x,y,z,closedY:closed[0],closedZ:closed[1],upper,width,side,outer,sweep,curl,thickness});
+    const tone=(upper?rimTop:rimBottom).clone().lerp(tearDuct,nasal);
+    for(let k=0;k<3;k++){
+     positions.push(x,y,z);
+     if(upper&&k===0)tone.clone().lerp(rimOuter,.50).toArray(colours,colours.length);
+     else tone.toArray(colours,colours.length);
+     const film=upper?.08:span*(.22+.59*Math.cos(outer*11+.8)**2)+nasal*.51;
+     moisture.push(k===1?film:0);
+    }
+   }
+   for(let j=0;j<steps;j++)for(let k=0;k<2;k++){
+    const a=offset+j*3+k,b=a+1,c=a+3,d=a+4;
     if(upper)indices.push(a,b,c,c,b,d);else indices.push(a,c,b,c,d,b);
    }
   }
   // Model the inner palpebral surface behind each moving lid. Its spherical
   // contour gives the native outer skin thickness, rather than relying on an
   // infinitely thin closing edge. At rest it is concealed behind the skin rim.
-  const liningSteps=32,liningRows=6;
+  const liningSteps=32,liningRows=4;
   for(const r of regions)for(const upper of[true,false]){const offset=positions.length/3;for(let j=0;j<=liningSteps;j++){const u=j/liningSteps,x=r.xmin+(r.xmax-r.xmin)*u,[y,z]=curveAt(upper?r.upper:r.lower,x),closed=curveAt(r.closedCurve,x);for(let k=0;k<=liningRows;k++){lining.push({index:positions.length/3,r,x,y,z,closedY:closed[0],u,t:k/liningRows,upper});positions.push(x,y,z);}}for(let j=0;j<liningSteps;j++)for(let k=0;k<liningRows;k++){const a=offset+j*(liningRows+1)+k,b=a+1,c=a+liningRows+1,d=c+1;if(upper)indices.push(a,b,c,c,b,d);else indices.push(a,c,b,c,d,b);}}
-  for(const sample of lining)(sample.upper?rimTop:rimBottom).toArray(colours,colours.length);
+  for(const sample of lining){(sample.upper?rimTop:rimBottom).toArray(colours,colours.length);moisture.push(0);}
+  // Sew the conjunctival return directly to the existing upper and lower
+  // wet rims. The outer two endpoints are joined around each canthus.
+  // Under the lids the last row enters the opaque sclera, including at
+  // oblique views where a front-only depth projection would miss the globe.
+  const folds=[],anchors=[],layer=[0,.13,.34,.58,.81,1],perEye=2*(steps+1);
+  const white=new T.Color(0xd0bbb5),warm=new T.Color(0xa4776b),duct=new T.Color(0x945c54);
+  for(let h=0;h<regions.length;h++){
+   const eye=eyeParts[h],base=h*perEye,loops=[];
+   for(let side=0;side<2;side++){
+    const rows=[];
+    for(let j=0;j<=steps;j++){
+     const i=base+side*(steps+1)+j,s=samples[i],rim=i*3+2,row=[rim];
+     const nasal=1-smooth(.02,.30,s.outer),temporal=smooth(.78,.99,s.outer);
+     const anchor=positions.length/3;
+     anchors.push({anchor,rim:rim-1,s,eye});
+     for(let k=0;k<3;k++){
+      positions.push(s.x,s.y,s.z);moisture.push(0);
+      (s.upper?rimOuter:rimBottom).toArray(colours,colours.length);
+     }
+     for(let k=1;k<layer.length;k++){
+      const t=layer[k],id=positions.length/3;
+      row.push(id);positions.push(s.x,s.y,s.z);
+      const shade=(s.upper?rimTop:rimBottom).clone().lerp(warm,.28).lerp(white,smooth(.04,.93,t));
+      shade.multiplyScalar(s.upper?.46+.54*nasal:.92);
+      shade.lerp(duct,(1-smooth(.08,.63,t))*(.62*nasal+.26*temporal));
+      shade.toArray(colours,colours.length);moisture.push((.19+.18*nasal)*(1-t));
+     }
+     rows.push([anchor+2,anchor+1,anchor,rim-1,...row]);
+     folds.push({row,eye,s,nasal,temporal});
+    }
+    loops.push(rows);
+   }
+   const ring=loops[0].concat(loops[1].reverse());
+   for(let j=0;j<ring.length;j++)for(let k=0;k<ring[j].length-1;k++){
+    // The visible lip between these two rows is already triangulated.
+    // Keep only its two short closing edges between upper and lower lids.
+    if(k===3&&j!==steps&&j!==ring.length-1)continue;
+    const a=ring[j],b=ring[(j+1)%ring.length];
+    indices.push(a[k],a[k+1],b[k],b[k],a[k+1],b[k+1]);
+   }
+  }
   // Softly curled, tapered strips share the inner rim's material and buffers.
   // Their roots use the actual moving upper margin. No separate skin decals,
   // transparent cards or extra draw calls are required.
   const rimIndexCount=indices.length;
   for(let i=0;i<samples.length;i++){
-   const s=samples[i];
-   if(!s.upper||s.outer<.18||s.outer>.97||i%3===1)continue;
-   const variation=.86+.14*Math.sin(2.31*i);
-   const length=(.0016+.0029*Math.sin(Math.PI*(s.outer-.14)))*variation;
-   const base=positions.length/3;
-   lashes.push({base,root:i*2,length,dx:s.side*length*(s.outer*.66+.085*Math.cos(i*1.72)),width:.000112*variation});
+   const s=samples[i],u=s.outer;
+   if(u<.16||u>.97||(!s.upper&&(u<.36||i%4!==1)))continue;
+   const variation=.82+.12*Math.sin(2.31*i)+.09*Math.sin(1.39*i);
+   const length=(s.upper?.0021+.00365*Math.sin(Math.PI*(u-.12)):.0021)*variation;
+   const base=positions.length/3,dx=s.side*length*(u*.67+.15*Math.cos(i*1.72));
+   lashes.push({base,root:i*3+1,upper:s.upper,length,dx,width:(s.upper?.000115:.000076)*variation});
    for(let j=0;j<5;j++){
-    positions.push(s.x,s.y,s.z);
-    (j===4?lashTip:lashBase).toArray(colours,colours.length);
+    positions.push(s.x,s.y,s.z);moisture.push(0);
+    const tip=s.upper?lashTip:lowerTip,rootColour=s.upper?lashBase:lowerBase;
+    (j===4?tip:rootColour).toArray(colours,colours.length);
    }
    indices.push(base,base+1,base+2,base+1,base+3,base+2,base+2,base+3,base+4);
   }
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
   g.setAttribute('color',new T.Float32BufferAttribute(colours,3));
+  g.setAttribute('hinakoTearFilm',new T.Float32BufferAttribute(moisture,1));
   g.setIndex(indices);
   const material=new T.MeshStandardMaterial({name:'阳菜子 · 眼睑内缘与睫毛',vertexColors:true,roughness:.57,metalness:0,envMapIntensity:.22,side:T.DoubleSide});
+  const exposed={value:1};
+  material.onBeforeCompile=shader=>{
+   shader.uniforms.hinakoExposed=exposed;
+   shader.vertexShader='attribute float hinakoTearFilm;\nvarying float vHinakoFilm;\n'+
+    shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvHinakoFilm=hinakoTearFilm;');
+   shader.fragmentShader='varying float vHinakoFilm;\nuniform float hinakoExposed;\n'+
+    shader.fragmentShader.replace('#include <opaque_fragment>',`
+     float film=smoothstep(.19,.91,vHinakoFilm)*hinakoExposed;
+     float incidence=clamp(dot(geometryNormal,geometryViewDir),0.0,1.0);
+     vec3 illumination=vec3(0.0);
+     #if NUM_HEMI_LIGHTS > 0
+      illumination=hemisphereLights[0].skyColor;
+     #endif
+     #if NUM_DIR_LIGHTS > 0
+      illumination+=.23*directionalLights[0].color;
+     #endif
+     outgoingLight+=illumination*film*(.075+.125*incidence);
+     #include <opaque_fragment>`);
+  };
+  material.customProgramCacheKey=()=> 'hinako-lid-wet-margin-v13';
   const mesh=new T.Mesh(g,material);mesh.name='阳菜子 · 立体眼睑内缘';
   mesh.frustumCulled=false;mesh.castShadow=mesh.receiveShadow=true;mesh.userData.hinakoEyelidMargin=true;root.add(mesh);
-  report.upperLashes=lashes.length;
+  report.upperLashes=lashes.filter(l=>l.upper).length;
+  report.lowerLashes=lashes.length-report.upperLashes;
   function update(blink){
-   eyeAssemblies.setBlink(blink);
+   eyeAssemblies.setBlink(blink);exposed.value=1-smooth(.48,1,blink);
    const p=g.attributes.position;
    for(let i=0;i<samples.length;i++){
-    const r=samples[i],y=r.y+(r.closedY-r.y)*blink,z=r.z+(r.closedZ-r.z)*blink;
-    const insideY=y+(r.upper?-1:1)*r.width;
-    p.setXYZ(i*2,r.x,y,z);p.setXYZ(i*2+1,r.x,insideY,z-.00012);
+    const r=samples[i],y=r.y+(r.closedY-r.y)*blink,z=r.z+(r.closedZ-r.z)*blink+r.thickness*smooth(.35,1,blink);
+    const into=(r.upper?-1:1)*r.width*(1-.90*blink);
+    const sweep=r.sweep*(r.upper?1+.14*blink:.41*blink-1);
+    const round=r.curl*(1-blink);
+    p.setXYZ(i*3,r.x,y+sweep,z+(r.upper?.00062+r.sweep*.77*blink:.00009));
+    p.setXYZ(i*3+1,r.x,y+into*.38+round*.55,z+(r.upper?.00022:.00018));
+    const nasal=(1-smooth(0,.26,r.outer))*(1-blink);
+    const inset=(r.upper?.00118:.00058)*nasal;
+    p.setXYZ(i*3+2,r.x+r.side*inset,y+into+round,z-.00013-.00106*nasal);
    }
    for(const sample of lining){
     const s=Math.sin(Math.PI*sample.u)**.65,outward=sample.upper?1:-1;
@@ -5914,9 +6325,31 @@ window.createHinakoFacialRig=function(T,options={}){
     const z=Number.isFinite(envelope)?envelope+.00018:sample.z-.00015;
     p.setXYZ(sample.index,sample.x,y,z);
    }
-   for(const {base,root,length,dx,width} of lashes){
+   for(const {anchor,rim,s,eye} of anchors){
+    const x=p.getX(rim),y=p.getY(rim),z=p.getZ(rim);
+    const radial=s.outer*2-1;
+    const c=eye.centre;
+    const lateral=s.side*radial**5,direction=s.upper?1:-1;
+    const u=s.outer;
+    const rear=c.z+eye.radius-.0024-.014*u**3;
+    p.setXYZ(anchor,x+.0008*lateral,y+(.0019-.00055*smooth(.82,1,u))*direction,z-.00062-.00125*smooth(.86,1,u));
+    p.setXYZ(anchor+1,x+.0020*lateral,y+.0065*direction,rear);
+    p.setXYZ(anchor+2,c.x+(x-c.x)*.55,c.y+(y-c.y)*.71+.002*direction,c.z+.006);
+   }
+   for(const {row,eye,s,nasal,temporal} of folds){
+    const rim=row[0],x0=p.getX(rim),y0=p.getY(rim),z0=p.getZ(rim);
+    const span=Math.sin(s.outer*Math.PI),radius=eye.radius;
+    const dx=(eye.centre.x-x0)*(.19*nasal+.125*temporal+.005);
+    const dy=(eye.centre.y-y0)*(.10*nasal+.05*temporal)+(s.upper?-1:1)*.00036*span*(1-blink);
+    const floor=eye.centre.z+Math.sqrt(Math.max(0,(radius-.00062)**2-(x0+dx-eye.centre.x)**2-(y0+dy-eye.centre.y)**2));
+    for(let k=1;k<row.length;k++){
+     const t=layer[k],v=t*(1.46-.46*t);
+     p.setXYZ(row[k],x0+dx*v,y0+dy*v,z0+(floor-z0)*t);
+    }
+   }
+   for(const {base,root,upper,length,dx,width} of lashes){
     const x=p.getX(root),y=p.getY(root),z=p.getZ(root)+.00006;
-    const rise=length*(.32-.84*blink),reach=length*(1-.16*blink);
+    const rise=length*(upper?.43-.93*blink:-.67),reach=length*(upper?1-.16*blink:.75);
     const midX=x+dx*.48,midY=y+rise*.38-.00013,midZ=z+reach*.58;
     p.setXYZ(base,x-width,y,z);p.setXYZ(base+1,x+width,y,z);
     p.setXYZ(base+2,midX-width*.66,midY,midZ);p.setXYZ(base+3,midX+width*.66,midY,midZ);
@@ -5934,15 +6367,93 @@ window.createHinakoFacialRig=function(T,options={}){
  const oral=window.createHinakoOralParts&&options.oralAsset?window.createHinakoOralParts(T,{asset:options.oralAsset,parent:root,jawPivot:jawPivot.toArray(),landmarks:data}):null;
  if(oral){report.teeth=true;report.tongue=!!oral.metrics?.tongueInLowerMesh;report.oral=oral.metrics;}else{report.teeth=false;report.tongue=false;}
  report.drawCalls=eyeAssemblies.metrics.drawCalls+1+(oral?(oral.metrics?.drawCalls||2):0);report.nativeLidVertices=levels[0].metrics.lidVertices;report.nativeJawVertices=levels[0].metrics.jawVertices;
- let manual=null,quality='high',accumulator=1,disposed=false,lastBlink=-1,lastOpen=-1,lastGazeX=-9,lastGazeY=-9;
+ let manual=null,quality='high',accumulator=1,disposed=false,lastBlink=-1,lastOpen=-1,lastGazeX=-9,lastGazeY=-9,lastFocus=-1;
  function syncLod(){const lod=head.visible!==false?'high':'low';root.visible=levels.some(level=>level.mesh.visible!==false);eyeAssemblies.setDetail(lod);lidMargins.setDetail(lod);report.lidMarginTriangles=lidMargins.triangles;report.activeLod=lod;report.visible=root.visible;report.triangles=eyeAssemblies.metrics.triangles+lidMargins.triangles+(oral?.metrics?.triangles||0);return lod;}
- function expression(blink,open,gazeX,gazeY){blink=clamp(blink,0,1);open=clamp(open,0,1);const lod=syncLod();for(const level of levels)if(level.lod===lod||manual)level.deform(blink,open);if(Math.abs(blink-lastBlink)>1e-5)lidMargins.update(blink);if(Math.abs(gazeX-lastGazeX)>1e-5||Math.abs(gazeY-lastGazeY)>1e-5){eyeAssemblies.setGaze(gazeX,gazeY);lastGazeX=gazeX;lastGazeY=gazeY;}if(Math.abs(open-lastOpen)>1e-5)oral?.update(open);lastBlink=blink;lastOpen=open;report.blink=blink;report.mouthOpen=open;report.gaze=[gazeX,gazeY];report.poseUpdates++;}
- function blinkAt(t){const cycle=31.7,s=t%cycle;let value=0;for(const at of[3.9,9.4,15.8,21.2,21.58,28.4]){const p=(s-at)/.23;if(p>=0&&p<=1)value=Math.max(value,p<.35?smooth(0,.35,p):1-smooth(.35,1,p));}return value;}
- function update(dt=0,time=0,state={}){if(disposed)return;syncLod();if(!root.visible)return;accumulator+=Math.max(0,dt);const interval=quality==='low'?1/24:quality==='medium'?1/30:1/60;if(dt>0&&accumulator<interval&&!manual)return;accumulator=0;let blink=manual?.blink??blinkAt(time),open=manual?.mouthOpen??0;const moving=(state.speed||0)>.1;
-  if(!manual&&state.gesture==='greet')open=.06+.24*Math.sin(time*7.3)**2;if(!manual&&state.gesture==='drink')open=.14;
-  const gazeX=clamp(manual?.gazeX??(.033*Math.sin(time*.31)+.012*Math.sin(time*.83)+(state.idleGazeX||0)),-.11,.11),gazeY=clamp(manual?.gazeY??(.018*Math.sin(time*.43)+(moving?-.004:0)+(state.idleGazeY||0)),-.065,.065);expression(blink,open,gazeX,gazeY);
+ function expression(blink,open,gazeX,gazeY,focus=0){
+  blink=clamp(blink,0,1);open=clamp(open,0,1);
+  const lod=syncLod();
+  // Keep a small natural overlap of the upper lid on the resting iris.
+  const lidPose=.09+.91*blink;
+  for(const level of levels)if(level.lod===lod||manual)level.deform(lidPose,open);
+  if(Math.abs(blink-lastBlink)>1e-5)lidMargins.update(lidPose);
+  if(Math.abs(gazeX-lastGazeX)>1e-5||Math.abs(gazeY-lastGazeY)>1e-5||Math.abs(focus-lastFocus)>1e-5){
+   eyeAssemblies.setGaze(gazeX,gazeY,focus);
+   lastGazeX=gazeX;lastGazeY=gazeY;lastFocus=focus;
+  }
+  if(Math.abs(open-lastOpen)>1e-5)oral?.update(open);
+  lastBlink=blink;lastOpen=open;report.blink=blink;report.mouthOpen=open;
+  report.gaze[0]=gazeX;report.gaze[1]=gazeY;report.poseUpdates++;
  }
- function setExpression(value){manual=value?{...value}:null;accumulator=1;if(manual)expression(manual.blink??0,manual.mouthOpen??0,clamp(manual.gazeX??0,-.11,.11),clamp(manual.gazeY??0,-.065,.065));}
+ // Vary the inter-blink interval and hold full closure long enough for a
+ // complete frame even at the mobile expression cadence.
+ const blinks=[[3.88,.083,.052,.14],[8.01,.077,.051,.135],[14.32,.084,.056,.16],
+               [19.58,.075,.051,.13],[19.98,.068,.050,.117],[25.84,.079,.052,.145],[29.73,.081,.054,.146]];
+ function blinkAt(t){
+  const time=t%32.9;
+  for(const [at,down,hold,up] of blinks){
+   const p=time-at;
+   if(p<0)return 0;
+   if(p<down)return smooth(0,down,p);
+   if(p<down+hold+up)return 1-smooth(down+hold,down+hold+up,p);
+  }
+  return 0;
+ }
+ // Short fixations with quick, eased saccades. Idle glances continue to
+ // lead the head, and road motion always takes priority over the viewer.
+ const fixations=[[0,0,0],[1.54,.010,.002],[2.16,-.007,-.004],[3.97,-.028,-.005],
+  [4.88,.006,.003],[6.54,.012,-.001],[8.11,.029,-.009],[9.12,.006,.002],
+  [10.93,-.013,.004],[11.34,0,0]];
+ const localTarget=V(),goal=V(),tracking=V(),mid=eyeAssemblies.midpoint;
+ const gazeFocus=report.gazeFocus={weight:0,inverseDepth:0,vergence:0};
+ function pursue(state,dt,time){
+  const speed=Math.abs(state.speed||0),t=time%12.8;
+  let k=fixations.length-1;while(k>0&&t<fixations[k][0])k--;
+  const current=fixations[k],previous=fixations[Math.max(0,k-1)],s=smooth(0,.083,t-current[0]);
+  const dx=previous[1]+(current[1]-previous[1])*s,dy=previous[2]+(current[2]-previous[2])*s;
+  const road=smooth(.12,1.25,speed);
+  goal.set((state.idleGazeX||0)+dx*(1-.58*road),(state.idleGazeY||0)+dy-.012*road,0);
+  let weight=0;
+  if(state.gazeTarget?.isVector3&&road<1&&!state.indoorId){
+   localTarget.copy(state.gazeTarget);
+   root.worldToLocal(localTarget).sub(mid);
+   const {x,y,z}=localTarget;
+   if(z>.16){
+    const yaw=Math.atan2(x,z),pitch=Math.atan2(y,Math.hypot(x,z));
+    const offAxis=(1-smooth(.18,.49,Math.abs(yaw)))*(1-smooth(.115,.34,Math.abs(pitch)));
+    weight=offAxis*(1-road)*(1-smooth(1.8,2.65,state.cameraDistance||z));
+    const targetX=clamp(yaw+dx*.23,-.159,.159);
+    const targetY=clamp(pitch+dy*.18,-.095,.095);
+    goal.x+=(targetX-goal.x)*weight;
+    goal.y+=(targetY-goal.y)*weight;
+    goal.z=weight/Math.max(.72,z);
+   }
+  }
+  const alpha=dt>0?1-Math.exp(-dt*(weight>.03?14:19)):1;
+  tracking.lerp(goal,alpha);
+  gazeFocus.weight+=(weight-gazeFocus.weight)*alpha;
+  gazeFocus.inverseDepth=tracking.z;
+ }
+ function update(dt=0,time=0,state={}){
+  if(disposed)return;
+  syncLod();if(!root.visible)return;
+  accumulator+=Math.max(0,dt);
+  const interval=quality==='low'?1/24:quality==='medium'?1/30:1/60;
+  if(dt>0&&accumulator<interval&&!manual)return;
+  const elapsed=dt>0?Math.min(.10,accumulator):0;accumulator=0;
+  if(manual)return setManual(manual);
+  let open=0;
+  if(state.gesture==='greet')open=.06+.24*Math.sin(time*7.3)**2;
+  if(state.gesture==='drink')open=.14;
+  pursue(state,elapsed,time);
+  expression(blinkAt(time),open,tracking.x,tracking.y,tracking.z);
+  gazeFocus.vergence=eyeAssemblies.metrics.vergence;
+ }
+ function setManual(value){
+  tracking.set(clamp(value.gazeX??0,-.11,.11),clamp(value.gazeY??0,-.065,.065),0);
+  gazeFocus.weight=gazeFocus.inverseDepth=gazeFocus.vergence=0;
+  expression(value.blink??0,value.mouthOpen??0,tracking.x,tracking.y);
+ }
+ function setExpression(value){manual=value?{...value}:null;accumulator=1;if(manual)setManual(manual);}
  expression(0,0,0,0);
  return{root,eyes:eyeParts,eyeAssemblies,levels,lidMargins,mouth:head,oral,metrics:report,update,setExpression,bindGeometry(){for(const level of levels)level.invalidate();lastBlink=-1;lastOpen=-1;accumulator=1;},setQuality(value){quality=['high','medium','low'].includes(value)?value:'medium';report.quality=quality;},dispose(){if(disposed)return;root.removeFromParent();oral?.dispose?.();eyeAssemblies.dispose();lidMargins.dispose();for(const level of levels)level.dispose();disposed=true;}};
 };
@@ -6133,7 +6644,7 @@ window.createHinakoFacialRig=function(T,options={}){
       if(!(dt>0)&&!reactivated)return;
       const step=clamp(dt,0,.1);accumulator+=step;normalAccumulator+=step;if(state.quality&&state.quality!==quality)setQuality(state.quality);
       const interval=quality==='low'?1/15:quality==='medium'?1/24:1/30,windDue=accumulator>=interval;
-      const ride=clamp(Number.isFinite(state.rideBlend)?state.rideBlend:state.mode==='ride'?1:0),poseActive=ride>.001||smoothedRide>.001||Math.abs(finite(state.speed))>.05;
+      const ride=clamp(Number.isFinite(state.rideBlend)?state.rideBlend:state.mode==='ride'?1:0),poseActive=ride>.001||smoothedRide>.001||Math.abs(finite(state.speed))>.05||state.walkWeight>.015;
       // Knee clearance follows every articulated pose. Quality throttles the
       // free wind motion, never the skirt's contact with a moving leg.
       if(!windDue&&!poseActive&&!reactivated)return;
@@ -6142,6 +6653,7 @@ window.createHinakoFacialRig=function(T,options={}){
       const direction=finite(state.windDirection,.8)-finite(state.heading),ambient=Math.max(0,finite(state.windSpeed,2.4)),speed=clamp(finite(state.speed),-3,15);
       const wx=Math.sin(direction)*ambient,wz=Math.cos(direction)*ambient-speed*.65,windBlend=1-Math.exp(-elapsed*4.2);filteredX=mix(filteredX,wx,windBlend);filteredZ=mix(filteredZ,wz,windBlend);
       const strength=clamp(Math.hypot(filteredX,filteredZ)/7,0,1.8),length=Math.max(.2,Math.hypot(filteredX,filteredZ)),windX=filteredX/length,windZ=filteredZ/length,gust=.79+.14*Math.sin(time*.79)+.07*Math.sin(time*1.73);
+      const running=(1-smoothedRide)*(state.runWeight??smooth(1.65,2.7,Math.abs(speed)));
       actor.updateWorldMatrix(true,true);actorInverse.copy(actor.matrixWorld).invert();for(const record of records)if(record.visibleNow){record.mesh.updateMatrixWorld(true);record.mesh.skeleton?.update();}currentCapsules(speed);
       const normalDue=normalAccumulator>=(quality==='low'?1/6:quality==='medium'?1/10:1/15);if(normalDue)normalAccumulator=0;
       let maxWind=0,maxCorrection=0,maxHair=0,maxSkirt=0,maxCollar=0;stats.updatedRecords=0;stats.skippedHiddenRecords=0;stats.visibleActiveVertices=0;stats.reactivatedRecords=0;
@@ -6174,6 +6686,8 @@ window.createHinakoFacialRig=function(T,options={}){
         let positiveY=waist.y-.4,negativeY=waist.y-.4,positiveZ=waist.z,negativeZ=waist.z,kneeX=.14;
         for(const entry of knees){const q=entry.position;if(!q)continue;const qx=q.x??q[0],qy=q.y??q[1],qz=q.z??q[2];if(qx>=waist.x){positiveY=qy;positiveZ=qz;}else{negativeY=qy;negativeZ=qz;}kneeX=Math.max(kneeX,Math.abs(qx-waist.x));}
         const positiveHemY=clamp(positiveY+.05,waist.y-.23,waist.y+.13),negativeHemY=clamp(negativeY+.05,waist.y-.23,waist.y+.13),positiveHemZ=clamp(positiveZ+.065,waist.z+.22,waist.z+.52),negativeHemZ=clamp(negativeZ+.065,waist.z+.22,waist.z+.52),skirtLength=.469*metresPerCanonical;
+        const leadingZ=Math.max(positiveZ,negativeZ),leadingY=positiveZ>negativeZ?positiveY:negativeY;
+        const liftFront=smooth(.11,.31,leadingZ-waist.z)*running;
         for(const i of record.active){
           if(!recordWindDue&&record.regions[i]<=.35)continue;
           const j=i*3,x=c[j],y=c[j+1],z=c[j+2],h=w[j],s=w[j+1],collar=w[j+2],v=record.progress[i],pk=i*9,pp=record.poseParameters;
@@ -6184,9 +6698,16 @@ window.createHinakoFacialRig=function(T,options={}){
             const front=pp[pk],back=pp[pk+1],sin=pp[pk+2],sideBlend=clamp(.5+sin*.72);
             if(smoothedRide<.999&&v>.015){
               const legY=mix(negativeY,positiveY,sideBlend),legZ=mix(negativeZ,positiveZ,sideBlend),forward=smooth(.13,.29,legZ-waist.z),backward=smooth(.13,.29,waist.z-legZ);
+              // Carry the pleats across the leading thigh. Lifting only the
+              // vertices directly over the knee makes a stretched pocket at
+              // the hem and lets the cloth intersect the other leg.
+              const across=positiveZ>negativeZ?sideBlend:1-sideBlend;
+              const drape=liftFront*(.61+.39*across);
               const lift=Math.max(0,legY+.065-(waist.y-skirtLength));
-              target.y+=(front*forward+back*backward)*lift*pp[pk+4];
-              target.z+=(front*forward*Math.max(0,legZ+.11-waist.z-.18*metresPerCanonical)-back*backward*Math.max(0,waist.z-.18*metresPerCanonical-legZ+.09))*pp[pk+5];
+              const frontLift=mix(forward*lift,Math.max(0,leadingY+.102-(waist.y-skirtLength)),drape);
+              const hemZ=mix(forward*Math.max(0,legZ+.11-waist.z-.18*metresPerCanonical),Math.max(0,leadingZ+.064-waist.z-.18*metresPerCanonical),drape);
+              target.y+=(front*frontLift+back*(backward*lift+.024*running))*pp[pk+4];
+              target.z+=(front*hemZ-back*(backward*Math.max(0,waist.z-.18*metresPerCanonical-legZ+.09)+.054*running))*pp[pk+5];
             }
             if(smoothedRide>.001&&v>.015){
               const frontHemY=mix(negativeHemY,positiveHemY,sideBlend),frontHemZ=mix(negativeHemZ,positiveHemZ,sideBlend);
@@ -6225,7 +6746,7 @@ window.createHinakoFacialRig=function(T,options={}){
   };
 })();
 
-/* Ricewind IX — grounded gait, planted quiet breathing and everyday gestures. */
+/* Ricewind XIII — distance-driven walk, run, riding and quiet standing. */
 window.createMeshyRider=function(T,asset,bicycle){
   if(!asset?.rig?.scene)throw new Error('阳菜子的骨骼模型尚未载入。');
   const {group,bike,character,parts:bikeParts,materials,headlight}=bicycle;
@@ -6277,7 +6798,7 @@ window.createMeshyRider=function(T,asset,bicycle){
     const handBasis=Q().setFromRotationMatrix(new T.Matrix4().makeBasis(handWidthLocal,handForwardLocal,handWidthLocal.clone().cross(handForwardLocal).normalize()));
     const fingers=[];for(const finger of ['Index','Middle','Ring','Pinky','Thumb'])for(let i=1;i<=3;i++){const b=find(sideName+'Hand'+finger+i);if(b)fingers.push({bone:b,finger,joint:i});}
     const arm=bones[sideName+'Arm'],forearm=bones[sideName+'ForeArm'],forearmLength=forearm.getWorldPosition(V()).distanceTo(hand.getWorldPosition(V())),armLength=arm.getWorldPosition(V()).distanceTo(forearm.getWorldPosition(V()))+forearmLength,handFromForearm=actorQuaternion(forearm).invert().multiply(handNeutral);
-    limbInfo.push({sideName,side,upper,lower,foot,toe:bones[sideName+'ToeBase'],arm,forearm,armLength,forearmLength,handFromForearm,hand,footContact,soleEnds,soleSamples,soleVertices,palmLocal,handForwardLocal,handNeutral,handBasis,footNeutral,solePitchHull:solePitchHull(soleSamples,foot.getWorldScale(V()),footNeutral),neutralFoot:footPos.clone(),fingers,legLength:upper.getWorldPosition(V()).distanceTo(lower.getWorldPosition(V()))+lower.getWorldPosition(V()).distanceTo(foot.getWorldPosition(V())),plant:null,lastFootLocal:null});
+    limbInfo.push({sideName,side,upper,lower,foot,toe:bones[sideName+'ToeBase'],arm,forearm,armLength,forearmLength,handFromForearm,hand,footContact,soleEnds,soleSamples,soleVertices,palmLocal,handForwardLocal,handNeutral,handBasis,footNeutral,soleOffset:footContact.clone().multiply(foot.getWorldScale(V())).applyQuaternion(footNeutral),solePitchHull:solePitchHull(soleSamples,foot.getWorldScale(V()),footNeutral),neutralFoot:footPos.clone(),fingers,legLength:upper.getWorldPosition(V()).distanceTo(lower.getWorldPosition(V()))+lower.getWorldPosition(V()).distanceTo(foot.getWorldPosition(V())),plant:null,release:V()});
   }
   function restoreBindPose(){for(const b of allBones){const r=rest.get(b);b.position.copy(r.position);b.quaternion.copy(r.quaternion);b.scale.copy(r.scale);}}
   function setWorldQuaternion(b,q){b.quaternion.copy(b.parent.getWorldQuaternion(Q()).invert().multiply(q));b.updateMatrixWorld(true);}
@@ -6315,31 +6836,27 @@ window.createMeshyRider=function(T,asset,bicycle){
   if(!clips.walk)throw new Error('阳菜子的步行动画尚未载入。');
   const mixer=new T.AnimationMixer(modelRoot),actions={};for(const [name,clip] of Object.entries(clips))if(clip){const action=mixer.clipAction(clip);action.play();action.paused=true;action.setEffectiveWeight(0);actions[name]=action;}
   // Derive each heel-strike phase from the supplied clip's actual ankle path.
-  // Meshy's ankle axes differ from this scan's bind axes; the hip/knee motion
-  // remains from the clip while shoes use their measured bind orientation.
+  // Retain the clip rhythm and stride phase. Use bind-space limbs below to
+  // avoid the extreme sprint's crossed wrists, heel kick and toe penetration.
   const gaitOffsets={};for(const name of ['walk','run'])if(actions[name]){const phase={};for(const l of limbInfo)phase[l.sideName]={z:-Infinity,at:0};actions[name].setEffectiveWeight(1);for(let i=0;i<64;i++){actions[name].time=i/64*clips[name].duration;mixer.update(0);character.updateMatrixWorld(true);for(const l of limbInfo){const z=localPoint(l.foot).z;if(z>phase[l.sideName].z)phase[l.sideName]={z,at:i/64};}}actions[name].setEffectiveWeight(0);gaitOffsets[name]=Object.fromEntries(limbInfo.map(l=>[l.sideName,phase[l.sideName].at]));}restoreBindPose();character.updateMatrixWorld(true);
-  // Sample the original Three.js tracks deterministically. AnimationMixer's
-  // unchanged-value cache cannot be used after procedural IK restores bind
-  // transforms, because a repeated time must still reapply every clip channel.
-  const clipTracks=Object.fromEntries(Object.entries(clips).filter(([,clip])=>clip).map(([name,clip])=>[name,clip.tracks.map(track=>{const dot=track.name.lastIndexOf('.');return{bone:find(track.name.slice(0,dot)),property:track.name.slice(dot+1),interpolant:track.createInterpolant()};})]));
-  const poseAccumulators=new Map(allBones.map(b=>[b,{position:V(),quaternion:Q(),positionWeight:0,quaternionWeight:0}])),sampleQuaternion=Q();
-  function applyAnimationTracks(){
-    for(const a of poseAccumulators.values()){a.position.set(0,0,0);a.positionWeight=a.quaternionWeight=0;}
-    for(const [name,action]of Object.entries(actions)){const weight=action.getEffectiveWeight();if(weight<1e-8)continue;for(const track of clipTracks[name]){if(!track.bone)continue;const a=poseAccumulators.get(track.bone),value=track.interpolant.evaluate(action.time);if(track.property==='quaternion'){sampleQuaternion.fromArray(value).normalize();if(a.quaternionWeight===0)a.quaternion.copy(sampleQuaternion);else a.quaternion.slerp(sampleQuaternion,weight/(a.quaternionWeight+weight));a.quaternionWeight+=weight;}else if(track.property==='position'){a.position.x+=value[0]*weight;a.position.y+=value[1]*weight;a.position.z+=value[2]*weight;a.positionWeight+=weight;}}}
-    for(const [bone,a]of poseAccumulators){const bind=rest.get(bone);if(a.quaternionWeight>0)bone.quaternion.slerpQuaternions(bind.quaternion,a.quaternion,Math.min(1,a.quaternionWeight));if(a.positionWeight>0)bone.position.copy(bind.position).multiplyScalar(Math.max(0,1-a.positionWeight)).add(a.position);}
-  }
+  mixer.stopAllAction();
+  mixer.uncacheRoot(modelRoot);
+  const walkStride=1.12,runStride=clamp((clips.run?.duration||.66)*3.05*1.05,1.96,2.08);
+  const phaseOf=l=>(walkCycles-(gaitOffsets.walk.left||0)+(l.side<0?.5:0)+1)%1;
+  const prevOrigin=V();
+  let haveOrigin=false,stride=walkStride,bodyGroundY;
   // The clip phase follows actual travelled distance, so stopping never advances a phantom step.
   let walkCycles=0,walkWeight=0,runWeight=0,mode='ride',modeElapsed=1,transition=null,initialized=false,secondary=null,face=null,headGraft=null,idleElapsed=0,idleBodyBlend=0;
-  const transitionDuration=.42,metrics={triangles:meshes.reduce((n,m)=>n+(m.geometry.index?.count||m.geometry.attributes.position.count)/3,0),boneCount:allBones.length,mode:'ride',footErrors:[],handErrors:[],ikClamps:0,walkStride:.96,runStride:1.46,footContacts:[],footstepSerial:0,lastFootstepSide:null,idleAction:'standing',idleElapsed:0,gaitOffsets,clipNames:Object.keys(clips).filter(k=>clips[k]),skinMeshes:meshes.length};
+  const transitionDuration=.42,metrics={triangles:meshes.reduce((n,m)=>n+(m.geometry.index?.count||m.geometry.attributes.position.count)/3,0),boneCount:allBones.length,mode:'ride',footErrors:[],handErrors:[],ikClamps:0,walkStride,runStride,footContacts:[],footstepSerial:0,lastFootstepSide:null,idleAction:'standing',idleElapsed:0,gaitOffsets,clipNames:Object.keys(clips).filter(k=>clips[k]),skinMeshes:meshes.length};
   let rideBlend=1;
   const transitionPosition=V(),transitionRotation=Q(),identityRotation=Q();
-  function setMode(next){next=next==='walk'?'walk':'ride';if(next===mode)return;character.updateWorldMatrix(true,true);transition={worldOrigin:visualRoot.getWorldPosition(V()),worldRotation:visualRoot.getWorldQuaternion(Q()),poses:new Map(allBones.map(b=>[b,{position:b.position.clone(),quaternion:b.quaternion.clone()}])),offsetReady:false,fromRide:rideBlend};mode=next;modeElapsed=0;for(const l of limbInfo){l.plant=null;l.lastFootLocal=null;l.wasGrounded=undefined;}}
+  function setMode(next){next=next==='walk'?'walk':'ride';if(next===mode)return;character.updateWorldMatrix(true,true);transition={worldOrigin:visualRoot.getWorldPosition(V()),worldRotation:visualRoot.getWorldQuaternion(Q()),poses:new Map(allBones.map(b=>[b,{position:b.position.clone(),quaternion:b.quaternion.clone()}])),offsetReady:false,fromRide:rideBlend};mode=next;modeElapsed=0;haveOrigin=false;bodyGroundY=undefined;walkWeight=runWeight=0;stride=walkStride;for(const l of limbInfo){l.plant=null;l.groundY=undefined;l.release.set(0,0,0);l.wasGrounded=undefined;}}
   function finishPose(dt,time,state){
     const step=clamp(dt,0,.1);modeElapsed+=step;const t=clamp(modeElapsed/transitionDuration,0,1),e=t*t*(3-2*t);rideBlend=transition?T.MathUtils.lerp(transition.fromRide,mode==='ride'?1:0,e):(mode==='ride'?1:0);
     if(transition){if(!transition.offsetReady){character.updateWorldMatrix(true,false);transitionPosition.copy(character.worldToLocal(transition.worldOrigin.clone()));transitionRotation.copy(character.getWorldQuaternion(Q()).invert().multiply(transition.worldRotation));transition.offsetReady=true;}for(const b of allBones){const p=transition.poses.get(b),targetQuaternion=b.quaternion.clone();b.position.lerpVectors(p.position,b.position,e);b.quaternion.slerpQuaternions(p.quaternion,targetQuaternion,e);}visualRoot.position.copy(transitionPosition).multiplyScalar(1-e);visualRoot.quaternion.slerpQuaternions(transitionRotation,identityRotation,e);if(t>=1){transition=null;visualRoot.position.set(0,0,0);visualRoot.quaternion.identity();}}
     character.updateWorldMatrix(true,true);for(const m of meshes)m.skeleton.update();
     headGraft?.setDetail?.(state.cameraDistance,state.quality||'high');
-    if(secondary)secondary.update(step,time,{...state,mode,rideBlend,height,rideTargets:currentRideTargets});
+    if(secondary)secondary.update(step,time,{...state,mode,rideBlend,height,walkWeight,runWeight,rideTargets:currentRideTargets});
     character.updateWorldMatrix(true,true);if(face)face.update(step,time,{...state,mode,rideBlend,height,idleElapsed,idleAction:metrics.idleAction,idleGazeX:metrics.idleGazeX||0,idleGazeY:metrics.idleGazeY||0});metrics.mode=mode;metrics.transitioning=!!transition;metrics.rideBlend=rideBlend;initialized=true;
   }
   let currentRideTargets=null;
@@ -6384,27 +6901,31 @@ window.createMeshyRider=function(T,asset,bicycle){
   }
   function poseNaturalArms(time,actorQ,still,hairWeight,hairTime,idleMotion){
     for(const l of limbInfo){
-      const shoulder=localPoint(l.arm),offset=gaitOffsets.walk?.[l.sideName]||0,p=(walkCycles-offset+20)%1;
-      // The arm opposite the advancing foot goes forward; both elbows stay close.
-      const swing=-Math.cos(p*TAU)*T.MathUtils.lerp(.052,.092,runWeight)*walkWeight;
-      // A relaxed elbow sits beside/slightly behind the rib cage. An outward,
-      // forward pole made the old forearm turn back inward at the elbow even
-      // though its wrist endpoint was correct. Scale the reach to each arm's
-      // measured length rather than imposing the same shortening on both.
-      const armSwing=-swing/l.armLength;
-      // Walking keeps the repaired loose arm. Jogging folds the forearm gently
-      // forward (about 55 degrees at the elbow), with the upper arm beside the
-      // ribs; the hand follows that forearm instead of hanging from the wrist.
-      const upperArm=l.armLength-l.forearmLength,jogElbow=.98;
-      const relaxedReach=V(l.side*.045,-l.armLength*.985,.028),jogReach=V(l.side*.035,-upperArm-l.forearmLength*Math.cos(jogElbow),l.forearmLength*Math.sin(jogElbow));
-      let wrist=shoulder.clone().add(relaxedReach.lerp(jogReach,runWeight).applyAxisAngle(V(1,0,0),armSwing));
+      const shoulder=localPoint(l.arm);
+      // The forward knee peaks just before foot strike. The opposite arm
+      // leads with the elbow on the way back and folds on the way forward.
+      const swing=-Math.cos(phaseOf(l)*TAU+.24+.26*runWeight)*walkWeight;
+      const walkSwing=-swing*.25;
+      const upperAngle=-.46+.58*swing,foreAngle=upperAngle+1.49+.17*swing;
+      const elbow=V(l.side*.24,-Math.cos(upperAngle),Math.sin(upperAngle)).setLength(l.armLength-l.forearmLength);
+      const fore=V(-l.side*(.116+.346*swing),-Math.cos(foreAngle),Math.sin(foreAngle)).setLength(l.forearmLength);
+      const reach=V(l.side*(.045+.016*walkWeight),-l.armLength*(.985-.015*walkWeight),.028).applyAxisAngle(V(1,0,0),walkSwing);
+      const wrist=shoulder.clone().add(reach.lerp(fore.clone().add(elbow),runWeight));
       // Passive arms follow the slow breath and weight transfer, with less than
       // 2 mm of independent wrist settling. They remain beside the thighs.
       const relax=idleMotion.weight*(1-hairWeight);
       wrist.add(V(l.side*Math.sin(time*.61+l.side*.5)*.0008,Math.sin(time*.73+l.side*.4)*.0007,Math.sin(time*.57+l.side*.7)*.0014).multiplyScalar(relax));
-      let pole=shoulder.clone().add(V(l.side*.018,-l.armLength*.54,T.MathUtils.lerp(-.085,-.11,runWeight)).applyAxisAngle(V(1,0,0),armSwing));
-      const handForward=V(l.side*.04,-.994,.065).lerp(V(l.side*.035,-Math.cos(jogElbow),Math.sin(jogElbow)),runWeight).normalize();
-      let handQ=relaxedHandQuaternion(l,actorQ,handForward.applyAxisAngle(V(1,0,0),armSwing*.75));
+      const pole=shoulder.clone().add(V(l.side*.018,-l.armLength*.54,-.085).applyAxisAngle(V(1,0,0),walkSwing).lerp(elbow,runWeight));
+      const handForward=V(l.side*.04,-.994,.065).applyAxisAngle(V(1,0,0),walkSwing*.75);
+      const handQ=relaxedHandQuaternion(l,actorQ,handForward);
+      if(runWeight>.001){
+        // Rotate the palm with the forearm instead of bending the wrist to
+        // keep the hand pointing down, and curl the fingers into a loose fist.
+        const width=V(0,Math.sin(foreAngle),Math.cos(foreAngle));
+        const forward=fore.normalize();
+        const basis=new T.Matrix4().makeBasis(width,forward,width.clone().cross(forward).normalize());
+        handQ.slerp(actorQ.clone().multiply(Q().setFromRotationMatrix(basis)).multiply(l.handBasis.clone().invert()),runWeight);
+      }
       if(l.side>0&&hairWeight>1e-5){
         const head=localPoint(bones.head),brush=smoothUnit((hairTime-1.1)/1.1),palm=head.clone().add(V(.096-brush*.006,.068+.006*Math.sin(brush*Math.PI),.054-brush*.028));
         const hairForward=V(-.10,.97,-.22).normalize(),hairWidth=V(0,0,-1).addScaledVector(hairForward,hairForward.z).normalize();
@@ -6422,17 +6943,103 @@ window.createMeshyRider=function(T,asset,bicycle){
         handQ.premultiply(Q().slerpQuaternions(Q(),turn,touch));
       }
       setWorldQuaternion(l.hand,limitWristBend(l,handQ,T.MathUtils.degToRad(32)));
-      for(const f of l.fingers){const hairCurl=l.side>0?hairWeight:0,curl=f.finger==='Thumb'?.06+.08*hairCurl:T.MathUtils.lerp([.10,.12,.08][f.joint-1],[.22,.20,.12][f.joint-1],hairCurl),axis=V(0,0,-l.side).applyQuaternion(actorQ);setWorldQuaternion(f.bone,Q().setFromAxisAngle(axis,curl).multiply(f.bone.getWorldQuaternion(Q())));}
+      const curlAxis=V(0,0,-l.side).applyAxisAngle(V(1,0,0),-foreAngle*runWeight).applyQuaternion(actorQ);
+      const thumbAxis=V(1,0,0).applyQuaternion(actorQ);
+      for(const f of l.fingers){
+        const hairCurl=l.side>0?hairWeight:0,i=f.joint-1;
+        const loose=f.finger==='Thumb'?.06+.08*hairCurl:T.MathUtils.lerp([.10,.12,.08][i],[.22,.20,.12][i],hairCurl);
+        const curl=T.MathUtils.lerp(loose,f.finger==='Thumb'?[.22,.32,.14][i]:[.53,.69,.43][i],runWeight);
+        const rotation=Q().setFromAxisAngle(curlAxis,curl).multiply(f.bone.getWorldQuaternion(Q()));
+        if(f.finger==='Thumb'&&runWeight>.001)rotation.premultiply(Q().setFromAxisAngle(thumbAxis,[.31,.14,.06][i]*runWeight));
+        setWorldQuaternion(f.bone,rotation);
+      }
     }
   }
+  function groundOffset(state,origin,x,z){
+    const g=state.getWalkGround(x,z);
+    if(!g||g.walkable===false||g.surface==='water'||!Number.isFinite(g.height))return 0;
+    const dy=g.height-origin.y;
+    // The outside walls are not stairs. Only cross the actual threshold.
+    if(Math.abs(dy)>.28||((g.houseId||null)!==(state.indoorId||null)&&Math.abs(dy)>.045))return 0;
+    return dy;
+  }
+  function footTarget(l,state,step,origin,actorQ,stanceDuration,speed){
+    const phase=phaseOf(l),stance=phase<stanceDuration,q=phase/stanceDuration;
+    const u=clamp((phase-stanceDuration)/(1-stanceDuration),0,1),mix=(a,b)=>T.MathUtils.lerp(a,b,runWeight);
+    const travel=stride*stanceDuration;
+    // Cubic swing with the same backwards velocity at either end as the
+    // support interval. The toe pushes off before the heel folds up behind.
+    const z=(stance?travel*(.5-q):travel*(smoothUnit(u)-.5)-stride*(1-stanceDuration)*u*(1-u)*(1-2*u))-mix(.018,.077);
+    const arc=Math.sin(u*Math.PI);
+    const lift=arc**1.23*(1+mix(.54,.32)*Math.cos(u*Math.PI))*mix(.039,.162)*walkWeight;
+    const strike=mix(-.12,-.065),push=mix(.34,.63),fold=mix(.39,.95);
+    let pitch=(stance?strike*(1-smoothUnit(q/.22))+push*smoothUnit((q-.52)/.48):
+      push+(fold-push)*smoothUnit(u/.23)+(strike-fold)*smoothUnit((u-.23)/.62))*walkWeight;
+    // Anchor the measured ball of the shoe, not the ankle bone. Roll the
+    // heel around that point while the body advances over the supporting leg.
+    const ball=V(l.side*(.052+arc*.012*walkWeight),0,l.neutralFoot.z+l.soleOffset.z+z*walkWeight);
+    const world=ball.clone().applyQuaternion(actorQ).add(origin);
+    if(step>0){
+      if(stance&&speed>.12&&walkWeight>.65){
+        if(!l.plant)l.plant=world.clone();
+        l.release.copy(l.plant).sub(world);l.release.y=0;
+        if(l.release.lengthSq()>.08**2){l.release.clampLength(0,.08);l.plant.copy(world).add(l.release);}
+      }else{
+        l.plant=null;
+        l.release.multiplyScalar(Math.exp(-step*22));
+      }
+    }
+    world.add(l.release);
+    ball.add(l.release.clone().applyQuaternion(actorQ.clone().invert()));
+    let ground=0,slope=0;
+    if(state.getWalkGround){
+      const forward=V(0,0,1).applyQuaternion(actorQ);
+      const sample=z=>groundOffset(state,origin,world.x+forward.x*z,world.z+forward.z*z);
+      const heel=sample(-.13),toe=sample(.055);
+      if(Math.abs(toe-heel)<.05){
+        slope=(toe-heel)/.185;
+        ground=heel+slope*.13;
+        pitch-=Math.atan(slope)*(1-arc);
+      }else ground=Math.max(heel,toe);
+      // Look ahead with the swinging toe to climb a riser before impact.
+      // Filter abrupt stone/wood changes in world height, so the 26 cm
+      // threshold never teleports both shoes when the player origin steps.
+      if(!stance&&state.indoorId&&speed>.15){
+        const ahead=sample(.055+.22*arc);
+        if(ahead-ground>.05)ground=ahead;
+      }
+      const target=ground+origin.y,rise=step*(1.28+speed*.43),descent=step*(.85+speed*.29);
+      if(l.groundY==null||Math.abs(target-l.groundY)>.55)l.groundY=target;
+      l.groundY+=clamp(target-l.groundY,-descent,rise);
+      ground=l.groundY-origin.y;
+    }
+    const cp=Math.cos(pitch),sp=Math.sin(pitch);
+    const pivot=l.soleOffset.z*cp+l.soleOffset.y*sp;
+    let soleMin=Infinity;
+    for(const p of l.solePitchHull){
+      const z=p.z*cp+p.y*sp-pivot;
+      soleMin=Math.min(soleMin,p.y*cp-p.z*sp-slope*z);
+    }
+    const ankle=V(ball.x,lift+ground-soleMin,ball.z-pivot);
+    const footQ=actorQ.clone().multiply(Q().setFromAxisAngle(V(1,0,0),pitch)).multiply(l.footNeutral);
+    return{limb:l,ankle,footQ,phase,stance,ground,soleMin,slope,level:ground-slope*ball.z};
+  }
   function walkPose(state,dt,time){
-    setMode('walk');startPose();const speed=Math.max(0,state.speed||0),isRun=!!actions.run&&speed>2.05,targetWalk=clamp(speed/.32,0,1),step=clamp(dt,0,.1),ease=1-Math.exp(-step*14);
-    walkWeight+=(targetWalk-walkWeight)*ease;runWeight+=((isRun?1:0)-runWeight)*ease;walkCycles+=speed*step/T.MathUtils.lerp(metrics.walkStride,metrics.runStride,runWeight);
-    if(step>0){if(speed>.08)idleElapsed=0;else idleElapsed+=step;}
-    // No Meshy idle or exaggerated clip shoulder swing is mixed in. The measured
-    // skeleton lengths drive a restrained gait, and stationary shoes stay planted.
-    for(const a of Object.values(actions))a.setEffectiveWeight(0);
-    const still=1-walkWeight,actorQ=character.getWorldQuaternion(Q()),phase=walkCycles*TAU;
+    setMode('walk');startPose();
+    const speed=Math.max(0,state.speed||0),step=clamp(dt,0,.1),ease=1-Math.exp(-step*14);
+    const origin=character.getWorldPosition(V()),actorQ=character.getWorldQuaternion(Q());
+    const moved=haveOrigin?Math.hypot(origin.x-prevOrigin.x,origin.z-prevOrigin.z):0;
+    const distance=moved>0&&moved<step*4?moved:speed*step;
+    if(step>0){
+      prevOrigin.copy(origin);haveOrigin=true;
+      walkWeight+=(smoothUnit(speed/.47)-walkWeight)*ease;
+      runWeight+=(smoothUnit((speed-1.55)/1.10)-runWeight)*ease;
+      const walking=T.MathUtils.lerp(.58,walkStride,clamp(speed/1.55,0,1));
+      stride+= (T.MathUtils.lerp(walking,runStride,smoothUnit((speed-1.55)/1.38))-stride)*ease;
+      walkCycles=(walkCycles+distance/stride)%1;
+      if(speed>.08)idleElapsed=0;else idleElapsed+=step;
+    }
+    const still=1-walkWeight;
     // Only relaxed standing receives this layer. Filtering the weight, while
     // keeping its phase continuous, avoids resetting the torso on the first
     // walking frame or snapping when an interaction starts.
@@ -6448,54 +7055,74 @@ window.createMeshyRider=function(T,asset,bicycle){
     const glance=glanceAt(idlePhase)*still;
     const eyeLead=(glanceAt(idlePhase+.22)-glanceAt(idlePhase))*.35;
     metrics.idleGazeX=clamp((eyeLead+glance*.028)*still,-.030,.030);metrics.idleGazeY=-hairWeight*.010;
-    const gaitPhase=(walkCycles-(gaitOffsets.walk?.left||0))*TAU;
-    // Fixed reach allowance keeps a long rear step from dropping the entire
-    // skeleton. Only a 4 mm walking pelvis cycle remains; jogging has a smooth
-    // 14 mm spring cycle with its peak in the flight interval.
-    const pelvisCycle=T.MathUtils.lerp(-Math.cos(gaitPhase*2)*.002,Math.cos(gaitPhase*2-.45*TAU*2)*.007,runWeight);
-    const hip=neutralHips.clone().add(V(Math.sin(phase)*.003*walkWeight+idleMotion.x,(-T.MathUtils.lerp(.052,.074,runWeight)+pelvisCycle)*walkWeight,idleMotion.z));
+    const gaitPhase=phaseOf(limbInfo[0])*TAU;
+    const pelvisCycle=T.MathUtils.lerp(-Math.cos(gaitPhase*2)*.003,Math.cos(gaitPhase*2-.43*TAU*2)*.012,runWeight);
+    const shift=Math.sin(gaitPhase+.24)*walkWeight;
+    const twist=Math.cos(gaitPhase+.34)*walkWeight;
+    const lean=T.MathUtils.lerp(.034,.307,runWeight)*walkWeight;
+    const walkDrop=.020+.031*smoothUnit((stride-.72)/.40);
+    const hip=neutralHips.clone().add(V(shift*T.MathUtils.lerp(.012,.008,runWeight)+idleMotion.x,(-T.MathUtils.lerp(walkDrop,.073,runWeight)+pelvisCycle)*walkWeight,idleMotion.z));
     setWorldPosition(bones.hips,actorToWorld(hip));
-    rotateActorAxis(bones.hips,V(0,1,0),Math.sin(phase)*.027*walkWeight+idleMotion.yaw);rotateActorAxis(bones.hips,V(0,0,1),Math.sin(phase)*.010*walkWeight+idleMotion.roll);
-    rotateActorAxis(bones.spine,V(0,0,1),-Math.sin(phase)*.005*walkWeight-idleMotion.roll*.68);rotateActorAxis(bones.spine,V(1,0,0),T.MathUtils.lerp(.009,.055,runWeight)*walkWeight+idleMotion.breath*.0040);
-    rotateActorAxis(bones.spine1,V(0,1,0),-Math.sin(phase)*.019*walkWeight-idleMotion.yaw*.55);rotateActorAxis(bones.spine1,V(1,0,0),idleMotion.breath*.0055);rotateActorAxis(bones.spine2,V(1,0,0),.018*runWeight-idleMotion.breath*.0015);
+    // Counter-rotate shoulders and pelvis around the spine. The neck cancels
+    // the run lean and most of the shoulder turn to keep the gaze level.
+    const yaw=twist*T.MathUtils.lerp(.058,.089,runWeight);
+    rotateActorAxis(bones.hips,V(0,1,0),-yaw+idleMotion.yaw);
+    rotateActorAxis(bones.hips,V(0,0,1),shift*.019+idleMotion.roll);
+    rotateActorAxis(bones.hips,V(1,0,0),lean*.48);
+    rotateActorAxis(bones.spine,V(0,0,1),-shift*.011-idleMotion.roll*.68);
+    rotateActorAxis(bones.spine,V(1,0,0),lean*.26+idleMotion.breath*.0040);
+    rotateActorAxis(bones.spine1,V(0,1,0),yaw*1.19-idleMotion.yaw*.55);
+    rotateActorAxis(bones.spine1,V(1,0,0),lean*.19+idleMotion.breath*.0055);
+    rotateActorAxis(bones.spine2,V(1,0,0),lean*.07-idleMotion.breath*.0015);
+    rotateActorAxis(bones.spine2,V(0,1,0),yaw*.8);
     // Small clavicle lifts make inhalation visible without stretching the skin
     // or scaling bones. The arm IK below follows these moving shoulder anchors.
     for(const l of limbInfo){const shoulderBone=bones[l.sideName+'Shoulder'];if(shoulderBone){const p=shoulderBone.getWorldPosition(V());p.add(V(0,idleMotion.breath*.0008,idleMotion.breath*.00025).applyQuaternion(actorQ));setWorldPosition(shoulderBone,p);rotateActorAxis(shoulderBone,V(0,0,1),-l.side*idleMotion.breath*.002);}}
-    rotateActorAxis(bones.neck,V(1,0,0),-idleMotion.breath*.0035);
+    rotateActorAxis(bones.neck,V(1,0,0),-lean*.50-idleMotion.breath*.0035);
+    rotateActorAxis(bones.neck,V(0,1,0),-yaw*.76);
+    rotateActorAxis(bones.head,V(1,0,0),-lean*.42);
     rotateActorAxis(bones.neck,V(0,1,0),glance*.35+hairWeight*.022);rotateActorAxis(bones.head,V(0,1,0),glance*.65+hairWeight*.045);
     rotateActorAxis(bones.head,V(0,0,1),-.026*hairWeight);rotateActorAxis(bones.head,V(1,0,0),Math.sin(idleElapsed*.42)*.009*still);
     character.updateWorldMatrix(true,true);
-    const targets=[],stanceDuration=T.MathUtils.lerp(.55,.40,runWeight),stride=T.MathUtils.lerp(metrics.walkStride,metrics.runStride,runWeight);
-    let hipDrop=0;
-    for(const l of limbInfo){
-      const offset=gaitOffsets.walk?.[l.sideName]||0,p=(walkCycles-offset+20)%1,swing=p>=stanceDuration,u=clamp((p-stanceDuration)/(1-stanceDuration),0,1),travel=stride*stanceDuration;
-      const z=swing?T.MathUtils.lerp(-travel*.5,travel*.5,smoothUnit(u)):travel*(.5-p/stanceDuration);
-      const clearance=swing?Math.sin(u*Math.PI)**1.35*T.MathUtils.lerp(.035,.085,runWeight)*walkWeight:0;
-      let pitch=0;if(!swing){const q=p/stanceDuration;pitch=q<.16?T.MathUtils.lerp(-.105,0,q/.16):q>.77?T.MathUtils.lerp(0,.185,(q-.77)/.23):0;}else pitch=u<.36?T.MathUtils.lerp(.185,-.055,u/.36):T.MathUtils.lerp(-.055,-.105,(u-.36)/.64);
-      const localQ=Q().setFromAxisAngle(V(1,0,0),pitch*walkWeight).multiply(l.footNeutral),footQ=actorQ.clone().multiply(localQ);
-      let soleMin=Infinity;const cp=Math.cos(pitch*walkWeight),sp=Math.sin(pitch*walkWeight);for(const point of l.solePitchHull)soleMin=Math.min(soleMin,point.y*cp-point.z*sp);
-      const ankle=V(l.side*.052,clearance-soleMin,l.neutralFoot.z+z*walkWeight),upper=localPoint(l.upper),horizontal=(upper.x-ankle.x)**2+(upper.z-ankle.z)**2;
-      const vertical=Math.sqrt(Math.max(.001,(l.legLength*.994)**2-horizontal));hipDrop=Math.max(hipDrop,upper.y-ankle.y-vertical);
-      targets.push({limb:l,ankle,footQ,phase:p,stance:!swing});
+    const stanceDuration=T.MathUtils.lerp(.56,.37,runWeight);
+    const targets=limbInfo.map(l=>footTarget(l,state,step,origin,actorQ,stanceDuration,speed));
+    let reachLimit=Infinity;
+    for(const {limb:l,ankle} of targets){
+      const upper=localPoint(l.upper),horizontal=(upper.x-ankle.x)**2+(upper.z-ankle.z)**2;
+      const vertical=Math.sqrt(Math.max(.001,(l.legLength*.994)**2-horizontal));
+      reachLimit=Math.min(reachLimit,ankle.y+vertical-upper.y);
     }
-    // This is now only an exceptional reach guard while speed or heading
-    // changes, not the phase-driven source of vertical character motion.
-    if(hipDrop>0)setWorldPosition(bones.hips,bones.hips.getWorldPosition(V()).add(V(0,-hipDrop,0).applyQuaternion(actorQ)));
-    metrics.reachCorrection=hipDrop;
-    for(const target of targets){const {limb:l,ankle,footQ}=target;solveTwoBone(l.upper,l.lower,l.foot,actorToWorld(ankle),actorToWorld(V(l.side*.065,.49,.42)));setWorldQuaternion(l.foot,footQ);if(l.toe)l.toe.quaternion.copy(rest.get(l.toe).quaternion);}
-    // Heel/forefoot samples, rather than the ankle origin, define the ground plane.
-    let minimum=Infinity;const inverseActor=character.matrixWorld.clone().invert();for(const l of limbInfo){const e=new T.Matrix4().multiplyMatrices(inverseActor,l.foot.matrixWorld).elements;for(const p of l.soleSamples)minimum=Math.min(minimum,e[1]*p.x+e[5]*p.y+e[9]*p.z+e[13]);}
-    // Correct penetration only. Lowering every positive minimum erased running
-    // flight and made the torso snap down when support changed between feet.
-    if(Number.isFinite(minimum)&&minimum<0){const p=bones.hips.getWorldPosition(V());p.add(V(0,-minimum,0).applyQuaternion(actorQ));setWorldPosition(bones.hips,p);}
-    // The stance trajectory advances by actual distance, matching the actor's speed.
-    // This small world-space lock also keeps contact when the player changes heading.
-    for(const target of targets){const l=target.limb,soleWorld=l.foot.localToWorld(l.footContact.clone()),p=worldToActor(soleWorld),stance=step>0?speed>.12&&walkWeight>.75&&target.stance:!!l.plant;
-      if(step>0)l.lastFootLocal=p.clone();if(!stance)l.plant=null;else{if(!l.plant)l.plant=soleWorld.clone();const correction=l.plant.clone().sub(soleWorld);correction.y=0;if(correction.length()>.10)l.plant=null;else{const footQ=l.foot.getWorldQuaternion(Q()),ankle=l.foot.getWorldPosition(V()).add(correction.multiplyScalar(.85));solveTwoBone(l.upper,l.lower,l.foot,ankle,actorToWorld(V(l.side*.065,.49,.42)));setWorldQuaternion(l.foot,footQ);}}
+    // Transfer weight between the two elevations independently of the
+    // collision capsule. Keep enough leg length for the lower shoe.
+    // On a continuous slope use the plane below the body, so the swing
+    // leg cannot pull the torso downhill and back up on each step.
+    const [left,right]=targets;
+    const incline=Math.abs(left.slope-right.slope)<.035&&Math.max(Math.abs(left.level),Math.abs(right.level))<.012;
+    const support=incline?-Math.abs(left.slope+right.slope)*.12*walkWeight:(left.ground+right.ground)*.5;
+    let offset=Math.min(support,reachLimit);
+    if(bodyGroundY!=null&&Math.abs(bodyGroundY-origin.y)<.55){
+      const cap=step*(.86+.39*speed);
+      offset=Math.min(reachLimit,bodyGroundY+clamp(origin.y+offset-bodyGroundY,-cap,cap)-origin.y);
+    }
+    bodyGroundY=origin.y+offset;
+    if(Math.abs(offset)>1e-7)setWorldPosition(bones.hips,bones.hips.getWorldPosition(V()).add(V(0,offset,0).applyQuaternion(actorQ)));
+    metrics.reachCorrection=Math.max(0,support-reachLimit);
+    for(const {limb:l,ankle,footQ} of targets){
+      solveTwoBone(l.upper,l.lower,l.foot,actorToWorld(ankle),actorToWorld(V(l.side*.075,.49,.42)));
+      setWorldQuaternion(l.foot,footQ);
+      if(l.toe)l.toe.quaternion.copy(rest.get(l.toe).quaternion);
     }
     poseNaturalArms(time,actorQ,still,hairWeight,hairTime,idleMotion);
     metrics.idleAction=walkWeight>.05?'walking':hairWeight>.02?'hair-tuck':Math.abs(glance)>.015?'looking':'standing';metrics.idleElapsed=idleElapsed;metrics.hairGestureWeight=hairWeight;metrics.headTurnDegrees=T.MathUtils.radToDeg(glance+hairWeight*.067);
-    metrics.footContacts=targets.map(({limb:l,phase,stance})=>{let height=Infinity;const e=new T.Matrix4().multiplyMatrices(inverseActor,l.foot.matrixWorld).elements;for(const p of l.soleSamples)height=Math.min(height,e[1]*p.x+e[5]*p.y+e[9]*p.z+e[13]);const grounded=height<.015&&(stance||walkWeight<.05);if(step>0){if(l.wasGrounded===false&&grounded&&walkWeight>.65){metrics.footstepSerial++;metrics.lastFootstepSide=l.side;}l.wasGrounded=grounded;}return{side:l.side,grounded,height,phase};});
+    metrics.footContacts=targets.map(({limb:l,phase,stance,ground,soleMin})=>{
+      const height=localPoint(l.foot).y+soleMin-ground;
+      const grounded=height<.015&&(stance||walkWeight<.05);
+      if(step>0){
+        if(l.wasGrounded===false&&grounded&&walkWeight>.65){metrics.footstepSerial++;metrics.lastFootstepSide=l.side;}
+        l.wasGrounded=grounded;
+      }
+      return{side:l.side,grounded,height,phase,ground};
+    });
     const gesture=state.gesture||'';if(gesture){const left=limbInfo.find(l=>l.side<0)||limbInfo[0],head=worldToActor(bones.head.localToWorld(headOffset.clone()));for(const l of limbInfo){const shoulder=localPoint(l.arm);let wrist=null;
       if(l===left&&(gesture==='wave'||gesture==='look'))wrist=head.clone().add(V(l.side*.14,.01,.06));
       if(l===left&&gesture==='drink')wrist=head.clone().add(V(l.side*.06,-.10,.10));
@@ -6512,7 +7139,7 @@ window.createMeshyRider=function(T,asset,bicycle){
   face?.bindGeometry?.();metrics.headGraft=headGraft?.metrics;metrics.skinMeshes=meshes.length;
   metrics.baseTriangles=metrics.triangles;metrics.facialTriangles=face?.metrics.triangles||0;metrics.triangles=meshes.reduce((n,m)=>n+(m.geometry.index?.count||m.geometry.attributes.position.count)/3,0)+metrics.facialTriangles;
   ridePose({speed:0,steer:0,pedalAngle:.35,wheelSpin:0,pedaling:false},1,0);
-  return{group,bike,character,update:ridePose,updateWalk:walkPose,updateBike:bicycle.updateBike,setMode,getHeadPosition:(target=V())=>bones.head.localToWorld(target.copy(headOffset)),materials,headlight,dimensions:{height:1.72,walkingHeight:height,wheelRadius:.35,wheelbase:1.17},parts:{...bikeParts,body:modelRoot,head:bones.head,hair:modelRoot,headSkin:meshes[0],bones,meshes,limbs:limbInfo,secondary,face,headGraft,normalizationRoot,visualRoot},metrics,getDiagnostics:()=>({...metrics,secondary:secondary?.metrics,face:face?.metrics}),get mode(){return mode;},get transitioning(){return!!transition;},setQuality:q=>{secondary?.setQuality?.(q);face?.setQuality?.(q);},dispose(){mixer.stopAllAction();secondary?.dispose?.();face?.dispose?.();headGraft?.dispose?.();}};
+  return{group,bike,character,update:ridePose,updateWalk:walkPose,updateBike:bicycle.updateBike,setMode,getHeadPosition:(target=V())=>bones.head.localToWorld(target.copy(headOffset)),materials,headlight,dimensions:{height:1.72,walkingHeight:height,wheelRadius:.35,wheelbase:1.17},parts:{...bikeParts,body:modelRoot,head:bones.head,hair:modelRoot,headSkin:meshes[0],bones,meshes,limbs:limbInfo,secondary,face,headGraft,normalizationRoot,visualRoot},metrics,getDiagnostics:()=>({...metrics,secondary:secondary?.metrics,face:face?.metrics}),get mode(){return mode;},get transitioning(){return!!transition;},setQuality:q=>{secondary?.setQuality?.(q);face?.setQuality?.(q);},dispose(){secondary?.dispose?.();face?.dispose?.();headGraft?.dispose?.();}};
 };
 
 /* Ricewind IV — Hinako / 阳菜子, anatomical head and articulated rig in metres. */
@@ -7664,7 +8291,7 @@ function setLabel(id,text){const node=$(id);if(node.textContent!==text)node.text
 function updateUI(){
  const s=activeActor(),walking=play.mode==='walk',compact=compactUI();
  document.body.classList.toggle('compact',compact);$('speed').textContent=(Math.abs(s.speed||0)*(walking?1:3.6)).toFixed(1);$('speedUnit').textContent=walking?'m/s':'km/h';
- const indoor=world.houses?.find(h=>h.id===s.indoorId);$('surface').textContent=indoor?indoor.name:walking?'阳菜子 · 散步':surfaces[s.surface]||'田野';
+ const indoor=world.houses?.find(h=>h.id===s.indoorId);$('surface').textContent=indoor?indoor.name:walking?(s.sprinting&&s.speed>1.8?'阳菜子 · 跑步':'阳菜子 · 散步'):surfaces[s.surface]||'田野';
  $('grade').textContent=walking?(indoor?'屋里坐坐':'听听田野的声音'):(((s.grade||0)*100>=0?'+':'')+Math.round((s.grade||0)*100)+'% 坡度');
  $('staminaFill').style.width=(s.stamina*100)+'%';totalDistance=baselineDistance+physics.state.distance;$('distance').textContent=(totalDistance/1000).toFixed(2)+' km';
  $('stampCount').textContent=visited.length+' / '+world.landmarks.length;[...$('pips').children].forEach((p,i)=>p.classList.toggle('done',visited.includes(i)));
@@ -7675,7 +8302,7 @@ function updateUI(){
  const bikeDistance=Math.hypot(s.x-play.bikePark.x,s.z-play.bikePark.z);$('mapfooter').textContent=walking?'自行车在 '+Math.round(bikeDistance)+' m 外':next?'下一处风景，'+Math.round(d)+' m':'好风景，不止这五处';
  let note='';if(!walking){if(s.slip>.22&&s.speed>2)note='轮胎正在打滑 · 松开加速，缓缓回正';else if(s.surface==='water')note=compact?'水田阻力大，可从设置回到小路':'浅水田阻力较大 · 按 R 可回到小路';else if(s.surface==='mud'||s.surface==='grass')note=compact?'草地泥泞，停稳后可下车':'草地与泥地更费力 · 可以停车后按 F 下车';else if(s.stamina<.15)note='松一松脚踏，让体力恢复'}
  $('surface-note').textContent=note;$('surface-note').classList.toggle('visible',!!note&&started&&cameraMode!==3);
- $('windlabel').textContent='东南风 '+env.wind.toFixed(1)+' m/s';$('modeBadge').textContent=walking?'散步中':'骑行中';$('memoryCount').textContent=play.progress.collected;
+ $('windlabel').textContent='东南风 '+env.wind.toFixed(1)+' m/s';$('modeBadge').textContent=walking?(s.sprinting&&s.speed>1.8?'跑步中':'散步中'):'骑行中';$('memoryCount').textContent=play.progress.collected;
  $('cameraLabel').textContent=indoor?'老屋全景 · WASD 散步':['跟随镜头','风景镜头','侧拍镜头','人物特写'][cameraMode]+' · 拖动可环顾';
  setLabel('mountBtn',compact?(walking?'上车':Math.abs(s.speed)>.6?'停稳下车':'下车'):walking?'F · 回到车上':Math.abs(s.speed)>.6?'F · 停稳后下车':'F · 下车走走');
  $('greetBtn').disabled=!walking||Math.abs(s.speed||0)>.12||rider.transitioning||gameTime<gestureUntil;$('greetBtn').title=walking?'站定后，和阳菜子打个招呼 · G':'停稳下车后可以打招呼 · G';
@@ -7922,8 +8549,9 @@ function syncAvatar(dt){
  rider.character.position.set(s.x,s.y,s.z);rider.character.rotation.order='YXZ';rider.character.rotation.set(mode==='ride'?(s.pitch||0):0,s.heading,mode==='ride'?(s.lean||0):0);
  if(gesture==='greet'&&Math.abs(s.speed||0)>.14){gesture='';gestureUntil=0;}
  const cameraDistance=camera&&rider.getHeadPosition?camera.position.distanceTo(rider.getHeadPosition(avatarHeadTarget)):1;
- const motionState={...s,windDirection:env.windDirection,windSpeed:s.indoorId?env.wind*.12:env.wind,quality,cameraDistance};
- if(mode==='ride')rider.update(motionState,dt,gameTime);else{rider.updateBike?.(b);rider.updateWalk({...motionState,gesture:gameTime<gestureUntil?gesture:''},dt,gameTime);}
+ const motionState={...s,windDirection:env.windDirection,windSpeed:s.indoorId?env.wind*.12:env.wind,quality,cameraDistance,
+   gazeTarget:started&&cameraMode===3&&!s.indoorId?camera.position:null};
+ if(mode==='ride')rider.update(motionState,dt,gameTime);else{rider.updateBike?.(b);rider.updateWalk({...motionState,getWalkGround:world.getWalkGround,gesture:gameTime<gestureUntil?gesture:''},dt,gameTime);}
 }
 function toggleMount(){if(!started)start();if(paused||settings||memoryOpen)return;const result=play.toggleMount();if(result.ok)clearInputs();processGameplayEvents();syncAvatar(0);updateUI();persist()}
 function greet(){

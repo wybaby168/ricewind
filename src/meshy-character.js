@@ -1,4 +1,4 @@
-/* Ricewind IX — grounded gait, planted quiet breathing and everyday gestures. */
+/* Ricewind XIII — distance-driven walk, run, riding and quiet standing. */
 window.createMeshyRider=function(T,asset,bicycle){
   if(!asset?.rig?.scene)throw new Error('阳菜子的骨骼模型尚未载入。');
   const {group,bike,character,parts:bikeParts,materials,headlight}=bicycle;
@@ -50,7 +50,7 @@ window.createMeshyRider=function(T,asset,bicycle){
     const handBasis=Q().setFromRotationMatrix(new T.Matrix4().makeBasis(handWidthLocal,handForwardLocal,handWidthLocal.clone().cross(handForwardLocal).normalize()));
     const fingers=[];for(const finger of ['Index','Middle','Ring','Pinky','Thumb'])for(let i=1;i<=3;i++){const b=find(sideName+'Hand'+finger+i);if(b)fingers.push({bone:b,finger,joint:i});}
     const arm=bones[sideName+'Arm'],forearm=bones[sideName+'ForeArm'],forearmLength=forearm.getWorldPosition(V()).distanceTo(hand.getWorldPosition(V())),armLength=arm.getWorldPosition(V()).distanceTo(forearm.getWorldPosition(V()))+forearmLength,handFromForearm=actorQuaternion(forearm).invert().multiply(handNeutral);
-    limbInfo.push({sideName,side,upper,lower,foot,toe:bones[sideName+'ToeBase'],arm,forearm,armLength,forearmLength,handFromForearm,hand,footContact,soleEnds,soleSamples,soleVertices,palmLocal,handForwardLocal,handNeutral,handBasis,footNeutral,solePitchHull:solePitchHull(soleSamples,foot.getWorldScale(V()),footNeutral),neutralFoot:footPos.clone(),fingers,legLength:upper.getWorldPosition(V()).distanceTo(lower.getWorldPosition(V()))+lower.getWorldPosition(V()).distanceTo(foot.getWorldPosition(V())),plant:null,lastFootLocal:null});
+    limbInfo.push({sideName,side,upper,lower,foot,toe:bones[sideName+'ToeBase'],arm,forearm,armLength,forearmLength,handFromForearm,hand,footContact,soleEnds,soleSamples,soleVertices,palmLocal,handForwardLocal,handNeutral,handBasis,footNeutral,soleOffset:footContact.clone().multiply(foot.getWorldScale(V())).applyQuaternion(footNeutral),solePitchHull:solePitchHull(soleSamples,foot.getWorldScale(V()),footNeutral),neutralFoot:footPos.clone(),fingers,legLength:upper.getWorldPosition(V()).distanceTo(lower.getWorldPosition(V()))+lower.getWorldPosition(V()).distanceTo(foot.getWorldPosition(V())),plant:null,release:V()});
   }
   function restoreBindPose(){for(const b of allBones){const r=rest.get(b);b.position.copy(r.position);b.quaternion.copy(r.quaternion);b.scale.copy(r.scale);}}
   function setWorldQuaternion(b,q){b.quaternion.copy(b.parent.getWorldQuaternion(Q()).invert().multiply(q));b.updateMatrixWorld(true);}
@@ -88,31 +88,27 @@ window.createMeshyRider=function(T,asset,bicycle){
   if(!clips.walk)throw new Error('阳菜子的步行动画尚未载入。');
   const mixer=new T.AnimationMixer(modelRoot),actions={};for(const [name,clip] of Object.entries(clips))if(clip){const action=mixer.clipAction(clip);action.play();action.paused=true;action.setEffectiveWeight(0);actions[name]=action;}
   // Derive each heel-strike phase from the supplied clip's actual ankle path.
-  // Meshy's ankle axes differ from this scan's bind axes; the hip/knee motion
-  // remains from the clip while shoes use their measured bind orientation.
+  // Retain the clip rhythm and stride phase. Use bind-space limbs below to
+  // avoid the extreme sprint's crossed wrists, heel kick and toe penetration.
   const gaitOffsets={};for(const name of ['walk','run'])if(actions[name]){const phase={};for(const l of limbInfo)phase[l.sideName]={z:-Infinity,at:0};actions[name].setEffectiveWeight(1);for(let i=0;i<64;i++){actions[name].time=i/64*clips[name].duration;mixer.update(0);character.updateMatrixWorld(true);for(const l of limbInfo){const z=localPoint(l.foot).z;if(z>phase[l.sideName].z)phase[l.sideName]={z,at:i/64};}}actions[name].setEffectiveWeight(0);gaitOffsets[name]=Object.fromEntries(limbInfo.map(l=>[l.sideName,phase[l.sideName].at]));}restoreBindPose();character.updateMatrixWorld(true);
-  // Sample the original Three.js tracks deterministically. AnimationMixer's
-  // unchanged-value cache cannot be used after procedural IK restores bind
-  // transforms, because a repeated time must still reapply every clip channel.
-  const clipTracks=Object.fromEntries(Object.entries(clips).filter(([,clip])=>clip).map(([name,clip])=>[name,clip.tracks.map(track=>{const dot=track.name.lastIndexOf('.');return{bone:find(track.name.slice(0,dot)),property:track.name.slice(dot+1),interpolant:track.createInterpolant()};})]));
-  const poseAccumulators=new Map(allBones.map(b=>[b,{position:V(),quaternion:Q(),positionWeight:0,quaternionWeight:0}])),sampleQuaternion=Q();
-  function applyAnimationTracks(){
-    for(const a of poseAccumulators.values()){a.position.set(0,0,0);a.positionWeight=a.quaternionWeight=0;}
-    for(const [name,action]of Object.entries(actions)){const weight=action.getEffectiveWeight();if(weight<1e-8)continue;for(const track of clipTracks[name]){if(!track.bone)continue;const a=poseAccumulators.get(track.bone),value=track.interpolant.evaluate(action.time);if(track.property==='quaternion'){sampleQuaternion.fromArray(value).normalize();if(a.quaternionWeight===0)a.quaternion.copy(sampleQuaternion);else a.quaternion.slerp(sampleQuaternion,weight/(a.quaternionWeight+weight));a.quaternionWeight+=weight;}else if(track.property==='position'){a.position.x+=value[0]*weight;a.position.y+=value[1]*weight;a.position.z+=value[2]*weight;a.positionWeight+=weight;}}}
-    for(const [bone,a]of poseAccumulators){const bind=rest.get(bone);if(a.quaternionWeight>0)bone.quaternion.slerpQuaternions(bind.quaternion,a.quaternion,Math.min(1,a.quaternionWeight));if(a.positionWeight>0)bone.position.copy(bind.position).multiplyScalar(Math.max(0,1-a.positionWeight)).add(a.position);}
-  }
+  mixer.stopAllAction();
+  mixer.uncacheRoot(modelRoot);
+  const walkStride=1.12,runStride=clamp((clips.run?.duration||.66)*3.05*1.05,1.96,2.08);
+  const phaseOf=l=>(walkCycles-(gaitOffsets.walk.left||0)+(l.side<0?.5:0)+1)%1;
+  const prevOrigin=V();
+  let haveOrigin=false,stride=walkStride,bodyGroundY;
   // The clip phase follows actual travelled distance, so stopping never advances a phantom step.
   let walkCycles=0,walkWeight=0,runWeight=0,mode='ride',modeElapsed=1,transition=null,initialized=false,secondary=null,face=null,headGraft=null,idleElapsed=0,idleBodyBlend=0;
-  const transitionDuration=.42,metrics={triangles:meshes.reduce((n,m)=>n+(m.geometry.index?.count||m.geometry.attributes.position.count)/3,0),boneCount:allBones.length,mode:'ride',footErrors:[],handErrors:[],ikClamps:0,walkStride:.96,runStride:1.46,footContacts:[],footstepSerial:0,lastFootstepSide:null,idleAction:'standing',idleElapsed:0,gaitOffsets,clipNames:Object.keys(clips).filter(k=>clips[k]),skinMeshes:meshes.length};
+  const transitionDuration=.42,metrics={triangles:meshes.reduce((n,m)=>n+(m.geometry.index?.count||m.geometry.attributes.position.count)/3,0),boneCount:allBones.length,mode:'ride',footErrors:[],handErrors:[],ikClamps:0,walkStride,runStride,footContacts:[],footstepSerial:0,lastFootstepSide:null,idleAction:'standing',idleElapsed:0,gaitOffsets,clipNames:Object.keys(clips).filter(k=>clips[k]),skinMeshes:meshes.length};
   let rideBlend=1;
   const transitionPosition=V(),transitionRotation=Q(),identityRotation=Q();
-  function setMode(next){next=next==='walk'?'walk':'ride';if(next===mode)return;character.updateWorldMatrix(true,true);transition={worldOrigin:visualRoot.getWorldPosition(V()),worldRotation:visualRoot.getWorldQuaternion(Q()),poses:new Map(allBones.map(b=>[b,{position:b.position.clone(),quaternion:b.quaternion.clone()}])),offsetReady:false,fromRide:rideBlend};mode=next;modeElapsed=0;for(const l of limbInfo){l.plant=null;l.lastFootLocal=null;l.wasGrounded=undefined;}}
+  function setMode(next){next=next==='walk'?'walk':'ride';if(next===mode)return;character.updateWorldMatrix(true,true);transition={worldOrigin:visualRoot.getWorldPosition(V()),worldRotation:visualRoot.getWorldQuaternion(Q()),poses:new Map(allBones.map(b=>[b,{position:b.position.clone(),quaternion:b.quaternion.clone()}])),offsetReady:false,fromRide:rideBlend};mode=next;modeElapsed=0;haveOrigin=false;bodyGroundY=undefined;walkWeight=runWeight=0;stride=walkStride;for(const l of limbInfo){l.plant=null;l.groundY=undefined;l.release.set(0,0,0);l.wasGrounded=undefined;}}
   function finishPose(dt,time,state){
     const step=clamp(dt,0,.1);modeElapsed+=step;const t=clamp(modeElapsed/transitionDuration,0,1),e=t*t*(3-2*t);rideBlend=transition?T.MathUtils.lerp(transition.fromRide,mode==='ride'?1:0,e):(mode==='ride'?1:0);
     if(transition){if(!transition.offsetReady){character.updateWorldMatrix(true,false);transitionPosition.copy(character.worldToLocal(transition.worldOrigin.clone()));transitionRotation.copy(character.getWorldQuaternion(Q()).invert().multiply(transition.worldRotation));transition.offsetReady=true;}for(const b of allBones){const p=transition.poses.get(b),targetQuaternion=b.quaternion.clone();b.position.lerpVectors(p.position,b.position,e);b.quaternion.slerpQuaternions(p.quaternion,targetQuaternion,e);}visualRoot.position.copy(transitionPosition).multiplyScalar(1-e);visualRoot.quaternion.slerpQuaternions(transitionRotation,identityRotation,e);if(t>=1){transition=null;visualRoot.position.set(0,0,0);visualRoot.quaternion.identity();}}
     character.updateWorldMatrix(true,true);for(const m of meshes)m.skeleton.update();
     headGraft?.setDetail?.(state.cameraDistance,state.quality||'high');
-    if(secondary)secondary.update(step,time,{...state,mode,rideBlend,height,rideTargets:currentRideTargets});
+    if(secondary)secondary.update(step,time,{...state,mode,rideBlend,height,walkWeight,runWeight,rideTargets:currentRideTargets});
     character.updateWorldMatrix(true,true);if(face)face.update(step,time,{...state,mode,rideBlend,height,idleElapsed,idleAction:metrics.idleAction,idleGazeX:metrics.idleGazeX||0,idleGazeY:metrics.idleGazeY||0});metrics.mode=mode;metrics.transitioning=!!transition;metrics.rideBlend=rideBlend;initialized=true;
   }
   let currentRideTargets=null;
@@ -157,27 +153,31 @@ window.createMeshyRider=function(T,asset,bicycle){
   }
   function poseNaturalArms(time,actorQ,still,hairWeight,hairTime,idleMotion){
     for(const l of limbInfo){
-      const shoulder=localPoint(l.arm),offset=gaitOffsets.walk?.[l.sideName]||0,p=(walkCycles-offset+20)%1;
-      // The arm opposite the advancing foot goes forward; both elbows stay close.
-      const swing=-Math.cos(p*TAU)*T.MathUtils.lerp(.052,.092,runWeight)*walkWeight;
-      // A relaxed elbow sits beside/slightly behind the rib cage. An outward,
-      // forward pole made the old forearm turn back inward at the elbow even
-      // though its wrist endpoint was correct. Scale the reach to each arm's
-      // measured length rather than imposing the same shortening on both.
-      const armSwing=-swing/l.armLength;
-      // Walking keeps the repaired loose arm. Jogging folds the forearm gently
-      // forward (about 55 degrees at the elbow), with the upper arm beside the
-      // ribs; the hand follows that forearm instead of hanging from the wrist.
-      const upperArm=l.armLength-l.forearmLength,jogElbow=.98;
-      const relaxedReach=V(l.side*.045,-l.armLength*.985,.028),jogReach=V(l.side*.035,-upperArm-l.forearmLength*Math.cos(jogElbow),l.forearmLength*Math.sin(jogElbow));
-      let wrist=shoulder.clone().add(relaxedReach.lerp(jogReach,runWeight).applyAxisAngle(V(1,0,0),armSwing));
+      const shoulder=localPoint(l.arm);
+      // The forward knee peaks just before foot strike. The opposite arm
+      // leads with the elbow on the way back and folds on the way forward.
+      const swing=-Math.cos(phaseOf(l)*TAU+.24+.26*runWeight)*walkWeight;
+      const walkSwing=-swing*.25;
+      const upperAngle=-.46+.58*swing,foreAngle=upperAngle+1.49+.17*swing;
+      const elbow=V(l.side*.24,-Math.cos(upperAngle),Math.sin(upperAngle)).setLength(l.armLength-l.forearmLength);
+      const fore=V(-l.side*(.116+.346*swing),-Math.cos(foreAngle),Math.sin(foreAngle)).setLength(l.forearmLength);
+      const reach=V(l.side*(.045+.016*walkWeight),-l.armLength*(.985-.015*walkWeight),.028).applyAxisAngle(V(1,0,0),walkSwing);
+      const wrist=shoulder.clone().add(reach.lerp(fore.clone().add(elbow),runWeight));
       // Passive arms follow the slow breath and weight transfer, with less than
       // 2 mm of independent wrist settling. They remain beside the thighs.
       const relax=idleMotion.weight*(1-hairWeight);
       wrist.add(V(l.side*Math.sin(time*.61+l.side*.5)*.0008,Math.sin(time*.73+l.side*.4)*.0007,Math.sin(time*.57+l.side*.7)*.0014).multiplyScalar(relax));
-      let pole=shoulder.clone().add(V(l.side*.018,-l.armLength*.54,T.MathUtils.lerp(-.085,-.11,runWeight)).applyAxisAngle(V(1,0,0),armSwing));
-      const handForward=V(l.side*.04,-.994,.065).lerp(V(l.side*.035,-Math.cos(jogElbow),Math.sin(jogElbow)),runWeight).normalize();
-      let handQ=relaxedHandQuaternion(l,actorQ,handForward.applyAxisAngle(V(1,0,0),armSwing*.75));
+      const pole=shoulder.clone().add(V(l.side*.018,-l.armLength*.54,-.085).applyAxisAngle(V(1,0,0),walkSwing).lerp(elbow,runWeight));
+      const handForward=V(l.side*.04,-.994,.065).applyAxisAngle(V(1,0,0),walkSwing*.75);
+      const handQ=relaxedHandQuaternion(l,actorQ,handForward);
+      if(runWeight>.001){
+        // Rotate the palm with the forearm instead of bending the wrist to
+        // keep the hand pointing down, and curl the fingers into a loose fist.
+        const width=V(0,Math.sin(foreAngle),Math.cos(foreAngle));
+        const forward=fore.normalize();
+        const basis=new T.Matrix4().makeBasis(width,forward,width.clone().cross(forward).normalize());
+        handQ.slerp(actorQ.clone().multiply(Q().setFromRotationMatrix(basis)).multiply(l.handBasis.clone().invert()),runWeight);
+      }
       if(l.side>0&&hairWeight>1e-5){
         const head=localPoint(bones.head),brush=smoothUnit((hairTime-1.1)/1.1),palm=head.clone().add(V(.096-brush*.006,.068+.006*Math.sin(brush*Math.PI),.054-brush*.028));
         const hairForward=V(-.10,.97,-.22).normalize(),hairWidth=V(0,0,-1).addScaledVector(hairForward,hairForward.z).normalize();
@@ -195,17 +195,103 @@ window.createMeshyRider=function(T,asset,bicycle){
         handQ.premultiply(Q().slerpQuaternions(Q(),turn,touch));
       }
       setWorldQuaternion(l.hand,limitWristBend(l,handQ,T.MathUtils.degToRad(32)));
-      for(const f of l.fingers){const hairCurl=l.side>0?hairWeight:0,curl=f.finger==='Thumb'?.06+.08*hairCurl:T.MathUtils.lerp([.10,.12,.08][f.joint-1],[.22,.20,.12][f.joint-1],hairCurl),axis=V(0,0,-l.side).applyQuaternion(actorQ);setWorldQuaternion(f.bone,Q().setFromAxisAngle(axis,curl).multiply(f.bone.getWorldQuaternion(Q())));}
+      const curlAxis=V(0,0,-l.side).applyAxisAngle(V(1,0,0),-foreAngle*runWeight).applyQuaternion(actorQ);
+      const thumbAxis=V(1,0,0).applyQuaternion(actorQ);
+      for(const f of l.fingers){
+        const hairCurl=l.side>0?hairWeight:0,i=f.joint-1;
+        const loose=f.finger==='Thumb'?.06+.08*hairCurl:T.MathUtils.lerp([.10,.12,.08][i],[.22,.20,.12][i],hairCurl);
+        const curl=T.MathUtils.lerp(loose,f.finger==='Thumb'?[.22,.32,.14][i]:[.53,.69,.43][i],runWeight);
+        const rotation=Q().setFromAxisAngle(curlAxis,curl).multiply(f.bone.getWorldQuaternion(Q()));
+        if(f.finger==='Thumb'&&runWeight>.001)rotation.premultiply(Q().setFromAxisAngle(thumbAxis,[.31,.14,.06][i]*runWeight));
+        setWorldQuaternion(f.bone,rotation);
+      }
     }
   }
+  function groundOffset(state,origin,x,z){
+    const g=state.getWalkGround(x,z);
+    if(!g||g.walkable===false||g.surface==='water'||!Number.isFinite(g.height))return 0;
+    const dy=g.height-origin.y;
+    // The outside walls are not stairs. Only cross the actual threshold.
+    if(Math.abs(dy)>.28||((g.houseId||null)!==(state.indoorId||null)&&Math.abs(dy)>.045))return 0;
+    return dy;
+  }
+  function footTarget(l,state,step,origin,actorQ,stanceDuration,speed){
+    const phase=phaseOf(l),stance=phase<stanceDuration,q=phase/stanceDuration;
+    const u=clamp((phase-stanceDuration)/(1-stanceDuration),0,1),mix=(a,b)=>T.MathUtils.lerp(a,b,runWeight);
+    const travel=stride*stanceDuration;
+    // Cubic swing with the same backwards velocity at either end as the
+    // support interval. The toe pushes off before the heel folds up behind.
+    const z=(stance?travel*(.5-q):travel*(smoothUnit(u)-.5)-stride*(1-stanceDuration)*u*(1-u)*(1-2*u))-mix(.018,.077);
+    const arc=Math.sin(u*Math.PI);
+    const lift=arc**1.23*(1+mix(.54,.32)*Math.cos(u*Math.PI))*mix(.039,.162)*walkWeight;
+    const strike=mix(-.12,-.065),push=mix(.34,.63),fold=mix(.39,.95);
+    let pitch=(stance?strike*(1-smoothUnit(q/.22))+push*smoothUnit((q-.52)/.48):
+      push+(fold-push)*smoothUnit(u/.23)+(strike-fold)*smoothUnit((u-.23)/.62))*walkWeight;
+    // Anchor the measured ball of the shoe, not the ankle bone. Roll the
+    // heel around that point while the body advances over the supporting leg.
+    const ball=V(l.side*(.052+arc*.012*walkWeight),0,l.neutralFoot.z+l.soleOffset.z+z*walkWeight);
+    const world=ball.clone().applyQuaternion(actorQ).add(origin);
+    if(step>0){
+      if(stance&&speed>.12&&walkWeight>.65){
+        if(!l.plant)l.plant=world.clone();
+        l.release.copy(l.plant).sub(world);l.release.y=0;
+        if(l.release.lengthSq()>.08**2){l.release.clampLength(0,.08);l.plant.copy(world).add(l.release);}
+      }else{
+        l.plant=null;
+        l.release.multiplyScalar(Math.exp(-step*22));
+      }
+    }
+    world.add(l.release);
+    ball.add(l.release.clone().applyQuaternion(actorQ.clone().invert()));
+    let ground=0,slope=0;
+    if(state.getWalkGround){
+      const forward=V(0,0,1).applyQuaternion(actorQ);
+      const sample=z=>groundOffset(state,origin,world.x+forward.x*z,world.z+forward.z*z);
+      const heel=sample(-.13),toe=sample(.055);
+      if(Math.abs(toe-heel)<.05){
+        slope=(toe-heel)/.185;
+        ground=heel+slope*.13;
+        pitch-=Math.atan(slope)*(1-arc);
+      }else ground=Math.max(heel,toe);
+      // Look ahead with the swinging toe to climb a riser before impact.
+      // Filter abrupt stone/wood changes in world height, so the 26 cm
+      // threshold never teleports both shoes when the player origin steps.
+      if(!stance&&state.indoorId&&speed>.15){
+        const ahead=sample(.055+.22*arc);
+        if(ahead-ground>.05)ground=ahead;
+      }
+      const target=ground+origin.y,rise=step*(1.28+speed*.43),descent=step*(.85+speed*.29);
+      if(l.groundY==null||Math.abs(target-l.groundY)>.55)l.groundY=target;
+      l.groundY+=clamp(target-l.groundY,-descent,rise);
+      ground=l.groundY-origin.y;
+    }
+    const cp=Math.cos(pitch),sp=Math.sin(pitch);
+    const pivot=l.soleOffset.z*cp+l.soleOffset.y*sp;
+    let soleMin=Infinity;
+    for(const p of l.solePitchHull){
+      const z=p.z*cp+p.y*sp-pivot;
+      soleMin=Math.min(soleMin,p.y*cp-p.z*sp-slope*z);
+    }
+    const ankle=V(ball.x,lift+ground-soleMin,ball.z-pivot);
+    const footQ=actorQ.clone().multiply(Q().setFromAxisAngle(V(1,0,0),pitch)).multiply(l.footNeutral);
+    return{limb:l,ankle,footQ,phase,stance,ground,soleMin,slope,level:ground-slope*ball.z};
+  }
   function walkPose(state,dt,time){
-    setMode('walk');startPose();const speed=Math.max(0,state.speed||0),isRun=!!actions.run&&speed>2.05,targetWalk=clamp(speed/.32,0,1),step=clamp(dt,0,.1),ease=1-Math.exp(-step*14);
-    walkWeight+=(targetWalk-walkWeight)*ease;runWeight+=((isRun?1:0)-runWeight)*ease;walkCycles+=speed*step/T.MathUtils.lerp(metrics.walkStride,metrics.runStride,runWeight);
-    if(step>0){if(speed>.08)idleElapsed=0;else idleElapsed+=step;}
-    // No Meshy idle or exaggerated clip shoulder swing is mixed in. The measured
-    // skeleton lengths drive a restrained gait, and stationary shoes stay planted.
-    for(const a of Object.values(actions))a.setEffectiveWeight(0);
-    const still=1-walkWeight,actorQ=character.getWorldQuaternion(Q()),phase=walkCycles*TAU;
+    setMode('walk');startPose();
+    const speed=Math.max(0,state.speed||0),step=clamp(dt,0,.1),ease=1-Math.exp(-step*14);
+    const origin=character.getWorldPosition(V()),actorQ=character.getWorldQuaternion(Q());
+    const moved=haveOrigin?Math.hypot(origin.x-prevOrigin.x,origin.z-prevOrigin.z):0;
+    const distance=moved>0&&moved<step*4?moved:speed*step;
+    if(step>0){
+      prevOrigin.copy(origin);haveOrigin=true;
+      walkWeight+=(smoothUnit(speed/.47)-walkWeight)*ease;
+      runWeight+=(smoothUnit((speed-1.55)/1.10)-runWeight)*ease;
+      const walking=T.MathUtils.lerp(.58,walkStride,clamp(speed/1.55,0,1));
+      stride+= (T.MathUtils.lerp(walking,runStride,smoothUnit((speed-1.55)/1.38))-stride)*ease;
+      walkCycles=(walkCycles+distance/stride)%1;
+      if(speed>.08)idleElapsed=0;else idleElapsed+=step;
+    }
+    const still=1-walkWeight;
     // Only relaxed standing receives this layer. Filtering the weight, while
     // keeping its phase continuous, avoids resetting the torso on the first
     // walking frame or snapping when an interaction starts.
@@ -221,54 +307,74 @@ window.createMeshyRider=function(T,asset,bicycle){
     const glance=glanceAt(idlePhase)*still;
     const eyeLead=(glanceAt(idlePhase+.22)-glanceAt(idlePhase))*.35;
     metrics.idleGazeX=clamp((eyeLead+glance*.028)*still,-.030,.030);metrics.idleGazeY=-hairWeight*.010;
-    const gaitPhase=(walkCycles-(gaitOffsets.walk?.left||0))*TAU;
-    // Fixed reach allowance keeps a long rear step from dropping the entire
-    // skeleton. Only a 4 mm walking pelvis cycle remains; jogging has a smooth
-    // 14 mm spring cycle with its peak in the flight interval.
-    const pelvisCycle=T.MathUtils.lerp(-Math.cos(gaitPhase*2)*.002,Math.cos(gaitPhase*2-.45*TAU*2)*.007,runWeight);
-    const hip=neutralHips.clone().add(V(Math.sin(phase)*.003*walkWeight+idleMotion.x,(-T.MathUtils.lerp(.052,.074,runWeight)+pelvisCycle)*walkWeight,idleMotion.z));
+    const gaitPhase=phaseOf(limbInfo[0])*TAU;
+    const pelvisCycle=T.MathUtils.lerp(-Math.cos(gaitPhase*2)*.003,Math.cos(gaitPhase*2-.43*TAU*2)*.012,runWeight);
+    const shift=Math.sin(gaitPhase+.24)*walkWeight;
+    const twist=Math.cos(gaitPhase+.34)*walkWeight;
+    const lean=T.MathUtils.lerp(.034,.307,runWeight)*walkWeight;
+    const walkDrop=.020+.031*smoothUnit((stride-.72)/.40);
+    const hip=neutralHips.clone().add(V(shift*T.MathUtils.lerp(.012,.008,runWeight)+idleMotion.x,(-T.MathUtils.lerp(walkDrop,.073,runWeight)+pelvisCycle)*walkWeight,idleMotion.z));
     setWorldPosition(bones.hips,actorToWorld(hip));
-    rotateActorAxis(bones.hips,V(0,1,0),Math.sin(phase)*.027*walkWeight+idleMotion.yaw);rotateActorAxis(bones.hips,V(0,0,1),Math.sin(phase)*.010*walkWeight+idleMotion.roll);
-    rotateActorAxis(bones.spine,V(0,0,1),-Math.sin(phase)*.005*walkWeight-idleMotion.roll*.68);rotateActorAxis(bones.spine,V(1,0,0),T.MathUtils.lerp(.009,.055,runWeight)*walkWeight+idleMotion.breath*.0040);
-    rotateActorAxis(bones.spine1,V(0,1,0),-Math.sin(phase)*.019*walkWeight-idleMotion.yaw*.55);rotateActorAxis(bones.spine1,V(1,0,0),idleMotion.breath*.0055);rotateActorAxis(bones.spine2,V(1,0,0),.018*runWeight-idleMotion.breath*.0015);
+    // Counter-rotate shoulders and pelvis around the spine. The neck cancels
+    // the run lean and most of the shoulder turn to keep the gaze level.
+    const yaw=twist*T.MathUtils.lerp(.058,.089,runWeight);
+    rotateActorAxis(bones.hips,V(0,1,0),-yaw+idleMotion.yaw);
+    rotateActorAxis(bones.hips,V(0,0,1),shift*.019+idleMotion.roll);
+    rotateActorAxis(bones.hips,V(1,0,0),lean*.48);
+    rotateActorAxis(bones.spine,V(0,0,1),-shift*.011-idleMotion.roll*.68);
+    rotateActorAxis(bones.spine,V(1,0,0),lean*.26+idleMotion.breath*.0040);
+    rotateActorAxis(bones.spine1,V(0,1,0),yaw*1.19-idleMotion.yaw*.55);
+    rotateActorAxis(bones.spine1,V(1,0,0),lean*.19+idleMotion.breath*.0055);
+    rotateActorAxis(bones.spine2,V(1,0,0),lean*.07-idleMotion.breath*.0015);
+    rotateActorAxis(bones.spine2,V(0,1,0),yaw*.8);
     // Small clavicle lifts make inhalation visible without stretching the skin
     // or scaling bones. The arm IK below follows these moving shoulder anchors.
     for(const l of limbInfo){const shoulderBone=bones[l.sideName+'Shoulder'];if(shoulderBone){const p=shoulderBone.getWorldPosition(V());p.add(V(0,idleMotion.breath*.0008,idleMotion.breath*.00025).applyQuaternion(actorQ));setWorldPosition(shoulderBone,p);rotateActorAxis(shoulderBone,V(0,0,1),-l.side*idleMotion.breath*.002);}}
-    rotateActorAxis(bones.neck,V(1,0,0),-idleMotion.breath*.0035);
+    rotateActorAxis(bones.neck,V(1,0,0),-lean*.50-idleMotion.breath*.0035);
+    rotateActorAxis(bones.neck,V(0,1,0),-yaw*.76);
+    rotateActorAxis(bones.head,V(1,0,0),-lean*.42);
     rotateActorAxis(bones.neck,V(0,1,0),glance*.35+hairWeight*.022);rotateActorAxis(bones.head,V(0,1,0),glance*.65+hairWeight*.045);
     rotateActorAxis(bones.head,V(0,0,1),-.026*hairWeight);rotateActorAxis(bones.head,V(1,0,0),Math.sin(idleElapsed*.42)*.009*still);
     character.updateWorldMatrix(true,true);
-    const targets=[],stanceDuration=T.MathUtils.lerp(.55,.40,runWeight),stride=T.MathUtils.lerp(metrics.walkStride,metrics.runStride,runWeight);
-    let hipDrop=0;
-    for(const l of limbInfo){
-      const offset=gaitOffsets.walk?.[l.sideName]||0,p=(walkCycles-offset+20)%1,swing=p>=stanceDuration,u=clamp((p-stanceDuration)/(1-stanceDuration),0,1),travel=stride*stanceDuration;
-      const z=swing?T.MathUtils.lerp(-travel*.5,travel*.5,smoothUnit(u)):travel*(.5-p/stanceDuration);
-      const clearance=swing?Math.sin(u*Math.PI)**1.35*T.MathUtils.lerp(.035,.085,runWeight)*walkWeight:0;
-      let pitch=0;if(!swing){const q=p/stanceDuration;pitch=q<.16?T.MathUtils.lerp(-.105,0,q/.16):q>.77?T.MathUtils.lerp(0,.185,(q-.77)/.23):0;}else pitch=u<.36?T.MathUtils.lerp(.185,-.055,u/.36):T.MathUtils.lerp(-.055,-.105,(u-.36)/.64);
-      const localQ=Q().setFromAxisAngle(V(1,0,0),pitch*walkWeight).multiply(l.footNeutral),footQ=actorQ.clone().multiply(localQ);
-      let soleMin=Infinity;const cp=Math.cos(pitch*walkWeight),sp=Math.sin(pitch*walkWeight);for(const point of l.solePitchHull)soleMin=Math.min(soleMin,point.y*cp-point.z*sp);
-      const ankle=V(l.side*.052,clearance-soleMin,l.neutralFoot.z+z*walkWeight),upper=localPoint(l.upper),horizontal=(upper.x-ankle.x)**2+(upper.z-ankle.z)**2;
-      const vertical=Math.sqrt(Math.max(.001,(l.legLength*.994)**2-horizontal));hipDrop=Math.max(hipDrop,upper.y-ankle.y-vertical);
-      targets.push({limb:l,ankle,footQ,phase:p,stance:!swing});
+    const stanceDuration=T.MathUtils.lerp(.56,.37,runWeight);
+    const targets=limbInfo.map(l=>footTarget(l,state,step,origin,actorQ,stanceDuration,speed));
+    let reachLimit=Infinity;
+    for(const {limb:l,ankle} of targets){
+      const upper=localPoint(l.upper),horizontal=(upper.x-ankle.x)**2+(upper.z-ankle.z)**2;
+      const vertical=Math.sqrt(Math.max(.001,(l.legLength*.994)**2-horizontal));
+      reachLimit=Math.min(reachLimit,ankle.y+vertical-upper.y);
     }
-    // This is now only an exceptional reach guard while speed or heading
-    // changes, not the phase-driven source of vertical character motion.
-    if(hipDrop>0)setWorldPosition(bones.hips,bones.hips.getWorldPosition(V()).add(V(0,-hipDrop,0).applyQuaternion(actorQ)));
-    metrics.reachCorrection=hipDrop;
-    for(const target of targets){const {limb:l,ankle,footQ}=target;solveTwoBone(l.upper,l.lower,l.foot,actorToWorld(ankle),actorToWorld(V(l.side*.065,.49,.42)));setWorldQuaternion(l.foot,footQ);if(l.toe)l.toe.quaternion.copy(rest.get(l.toe).quaternion);}
-    // Heel/forefoot samples, rather than the ankle origin, define the ground plane.
-    let minimum=Infinity;const inverseActor=character.matrixWorld.clone().invert();for(const l of limbInfo){const e=new T.Matrix4().multiplyMatrices(inverseActor,l.foot.matrixWorld).elements;for(const p of l.soleSamples)minimum=Math.min(minimum,e[1]*p.x+e[5]*p.y+e[9]*p.z+e[13]);}
-    // Correct penetration only. Lowering every positive minimum erased running
-    // flight and made the torso snap down when support changed between feet.
-    if(Number.isFinite(minimum)&&minimum<0){const p=bones.hips.getWorldPosition(V());p.add(V(0,-minimum,0).applyQuaternion(actorQ));setWorldPosition(bones.hips,p);}
-    // The stance trajectory advances by actual distance, matching the actor's speed.
-    // This small world-space lock also keeps contact when the player changes heading.
-    for(const target of targets){const l=target.limb,soleWorld=l.foot.localToWorld(l.footContact.clone()),p=worldToActor(soleWorld),stance=step>0?speed>.12&&walkWeight>.75&&target.stance:!!l.plant;
-      if(step>0)l.lastFootLocal=p.clone();if(!stance)l.plant=null;else{if(!l.plant)l.plant=soleWorld.clone();const correction=l.plant.clone().sub(soleWorld);correction.y=0;if(correction.length()>.10)l.plant=null;else{const footQ=l.foot.getWorldQuaternion(Q()),ankle=l.foot.getWorldPosition(V()).add(correction.multiplyScalar(.85));solveTwoBone(l.upper,l.lower,l.foot,ankle,actorToWorld(V(l.side*.065,.49,.42)));setWorldQuaternion(l.foot,footQ);}}
+    // Transfer weight between the two elevations independently of the
+    // collision capsule. Keep enough leg length for the lower shoe.
+    // On a continuous slope use the plane below the body, so the swing
+    // leg cannot pull the torso downhill and back up on each step.
+    const [left,right]=targets;
+    const incline=Math.abs(left.slope-right.slope)<.035&&Math.max(Math.abs(left.level),Math.abs(right.level))<.012;
+    const support=incline?-Math.abs(left.slope+right.slope)*.12*walkWeight:(left.ground+right.ground)*.5;
+    let offset=Math.min(support,reachLimit);
+    if(bodyGroundY!=null&&Math.abs(bodyGroundY-origin.y)<.55){
+      const cap=step*(.86+.39*speed);
+      offset=Math.min(reachLimit,bodyGroundY+clamp(origin.y+offset-bodyGroundY,-cap,cap)-origin.y);
+    }
+    bodyGroundY=origin.y+offset;
+    if(Math.abs(offset)>1e-7)setWorldPosition(bones.hips,bones.hips.getWorldPosition(V()).add(V(0,offset,0).applyQuaternion(actorQ)));
+    metrics.reachCorrection=Math.max(0,support-reachLimit);
+    for(const {limb:l,ankle,footQ} of targets){
+      solveTwoBone(l.upper,l.lower,l.foot,actorToWorld(ankle),actorToWorld(V(l.side*.075,.49,.42)));
+      setWorldQuaternion(l.foot,footQ);
+      if(l.toe)l.toe.quaternion.copy(rest.get(l.toe).quaternion);
     }
     poseNaturalArms(time,actorQ,still,hairWeight,hairTime,idleMotion);
     metrics.idleAction=walkWeight>.05?'walking':hairWeight>.02?'hair-tuck':Math.abs(glance)>.015?'looking':'standing';metrics.idleElapsed=idleElapsed;metrics.hairGestureWeight=hairWeight;metrics.headTurnDegrees=T.MathUtils.radToDeg(glance+hairWeight*.067);
-    metrics.footContacts=targets.map(({limb:l,phase,stance})=>{let height=Infinity;const e=new T.Matrix4().multiplyMatrices(inverseActor,l.foot.matrixWorld).elements;for(const p of l.soleSamples)height=Math.min(height,e[1]*p.x+e[5]*p.y+e[9]*p.z+e[13]);const grounded=height<.015&&(stance||walkWeight<.05);if(step>0){if(l.wasGrounded===false&&grounded&&walkWeight>.65){metrics.footstepSerial++;metrics.lastFootstepSide=l.side;}l.wasGrounded=grounded;}return{side:l.side,grounded,height,phase};});
+    metrics.footContacts=targets.map(({limb:l,phase,stance,ground,soleMin})=>{
+      const height=localPoint(l.foot).y+soleMin-ground;
+      const grounded=height<.015&&(stance||walkWeight<.05);
+      if(step>0){
+        if(l.wasGrounded===false&&grounded&&walkWeight>.65){metrics.footstepSerial++;metrics.lastFootstepSide=l.side;}
+        l.wasGrounded=grounded;
+      }
+      return{side:l.side,grounded,height,phase,ground};
+    });
     const gesture=state.gesture||'';if(gesture){const left=limbInfo.find(l=>l.side<0)||limbInfo[0],head=worldToActor(bones.head.localToWorld(headOffset.clone()));for(const l of limbInfo){const shoulder=localPoint(l.arm);let wrist=null;
       if(l===left&&(gesture==='wave'||gesture==='look'))wrist=head.clone().add(V(l.side*.14,.01,.06));
       if(l===left&&gesture==='drink')wrist=head.clone().add(V(l.side*.06,-.10,.10));
@@ -285,5 +391,5 @@ window.createMeshyRider=function(T,asset,bicycle){
   face?.bindGeometry?.();metrics.headGraft=headGraft?.metrics;metrics.skinMeshes=meshes.length;
   metrics.baseTriangles=metrics.triangles;metrics.facialTriangles=face?.metrics.triangles||0;metrics.triangles=meshes.reduce((n,m)=>n+(m.geometry.index?.count||m.geometry.attributes.position.count)/3,0)+metrics.facialTriangles;
   ridePose({speed:0,steer:0,pedalAngle:.35,wheelSpin:0,pedaling:false},1,0);
-  return{group,bike,character,update:ridePose,updateWalk:walkPose,updateBike:bicycle.updateBike,setMode,getHeadPosition:(target=V())=>bones.head.localToWorld(target.copy(headOffset)),materials,headlight,dimensions:{height:1.72,walkingHeight:height,wheelRadius:.35,wheelbase:1.17},parts:{...bikeParts,body:modelRoot,head:bones.head,hair:modelRoot,headSkin:meshes[0],bones,meshes,limbs:limbInfo,secondary,face,headGraft,normalizationRoot,visualRoot},metrics,getDiagnostics:()=>({...metrics,secondary:secondary?.metrics,face:face?.metrics}),get mode(){return mode;},get transitioning(){return!!transition;},setQuality:q=>{secondary?.setQuality?.(q);face?.setQuality?.(q);},dispose(){mixer.stopAllAction();secondary?.dispose?.();face?.dispose?.();headGraft?.dispose?.();}};
+  return{group,bike,character,update:ridePose,updateWalk:walkPose,updateBike:bicycle.updateBike,setMode,getHeadPosition:(target=V())=>bones.head.localToWorld(target.copy(headOffset)),materials,headlight,dimensions:{height:1.72,walkingHeight:height,wheelRadius:.35,wheelbase:1.17},parts:{...bikeParts,body:modelRoot,head:bones.head,hair:modelRoot,headSkin:meshes[0],bones,meshes,limbs:limbInfo,secondary,face,headGraft,normalizationRoot,visualRoot},metrics,getDiagnostics:()=>({...metrics,secondary:secondary?.metrics,face:face?.metrics}),get mode(){return mode;},get transitioning(){return!!transition;},setQuality:q=>{secondary?.setQuality?.(q);face?.setQuality?.(q);},dispose(){secondary?.dispose?.();face?.dispose?.();headGraft?.dispose?.();}};
 };

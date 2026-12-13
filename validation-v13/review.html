@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稻风 · 阳菜子的眼神、短发和跑姿</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3ed;color:#234336;font:16px/1.55 system-ui,"PingFang SC",sans-serif}
+main{margin:auto;padding:24px 3.2vw 36px;max-width:1680px}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#faces{padding:0 0 20px}
+header{border-top:2px solid #395446;padding:19px 0 22px}
+h1,h2{font-size:29px;margin:0;font-weight:600;letter-spacing:.045em}
+h1 span{font-weight:400;margin-left:1em}
+nav{gap:5px}
+button{font:inherit;cursor:pointer;color:#3e584a;border:0;padding:8px 20px;background:none;border-radius:32px}
+button:hover{background:#e5e8de}
+button[aria-pressed=true]{background:#284837;color:#fcf9e9}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+figure{margin:0}
+figure a{display:block;overflow:hidden;position:relative;aspect-ratio:1000/1050;background:#768182}
+img{display:block;width:100%;height:auto}
+#ref{background:#e7e1e0}
+#ref img{position:absolute;width:79%;left:10%;top:7.6%;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 2%);mask-composite:intersect}
+#ref.macro img{width:153%;left:-28%;top:-26%;mask:none}
+figcaption{display:flex;align-items:baseline;gap:14px;padding:14px 0}
+b{font-weight:600;font-size:19px}
+i,footer{color:#536859;font-size:14px;font-style:normal}
+footer{border-top:1px solid #c4c9bf;padding-top:14px}
+a{color:inherit;text-underline-offset:4px}
+.motion{margin:20px 0;display:grid;grid-template-columns:2fr 1fr;gap:32px;background:#e7e9e1;align-items:center}
+video{display:block;width:100%;height:auto;aspect-ratio:4/3}
+article{padding:24px 36px 24px 0}
+article p{max-width:25em}
+h2{font-size:25px}
+.row{justify-content:flex-start;gap:25px;margin:10px 0}
+#socket{padding:24px 2vw 28px;border-top:1px solid #c4c9bf}
+#socket h2{margin:0 0 14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pair figure a{aspect-ratio:2.08;background:#8c7869}
+.pair figure img{object-fit:cover;height:100%;object-position:center 53%}
+#socket .row{margin:6px 0 0}
+@media(max-width:840px){.pair{grid-template-columns:1fr}.pair figure{max-width:none}
+ main{padding:18px}.grid,.motion{grid-template-columns:1fr;gap:8px}h1{font-size:22px}button{font-size:14px;padding:6px 13px}article{padding:15px 20px}figure{width:100%;max-width:500px;margin:auto}nav{gap:0}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="faces">
+<header><h1>稻风<span>阳菜子 · 头部造型对照</span></h1>
+<nav aria-label="查看角度"><button aria-pressed="true" data-view="front">正面</button><button aria-pressed="false" data-view="eyes">眼部</button><button aria-pressed="false" data-view="turn">转侧</button><button aria-pressed="false" data-view="side">侧面</button></nav>
+</header>
+<div class="grid">
+<figure><a id="ref" href="../src/references/hinako-head-reference-v7.png"><img src="../src/references/hinako-head-reference-v7.png" alt="阳菜子头部参考原画"></a><figcaption><b>原画</b><i>角色设定 · 正面</i></figcaption></figure>
+<figure><a id="v12" href="../validation-v12/portraits/v12-front.png"><img src="../validation-v12/portraits/v12-front.png" alt="V12 头部模型"></a><figcaption><b>V12</b><i>上一版游戏模型</i></figcaption></figure>
+<figure><a id="v13" href="portraits/v13-front.png"><img src="portraits/v13-front.png" alt="V13 头部模型"></a><figcaption><b>V13</b><i>调整眼睑、虹膜与刘海，分层梳理发丝</i></figcaption></figure>
+</div>
+<footer><span>两版均用游戏网格与材质，在相同机位和布光下由 WebGL 渲染。点击图片可查看原图。</span><a href="blender-preview.png">查看 Blender 棚拍效果</a></footer>
+</section>
+<section id="socket">
+<h2>侧脸特写　·　眼角贴合</h2>
+<div class="pair">
+<figure><a href="eyes/before.jpg"><img src="eyes/before.jpg" alt="修复前，从侧面能看到眼球后方的空隙"></a><figcaption><b>修复前</b><i>内眼角露出眼球后方</i></figcaption></figure>
+<figure><a href="eyes/after.jpg"><img src="eyes/after.jpg" alt="修复后，眼睑内壁衔接眼白"></a><figcaption><b>修复后</b><i>眼睑内壁随眨眼贴合眼球</i></figcaption></figure>
+</div>
+<footer><span>同一侧 55° 近景，均由游戏的 WebGL 模型渲染。</span><span><a href="eyes/opposite.jpg">另一侧</a>　<a href="eyes/partial.jpg">半闭眼</a>　<a href="eyes/shut.jpg">闭眼</a></span></footer>
+</section>
+<section class="motion">
+<video controls playsinline muted loop preload="metadata" poster="running.jpg" src="run-comparison.mp4" aria-label="V12 与 V13 从起步、走路、跑步到停下的对比"></video>
+<article><h2>从走到跑，再停下</h2>
+<p>左侧 V12，右侧 V13。两边使用同一条速度曲线，最快都是 3.05 米 / 秒。视频以相同机位跟拍，保留了游戏里真实的骨骼动作和衣物变形。</p>
+<p>跑步时，步频从每分钟约 251 步降到 181 步。注意看脚掌着地的位置、蹬地后小腿的折叠，以及左右手臂随肩膀前后交替。</p>
+<div class="row"><a href="run-comparison.mp4">单独观看视频</a><a href="mobile-run.jpg">移动版画面</a></div></article>
+</section>
+<div class="row"><a href="../standalone/ricewind.html">打开离线游戏</a><a href="https://wybaby168.github.io/ricewind/">在线游玩</a><a href="game-side.jpg">游戏侧脸特写</a><a href="game-other.jpg">另一侧视角</a><a href="portraits/v13-half.png">半闭眼</a><a href="portraits/v13-blink.png">闭眼</a></div>
+</main>
+<script>
+const buttons=document.querySelectorAll('nav button');
+for(const button of buttons)button.onclick=()=>{
+ const view=button.dataset.view;
+ document.querySelector('#ref').classList.toggle('macro',view==='eyes');
+ for(const b of buttons)b.setAttribute('aria-pressed',String(button===b));
+ for(const key of ['v12','v13']){
+  const link=document.getElementById(key);
+  const base=key==='v12'&&view!=='eyes'?'../validation-v12/':'';
+  link.href=link.firstElementChild.src=base+'portraits/'+key+'-'+view+'.png';
+ }
+}
+</script>
+</body>
+</html>
