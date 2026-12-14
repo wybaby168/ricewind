@@ -108,7 +108,7 @@ check('foot-contact fallback triggers only a false-to-true grounding transition'
   fallbackCtx.advance(.2); fallback.update(.2, s); assert.equal(fallback.metrics.footstepsPlayed, 1); fallback.dispose();
 });
 const report = { result: 'PASS', checks, bufferCount: sound.metrics.bufferCount, bufferBytes: sound.metrics.bufferBytes, bufferMiB: +(sound.metrics.bufferBytes / 1048576).toFixed(3), voiceCapacity: sound.metrics.voiceCapacity, peakVoices: sound.metrics.peakVoices, footstepsPlayed: sound.metrics.footstepsPlayed, insectCalls: sound.metrics.insectCalls, droppedVoices: sound.metrics.droppedVoices, reusableMaterialBanks: Object.keys(sound.metrics.surfaceCounts), stats, limits: ['Web Audio graph tested with a clocked mock, not a browser speaker/headphone listening session.', 'Only the procedural environment and footsteps are measured here. See v17-audio.mjs for the voice and breathing mix.'] };
-const output = path.resolve(root, process.env.RICEWIND_VALIDATION_DIR || 'validation-v17');
+const output = path.resolve(root, process.env.RICEWIND_VALIDATION_DIR || 'validation-v18');
 fs.mkdirSync(output, { recursive: true });
 fs.writeFileSync(path.join(output, 'soundscape.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({ ...report, stats: `${stats.length} buffer measurements in soundscape.json` }, null, 2));

@@ -3,10 +3,11 @@ from hashlib import sha256
 from pathlib import Path
 import json, struct
 import numpy as np
-import bpy
+import bpy,sys
+version=18 if "--v18" in sys.argv else 14
 
 root=Path(__file__).resolve().parents[1]
-raw=(root/'src/assets/hinako-bob-v14.glb').read_bytes()
+raw=(root/f'src/assets/hinako-bob-v{version}.glb').read_bytes()
 size=struct.unpack_from('<I',raw,12)[0]
 guides=json.loads(raw[20:20+size])['extras']['hinakoPreparedWig']['guides']
 objects=bpy.context.scene.objects
@@ -30,5 +31,5 @@ assert sum(counts.values())==len(objects)
 digest=sha256(Path(bpy.data.filepath).read_bytes()).hexdigest()
 report=dict(passed=True,blender=bpy.app.version_string,curves=counts,total=sum(counts.values()),
             samplesPerCurve=guides['samples'],sha256=digest,gameHairSHA256=sha256(raw).hexdigest())
-(root/'validation-v14/hair/controls.json').write_text(json.dumps(report,indent=2)+'\n')
+(root/f'validation-v{version}/hair/controls.json').write_text(json.dumps(report,indent=2)+'\n')
 print('All control curves match.',counts)

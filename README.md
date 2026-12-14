@@ -1,10 +1,10 @@
 # 稻风 · 阳菜子的夏日
 
-**[直接游玩](https://wybaby168.github.io/ricewind/)**　·　[下载离线版](https://github.com/wybaby168/ricewind/raw/main/standalone/ricewind.html)　·　[头部建模工程](art/hinako-v17.blend)　·　[实测记录](validation-v17/README.md)
+**[直接游玩](https://wybaby168.github.io/ricewind/)**　·　[下载离线版](https://github.com/wybaby168/ricewind/raw/main/standalone/ricewind.html)　·　[头部建模工程](art/hinako-v18.blend)　·　[实测记录](validation-v18/README.md)
 
 在水田与山林之间骑行，在外婆的老屋门口停下车，翻翻相册，听一会儿风铃。沿途有五张明信片可以收集。天气和光线随时间改变，也可以在旅途设置里选择清晨、晴空或一场阵雨。
 
-[![稻风 · 日落时分的游戏画面](validation-v17/sunset.jpg)](https://wybaby168.github.io/ricewind/)
+[![稻风 · 日落时分的游戏画面](validation-v18/sunset.jpg)](https://wybaby168.github.io/ricewind/)
 
 ## 开始游玩
 
@@ -18,15 +18,23 @@
 
 <br clear="right">
 
-## 阳菜子 · V17
+## 阳菜子 · V18.2
 
-[![上排是圆脸三视图，下排是游戏角色的三维正交视图](art/hinako-v17-comparison.jpg)](art/hinako-v17-comparison.jpg)
+[![上排是圆脸三视图，下排是游戏角色的三维正交视图](art/hinako-v18-comparison.jpg)](art/hinako-v18-comparison.jpg)
 
-对照[新版设定](art/hinako-v17-design.png)，收小鼻尖，放松唇角，圆润下巴与脸颊之间的转折。眼睛用深茶色虹膜，保留上眼睑遮住的部分。耳边的发束从发夹下方绕到耳后。下载工程后打开[对照页](validation-v17/review.html)，可拖动滑块重叠查看三张脸。
+[![设定、调整前、调整后，三张正脸使用相同头宽](art/hinako-v18-proportions.jpg)](art/hinako-v18-proportions.jpg)
 
-[![阳菜子挥手、微笑、撩发时的游戏画面](art/hinako-v17-motion.jpg)](https://github.com/wybaby168/ricewind/raw/main/validation-v17/summer.mp4)
+把两耳外缘对齐后，原来的双眼间距和眼宽都偏小。这次重画了上下眼睑轮廓，略微拉开两眼，扩大眼角之间的开口。眉毛、鼻翼与唇色跟着新的五官位置重新投射。可查看[眼周放大图](art/hinako-v18-round-eyes.jpg)及[尺寸记录](validation-v18/portrait/proportions.json)。
 
-[看有声游戏短片](https://github.com/wybaby168/ricewind/raw/main/validation-v17/summer.mp4)　·　[查看各时段与动作记录](validation-v17/README.md)
+对照[日常发型](art/hinako-v18-design.png)和[收起刘海的转面图](art/hinako-v18-anatomy.png)，重梳了刘海、鬓角和发尾。正面能看到下眼睑贴着眼球移动，转到侧面能看到发夹下方的头发绕向耳后。
+
+[![左右侧光下的脸部曲面与法线方向](art/hinako-v18-surface.jpg)](validation-v18/normals.json)
+
+对照页提供[设定与三维模型的叠图滑块](validation-v18/review.html#compare)，下载工程后可本地打开。还可以查看[眼睑特写](art/hinako-v18-eyes.jpg)和 [Blender 渲染](validation-v18/blender-preview.png)。
+
+[![阳菜子挥手、微笑、撩发时的游戏画面](art/hinako-v18-motion.jpg)](https://github.com/wybaby168/ricewind/raw/main/validation-v18/summer.mp4)
+
+[看有声游戏短片](https://github.com/wybaby168/ricewind/raw/main/validation-v18/summer.mp4)　·　[查看各时段与动作记录](validation-v18/README.md)
 
 下车站定，按 **G**。阳菜子会抬眼看过来，扬眉、点头、挥手，打完招呼再收起笑容。镜头拉近时能看到张口时上下牙和舌头的动作。打开声音，能听到她说「你好呀！今天的风，很舒服呢。」嘴唇和舌尖会跟着音节动，停顿时轻轻吸气。按 **J**，她会把鬓发拨到耳边。移动可以打断手势。
 
@@ -57,14 +65,14 @@
 
 [![V14 与 V15 日落对照](art/hinako-v15-light.jpg)](art/hinako-v15-light.jpg)
 
-| 文件合计 | V16 | V17 |
+| 文件合计 | V17 | V18.2 |
 | --- | ---: | ---: |
-| 手机网页首载 | 7.35 MB | 8.03 MB |
-| 完整离线 HTML | 13.50 MB | 14.21 MB |
+| 手机网页首载 | 8.03 MB | 8.17 MB |
+| 完整离线 HTML | 14.21 MB | 14.88 MB |
 
 网页加载发根、发束范围和 Blender 引导曲线，再按距离生成 503 束或 146 束头发。压缩前后两档共十个模块的渲染数据完全一致。桌面和移动版分别使用不同尺寸的纹理。首载为浏览器选择的文件总大小，实际网络流量受缓存和传输压缩影响。
 
-[角色与动作检查、手机测试范围和网页验证](validation-v17/README.md)　·　[移动版人物特写](validation-v17/mobile-face.jpg)
+[角色与动作检查、手机测试范围和网页验证](validation-v18/README.md)　·　[移动版人物特写](validation-v18/mobile-face.jpg)
 
 ## 开发与美术
 
@@ -83,4 +91,4 @@ npm run preview
 
 ## 素材与依赖
 
-角色身体、基础动作、头发、头模和口腔沿用原工程中的 Meshy 素材，V17 沿用角色骨骼，在本地用 Blender 与游戏着色器完成精修。原工程保留了角色设定、场景参考与资源来源。游戏以 Three.js 驱动，环境声由浏览器合成。[问候](third_party/hinako-voice.md)在本地用 Qwen3-TTS 设计原创音色，[运动呼吸](third_party/hinako-breath.md)取自 Ashe Kirk 的 CC0 录音。两者都能离线播放。第三方依赖声明见 [third_party](third_party/README.md)，参考模型的原始许可见 [MakeHuman 资源目录](src/references/makehuman/)。
+角色身体、基础动作、头发、头模和口腔沿用原工程中的 Meshy 素材，V18 沿用角色骨骼，在本地用 Blender 与游戏着色器完成精修。原工程保留了角色设定、场景参考与资源来源。游戏以 Three.js 驱动，环境声由浏览器合成。[问候](third_party/hinako-voice.md)在本地用 Qwen3-TTS 设计原创音色，[运动呼吸](third_party/hinako-breath.md)取自 Ashe Kirk 的 CC0 录音。两者都能离线播放。第三方依赖声明见 [third_party](third_party/README.md)，参考模型的原始许可见 [MakeHuman 资源目录](src/references/makehuman/)。

@@ -1,0 +1,411 @@
+{
+  "mobile": true,
+  "checks": [
+    {
+      "name": "fixed_pool_count",
+      "pass": true,
+      "data": 15
+    },
+    {
+      "name": "rigid_surfaces",
+      "pass": true
+    },
+    {
+      "name": "rice_colour_depth_distance",
+      "pass": true
+    },
+    {
+      "name": "flower_colour_depth_distance",
+      "pass": true
+    },
+    {
+      "name": "hydrangea_colour_depth_distance",
+      "pass": true
+    },
+    {
+      "name": "daisy_colour_depth_distance",
+      "pass": true
+    },
+    {
+      "name": "branches_colour_depth_distance",
+      "pass": true
+    },
+    {
+      "name": "grass_colour_depth_distance",
+      "pass": true
+    },
+    {
+      "name": "leaves_colour_depth_distance",
+      "pass": true
+    },
+    {
+      "name": "ferns_colour_depth_distance",
+      "pass": true
+    },
+    {
+      "name": "forest_colour_depth_distance",
+      "pass": true
+    },
+    {
+      "name": "cedar_colour_depth_distance",
+      "pass": true
+    },
+    {
+      "name": "water_receives_shared_force_and_travel",
+      "pass": true
+    },
+    {
+      "name": "fixed_root_and_free_branch_tips",
+      "pass": true,
+      "data": 96492
+    },
+    {
+      "name": "chime_follows_both_directions",
+      "pass": true,
+      "data": {
+        "0": {
+          "offset": [
+            0,
+            -0.5720000001192092,
+            0
+          ],
+          "length": 0.2280000001192093
+        },
+        "6": {
+          "offset": [
+            0.19070678985904976,
+            -0.508324534840995,
+            0.00398360681720078
+          ],
+          "length": 0.22799999955673667
+        },
+        "-6": {
+          "offset": [
+            -0.1759486284834182,
+            -0.5222100145493047,
+            -0.011414920911192894
+          ],
+          "length": 0.22800000362534026
+        }
+      }
+    },
+    {
+      "name": "inextensible_paper",
+      "pass": true
+    },
+    {
+      "name": "flow_is_positive_z",
+      "pass": true,
+      "data": {
+        "offset": [
+          0.006330250869041265,
+          -0.5269679984051261,
+          0.16734642265271304
+        ],
+        "length": 0.22799999659492184
+      }
+    },
+    {
+      "name": "no_duplicate_gust",
+      "pass": true
+    },
+    {
+      "name": "pause",
+      "pass": true
+    },
+    {
+      "name": "settles_in_calm",
+      "pass": true,
+      "data": {
+        "offset": [
+          1.2758636813714475e-7,
+          -0.5720000000075385,
+          -0.000011502240823801912
+        ],
+        "length": 0.228000000130048
+      }
+    },
+    {
+      "name": "tap_still_rings",
+      "pass": true,
+      "data": {
+        "offset": [
+          0.04440199439659409,
+          -0.567843977713526,
+          -0.000007967970333311314
+        ],
+        "length": 0.22800000073445054
+      }
+    },
+    {
+      "name": "watering_drift",
+      "pass": true
+    },
+    {
+      "name": "ripples_drift_and_stretch",
+      "pass": true
+    },
+    {
+      "name": "sheltered_tea_draft",
+      "pass": true,
+      "data": {
+        "closed": -0.0096,
+        "open": -0.11516457514649346
+      }
+    },
+    {
+      "name": "water_and_steam_reverse",
+      "pass": true
+    },
+    {
+      "name": "temporary_effects_expire",
+      "pass": true
+    },
+    {
+      "name": "legacy_preview_integrates_speed",
+      "pass": true
+    },
+    {
+      "name": "grass_silhouette_follows_wind",
+      "pass": true,
+      "data": [
+        144.19847512522884,
+        159.6290668477148,
+        165.10497821451747,
+        174.14864602117416
+      ]
+    },
+    {
+      "name": "rice_silhouette_follows_wind",
+      "pass": true,
+      "data": [
+        152.4466044906736,
+        161.6818506572617,
+        165.2860580525904,
+        171.41513906049067
+      ]
+    },
+    {
+      "name": "flower_silhouette_follows_wind",
+      "pass": true,
+      "data": [
+        149.51246203283884,
+        159.3637529260423,
+        163.0093324930194,
+        169.25062709738654
+      ]
+    },
+    {
+      "name": "leaves_silhouette_follows_wind",
+      "pass": true,
+      "data": [
+        110.0535397367138,
+        150.08015356061622,
+        164.8915405304411,
+        189.80168727634108
+      ]
+    },
+    {
+      "name": "ferns_silhouette_follows_wind",
+      "pass": true,
+      "data": [
+        144.1128322994477,
+        160.0693505096129,
+        166.7286668953849,
+        177.21726572903768
+      ]
+    },
+    {
+      "name": "hydrangea_silhouette_follows_wind",
+      "pass": true,
+      "data": [
+        139.76102955384897,
+        159.5,
+        166.7628297176689,
+        179.23187164711797
+      ]
+    },
+    {
+      "name": "daisy_silhouette_follows_wind",
+      "pass": true,
+      "data": [
+        148.81722987582629,
+        158.8727160684024,
+        162.655299313052,
+        168.9309293588717
+      ]
+    },
+    {
+      "name": "forest_silhouette_follows_wind",
+      "pass": true,
+      "data": [
+        166.19544247201196,
+        170.68838304282102,
+        172.3611634768792,
+        175.20224960079312
+      ]
+    },
+    {
+      "name": "cedar_silhouette_follows_wind",
+      "pass": true,
+      "data": [
+        156.5594802877312,
+        158.44572607546087,
+        159.1391176355784,
+        160.3259944990058
+      ]
+    },
+    {
+      "name": "no_webgl_errors",
+      "pass": true,
+      "data": 0
+    }
+  ],
+  "counts": {
+    "water": 22,
+    "rice": 20,
+    "flower": 15,
+    "hydrangea": 1,
+    "daisy": 1,
+    "lines": 1,
+    "branches": 1,
+    "grass": 3,
+    "leaves": 3,
+    "ferns": 3,
+    "forest": 3,
+    "cedar": 3
+  },
+  "stats": [
+    {
+      "name": "chime",
+      "speed": 0,
+      "calls": 153,
+      "triangles": 427100
+    },
+    {
+      "name": "chime",
+      "speed": 6,
+      "calls": 153,
+      "triangles": 427100
+    },
+    {
+      "name": "chime",
+      "speed": -6,
+      "calls": 153,
+      "triangles": 427100
+    },
+    {
+      "name": "tree",
+      "speed": 0,
+      "calls": 67,
+      "triangles": 682052
+    },
+    {
+      "name": "tree",
+      "speed": 6,
+      "calls": 67,
+      "triangles": 682052
+    },
+    {
+      "name": "tree",
+      "speed": -6,
+      "calls": 67,
+      "triangles": 682052
+    },
+    {
+      "name": "field",
+      "speed": 0,
+      "calls": 44,
+      "triangles": 359858
+    },
+    {
+      "name": "field",
+      "speed": 6,
+      "calls": 44,
+      "triangles": 359858
+    },
+    {
+      "name": "field",
+      "speed": -6,
+      "calls": 44,
+      "triangles": 359858
+    },
+    {
+      "name": "water",
+      "speed": 0,
+      "calls": 16,
+      "triangles": 252387
+    },
+    {
+      "name": "water",
+      "speed": 6,
+      "calls": 16,
+      "triangles": 252387
+    },
+    {
+      "name": "water",
+      "speed": -6,
+      "calls": 16,
+      "triangles": 252387
+    }
+  ],
+  "centroids": {
+    "grass": [
+      144.19847512522884,
+      159.6290668477148,
+      165.10497821451747,
+      174.14864602117416
+    ],
+    "rice": [
+      152.4466044906736,
+      161.6818506572617,
+      165.2860580525904,
+      171.41513906049067
+    ],
+    "flower": [
+      149.51246203283884,
+      159.3637529260423,
+      163.0093324930194,
+      169.25062709738654
+    ],
+    "leaves": [
+      110.0535397367138,
+      150.08015356061622,
+      164.8915405304411,
+      189.80168727634108
+    ],
+    "ferns": [
+      144.1128322994477,
+      160.0693505096129,
+      166.7286668953849,
+      177.21726572903768
+    ],
+    "hydrangea": [
+      139.76102955384897,
+      159.5,
+      166.7628297176689,
+      179.23187164711797
+    ],
+    "daisy": [
+      148.81722987582629,
+      158.8727160684024,
+      162.655299313052,
+      168.9309293588717
+    ],
+    "forest": [
+      166.19544247201196,
+      170.68838304282102,
+      172.3611634768792,
+      175.20224960079312
+    ],
+    "cedar": [
+      156.5594802877312,
+      158.44572607546087,
+      159.1391176355784,
+      160.3259944990058
+    ]
+  },
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "errors": [],
+  "passed": true
+}

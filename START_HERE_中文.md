@@ -1,4 +1,4 @@
-# 稻风 V17 · 开发与模型制作
+# 稻风 V18.2 · 开发与模型制作
 
 游玩入口和按键见 [README](README.md)。构建后的文件已随项目提供。改动网页源码时需要重新构建，游戏本身无需安装 Blender、Python 或连接 Meshy。
 
@@ -53,35 +53,42 @@ ffmpeg -i work/audio-film/play.webm -vf 'fps=30,format=yuv420p' -c:v libx264 -cr
 
 ## 在 Blender 中继续加工
 
-打开 [art/hinako-v17.blend](art/hinako-v17.blend)。工程在 Blender 5.2.1 LTS 下制作，贴图已打包。可以按 F12 检查 Cycles 灯光下的中性头部。游戏自定义的眼睛、皮肤与发丝着色以 WebGL 实际画面为准。
+打开 [art/hinako-v18.blend](art/hinako-v18.blend)。工程在 Blender 5.2.1 LTS 下制作，贴图已打包。可以按 F12 检查 Cycles 灯光下的中性头部。游戏自定义的眼睛、皮肤与发丝着色以 WebGL 实际画面为准。
 
 - 集合 01 是游戏中性姿态导出的 18 个独立部件。可以单独选中 `Hair_Clip`、`Hair_Fringe`、`Skin_And_Neck`、左右眼等。
-- 集合 02 默认隐藏。隐藏集合 01 和 04，再启用 02，单独查看高模或低模并聚焦所选对象。两级模型各有十四个造型用形态键和一个保护极窄三角面的修正键。集合 02 使用角色原始坐标，集合 01 使用头骨局部坐标。
+- 集合 02 默认隐藏。隐藏集合 01 和 04，再启用 02，单独查看高模或低模并聚焦所选对象。每档均含 Basis 和 17 个形态键。集合 02 使用角色原始坐标，集合 01 使用头骨局部坐标。
 - 集合 03 是相机与人像灯光。静态模型不含骑行骨骼、眨眼或风动。角色运动由游戏代码与 `hinako-game.glb` 共同驱动。
 - 集合 04 的 2,019 条细发曲线供 Cycles 近景渲染。修改发束时先隐藏此集合，使用集合 01 中四组发片的 `Sweep` 和 `Lift` 形态键调整梳理方向和蓬松度。细发曲线根据中性姿态生成，修改发型后需要重新梳理。
 
 - 集合 05 是历史原画。按数字键盘 1 切换到正面，切到正交视图，开启视图叠加层后显示该集合，可以查看原画和模型的眼睛、发缝及轮廓。它对齐了瞳距，其他五官存在透视和造型差异。
 
-- 集合 06 打包了[圆脸三视图](art/hinako-v17-design.png)。隐藏集合 05，再单独启用 06。前视图以两眼中心相隔约 121 像素确定尺度。正面、斜侧和侧面可在[叠图对照](validation-v17/review.html#compare)查看，采用同一正交尺度。
+- 集合 06 保留[V17 圆脸设定](art/hinako-v17-design.png)。07 和 08 是 V18 的[日常发型](art/hinako-v18-design.png)与[无遮挡参照](art/hinako-v18-anatomy.png)。按数字键盘 1，单独打开 07 或 08，开启叠加层即可查看正面。按数字键盘 3 并单独开启 09 查看正侧面。用正面两耳外缘的宽度统一比例，设定图与游戏模型都不按瞳距单独放缩。三个视角之间仍会有绘制偏差。
 
-V17 在原有九个造型键上增加了圆下巴、下脸颊、鼻尖与鼻翼、唇线与人中四个造型键。第 14 键修正极窄的三角面，第 15 键调整下颌弧度。眼睑和唇缝的坐标由 `src/facial-landmarks.js` 中的 `HINAKO_PORTRAIT_LANDMARKS` 提供。上眼睑仅在眼角之间加高。上下唇各自有一层可随下颌和笑容运动的内侧曲面。烘焙时对嘴角附近的法线按空间距离取样，单独保留唇缘起伏。贴图投影用同侧脸颊的颜色减淡原画里固定的肌肉阴影。造型参数在 `scripts/sculpt-v13.py`，原画肤色与眉形投影在 `scripts/skin-v13.py`，刘海、鬓发及后发的控制点在 `scripts/groom-v14.py`，棚灯与着色节点由 `scripts/finish-v13-studio.py` 和 `scripts/finish-v14-studio.py` 依次处理。要让模型改动进入游戏，更新制作参数，或将手工编辑的模型按原节点名、两级 LOD、坐标、UV 与材质约定导回 `src/assets/hinako-head-v17.glb`。只保存 .blend 不会自动改写游戏。若直接导回手工编辑的 GLB，先保留自己的 Blender 母版，并为新形状重新计算发根间距和运动界限。最后的 `--assemble --v17` 会检查脚本生成的头模与当前资产一致，仅适用于脚本重建流程。
+第 10 至 13 键调整下巴、下脸颊、鼻翼、唇线与人中。第 14 键保护极窄的三角面，第 15 键处理下颌弧度。第 16 键调节脸颊、鼻翼和上唇过渡。第 17 键控制上睑褶与下睑的轻微隆起。把该键从 1 拖到 0，可以查看眼周起伏的变化。两档几何都保留颈部接合与发根位置。
+
+眼睛的开口边界取自 `src/facial-landmarks.js`。用 `node tests/v18-eye-contour.mjs` 检查眼裂高宽比、上睑顶点和眼尾弧度，再看[同头宽特写](art/hinako-v18-round-eyes.jpg)。用 `node tests/v17-portrait.mjs` 获取[比例记录](validation-v18/portrait/camera.json)。正面先把头宽定为 357 像素，再独立检查眼球中心距、睑裂宽度、两外眼角间距、虹膜直径与唇线宽度。改变开口或眼球后应重新执行 `npm run verify:character`，检查两档模型的眼眶遮挡和闭眼。
+
+`scripts/sculpt-v13.py` 对重合顶点合并取样，按三角形夹角和面积计算法线。滤波半径随脸部区域变化，唇缘和眼睑的半径小于脸颊。可在[侧光与法线对照](validation-v18/review.html#detail)中查看。游戏用 `HINAKO_STUDIO_LANDMARKS` 定位上下眼睑与闭唇线，缓存张眼、半闭和闭眼的法线，眨眼时插值。眉弓和脸颊的法线跟随表情变化。
+
+`scripts/skin-v13.py` 沿近景头模表面采样短距离遮挡。每个采样点投射 96 条余弦加权射线，最大半径为模型坐标下的 42 毫米。粗糙度图的 R 通道保存可见度，G 通道仍保存粗糙度。游戏在原有材质采样中取出两者。切换光线时，主光与环境反射分别衰减。Cycles 与通用 glTF 查看器有自己的材质计算，实际表现以浏览器为准。
 
 ```sh
-blender -b --factory-startup --python-exit-code 1 -P scripts/sculpt-v13.py -- --v17
-npm run bake:hair
+blender -b --factory-startup --python-exit-code 1 -P scripts/sculpt-v13.py -- --v18
+blender -b --factory-startup --python-exit-code 1 -P tests/verify-v18-normals.py
+RICEWIND_GUIDE_BLEND=art/hinako-v18-guides.blend npm run bake:hair
 npm run export:head
-blender -b --factory-startup --python-exit-code 1 -P scripts/sculpt-v13.py -- --assemble --v17
-blender -b art/hinako-v17.blend --python-exit-code 1 -P tests/verify-blender-v14.py -- --v17
+blender -b --factory-startup --python-exit-code 1 -P scripts/sculpt-v13.py -- --assemble --v18
+blender -b art/hinako-v18.blend --python-exit-code 1 -P tests/verify-blender-v14.py -- --v18
 npm run verify:character
 npm run build
 npm run verify:package
 ```
 
-[单独的引导曲线工程](art/hinako-v14-guides.blend)保留了 73 条原始贝塞尔曲线。执行 `blender -b art/hinako-v14-guides.blend --python-exit-code 1 -P tests/verify-guides-v14.py` 可复核曲线和游戏采样是否一致。将修改的控制点同步到 `scripts/groom-v14.py` 才会影响下一次烘焙。
+[单独的引导曲线工程](art/hinako-v18-guides.blend)保留了 73 条原始贝塞尔曲线。执行 `blender -b art/hinako-v18-guides.blend --python-exit-code 1 -P tests/verify-guides-v14.py -- --v18` 可复核曲线和游戏采样是否一致。将修改的控制点同步到 `scripts/groom-v14.py` 才会影响下一次烘焙。
 
-烘焙时，设置 `BLENDER_BIN` 可指定 Blender 的可执行文件，设置 `RICEWIND_GUIDE_BLEND` 为另一个文件路径可保留可编辑的原始贝塞尔曲线。耳后弧线和碎发分布还受 `src/hair-modules.js` 控制。修改发束时从 `npm run bake:hair` 开始即可。它核对 V13 原始配对，验证头皮配准、下巴到颈部切面的保护距离和拓扑，再对着 `hinako-head-v17.glb` 检查全部十个发型模块，生成 `hinako-bob-v17.glb`。改动头顶或脸侧时需先重新适配发根。
+烘焙时，设置 `BLENDER_BIN` 可指定 Blender 的可执行文件，设置 `RICEWIND_GUIDE_BLEND` 为另一个文件路径可保留可编辑的原始贝塞尔曲线。耳后弧线和碎发分布还受 `src/hair-modules.js` 控制。修改发束时从 `npm run bake:hair` 开始即可。它核对 V13 原始配对，验证头皮配准、下巴到颈部切面的保护距离和拓扑，再对着 `hinako-head-v18.glb` 检查全部十个发型模块，生成 `hinako-bob-v18.glb`。改动头顶或脸侧时需先重新适配发根。
 
-头模脚本从完整保留的 V11 资产开始，通过 Blender 求值获得两级网格。离线贴合脚本重新计算发根、发梢和风动预算。导出脚本将游戏实际装配写到 [18 部件静态 GLB](art/hinako-head-modules-v17.glb)，并在[配套清单](art/hinako-head-modules-v17.json)中记录文件、材质和结构校验。
+头模脚本从完整保留的 V11 资产开始，通过 Blender 求值获得两级网格。离线贴合脚本重新计算发根、发梢和风动预算。导出脚本将游戏实际装配写到 [18 部件静态 GLB](art/hinako-head-modules-v18.glb)，并在[配套清单](art/hinako-head-modules-v18.json)中记录文件、材质和结构校验。
 
 ## 表情、风与光
 
@@ -98,13 +105,13 @@ npm run verify:package
 
 ## 动作和头发
 
-- `src/meshy-character.js` 从原有 Meshy 步行、跑步片段中测量脚踝的落地相位。步频按实际移动速度调整，肩和骨盆反向转动。用脚掌接地点求鞋跟抬起和脚尖离地，双腿由两段式逆向运动学求解。坡度、门槛和停步测试见 [run.json](validation-v17/run.json)。
+- `src/meshy-character.js` 从原有 Meshy 步行、跑步片段中测量脚踝的落地相位。步频按实际移动速度调整，肩和骨盆反向转动。用脚掌接地点求鞋跟抬起和脚尖离地，双腿由两段式逆向运动学求解。坡度、门槛和停步测试见 [run.json](validation-v18/run.json)。
 - `src/hair-modules.js` 控制发缝、刘海、鬓角和后发的弧线、深度与发梢运动。`src/hair-material.js` 生成八格发丝纹理，设置方向性高光和边缘覆盖率。着色调整需重新导出头模清单和构建网页，几何变化还需重做 Blender 组装与碰撞检查。
-- `src/facial-rig.js` 控制眼睑、注视距离与微小眼动。`src/eye-parts.js` 在眼球局部坐标中旋转虹膜、瞳孔和角膜。站定后切至正面近景可观察视线变化。用 `RICEWIND_ART_VERSION=17 RICEWIND_VALIDATION_DIR=validation-v17 node tests/v13-eye-socket.mjs` 检测两侧、不同俯仰角下的眼角漏缝，附加 `--far-detail` 复测远侧眼。
+- `src/facial-rig.js` 控制眼睑、注视距离与微小眼动。`src/eye-parts.js` 在眼球局部坐标中旋转虹膜、瞳孔和角膜。站定后切至正面近景可观察视线变化。用 `RICEWIND_ART_VERSION=18 RICEWIND_VALIDATION_DIR=validation-v18 node tests/v13-eye-socket.mjs` 检测两侧、不同俯仰角下的眼角漏缝，附加 `--far-detail` 复测远侧眼。
 
 ## 版本与交付
 
 - `main` 包含游戏、模型、开发工具和测试数据。`gh-pages` 只发布 `dist/` 的内容。
-- [验收说明](validation-v17/README.md)记录角色、触屏模拟与公开部署检查。下载工程后打开[动作与光照对照页](validation-v17/review.html)，可跳转短片时间点，叠看设定图与新模型，切换风向，比较前后两版的笑容。
-- `EXPORT_INFO.json`、[素材指南](docs/ASSET_GUIDE_中文.md)和 `validation-v5/` 至 `validation-v16/` 为历史资料。历史脚本可能依赖旧装配方式。V17 的角色检查通过 `tests/verify-character.mjs` 将既有几何断言显式应用到当前两级模型。
+- [验收说明](validation-v18/README.md)记录角色、触屏模拟与公开部署检查。下载工程后打开[动作与光照对照页](validation-v18/review.html)，可跳转短片时间点，叠看设定图与新模型，切换风向，比较前后两版的笑容。
+- `EXPORT_INFO.json`、[素材指南](docs/ASSET_GUIDE_中文.md)和 `validation-v5/` 至 `validation-v17/` 为历史资料。历史脚本可能依赖旧装配方式。V18 的角色检查通过 `tests/verify-character.mjs` 将既有几何断言显式应用到当前两级模型。
 - [V11 公共快照](https://github.com/wybaby168/ricewind/tree/v11.0.0)保留原游戏和离线文件，已移除旧站点配置及历史账户余额。

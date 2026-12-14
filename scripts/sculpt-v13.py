@@ -16,7 +16,7 @@ src, art = root/'src/assets', root/'art'
 # its skin maps. Keep its snapshots separate from the original V13 master.
 # V15 uses the same baked face and groom. Its evaluated neutral assembly
 # includes the new mouth lining and must not overwrite the earlier study.
-edition = 17 if '--v17' in sys.argv else 16 if '--v16' in sys.argv else 15 if '--v15' in sys.argv else 14 if '--v14' in sys.argv else 13
+edition = 18 if '--v18' in sys.argv else 17 if '--v17' in sys.argv else 16 if '--v16' in sys.argv else 15 if '--v15' in sys.argv else 14 if '--v14' in sys.argv else 13
 face_version = edition if edition >= 16 else 13
 groom_version = min(edition,14)
 evidence = root/f'validation-v{edition}'
@@ -254,6 +254,173 @@ def relaxed_normals(p,n):
         soften(.91*pad,.0044)
     return result
 
+def fair_skin(p,n,tri,source,portrait):
+    # Smooth the angle changes on the cheeks, nasal wings and chin with
+    # bounded, area-weighted displacements along the original surface.
+    q,first,inverse = np.unique(p,axis=0,return_index=True,return_inverse=True)
+    inverse = inverse.ravel()
+    n = n[first].astype(float)
+    t = inverse[tri]
+    a,b,c = q[t].transpose(1,0,2)
+    cross = np.cross(b-a,c-a)
+    area = np.linalg.norm(cross,axis=1)
+    mass = np.bincount(t.ravel(),weights=np.repeat(area,3),minlength=len(q))
+    x,y,z = q.T
+    u = abs(x)
+    fade = ramp(.068,.083,z)*(1-ramp(.040,.053,u))*(1-ramp(.762,.768,y))
+    fade *= ramp(.697,.713,y)*np.maximum(ramp(.720,.735,source[first,1]),ramp(.074,.087,source[first,2]))
+    fade *= ramp(.0025,.008,stroke_distance(q,[portrait['mouth']]))
+    nose = (1-ramp(.013,.025,u))*ramp(.748,.755,y)
+    sigma = .0060-.0026*nose
+    delta = np.zeros_like(q)
+    for i in np.flatnonzero(fade>.001):
+        d = q-q[i]
+        r2 = np.einsum('ij,ij->i',d,d)
+        use = r2<9*sigma[i]**2
+        weight = np.exp(-.5*r2[use]/sigma[i]**2)*mass[use]*ramp(-.42,.75,n[use]@n[i])
+        pull = (weight@d[use])@n[i]/max(weight.sum(),1.e-20)
+        delta[i] = n[i]*(.60*fade[i]*np.clip(pull,-.0016,.0016))
+    # A small scan ridge protrudes through the cupid's bow. Reconstruct
+    # depth with a weighted quadratic fit on the two sides of the philtrum.
+    # The mask stops above the lip seal and below the nasal base.
+    bow = ramp(.7385,.7418,y)*(1-ramp(.744,.749,y))
+    bow *= (1-ramp(.006,.012,u))*ramp(.101,.109,z)
+    for i in np.flatnonzero(bow>.001):
+        dx=(u-u[i])/.003
+        dy=(y-y[i])/.0027
+        r2=dx**2+dy**2
+        use=(r2<6)&(z>.105)&(n[:,2]>.26)&(y>.7385)&(y<.750)
+        bx,by=dx[use],dy[use]
+        basis=np.column_stack([np.ones(len(bx)),bx,by,bx*by,bx*bx,by*by])
+        w=np.sqrt(mass[use]*np.exp(-.55*r2[use]))
+        value=np.linalg.lstsq(basis*w[:,None],z[use]*w,rcond=None)[0][0]
+        delta[i,2]+=bow[i]*(np.clip(value-z[i],-.0012,.0006)-delta[i,2])*.96
+    # Reduce support around thin, near-collinear slivers before evaluation.
+    a,b,c = source[tri].transpose(1,0,2)
+    reference = np.cross(b-a,c-a)
+    floor = .48*np.sum(cross*reference,axis=1)
+    support=np.where(np.any(bow[t]>.05,axis=1),.12,.54)
+    for _ in range(24):
+        moved = q+delta
+        a,b,c = moved[t].transpose(1,0,2)
+        changed = np.cross(b-a,c-a)
+        bad = np.sum(changed*cross,axis=1)<support*area**2
+        bad |= np.sum(changed*reference,axis=1)<floor*np.minimum(1,support/.54)
+        if not np.any(bad): break
+        delta[np.unique(t[bad])] *= .5
+    return delta[inverse]
+
+def eyelid_relief(p,tri,reference,portrait):
+    # Orbicularis and upper tarsal relief on the actual head surface.
+    # The central aperture and both canthi are held fixed for the live rig.
+    x,y,z=p.T
+    u=abs(x)
+    delta=np.zeros_like(p)
+    for sign,eye in zip((-1,1),portrait['eyes']):
+        upper,lower=[np.array(eye[k]) for k in ('upper','lower')]
+        hi=y-np.interp(x,upper[:,0],upper[:,1])
+        lo=np.interp(x,lower[:,0],lower[:,1])-y
+        band=ramp(.019,.027,sign*x)*(1-ramp(.038,.048,sign*x))
+        band*=ramp(.073,.086,z)*ramp(.780,.786,y)*(1-ramp(.818,.824,y))
+        roll=np.exp(-((lo-.0033)/.00245)**2)
+        trough=np.exp(-((lo-.0069)/.00275)**2)
+        plate=np.exp(-((hi-.0020)/.00160)**2)
+        crease=np.exp(-((hi-.0044)/.00180)**2)
+        depth=(.00032*roll-.00009*trough)*ramp(.0010,.0030,lo)
+        depth+=(.00041*plate-.00025*crease)*ramp(.0006,.0021,hi)
+        delta[:,2]+=band*depth
+    # Retain area around scan slivers and check both evaluated meshes.
+    def area(q):
+        a,b,c=q[tri].transpose(1,0,2)
+        return np.cross(b-a,c-a)
+    ref=area(reference)
+    orig=area(p)
+    keys=np.unique(p,axis=0,return_inverse=True)[1].ravel()
+    for _ in range(18):
+        new=area(p+delta)
+        bad=np.sum(new*ref,axis=1)<.6*np.sum(orig*ref,axis=1)
+        bad|=np.sum(new*orig,axis=1)<.6*np.sum(orig*orig,axis=1)
+        if not bad.any(): break
+        delta[np.isin(keys,keys[tri[bad]])]*=.5
+    assert not bad.any()
+    return delta
+
+def portrait_normals(p,authored,tri,neck_distance,fit):
+    # Rebuild directly from the evaluated, welded shape. Coincident UV
+    # splits receive the same votes even on the low detail mesh.
+    q,unique,inverse = np.unique(p,axis=0,return_index=True,return_inverse=True)
+    inverse = inverse.ravel()
+    t = inverse[tri]
+    def unit(v):
+        return v/np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1.e-18)
+    def dot(a,b):
+        return np.sum(a*b,axis=-1)
+    def degree(a,b):
+        return np.rad2deg(np.arccos(np.clip(dot(unit(a),unit(b)),-1,1)))
+    a,b,c = q[t].transpose(1,0,2)
+    cross = np.cross(b-a,c-a)
+    area = np.linalg.norm(cross,axis=1)
+    faces = unit(cross)
+    geometric = np.zeros_like(q)
+    weighted = np.zeros_like(q)
+    for i in range(3):
+        j,k,l = t[:,[i,(i+1)%3,(i+2)%3]].T
+        theta = np.arctan2(area,dot(q[k]-q[j],q[l]-q[j]))
+        np.add.at(geometric,j,faces*theta[:,None])
+        np.add.at(weighted,j,faces*(theta*area**.35)[:,None])
+    reference = unit(geometric)
+    normal = unit(weighted)
+    x,y,z = q.T
+    u = abs(x)
+    mask = ramp(.021,.055,z)*(1-ramp(.061,.071,u))
+    mask *= ramp(.687,.696,y)*(1-ramp(.823,.834,y))
+    mask *= ramp(fit['skinHeight']+.0005,fit['skinHeight']+.006,neck_distance[unique])
+    old = authored[unique].astype(float)
+    # Suppress reversed slivers only while estimating the local tissue field.
+    normal = unit(old+(normal-old)*ramp(-.18,.24,dot(old,normal))[:,None])
+    # The alar rim and lip contour need a smaller filter than the soft
+    # tissue on the chin. Vertex mass compensates for irregular tessellation.
+    mass = np.bincount(t.ravel(),weights=np.repeat(area,3),minlength=len(q))
+    lip = (1-ramp(.012,.026,u))*(1-ramp(.006,.013,abs(y-.736)))
+    corner = ramp(.012,.026,u)*(1-ramp(.032,.041,u))*(1-ramp(.007,.016,abs(y-.740)))
+    nose = (1-ramp(.015,.025,u))*ramp(.747,.755,y)*(1-ramp(.770,.786,y))
+    eye = ramp(.008,.016,u)*(1-ramp(.048,.057,u))*ramp(.786,.795,y)*(1-ramp(.808,.818,y))
+    high = np.maximum.reduce((lip,nose,eye))
+    radius = .0043-.0031*high+.00085*corner+.00062*nose+.00025*lip
+    blend = .76-.26*high+.09*corner-.46*eye+.16*nose+.09*lip
+    normal = unit(normal+(reference-normal)*eye[:,None])
+    field = normal.copy()
+    for i in np.flatnonzero(mask>0):
+        d = q-q[i]
+        r2 = np.einsum("ij,ij->i",d,d)
+        near = r2<9*radius[i]**2
+        weight = np.exp(-.5*r2[near]/radius[i]**2)*mass[near]
+        weight *= ramp(-.6,.52,normal[near]@old[i])
+        average = unit(weight@normal[near])
+        beta = max(blend[i],1-ramp(.03,.39,normal[i]@old[i]))
+        field[i] = unit(normal[i]+(average-normal[i])*beta)
+    # Keep reconstructed normals in the hemisphere of the evaluated
+    # angle-weighted surface, even on slivers inside the lip corners. Bound
+    # the normal rotation, not any individual world-space component.
+    cosine = np.clip(dot(field,reference),-1,1)
+    folded = 1-ramp(.15,.60,dot(reference,old))
+    limit = np.radians(12+15*corner+5*lip+16*folded+5*nose)
+    off = (cosine<np.cos(limit))&(mask>0)
+    tangent = unit(field[off]-cosine[off,None]*reference[off])
+    field[off] = np.cos(limit[off,None])*reference[off]+np.sin(limit[off,None])*tangent
+    normal = field
+    final = unit(old+(normal-old)*mask[:,None])
+    selected = mask>.99
+    assert np.all(np.isfinite(final))
+    assert np.allclose(np.linalg.norm(final[selected],axis=1),1.)
+    result = authored.copy()
+    result[mask[inverse]>0] = final[inverse[mask[inverse]>0]]
+    assert np.array_equal(result,result[unique][inverse])
+    stats = dict(welded=int(len(q)),rebuilt=int((mask>0).sum()),
+        oldP95=float(np.percentile(degree(old[selected],reference[selected]),95)),
+        newP95=float(np.percentile(degree(final[selected],reference[selected]),95)))
+    return result,stats
+
 def jaw_contour(p,n,tri,fit):
     # The old rectangular neck exclusion also contains the underside of the
     # chin. Reconstruct the actual neck cut from the unmodified mesh, and
@@ -427,6 +594,40 @@ for m in doc['meshes']:
             minimumNeckCutDistance=float(np.min((distance-affected)[affected>0])),
             skinBlendRadius=fit['skinHeight'])
         layers[label] = final-previous
+    if edition>=18:
+        portrait = json.JSONDecoder().raw_decode((root/'src/facial-landmarks.js').read_text().split('HINAKO_STUDIO_LANDMARKS=')[1])[0]
+        start = final.copy()
+        displacement = fair_skin(start,normals_in,tri,points,portrait)
+        label = '16  Cheek and alar transitions'
+        key = obj.shape_key_add(name=label,from_mix=False)
+        key.data.foreach_set('co',blender_coord(points+displacement).ravel())
+        key.value=1.
+        bpy.context.view_layer.update()
+        obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices.foreach_get('co',coords.ravel())
+        final = coords[:,[0,2,1]]*[1,1,-1]
+        assert np.max(abs(final-start-displacement))<5.e-7
+        assert np.array_equal(final,final[first][index.ravel()])
+        assert np.array_equal(start[protected],final[protected])
+        inverted = int(np.count_nonzero(np.sum(areas(final)*areas(points),axis=1)<0))
+        assert not inverted, (m['name'],inverted)
+        layers[label] = final-start
+        start = final.copy()
+        displacement = eyelid_relief(start,tri,points,portrait)
+        label = '17  Orbicularis and tarsal folds'
+        key = obj.shape_key_add(name=label,from_mix=False)
+        key.data.foreach_set('co',blender_coord(points+displacement).ravel())
+        key.value=1.
+        bpy.context.view_layer.update()
+        obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices.foreach_get('co',coords.ravel())
+        final = coords[:,[0,2,1]]*[1,1,-1]
+        assert np.max(abs(final-start-displacement))<5.e-7
+        assert np.array_equal(final,final[first][index.ravel()])
+        assert np.array_equal(start[protected],final[protected])
+        inverted = int(np.count_nonzero(np.sum(areas(final)*areas(points),axis=1)<0))
+        assert not inverted, (m['name'],inverted)
+        layers[label] = final-start
+        delta = np.linalg.norm(final-points,axis=1)
+        normals_in[:],normal_stats = portrait_normals(final,normals_in,tri,distance,fit)
     me.normals_split_custom_set_from_vertices(blender_coord(normals_in).tolist())
     base[:] = final
     doc['accessors'][att['POSITION']].update(min=final.min(axis=0).tolist(),max=final.max(axis=0).tolist())
@@ -434,14 +635,16 @@ for m in doc['meshes']:
     report.append(dict(mesh=m['name'],vertices=len(points),triangles=len(tri),shapeKeys=[k.name for k in me.shape_keys.key_blocks][1:],
                        moved=int((delta>1e-7).sum()),maxDelta=float(delta.max()),inverted=inverted,
                        protectedNeckAndCrown=int(protected.sum()),protectedMaxDelta=float(delta[protected].max())))
-    if contour_stats: report[-1]['jawContour']=contour_stats
+    if contour_stats: report[-1].update(jawContour=contour_stats)
+    if edition>=18: report[-1]['portraitNormals']=normal_stats
     print(report[-1])
     obj.hide_render = 'Low' in m['name']
     obj.hide_set(obj.hide_render)
 doc['asset']['generator']=f'Ricewind {face_version} / Blender evaluated shape keys'
 doc['extras'][f'ricewindV{face_version}']={'baseSHA256':sha256(raw).hexdigest(),'layers':list(layers)}
 if edition>=17:
-    portrait = json.JSONDecoder().raw_decode((root/'src/facial-landmarks.js').read_text().split('HINAKO_PORTRAIT_LANDMARKS=')[1])[0]
+    sheet_key = 'HINAKO_STUDIO_LANDMARKS=' if edition>=18 else 'HINAKO_PORTRAIT_LANDMARKS='
+    portrait = json.JSONDecoder().raw_decode((root/'src/facial-landmarks.js').read_text().split(sheet_key)[1])[0]
 import runpy
 transfer = runpy.run_path(str(root/'scripts/skin-v13.py'))['bake']
 binary, skin_stats = transfer(root,doc,binary,read,portrait if edition>=17 else land,skin,face_version)
@@ -539,7 +742,7 @@ scene.render.image_settings.file_format='PNG'
 scene.render.filepath='//portrait.png'
 scene.view_settings.view_transform='AgX'
 scene.view_settings.look='AgX - Medium High Contrast'
-scene['Study']='Hide collection 01, enable collection 02 and frame a single LOD to edit the design keys. The last key protects thin triangles.'
+scene['Study']='Hide collection 01, enable collection 02 and frame a single LOD to edit the design keys. The corrective keys preserve thin triangles.'
 for obj in scene.objects:obj.select_set(False)
 selected.select_set(True)
 bpy.context.view_layer.objects.active=selected

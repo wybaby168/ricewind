@@ -158,7 +158,7 @@ window.graftHinakoMeshyHead=function(T,options){
   const previousCompile=material.onBeforeCompile,previousKey=material.customProgramCacheKey.bind(material);
   const neckTint=new T.Vector3(...(bodyMaterial.userData.hinakoNeckTint||[1,1,1]));
   material.userData.hinakoNeckVertexColour=!!bodyMaterial.map;
-  material.userData.hinakoComplexion={version:17,neckTint:neckTint.toArray(),restSpace:true};
+  material.userData.hinakoComplexion={version:18,neckTint:neckTint.toArray(),restSpace:true};
   material.onBeforeCompile=function(shader,renderer){
    previousCompile.call(this,shader,renderer);
    shader.uniforms.hinakoNeckTint={value:neckTint};
@@ -180,34 +180,34 @@ window.graftHinakoMeshyHead=function(T,options){
     vHinakoNeckBlend=hinakoNeckBlend;
     vec2 face=vec2(abs(hinakoCanonical.x),hinakoCanonical.y);
     float front=smoothstep(.039,.083,hinakoCanonical.z);
-    float trough=hinakoRegion(face-vec2(.032,.789),vec2(.021,.008));
-    float cheek=hinakoRegion(face-vec2(.046,.769),vec2(.025,.019));
-    float lips=hinakoRegion(face-vec2(.0,.7358),vec2(.025,.0074));
+    float trough=hinakoRegion(face-vec2(.034,.7885),vec2(.023,.0085));
+    float cheek=hinakoRegion(face-vec2(.048,.769),vec2(.026,.019));
+    float lips=hinakoRegion(face-vec2(.0,.7358),vec2(.0264,.0078));
     // Use the depth behind the alar rims to shade the actual recesses.
     // Smooth the two lip margins in rest space so opening the mouth will
     // carry their contact tone with the moving skin.
     float inset=1.0-smoothstep(.108,.114,hinakoCanonical.z);
     float nostril=hinakoRegion(face-vec2(.0071,.7598),vec2(.00302,.0027))*inset;
-    float smile=.73575+5.67*face.x*face.x;
-    float crease=(1.0-smoothstep(.00015,.0019,abs(face.y-smile)))*(1.0-smoothstep(.016,.025,face.x));
-    vHinakoComplexion=front*vec4(trough,cheek,lips,.62*nostril+.125*crease);
+    float smile=.73575+5.14*face.x*face.x;
+    float crease=(1.0-smoothstep(.00015,.0019,abs(face.y-smile)))*(1.0-smoothstep(.0168,.02625,face.x));
+    vHinakoComplexion=front*vec4(trough,cheek,lips,.39*nostril+.078*crease);
     float nasal=hinakoRegion(face-vec2(.002,.770),vec2(.012,.021));
-    float orbit=hinakoRegion(face-vec2(.032,.801),vec2(.022,.007));
+    float orbit=hinakoRegion(face-vec2(.034,.801),vec2(.024,.0076));
     // Lower-lid roll follows the measured asymmetry of the original eyes.
     // Soften the bright rim and preserve the moving upper eyelid.
-    float eyeX=face.x-.033;
-    float relativeY=face.y-.0017*step(0.0,hinakoCanonical.x);
-    float eyeY=relativeY-(.7972+13.0*eyeX*eyeX);
-    float roll=hinakoRegion(vec2(eyeX,eyeY+.0029),vec2(.0145,.00265));
-    float hollow=hinakoRegion(vec2(eyeX,eyeY+.0058),vec2(.0135,.00165));
-    float upper=relativeY-.8089+23.0*eyeX*eyeX;
-    float fold=hinakoRegion(vec2(eyeX,upper),vec2(.014,.0014));
-    vHinakoSheen=front*vec4(nasal,orbit,roll,-.34*hollow+1.16*fold);
+    float eyeX=face.x-.0344;
+    float relativeY=face.y-.00085*step(0.0,hinakoCanonical.x);
+    float eyeY=relativeY-(.79649+12.1*eyeX*eyeX);
+    float roll=hinakoRegion(vec2(eyeX,eyeY+.0034),vec2(.016,.00272));
+    float hollow=hinakoRegion(vec2(eyeX,eyeY+.0058),vec2(.0148,.00171));
+    float upper=relativeY-.8141+21.9*eyeX*eyeX;
+    float fold=hinakoRegion(vec2(eyeX,upper),vec2(.0155,.00145));
+    vHinakoSheen=front*vec4(nasal,orbit,roll,.08*hollow+.88*fold);
     float ear=smoothstep(.062,.081,face.x)*(1.-smoothstep(.014,.042,hinakoCanonical.z))
       *hinakoRegion(face-vec2(.084,.777),vec2(.027,.043));
     float contour=smoothstep(.048,.082,face.x)*smoothstep(.704,.753,face.y);
     float chin=front*hinakoRegion(face-vec2(.007,.708),vec2(.023,.014));
-    float contourLight=jawVisibility(hinakoCanonical)*(1.-.086*contour+.186*chin);
+    float contourLight=jawVisibility(hinakoCanonical)*(1.-.034*contour+.053*chin);
     vHinakoSkinUV=vec4(uv*7.25,ear,contourLight);`);
    shader.fragmentShader=varyings+'uniform sampler2D hinakoSurface;\n'+shader.fragmentShader;
    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
@@ -221,29 +221,39 @@ window.graftHinakoMeshyHead=function(T,options){
     warmth+=vec3(.127,.092,.248)*vHinakoSkinUV.z;
     warmth+=vec3(.078,.126,.153)*trough-vec3(.065,.125,.081)*lips;
     vec4 grain=texture2D(hinakoSurface,vHinakoSkinUV.xy)-.5;
-    warmth+=grain.a*(.153+.087*vHinakoSheen.x+.051*cheek);
+    warmth+=grain.a*(.067+.031*vHinakoSheen.x+.023*cheek);
     warmth-=vec3(.038,.047,.041)*vHinakoSheen.y;
-    warmth-=vec3(.126,.103,.081)*vHinakoSheen.z+vec3(.106,.135,.127)*vHinakoSheen.w;
+    warmth+=vec3(.005,.001,.003)*vHinakoSheen.z-vec3(.081,.113,.102)*vHinakoSheen.w;
     warmth*=vec3(1.0)-vHinakoComplexion.w*vec3(.95,1.05,1.03);
     float seam=clamp(vHinakoNeckBlend,.0,1.0);
     diffuseColor.rgb=mix(diffuseColor.rgb*warmth,vHinakoNeckColor,seam);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
     float skinShine=.760-.091*lips-.176*vHinakoSheen.x-.073*cheek-.054*vHinakoSheen.y+.126*vHinakoSheen.z;
-    roughnessFactor=mix(clamp(roughnessFactor*skinShine-grain.b*.170,.309,.88),.73-.10*grain.b,seam);`);
+    roughnessFactor=mix(clamp(roughnessFactor*skinShine-grain.b*.103,.309,.88),.73-.10*grain.b,seam);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',
      `vec3 hinakoNeckGeometricNormal=normal;
     #include <normal_fragment_maps>
     normal=mix(normal,hinakoNeckGeometricNormal,seam);
     #ifdef USE_NORMALMAP_TANGENTSPACE
-     float relief=mix(.192+.126*cheek+.176*vHinakoSheen.x,.12,seam);
+     float relief=mix(.082+.035*cheek+.064*vHinakoSheen.x,.12,seam);
      normal+=tbn*vec3(relief*grain.rg,0.);
     #endif
     normal=normalize(normal);`);
+   // R of the existing linear roughness sample contains the short-range
+   // visibility of the sculpt. Occlude diffuse bounce and broad reflections,
+   // keeping direct light directional and the blended neck continuous.
+   shader.fragmentShader=shader.fragmentShader.replace('#include <aomap_fragment>',`#include <aomap_fragment>
+    #ifdef USE_ROUGHNESSMAP
+     float cavity=(1.-texelRoughness.r)*(1.-seam);
+     reflectedLight.indirectDiffuse*=1.-cavity*vec3(.81,.93,.97);
+     reflectedLight.indirectSpecular*=1.-cavity*.86;
+     reflectedLight.directDiffuse*=1.-cavity*vec3(.30,.41,.45);
+    #endif`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
     outgoingLight*=vHinakoSkinUV.w;
     #include <opaque_fragment>`);
   };
-  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v17-surface';material.needsUpdate=true;
+  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v18-surface';material.needsUpdate=true;
  }
 
  // Same wrapped diffuse on both sides of the skinned seam.

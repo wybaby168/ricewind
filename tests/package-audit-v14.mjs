@@ -47,7 +47,7 @@ for(const [key,url] of Object.entries(web.textures)){
   assert(bytes.equals(read('src/assets/'+key+'.webp')));
   assert.equal('data:image/webp;base64,'+bytes.toString('base64'),self.textures[key]);
 }
-const modelFiles={rig:'hinako-game.glb',head:'hinako-head-v17.glb',hair:'hinako-bob-v17.glb',oral:'hinako-oral.glb'};
+const modelFiles={rig:'hinako-game.glb',head:'hinako-head-v18.glb',hair:'hinako-bob-v18.glb',oral:'hinako-oral.glb'};
 const profiles={};
 for(const profile of ['desktop','mobile']){
   const files=[scriptURL,...Object.values(web.textures),...Object.values(web[profile])];

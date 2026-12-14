@@ -1,0 +1,83 @@
+{
+  "method": "Same 724px front view. Fixed 357px width between the lateral extents of both ears, excluding hair. Widths use neutral frontal geometry, not a threshold on eyelash pixels. The detail images use the same scale at four times magnification.",
+  "unit": "px",
+  "editions": {
+    "18.0": {
+      "ruler": "Full skin width across both ears, excluding hair",
+      "widthPx": 357,
+      "widthMm": 201.05,
+      "pxPerUnit": 1775.68,
+      "eyeWidthsPx": [
+        56.82,
+        55.4
+      ],
+      "outerCanthiPx": 177.57,
+      "irisDiametersPx": [
+        24.8,
+        24.8
+      ],
+      "lipWidthPx": 106.54,
+      "frontEyeSeparation": 115.24,
+      "sourceSHA256": {
+        "src/facial-landmarks.js": "c094468bd8724281ca87a6d850c02e289a7958adfa90aaa64fc48bdf09318363",
+        "src/eye-parts.js": "bc9508a64918b783547f2d44879d8b0c715dcc832819091bb7f0fc453818af1a",
+        "src/assets/hinako-head-v18.glb": "2c5f055d92936e4af544e0c1595ecd6f30ac887a18048e80f79918f2d049ff60"
+      },
+      "captures": {
+        "open-18.0.png": "bd884a3081cea63ccb53cd276b29d0079cd9daa751ae14192264d1c47a543413"
+      }
+    },
+    "18.1": {
+      "ruler": "Full skin width across both ears, excluding hair",
+      "widthPx": 357,
+      "widthMm": 201.05,
+      "pxPerUnit": 1775.68,
+      "eyeWidthsPx": [
+        56.82,
+        55.4
+      ],
+      "outerCanthiPx": 177.57,
+      "irisDiametersPx": [
+        25.72,
+        25.72
+      ],
+      "lipWidthPx": 106.54,
+      "frontEyeSeparation": 115.24,
+      "sourceSHA256": {
+        "src/facial-landmarks.js": "19c9cc7b88eb252994e776022fa96146e9326e210643eefe11ba4b3080a164dc",
+        "src/eye-parts.js": "12f77afdc5525761773167c5e4b0840fa940a54fa257ca1846fa8aa535170797",
+        "src/assets/hinako-head-v18.glb": "ebc546114318f83b2dc864e768e17f320ec2fdb28d74c17df9a8552f39561fca"
+      },
+      "captures": {
+        "front-18.1.png": "2a846348bcec528669ff4b416cccbad16d9085b1edde4a35bd43e20c2c78bed5",
+        "open-18.1.png": "6ba7f441b7e67291f323705611a554e96c955f66f389c71e898e96024bbb550f"
+      }
+    },
+    "18.2": {
+      "ruler": "Full skin width across both ears, excluding hair",
+      "widthPx": 357,
+      "widthMm": 201.05,
+      "pxPerUnit": 1775.68,
+      "eyeWidthsPx": [
+        63.75,
+        63.21
+      ],
+      "outerCanthiPx": 190,
+      "irisDiametersPx": [
+        26.74,
+        26.74
+      ],
+      "lipWidthPx": 111.87,
+      "frontEyeSeparation": 120.93,
+      "sourceSHA256": {
+        "src/facial-landmarks.js": "156c5b8129b083f0609bc987970c7e2e4de857445311c48b62d60f687c0c3248",
+        "src/eye-parts.js": "12f77afdc5525761773167c5e4b0840fa940a54fa257ca1846fa8aa535170797",
+        "src/assets/hinako-head-v18.glb": "02bf2d5affadb3d219c2f0a9d31c781918d2477652d7ad7867e7a8015af5905d"
+      },
+      "captures": {
+        "front.png": "6be8ccec8fa769b97ac2a91fe53ff47b817bca400c3e032072d0ae05bbfdb611",
+        "open.png": "a844767d6115cd7a6632832d29054e4875539d8161bb81ecf2c1d2f35a5447b7"
+      }
+    }
+  }
+}

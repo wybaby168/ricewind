@@ -9,7 +9,7 @@ import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {packModel} from '../scripts/pack-character.mjs';
 
-process.env.RICEWIND_ART_VERSION??='17';
+process.env.RICEWIND_ART_VERSION??='18';
 const {root,sourceRoot,validationDir,artVersion,headAssetPath,hairAssetPath}=await import('./character-runtime.mjs');
 const profile=process.env.RICEWIND_SKIN_PROFILE||'mobile';
 if(!['desktop','mobile'].includes(profile))throw new Error('Unknown asset profile '+profile);
@@ -126,14 +126,14 @@ try {
      camera.position.copy(center).addScaledVector(offset,dist);camera.lookAt(center);camera.updateMatrixWorld(true);
      summer.update(hours,1,1/30,cloud,0);
      const dir=env.sunDirection.clone();
-     sun.position.copy(dir).multiplyScalar(160);if(close)sun.intensity*=.68;
+     sun.position.copy(dir).multiplyScalar(160);if(close){sun.intensity*=.81;ambient.intensity*=.79;scene.environmentIntensity*=.81;}
      fill.color.set('#fff2e5').lerp(new T.Color('#becce2'),env.night);
-     fill.intensity=.08+env.daylight*.19+(close?.23+env.daylight*.89:0);
+     fill.intensity=.08+env.daylight*.19+(close?.28+env.daylight*1.25:0);
      fill.target.position.set(0,1,0);
      fill.position.set(-dir.x,.5,-dir.z);
      if(close){
-       fill.position.setFromMatrixColumn(camera.matrixWorld,2).addScaledVector(new T.Vector3().setFromMatrixColumn(camera.matrixWorld,0),-.86);
-       fill.position.y+=.64;
+       fill.position.setFromMatrixColumn(camera.matrixWorld,2).addScaledVector(new T.Vector3().setFromMatrixColumn(camera.matrixWorld,0),-1.07);
+       fill.position.y+=.73;
      }
      fill.position.normalize().multiplyScalar(60).add(fill.target.position);
      const lit=pixels(0),picture=renderer.domElement.toDataURL('image/jpeg',.95).split(',')[1];

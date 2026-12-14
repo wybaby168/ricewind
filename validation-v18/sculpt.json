@@ -1,0 +1,120 @@
+{
+  "blender": "5.2.1 LTS",
+  "base": "daf4cd4f72ba7a540e480f91939f0fac937c981634e6eb7456c91e6679f1e091",
+  "output": "02bf2d5affadb3d219c2f0a9d31c781918d2477652d7ad7867e7a8015af5905d",
+  "lod": [
+    {
+      "mesh": "Hinako_Head_High_Geometry",
+      "vertices": 20422,
+      "triangles": 31568,
+      "shapeKeys": [
+        "01  Nasal bridge and alae",
+        "02  Malar arc and orbit",
+        "03  Smile and philtrum",
+        "04  Oval jaw and chin",
+        "05  Eyelid and tear trough",
+        "06  Smile support",
+        "07  Alar and glabella planes",
+        "08  Lip bow and chin",
+        "09  Relaxed cheeks and lip corners",
+        "10  Rounded chin and jaw",
+        "11  Soft lower cheeks",
+        "12  Petite nasal tip and wings",
+        "13  Smile line and philtrum",
+        "14  Triangle guards",
+        "15  Mandibular contour",
+        "16  Cheek and alar transitions",
+        "17  Orbicularis and tarsal folds"
+      ],
+      "moved": 6156,
+      "maxDelta": 0.006685438911388007,
+      "inverted": 0,
+      "protectedNeckAndCrown": 4121,
+      "protectedMaxDelta": 0.0,
+      "jawContour": {
+        "vertices": 486,
+        "maxDelta": 0.0031684493230074696,
+        "lockedVertices": 19857,
+        "protectedMaxDelta": 0.0,
+        "minimumNeckCutDistance": 0.040550281800143854,
+        "skinBlendRadius": 0.04
+      },
+      "portraitNormals": {
+        "welded": 15830,
+        "rebuilt": 5281,
+        "oldP95": 56.799621874126316,
+        "newP95": 26.356461268365667
+      }
+    },
+    {
+      "mesh": "Hinako_Head_Low_Geometry",
+      "vertices": 10877,
+      "triangles": 15784,
+      "shapeKeys": [
+        "01  Nasal bridge and alae",
+        "02  Malar arc and orbit",
+        "03  Smile and philtrum",
+        "04  Oval jaw and chin",
+        "05  Eyelid and tear trough",
+        "06  Smile support",
+        "07  Alar and glabella planes",
+        "08  Lip bow and chin",
+        "09  Relaxed cheeks and lip corners",
+        "10  Rounded chin and jaw",
+        "11  Soft lower cheeks",
+        "12  Petite nasal tip and wings",
+        "13  Smile line and philtrum",
+        "14  Triangle guards",
+        "15  Mandibular contour",
+        "16  Cheek and alar transitions",
+        "17  Orbicularis and tarsal folds"
+      ],
+      "moved": 6075,
+      "maxDelta": 0.006685438911388007,
+      "inverted": 0,
+      "protectedNeckAndCrown": 2406,
+      "protectedMaxDelta": 0.0,
+      "jawContour": {
+        "vertices": 445,
+        "maxDelta": 0.0031843476118206407,
+        "lockedVertices": 10357,
+        "protectedMaxDelta": 0.0,
+        "minimumNeckCutDistance": 0.040550281800143854,
+        "skinBlendRadius": 0.04
+      },
+      "portraitNormals": {
+        "welded": 7938,
+        "rebuilt": 5243,
+        "oldP95": 56.799621874126316,
+        "newP95": 26.356461268365667
+      }
+    }
+  ],
+  "skin": {
+    "uvSize": [
+      2048,
+      2048
+    ],
+    "texels": 342304,
+    "method": "UV projection onto evaluated high-LOD triangles. Common scalp, neck, PBR maps and facial UVs across LODs.",
+    "albedoSHA256": "57d8d698f00f1b47a5398ca54b91a346a7829ebbef959af79fa14f3c6e0189de",
+    "referenceSHA256": "51eec5e7095329de7f30bf1cd93030f26dfdec6d5df871a06be1866911b35dee",
+    "designSHA256": "fcf98aa9658706fce6d1bbafe982008b7123b4b685f3928111a3fed9c383d5d6",
+    "visibility": {
+      "samples": 96,
+      "radius": 0.042,
+      "size": [
+        2048,
+        2048
+      ],
+      "vertices": 12982,
+      "texels": 843315,
+      "range": [
+        0.2199999988079071,
+        1.0
+      ],
+      "sha256": "14192ca1a1899d9dbe60e2a0cc900e3a2495730dd28c938b262e4f0461e2c617"
+    },
+    "anatomySHA256": "ec496fe04190606dd632af2ad14cedef5b37ac40bc6584c838711beec1efcf36"
+  }
+}

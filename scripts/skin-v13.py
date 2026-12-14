@@ -14,7 +14,7 @@ def ramp(a,b,x):
     v=np.clip((x-a)/(b-a),0,1)
     return v*v*(3-2*v)
 
-def surface_samples(p,uv,t,w,h):
+def surface_samples(p,uv,t,w,h,values=None):
     """Sample surface position at each texel centre, allowing a 4px island margin.
 
     Prefer an inside sample to any gutter sample. This keeps features registered
@@ -27,9 +27,11 @@ def surface_samples(p,uv,t,w,h):
     lo=np.maximum(0,np.ceil(triangles.min(1)-4).astype(int))
     hi=np.minimum(limits,np.floor(triangles.max(1)+4).astype(int)+1)
     active=(p[t][:,:,2].max(1)>.042)&(p[t][:,:,1].min(1)<.843)&(p[t][:,:,1].max(1)>.682)
+    if values is not None:
+        active=np.any(values[t] < 1.,axis=(1,2))
     index=np.flatnonzero(active & (abs(np.linalg.det(sides))>1e-6))
     cost=np.full((h,w),np.inf,dtype=np.float32)
-    xyz=np.zeros((h,w,3),np.float32)
+    xyz=np.zeros((h,w,3 if values is None else values.shape[1]),np.float32)
     # Each face is small in the atlas. Batch several hundred faces and
     # resolve contenders as a stable depth buffer in UV space.
     for block in range(0,len(index),512):
@@ -52,13 +54,12 @@ def surface_samples(p,uv,t,w,h):
         # Last assignment wins, so the nearest triangle is written last.
         ids=m[np.argsort(-d[m],kind='stable')]
         cost[y[ids],x[ids]]=d[ids]
-        xyz[y[ids],x[ids]]=np.einsum('ij,ijk->ik',weights[ids],p[t[a[ids]]])
+        xyz[y[ids],x[ids]]=np.einsum('ij,ijk->ik',weights[ids],(p if values is None else values)[t[a[ids]]])
     rows,cols=np.nonzero(cost<=16)
     return rows,cols,xyz[rows,cols]
 
 def rgb(image):
-    # Sample sRGB albedo values directly; dependent normal and ORM maps are
-    # left as binary payloads, never processed as colour.
+    # Read raw channel values without applying a display transfer.
     image.colorspace_settings.name='Non-Color'
     w,h=image.size[:]
     data=np.empty(w*h*4,np.float32)
@@ -72,7 +73,7 @@ def sample(source,x,y):
     tx,ty=(x-u)[:,None],(y-v)[:,None]
     return (source[v,u]*(1-tx)+source[v,u+1]*tx)*(1-ty)+(source[v+1,u]*(1-tx)+source[v+1,u+1]*tx)*ty
 
-def complexion(world,original,ref,land,version=13,design=None):
+def complexion(world,original,ref,land,version=13,design=None,anatomy=None):
     # Rigid landmarks in sculpt space in millimetres. Reference units are
     # pixels in the supplied 1086 x 1448 design, at the centre of each feature.
     x,y,z=world.T*1000
@@ -218,7 +219,21 @@ def complexion(world,original,ref,land,version=13,design=None):
         # Leave the specular lobes in the game material.
         front=ramp(47,83,z)
         ex=400.5+x*1.865
-        ey=278+(804-y)*1.865
+        ey=(280 if version>=18 else 278)+(804-y)*1.865
+        atlas_u=u
+        if version>=18:
+            # Anchor the projection to both canthi, the pupil and the full
+            # head breadth. The narrower source chart must not shrink the
+            # rendered features or paint iris colour outside an enlarged cut.
+            chart=np.empty_like(x)
+            for side,eye in zip((-1,1),land['eyes']):
+                knots=abs(np.array(eye['upper'])[:,0])*1000
+                sel=sign==side
+                chart[sel]=np.interp(u[sel],[0,knots.min(),abs(eye['centre'][0])*1000,knots.max(),77.],
+                                     [0,32.5 if side<0 else 34.,60.5,96.5,137.])
+            atlas_u=chart/1.865
+            ex=400.5+sign*chart
+            ey=280.5+(804.52-y)*1.788
         front*=1-ramp(52,69,u)
         zone=front*ramp(696,712,y)*(1-ramp(807,818,y))
         boundary=np.interp(u,[0,13,27,36,47,55,63,70],[696,699,706,713,724,740,768,796])
@@ -234,22 +249,22 @@ def complexion(world,original,ref,land,version=13,design=None):
         # sclera. This outline moves with the eye cut, including on blinks.
         edge_dist=np.maximum(y-upper,lower-y)
         span=[12,16,20,24,28,32,36,40,44,48,52,55]
-        nasal=np.interp(u,span,[291,290,289,289,289,289,289,288,286,284,282,280])
-        arch=np.interp(u,span,[291,287,280,274,269,266,266,267,270,275,279,281])
+        nasal=np.interp(atlas_u,span,[291,290,289,289,289,289,289,288,286,284,282,280])
+        arch=np.interp(atlas_u,span,[291,287,280,274,269,266,266,267,270,275,279,281])
         tilt=np.where(x<0,1.1,-1.1)
-        band=ramp(10,18,u)*(1-ramp(49,56,u))*(1-ramp(8,17,edge_dist))
+        band=ramp(10,18,atlas_u)*(1-ramp(49,56,atlas_u))*(1-ramp(8,17,edge_dist))
         high=arch+tilt-1.5-1.92*(y-upper)
         low=nasal+tilt+1.6+1.88*(lower-y)
         offset=np.where(y>(upper+lower)*.5,high,low)
         mapped=ey+(offset-ey)*band
         clean=transfer_detail(ex,mapped)
         clean=np.clip(clean,[.63,.385,.31],[.94,.77,.72])
-        clean+=np.array([.031,.004,-.009])[None,:]
+        clean+=np.array([.013,-.003,-.006] if version>=18 else [.031,.004,-.009])[None,:]
         clean+=gauss(41,775,21,22)[:,None]*[.014,-.007,.003]
         clean-=gauss(0,788,23,25)[:,None]*[.011,.015,.005]
         # Register the tarsal fold with the 3D rim. Keep it soft at the
         # temporal edge, especially in the low-resolution skin atlas.
-        canthi=ramp(12,21,u)*(1-ramp(46,53,u))
+        canthi=ramp(12,21,atlas_u)*(1-ramp(46,53,atlas_u))
         crease=np.exp(-((y-upper-2.2)/1.13)**2)
         margin=np.exp(-((y-upper-.18)/1.13)**2)
         warm_lid=gauss(32,798,18,12)*canthi
@@ -262,9 +277,45 @@ def complexion(world,original,ref,land,version=13,design=None):
         zone*=1-(1-ramp(-1,.55,edge_dist))*ramp(13,19,u)*(1-ramp(47,53,u))
         zone*=.89*(1-.55*gauss(0,753,21,30))
         colour+=zone[:,None]*(clean-colour)
+        if anatomy is not None:
+            # Use the clean chart for brows, temples and periorbital pigment.
+            # Map each side to its own canthi. Exclude the globe and lashes.
+            sy=280.5+(804.52-y)*1.778
+            arch=np.interp(atlas_u,span,[291,289,282,276,272,269,268,269,272,276,280,282])
+            top=arch+tilt-3.-(y-upper)*1.86
+            bottom=nasal+tilt+4.+(lower-y)*1.86
+            sy+=(np.where(y>mid,top,bottom)-sy)*band
+            brow=sample(anatomy,391+sign*chart*1.008,sy)
+            brow=np.clip(brow,[.34,.199,.145],[.95,.79,.75])
+            # Feather the entire transition through the upper lid. No fixed
+            # dark line across the opening when the character blinks.
+            mask=ramp(6,16,u)*(1-ramp(52,65,u))*ramp(55,78,z)
+            mask*=ramp(.12,2.5,edge_dist)*ramp(780,796,y)*(1-ramp(828,846,y))
+            mask*=.47+.49*ramp(807,820,y)
+            brow-=(canthi*crease)[:,None]*[.071,.083,.095]
+            colour+=mask[:,None]*(brow-colour)
+            # Tarsal crease and lower-lid colour follow the articulated arcs.
+            # Avoid transferring the cast shadow or an edge of the reference iris.
+            span=ramp(15,25,atlas_u)*(1-ramp(44,56,atlas_u))*ramp(63,83,z)
+            corner=ramp(33,47,atlas_u)*(1-ramp(48,56,atlas_u))
+            plate=y-upper
+            base=lower-y
+            crease=np.exp(-((plate-2.24-.54*corner)/.72)**2)
+            lash=np.exp(-((plate-.24)/1.02)**2)
+            den=np.exp(-((plate-1.50)/3.49)**2)
+            colour-=(span*(.28*crease+.93*lash+.135*den))[:,None]*[.24,.27,.23]
+            cuff=np.exp(-((base-1.12)/1.36)**2)
+            trough=np.exp(-((base-5.95)/1.92)**2)
+            roll=np.exp(-((base-3.40)/2.16)**2)
+            colour+=(span*roll)[:,None]*[.032,.016,.005]
+            colour-=(span*(.25*trough+.49*cuff))[:,None]*[.099,.130,.111]
+            colour-=(span*corner*np.exp(-((base-1.15)/4.6)**2))[:,None]*[.066,.095,.081]
         # Register the tip, both alae and the undersurface of the columella.
         ny=np.interp(y,[745,754,759,764,769,777,789,798],[386,372,364,355,346,330,306,289])
         nx=402.0+x*1.998
+        if version>=18:
+            ny+=1.6
+            nx=400.5+x*1.813
         tissue=transfer_detail(nx,ny)
         tissue=np.clip(tissue,[.57,.306,.221],[.91,.73,.66])
         alar=front*(1-ramp(15,25,u))*ramp(748,754,y)*(1-ramp(774,789,y))
@@ -275,9 +326,16 @@ def complexion(world,original,ref,land,version=13,design=None):
         # The dark lip-line is intentionally narrow. No corner muscle crease
         # or surrounding expression is permanently painted into either cheek.
         mouth_x=x-.52
+        if version>=18:
+            # Follow the widened contact line with the original lip colours.
+            half_span=(mouth[-1,0]-mouth[0,0])*.5
+            mouth_x*=30./half_span
         v=abs(mouth_x)
         mouth_y=np.interp(v,[0,6,13,21,25,30,34],[405,405,403,401,399,396,394])
-        pigment=transfer_detail(402+2.025*mouth_x,mouth_y-1.855*(y-smile))
+        if version>=18:
+            mouth_y=np.interp(v,[0,6,13,21,25,30,34],[403,403,401,399,397,394,392])
+        pigment=transfer_detail((401+1.976*mouth_x if version>=18 else 402+2.025*mouth_x),
+                                mouth_y-(1.77 if version>=18 else 1.855)*(y-smile))
         tone=np.clip(pigment,[.41,.182,.163],[.927,.689,.632])
         lip_zone=front*(1-ramp(23.5,31,v))*(1-ramp(8.4,13.8,dy))
         lip_zone*=ramp(717,726,y)*(1-ramp(744,754,y))
@@ -285,6 +343,16 @@ def complexion(world,original,ref,land,version=13,design=None):
         tone+=warm[:,None]*[.016,-.057,-.036]
         tone-=(1-ramp(0,1.0,dy))[:,None]*[.039,.022,.022]
         colour+=.95*lip_zone[:,None]*(tone-colour)
+        if version>=18:
+            # Carry the cheek chroma through the turn, eliminating a band
+            # of cool, pre-lit diffuse colour in front of the ear.
+            side=ramp(34,51,u)*(1-ramp(68,78,u))*ramp(15,55,z)
+            side*=ramp(702,736,y)*(1-ramp(782,814,y))
+            tint=np.array([.884,.684,.622])+gauss(47,772,19,23)[:,None]*[.038,.008,.017]
+            colour+=(tint-colour)*(.67*side)[:,None]
+            # Keep the resting smile crease away from the lip pigments.
+            outer=gauss(31.5,740,8.5,9)*ramp(23,30.5,u)*ramp(69,86,z)
+            colour+=(np.array([.889,.679,.629])-colour)*(.75*outer)[:,None]
     return np.clip(colour,0,1),int(np.sum(weight>.01))
 
 def pad_jaw_gutters(image,i,j,xyz):
@@ -313,6 +381,84 @@ def pad_jaw_gutters(image,i,j,xyz):
         active[r,c]=True
         empty[r,c]=False
 
+def bake_visibility(vertices,normals,tris,uv,doc,payload,skin,tmp):
+    """Short-range cosine visibility in spare R of the linear roughness atlas.
+
+    Trace the final sculpt only. Do not imprint hair shadows or specular
+    reflections on skin. Sample once per welded vertex, with the same
+    hemisphere at duplicate UV edges. Leave the blended neck fully lit.
+    """
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    from math import sqrt,cos,sin
+    p,first,index=np.unique(vertices,axis=0,return_index=True,return_inverse=True)
+    t=index.ravel()[tris]
+    tree=BVHTree.FromPolygons(p.tolist(),t.tolist(),all_triangles=True)
+    n=normals[first]
+    _,y,z=p.T
+    area=ramp(.668,.706,y)*(1-ramp(.848,.87,y))*ramp(-.068,-.022,z)
+    count,radius=96,.042
+    rays=[]
+    for k in range(count):
+        r=sqrt((k+.5)/count)
+        rays.append((r*cos(k*2.39996322973),r*sin(k*2.39996322973),sqrt(1-r*r)))
+    blocked=np.zeros(len(p))
+    for i in np.flatnonzero(area>0):
+        normal=Vector(n[i]).normalized()
+        tangent=normal.orthogonal().normalized()
+        bitangent=normal.cross(tangent)
+        origin=Vector(p[i])+normal*.00030
+        total=0.
+        for a,b,c in rays:
+            direction=tangent*a+bitangent*b+normal*c
+            distance=tree.ray_cast(origin,direction,radius)[3]
+            if distance is not None and distance>.00024:
+                total+=(1-distance/radius)**2
+        blocked[i]=total/count
+    # Fade sampling noise over adjacent, similarly oriented edges. Avoid
+    # bleeding darkness from the inner lip onto the face.
+    a=t.ravel()
+    b=np.roll(t,-1,axis=1).ravel()
+    w=ramp(.45,.95,(n[a]*n[b]).sum(1))
+    adjacent=np.bincount(a,weights=w*blocked[b],minlength=len(p))
+    mass=np.bincount(a,weights=w,minlength=len(p))
+    blocked=area*(.67*blocked+.33*(adjacent+.04*blocked)/(mass+.04))
+    # Attenuate occlusion inside the pinna and mobile vermilion, where
+    # transmission through thin tissue matters most.
+    ear=ramp(.058,.080,abs(p[:,0]))
+    lips=(1-ramp(.018,.036,abs(p[:,0])))*(1-ramp(.006,.014,abs(y-.737)))
+    visibility=1-np.clip(1.65*blocked*(1-.48*ear-.45*lips),0,.78)
+    pbr=doc['materials'][0]['pbrMetallicRoughness']
+    tex=doc['textures'][pbr['metallicRoughnessTexture']['index']]['source']
+    image=doc['images'][tex]
+    slot=image['bufferView']
+    path=Path(tmp)/'visibility.png'
+    path.write_bytes(payload[slot])
+    atlas=bpy.data.images.load(str(path),check_existing=False)
+    pixels=rgb(atlas)
+    h,w=pixels.shape[:2]
+    i,j,val=surface_samples(vertices,uv,tris,w,h,visibility[index.ravel(),None])
+    pixels[:,:,0]=1
+    pixels[i,j,0]=val[:,0]
+    rgba=np.ones((h,w,4),np.float32)
+    rgba[:,:,:3]=pixels[::-1]
+    atlas.pixels.foreach_set(rgba.ravel())
+    atlas.update()
+    atlas.file_format='PNG'
+    atlas.save()
+    payload[slot]=path.read_bytes()
+    bpy.data.images.remove(atlas)
+    packed=bpy.data.images.load(str(path),check_existing=False)
+    assert np.max(abs(rgb(packed)-pixels)) < .0021
+    nodes=[node for node in skin.node_tree.nodes if node.type=='TEX_IMAGE' and node.image.name.startswith(image['name'])]
+    assert nodes, [node.image.name for node in skin.node_tree.nodes if node.type=='TEX_IMAGE']
+    packed.name=image['name']='Hinako_V18_Visibility_Roughness_Linear'
+    packed.pack()
+    for node in nodes: node.image=packed
+    return dict(samples=count,radius=radius,size=[w,h],vertices=int((area>0).sum()),
+        texels=int((val<.998).sum()),range=[float(val.min()),float(val.max())],
+        sha256=sha256(payload[slot]).hexdigest())
+
 def bake(root,doc,binary,read,land,skin,version=13):
     ref_path=root/'src/references/hinako-head-reference-v7.png'
     prim=doc['meshes'][0]['primitives'][0]
@@ -333,14 +479,21 @@ def bake(root,doc,binary,read,land,skin,version=13):
         ref=rgb(concept)
         height,width=target.shape[:2]
         i,j,xyz=surface_samples(verts,uv,tris,width,height)
-        design=None
+        design=anatomy=None
         if version>=17:
-            sheet_path=root/'art/hinako-v17-design.png'
+            sheet_path=root/f'art/hinako-v{version}-design.png'
             sheet=bpy.data.images.load(str(sheet_path),check_existing=False)
             assert tuple(sheet.size)==(2172,724)
             design=rgb(sheet)
             bpy.data.images.remove(sheet)
-        target[i,j],count=complexion(xyz,target[i,j],ref,land,version,design)
+        if version>=18:
+            study_path=root/'art/hinako-v18-anatomy.png'
+            sheet=bpy.data.images.load(str(study_path),check_existing=False)
+            assert tuple(sheet.size)==(2172,724)
+            anatomy=rgb(sheet)
+            bpy.data.images.remove(sheet)
+            ao=bake_visibility(verts,read(attrs['NORMAL']).astype(float),tris,uv,doc,payload,skin,tmp)
+        target[i,j],count=complexion(xyz,target[i,j],ref,land,version,design,anatomy)
         if version>=17: pad_jaw_gutters(target,i,j,xyz)
         pixels=np.ones((height,width,4),np.float32)
         pixels[:,:,:3]=target[::-1]
@@ -367,6 +520,7 @@ def bake(root,doc,binary,read,land,skin,version=13):
         method='UV projection onto evaluated high-LOD triangles. Common scalp, neck, PBR maps and facial UVs across LODs.',
         albedoSHA256=sha256(payload[tex]).hexdigest(),referenceSHA256=sha256(ref_path.read_bytes()).hexdigest())
     if version>=17: stats['designSHA256']=sha256(sheet_path.read_bytes()).hexdigest()
+    if version>=18: stats.update(visibility=ao,anatomySHA256=sha256(study_path.read_bytes()).hexdigest())
     mat=doc['materials'][0]
     mat['name']=f'Hinako_V{version}_Skin'
     mat['extras']['hinakoSurface'].update(version=version,albedo='Blender facial surface projection on the native UV layout')

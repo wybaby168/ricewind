@@ -270,7 +270,11 @@ function updateEnvironment(dt){
  const portrait=started&&(cameraMode===3||!!gestureView)&&!activeActor().indoorId;
  portraitLight=lerp(portraitLight,portrait?1:!started?.55:0,1-Math.exp(-dt*5));
  fillLight.color.set('#fff2e5').lerp(new T.Color('#becce2'),env.night);
- fillLight.intensity=.08+day*.19+portraitLight*(.23+day*.89);
+ fillLight.intensity=.08+day*.19+portraitLight*(.28+day*1.25);
+ // Keep the sky fill broad and the key offset so the planes of the face
+ // read in shadow. summer.update resets both intensities before this mix.
+ ambient.intensity*=1-portraitLight*.21;
+ scene.environmentIntensity*=1-portraitLight*.19;
  if(lens){
   const w=renderer.domElement.width,h=renderer.domElement.height;
   lens.invSize.value.set(1/w,1/h);
@@ -287,15 +291,15 @@ function updateEnvironment(dt){
   lens.shafts.value.set(x,y,rays);
  }
  const s=activeActor(),lightDir=env.night>.8?tempV.set(-.4,.7,-.2).normalize():tempV.copy(env.sunDirection);lightDir.y=Math.max(lightDir.y,.1);lightDir.normalize();
- const closePortrait=portrait,shadowExtent=mobileGPU?(closePortrait?2.5:9):closePortrait?6:22;if(sun.shadow.camera.right!==shadowExtent){Object.assign(sun.shadow.camera,{left:-shadowExtent,right:shadowExtent,top:shadowExtent,bottom:-shadowExtent});sun.shadow.camera.updateProjectionMatrix()}sun.shadow.normalBias=closePortrait?(mobileGPU?.0028:.0012):.006;
+ const closePortrait=portrait,shadowExtent=mobileGPU?(closePortrait?1.65:9):closePortrait?2.85:22;if(sun.shadow.camera.right!==shadowExtent){Object.assign(sun.shadow.camera,{left:-shadowExtent,right:shadowExtent,top:shadowExtent,bottom:-shadowExtent});sun.shadow.camera.updateProjectionMatrix()}sun.shadow.normalBias=closePortrait?(mobileGPU?.0018:.0011):.006;
  sun.shadow.bias=closePortrait?(mobileGPU?-.000008:-.000003):-.000025;
- sun.shadow.intensity=.96-portraitLight*.43;
- sun.intensity*=1-portraitLight*.32;
- const target=new T.Vector3(s.x,s.y,s.z),right=new T.Vector3().crossVectors(new T.Vector3(0,1,0),lightDir).normalize(),up=new T.Vector3().crossVectors(lightDir,right).normalize(),texel=2*shadowExtent/sun.shadow.mapSize.x;
+ sun.shadow.intensity=.96-portraitLight*.19;
+ sun.intensity*=1-portraitLight*.19;
+ const target=closePortrait?rider.getHeadPosition(new T.Vector3()):new T.Vector3(s.x,s.y,s.z),right=new T.Vector3().crossVectors(new T.Vector3(0,1,0),lightDir).normalize(),up=new T.Vector3().crossVectors(lightDir,right).normalize(),texel=2*shadowExtent/sun.shadow.mapSize.x;
  const tx=target.dot(right),ty=target.dot(up);target.addScaledVector(right,Math.round(tx/texel)*texel-tx).addScaledVector(up,Math.round(ty/texel)*texel-ty);
  sun.position.copy(target).addScaledVector(lightDir,160);sun.target.position.copy(target);sun.target.updateMatrixWorld();fillLight.target.position.set(s.x,s.y+1,s.z);
- const reflector=right.setFromMatrixColumn(camera.matrixWorld,2).addScaledVector(up.setFromMatrixColumn(camera.matrixWorld,0),-.86);
- reflector.y+=.64;
+ const reflector=right.setFromMatrixColumn(camera.matrixWorld,2).addScaledVector(up.setFromMatrixColumn(camera.matrixWorld,0),-1.07);
+ reflector.y+=.73;
  fillLight.position.set(-lightDir.x,.50,-lightDir.z).lerp(reflector,portraitLight).normalize().multiplyScalar(60).add(fillLight.target.position);
  fillLight.target.updateMatrixWorld();
  headlamp.intensity=env.night*15+fogLevel*2;headlamp.visible=env.night>.2||fogLevel>.6;if(rider.headlight)rider.headlight.emissiveIntensity=.12+env.night*.4;

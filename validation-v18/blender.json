@@ -1,0 +1,161 @@
+{
+  "passed": true,
+  "version": "5.2.1 LTS",
+  "sha256": "c418b0866cb4d79dd413c9b46d943f1d5b6687eb4533dca54400d4d9c2f70610",
+  "assemblySHA256": "54aaddbf95469ba856447511e165edbe9561a15a7d381c232eafdbd476662e24",
+  "parts": 18,
+  "editableGroom": 4,
+  "fineStrands": {
+    "Hair_Fringe • silhouette": 1275,
+    "Hair_SideLeft • silhouette": 216,
+    "Hair_SideRight • silhouette": 216,
+    "Hair_Rear • silhouette": 312
+  },
+  "studies": [
+    {
+      "name": "Hinako_Head_High_Sculpt",
+      "shapeKeys": [
+        "Basis | V11",
+        "01  Nasal bridge and alae",
+        "02  Malar arc and orbit",
+        "03  Smile and philtrum",
+        "04  Oval jaw and chin",
+        "05  Eyelid and tear trough",
+        "06  Smile support",
+        "07  Alar and glabella planes",
+        "08  Lip bow and chin",
+        "09  Relaxed cheeks and lip corners",
+        "10  Rounded chin and jaw",
+        "11  Soft lower cheeks",
+        "12  Petite nasal tip and wings",
+        "13  Smile line and philtrum",
+        "14  Triangle guards",
+        "15  Mandibular contour",
+        "16  Cheek and alar transitions",
+        "17  Orbicularis and tarsal folds"
+      ]
+    },
+    {
+      "name": "Hinako_Head_Low_Sculpt",
+      "shapeKeys": [
+        "Basis | V11",
+        "01  Nasal bridge and alae",
+        "02  Malar arc and orbit",
+        "03  Smile and philtrum",
+        "04  Oval jaw and chin",
+        "05  Eyelid and tear trough",
+        "06  Smile support",
+        "07  Alar and glabella planes",
+        "08  Lip bow and chin",
+        "09  Relaxed cheeks and lip corners",
+        "10  Rounded chin and jaw",
+        "11  Soft lower cheeks",
+        "12  Petite nasal tip and wings",
+        "13  Smile line and philtrum",
+        "14  Triangle guards",
+        "15  Mandibular contour",
+        "16  Cheek and alar transitions",
+        "17  Orbicularis and tarsal folds"
+      ]
+    }
+  ],
+  "packedTextures": [
+    {
+      "name": "Hinako • Front reference",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "51eec5e7095329de7f30bf1cd93030f26dfdec6d5df871a06be1866911b35dee"
+    },
+    {
+      "name": "Hinako • Groom fibre coverage",
+      "size": [
+        1024,
+        128
+      ],
+      "sha256": "aa7637e215ab44ea845d5b2e2f6815aa6e76b736856aeec76f841559d2500d74"
+    },
+    {
+      "name": "Hinako • V17 design",
+      "size": [
+        2172,
+        724
+      ],
+      "sha256": "0f26ee2c837910c8d0b40684f9793fd1db4d27c51cec42c1db5db67229fe450d"
+    },
+    {
+      "name": "Hinako • V18 anatomy",
+      "size": [
+        2172,
+        724
+      ],
+      "sha256": "ec496fe04190606dd632af2ad14cedef5b37ac40bc6584c838711beec1efcf36"
+    },
+    {
+      "name": "Hinako • V18 design",
+      "size": [
+        2172,
+        724
+      ],
+      "sha256": "fcf98aa9658706fce6d1bbafe982008b7123b4b685f3928111a3fed9c383d5d6"
+    },
+    {
+      "name": "Hinako_Skin_V18",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "57d8d698f00f1b47a5398ca54b91a346a7829ebbef959af79fa14f3c6e0189de"
+    },
+    {
+      "name": "Hinako_V11_Fine_Skin_Normal_Linear",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "a61c5d161971bcfa6264a78c281e6a5684bf231ccbe6831f9d95cbe120504a82"
+    },
+    {
+      "name": "Hinako_V11_Fine_Skin_Normal_Linear.001",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "a61c5d161971bcfa6264a78c281e6a5684bf231ccbe6831f9d95cbe120504a82"
+    },
+    {
+      "name": "Hinako_V18_Visibility_Roughness_Linear",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "14192ca1a1899d9dbe60e2a0cc900e3a2495730dd28c938b262e4f0461e2c617"
+    },
+    {
+      "name": "Hinako_V18_Visibility_Roughness_Linear.001",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "14192ca1a1899d9dbe60e2a0cc900e3a2495730dd28c938b262e4f0461e2c617"
+    },
+    {
+      "name": "Image_0.001",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "57d8d698f00f1b47a5398ca54b91a346a7829ebbef959af79fa14f3c6e0189de"
+    },
+    {
+      "name": "Original Meshy N1 colour map",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "161f2092ed8f02eb6a95f29dd742865ad22d02b52e5925aca27bc0af38d75b6b"
+    }
+  ],
+  "packedBytesMatchSources": true
+}

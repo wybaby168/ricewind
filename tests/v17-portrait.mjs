@@ -7,19 +7,19 @@ import {chromium} from 'playwright-core';
 import {buildSync} from 'esbuild';
 import assert from 'node:assert/strict';
 
-const out=process.argv[2]||'validation-v17/portrait';
+const out=process.argv[2]||'validation-v18/portrait';
 mkdirSync(out,{recursive:true});
 const scripts=['meshy-appearance','hair-material','hair-modules','meshy-head','facial-landmarks','meshy-mouth',
  'eye-parts','facial-rig','secondary-motion','meshy-character','rider'];
-const assets=['hinako-game','hinako-head-v17','hinako-bob-v17','hinako-oral'].map(n=>n+'.glb');
+const assets=['hinako-game','hinako-head-v18','hinako-bob-v18','hinako-oral'].map(n=>n+'.glb');
 const read=f=>readFileSync(path.join('src',f),'utf8');
 const lib=buildSync({stdin:{contents:'import * as T from "three";import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";window.THREE=T;window.GLTFLoader=GLTFLoader',
  resolveDir:process.cwd()},bundle:true,format:'iife',minify:true,write:false,target:['es2020']});
 const reflections=read('main.js').match(/function buildStableReflections\(\)\{[\s\S]*?\n\}/)[0];
 const js=[lib.outputFiles[0].text,...scripts.map(f=>read(f+'.js')),reflections].join('\n');
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--enable-unsafe-swiftshader']});
-const report={sourceSHA256:{},poses:[],errors:[]};
-for(const name of [...assets.map(n=>'src/assets/'+n),'art/hinako-v17-design.png',...scripts.map(f=>'src/'+f+'.js')]){
+const report={sourceSHA256:{},poses:[],inspections:[],errors:[]};
+for(const name of [...assets.map(n=>'src/assets/'+n),'art/hinako-v18-design.png','art/hinako-v18-anatomy.png','src/main.js',...scripts.map(f=>'src/'+f+'.js')]){
  report.sourceSHA256[name]=createHash('sha256').update(readFileSync(name)).digest('hex');
 }
 try{
@@ -50,14 +50,14 @@ try{
   const clip=name=>({animations:rig.animations.filter(c=>c.name===name||c.name.startsWith(name+'_'))});
   const rider=createRider(T,{meshy:{rig,head,hair,oral,walk:clip('walk'),run:clip('run'),idle:clip('idle'),toneTexture:null}});
   window.scene=new T.Scene();
-  scene.background=new T.Color(0xc3b6b2);
+  scene.background=new T.Color(0xe4e5ea);
   scene.add(rider.bike,rider.character);
-  const ambient=new T.HemisphereLight('#fce9e4','#efcfc4',1.47);
-  const sun=new T.DirectionalLight('#fff2dd',2.28),fill=new T.DirectionalLight('#d0e3ee',.21);
-  sun.position.set(-.4,.67,.64);fill.position.set(.4,.5,-.64);
+  const ambient=new T.HemisphereLight('#fff5f6','#f3d8d0',.88);
+  const sun=new T.DirectionalLight('#fff6f0',3.13),fill=new T.DirectionalLight('#e6efff',.59);
+  sun.position.set(-.61,.59,.66);fill.position.set(.45,.26,-.72);
   scene.add(sun,fill,ambient);
   buildStableReflections();
-  scene.environmentIntensity=.83;
+  scene.environmentIntensity=.47;
   rider.setMode('walk');
   const actor={x:0,y:0,z:0,speed:0,heading:0,windSpeed:0,cameraDistance:1};
   rider.updateWalk(actor,0,0);
@@ -68,12 +68,49 @@ try{
   scene.updateMatrixWorld(true);
   const point=face.root.localToWorld(new T.Vector3(0,.804,.098));
   const orientation=face.root.getWorldQuaternion(new T.Quaternion());
-  orientation.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),.09));
-  // One common scale, fitted to the front panel's 121 px eye separation.
-  // Horizontal framing follows the face as it turns in the reference sheet.
-  const span=face.root.getWorldScale(new T.Vector3()).x/1865;
-  window.capture=({angle,shift})=>{
-   const camera=new T.OrthographicCamera((shift-400.5)*span,(shift+323.5)*span,278*span,-446*span,.01,8);
+  orientation.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),.044));
+  // Freeze the ruler to the full head, excluding the changing hair silhouette.
+  // The frontal sheet spans about 357 px across both ears. Do not use the
+  // pupils or canthi in this fit, as they are the features under inspection.
+  const rest=face.levels[0].mesh.geometry.getAttribute('hinakoCanonical');
+  const bounds=new T.Box3().setFromBufferAttribute(rest);
+  const headWidth=bounds.max.x-bounds.min.x, pxPerUnit=357/headWidth;
+  const span=face.root.getWorldScale(new T.Vector3()).x/pxPerUnit;
+  const outlines=window.HINAKO_FACE_LANDMARKS;
+  const rounded=x=>Math.round(x*100)/100;
+  const extent=path=>rounded((path.at(-1)[0]-path[0][0])*pxPerUnit);
+  window.registered={ruler:'Full skin width across both ears, excluding hair',widthPx:357,
+    widthMm:rounded(headWidth*1000),pxPerUnit:rounded(pxPerUnit),
+    eyeWidthsPx:outlines.eyes.map(eye=>extent(eye.upper)),
+    outerCanthiPx:rounded((outlines.eyes[1].upper.at(-1)[0]-outlines.eyes[0].upper[0][0])*pxPerUnit),
+    irisDiametersPx:face.eyes.map(e=>rounded(e.irisRadius*2*pxPerUnit)),
+    lipWidthPx:extent(outlines.mouth)};
+  // Diagnostic passes share the production skinned geometry. Inspect the
+  // deformed surface without the normal texture or baked complexion, then
+  // examine the covered eyeball through the actual game eyelid materials.
+  const surface=face.levels[0].mesh,skin=surface.material;
+  const clay=new T.MeshStandardMaterial({color:0xb7b4b0,side:T.DoubleSide,roughness:.68});
+  const normal=new T.MeshNormalMaterial({side:T.DoubleSide});
+  window.capture=({angle=0,shift=0,mode='beauty',blink=0,side=-1,gazeX=0})=>{
+   const detail=mode==='eye',study=mode==='clay'||mode==='normal';
+   surface.material=study?(mode==='clay'?clay:normal):skin;
+   if(mode!=='beauty'){
+    face.setExpression({blink,smile:.45,mouthOpen:0,gazeX,gazeY:0});
+    scene.updateMatrixWorld(true);
+    for(const l of rider.parts.headGraft.hairModules.levels)
+     for(const m of l.modules)m.visible=false;
+   }
+   if(study){
+    sun.position.set(.8*side,.35,.48);sun.intensity=3.1;sun.color.set(0xffffff);
+    ambient.intensity=.44;fill.intensity=.06;scene.environmentIntensity=.24;
+   }
+   const camera=new T.OrthographicCamera((shift-400.5)*span,(shift+323.5)*span,282*span,-442*span,.01,8);
+   if(detail||study){
+    const window=detail?[-128,128,48,-40]:[-172,172,88,-256];
+    [camera.left,camera.right,camera.top,camera.bottom]=window.map(x=>x*span);
+    camera.updateProjectionMatrix();
+    renderer.setSize(detail?1024:724,detail?352:724);
+   }
    camera.position.copy(point).add(new T.Vector3(Math.sin(angle),0,Math.cos(angle)).applyQuaternion(orientation));
    camera.up.set(0,1,0).applyQuaternion(orientation);camera.lookAt(point);
    renderer.render(scene,camera);
@@ -84,14 +121,31 @@ try{
    return {image:renderer.domElement.toDataURL().split(',')[1],eyes:face.eyes.map(e=>project(e.centre))};
   };
  },assets);
- for(const pose of [{name:'front',angle:0,shift:0},{name:'turn',angle:.64,shift:135},{name:'profile',angle:Math.PI/2,shift:220}]){
+ for(const pose of [{name:'front',angle:0,shift:0},{name:'turn',angle:.674,shift:126},{name:'profile',angle:Math.PI/2,shift:212}]){
   const {image,eyes}=await page.evaluate(p=>capture(p),pose);
   writeFileSync(path.join(out,pose.name+'.png'),Buffer.from(image,'base64'));
   report.poses.push({...pose,eyes});
  }
+ for(const pose of [{name:'open',mode:'eye'},{name:'glance',mode:'eye',gazeX:.105},
+  {name:'blink',mode:'eye',blink:.52},{name:'closed',mode:'eye',blink:1},
+  {name:'clay-left',mode:'clay',side:-1},{name:'clay-right',mode:'clay',side:1},
+  {name:'normals',mode:'normal'}]){
+  const {image}=await page.evaluate(p=>capture(p),pose);
+  const bytes=Buffer.from(image,'base64');
+  writeFileSync(path.join(out,pose.name+'.png'),bytes);
+  report.inspections.push({...pose,sha256:createHash('sha256').update(bytes).digest('hex')});
+ }
+ assert.equal(new Set(report.inspections.map(s=>s.sha256)).size,report.inspections.length);
+ report.proportions=await page.evaluate(()=>registered);
  const [a,b]=report.poses[0].eyes;
  report.frontEyeSeparation=Math.abs(a[0]-b[0]);
- assert(Math.abs(report.frontEyeSeparation-121)<1,'front camera registration');
+ // The head scale above is fixed before checking the independently drawn features.
+ assert(Math.abs(report.frontEyeSeparation-121)<1,'eye spacing relative to head width');
+ const {eyeWidthsPx,outerCanthiPx,irisDiametersPx,lipWidthPx}=report.proportions;
+ assert(eyeWidthsPx.every(w=>w>=62&&w<=67),'eye opening relative to head width');
+ assert(Math.abs(outerCanthiPx-192)<4,'outer canthi relative to head width');
+ assert(irisDiametersPx.every(w=>w>24&&w<28),'iris diameter relative to head width');
+ assert(Math.abs(lipWidthPx-112)<4,'mouth width relative to head width');
  assert.deepEqual(report.errors,[]);
  report.passed=true;
  writeFileSync(path.join(out,'camera.json'),JSON.stringify(report,null,2)+'\n');

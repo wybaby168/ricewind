@@ -1,0 +1,389 @@
+{
+  "passed": true,
+  "inputs": {
+    "base": "hinako-head-v17.glb",
+    "baseSHA256": "7d145cc599e31340d27677bd25d7d6c83d8c906e47d76b8edb14f29b9285b97b",
+    "candidate": "hinako-head-v18.glb",
+    "candidateSHA256": "02bf2d5affadb3d219c2f0a9d31c781918d2477652d7ad7867e7a8015af5905d"
+  },
+  "method": "Canonical rest meshes with coincident UV vertices welded. Reference directions are corner-angle-weighted unit triangle normals. Percentiles use a linear interpolation over cumulative incident area. Reversed vertices have a negative dot product with the geometric reference.",
+  "scope": "Baked vertex normals only. Does not evaluate animated eyelids, tangent-space maps, lighting, perceived likeness or frame rate.",
+  "levels": {
+    "high": {
+      "passed": true,
+      "checks": {
+        "unchangedUVs": true,
+        "noFlippedTriangles": true,
+        "neckBlendPositionsUnchanged": true,
+        "neckBlendNormalsUnchanged": true,
+        "unitNormals": true,
+        "weldedNormalContinuity": true,
+        "noReversedFaceNormals": true,
+        "faceP95Improves": true
+      },
+      "invertedTriangles": 0,
+      "protectedNeckVertices": 1097,
+      "maxDisplacementMM": 0.9600196678026349,
+      "before": {
+        "vertices": 20422,
+        "weldedVertices": 15830,
+        "triangles": 31568,
+        "maxUnitLengthError": 4.331353098407931e-08,
+        "maxUVSplitDelta": 0.0,
+        "regions": {
+          "face": {
+            "vertices": 5155,
+            "areaMM2": 34964.3364242352,
+            "p50Deg": 1.0514809820044853,
+            "p95Deg": 21.351852436761927,
+            "p99Deg": 50.98657062627352,
+            "maxDeg": 157.52385793417508,
+            "unweightedP95Deg": 57.41438041735816,
+            "reversedVertices": 23,
+            "reversedAreaFraction": 0.0001946004229433063
+          },
+          "lids": {
+            "vertices": 1693,
+            "areaMM2": 5809.546194405665,
+            "p50Deg": 0.3860451830679064,
+            "p95Deg": 3.1184904042328445,
+            "p99Deg": 11.563029099220513,
+            "maxDeg": 21.328412377030897,
+            "unweightedP95Deg": 2.58084873556051,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "underEyes": {
+            "vertices": 306,
+            "areaMM2": 2109.3546896661874,
+            "p50Deg": 1.6293995356794921,
+            "p95Deg": 19.753017496698206,
+            "p99Deg": 23.90300032957482,
+            "maxDeg": 26.918213645072925,
+            "unweightedP95Deg": 19.272944577132627,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "cheeks": {
+            "vertices": 174,
+            "areaMM2": 3820.3711544917387,
+            "p50Deg": 1.3125934713423597,
+            "p95Deg": 16.404395540265508,
+            "p99Deg": 24.201668671124654,
+            "maxDeg": 35.13702521777079,
+            "unweightedP95Deg": 24.149799576092246,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "chin": {
+            "vertices": 317,
+            "areaMM2": 6174.909065658337,
+            "p50Deg": 4.825893950710591,
+            "p95Deg": 17.260514854128257,
+            "p99Deg": 21.721738004564326,
+            "maxDeg": 24.478712430497733,
+            "unweightedP95Deg": 18.495749498146502,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "nose": {
+            "vertices": 774,
+            "areaMM2": 1891.4829129632053,
+            "p50Deg": 18.926516855831732,
+            "p95Deg": 63.73928151066187,
+            "p99Deg": 70.92651165758934,
+            "maxDeg": 112.47812484878403,
+            "unweightedP95Deg": 65.62916874681133,
+            "reversedVertices": 1,
+            "reversedAreaFraction": 0.0002679669142377929
+          },
+          "lips": {
+            "vertices": 904,
+            "areaMM2": 2265.1692775292804,
+            "p50Deg": 11.438167189622094,
+            "p95Deg": 56.42396816966985,
+            "p99Deg": 77.06028556715489,
+            "maxDeg": 157.52385793417508,
+            "unweightedP95Deg": 82.89993317128972,
+            "reversedVertices": 21,
+            "reversedAreaFraction": 0.002491665778594473
+          }
+        }
+      },
+      "after": {
+        "vertices": 20422,
+        "weldedVertices": 15830,
+        "triangles": 31568,
+        "maxUnitLengthError": 4.331353098407931e-08,
+        "maxUVSplitDelta": 0.0,
+        "regions": {
+          "face": {
+            "vertices": 5155,
+            "areaMM2": 34676.983379514204,
+            "p50Deg": 0.9542483888305588,
+            "p95Deg": 6.716255558245408,
+            "p99Deg": 21.33410353588645,
+            "maxDeg": 43.000001478575605,
+            "unweightedP95Deg": 25.672159516697658,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "lids": {
+            "vertices": 1693,
+            "areaMM2": 5806.432626668144,
+            "p50Deg": 0.10208322159862374,
+            "p95Deg": 1.4900817601813339,
+            "p99Deg": 4.728164904372906,
+            "maxDeg": 12.00000098280899,
+            "unweightedP95Deg": 2.2704443329493293,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "underEyes": {
+            "vertices": 306,
+            "areaMM2": 2118.9376538993697,
+            "p50Deg": 0.37036062320720736,
+            "p95Deg": 3.8019067504791026,
+            "p99Deg": 4.2532482777873035,
+            "maxDeg": 4.961994673612027,
+            "unweightedP95Deg": 3.8039171903708193,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "cheeks": {
+            "vertices": 172,
+            "areaMM2": 3775.962546698176,
+            "p50Deg": 1.072163555842893,
+            "p95Deg": 4.2680645678842595,
+            "p99Deg": 6.891411164232329,
+            "maxDeg": 12.211918297603026,
+            "unweightedP95Deg": 6.3869121981272245,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "chin": {
+            "vertices": 316,
+            "areaMM2": 6095.308129962006,
+            "p50Deg": 2.0062809988718,
+            "p95Deg": 5.471158431852911,
+            "p99Deg": 6.946239077951232,
+            "maxDeg": 10.375390146546808,
+            "unweightedP95Deg": 5.873610388089075,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "nose": {
+            "vertices": 772,
+            "areaMM2": 1801.688373520945,
+            "p50Deg": 3.204187457650563,
+            "p95Deg": 17.00000005750988,
+            "p99Deg": 24.360453010545946,
+            "maxDeg": 33.00000115531303,
+            "unweightedP95Deg": 19.6333825371301,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "lips": {
+            "vertices": 908,
+            "areaMM2": 2195.8118490551647,
+            "p50Deg": 5.506449114049496,
+            "p95Deg": 27.00313478816644,
+            "p99Deg": 41.0094341467259,
+            "maxDeg": 43.000001478575605,
+            "unweightedP95Deg": 42.94672499804574,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          }
+        }
+      }
+    },
+    "low": {
+      "passed": true,
+      "checks": {
+        "unchangedUVs": true,
+        "noFlippedTriangles": true,
+        "neckBlendPositionsUnchanged": true,
+        "neckBlendNormalsUnchanged": true,
+        "unitNormals": true,
+        "weldedNormalContinuity": true,
+        "noReversedFaceNormals": true,
+        "faceP95Improves": true
+      },
+      "invertedTriangles": 0,
+      "protectedNeckVertices": 1097,
+      "maxDisplacementMM": 0.9600196678026349,
+      "before": {
+        "vertices": 10877,
+        "weldedVertices": 7938,
+        "triangles": 15784,
+        "maxUnitLengthError": 4.331353098407931e-08,
+        "maxUVSplitDelta": 0.0,
+        "regions": {
+          "face": {
+            "vertices": 5155,
+            "areaMM2": 35231.321185708664,
+            "p50Deg": 1.032772401838267,
+            "p95Deg": 21.278982945395224,
+            "p99Deg": 50.950762353836936,
+            "maxDeg": 157.52385793417508,
+            "unweightedP95Deg": 57.41438041735816,
+            "reversedVertices": 23,
+            "reversedAreaFraction": 0.00019312573094330178
+          },
+          "lids": {
+            "vertices": 1693,
+            "areaMM2": 5809.546194405665,
+            "p50Deg": 0.3860451830679064,
+            "p95Deg": 3.1184904042328445,
+            "p99Deg": 11.563029099220513,
+            "maxDeg": 21.328412377030897,
+            "unweightedP95Deg": 2.58084873556051,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "underEyes": {
+            "vertices": 306,
+            "areaMM2": 2109.3546896661874,
+            "p50Deg": 1.6293995356794921,
+            "p95Deg": 19.753017496698206,
+            "p99Deg": 23.90300032957482,
+            "maxDeg": 26.918213645072925,
+            "unweightedP95Deg": 19.272944577132627,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "cheeks": {
+            "vertices": 174,
+            "areaMM2": 3820.3264972043044,
+            "p50Deg": 1.3125741795570844,
+            "p95Deg": 16.418224527761076,
+            "p99Deg": 24.201672841220304,
+            "maxDeg": 35.13702521777079,
+            "unweightedP95Deg": 24.149799576092246,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "chin": {
+            "vertices": 317,
+            "areaMM2": 6174.664585354529,
+            "p50Deg": 4.825956340381378,
+            "p95Deg": 17.26054234568712,
+            "p99Deg": 21.72177677993368,
+            "maxDeg": 24.478712430497733,
+            "unweightedP95Deg": 18.495749498146502,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "nose": {
+            "vertices": 774,
+            "areaMM2": 1891.4829129632053,
+            "p50Deg": 18.926516855831732,
+            "p95Deg": 63.73928151066187,
+            "p99Deg": 70.92651165758934,
+            "maxDeg": 112.47812484878403,
+            "unweightedP95Deg": 65.62916874681133,
+            "reversedVertices": 1,
+            "reversedAreaFraction": 0.0002679669142377929
+          },
+          "lips": {
+            "vertices": 904,
+            "areaMM2": 2265.1692775292804,
+            "p50Deg": 11.438167189622094,
+            "p95Deg": 56.42396816966985,
+            "p99Deg": 77.06028556715489,
+            "maxDeg": 157.52385793417508,
+            "unweightedP95Deg": 82.89993317128972,
+            "reversedVertices": 21,
+            "reversedAreaFraction": 0.002491665778594473
+          }
+        }
+      },
+      "after": {
+        "vertices": 10877,
+        "weldedVertices": 7938,
+        "triangles": 15784,
+        "maxUnitLengthError": 4.331353098407931e-08,
+        "maxUVSplitDelta": 0.0,
+        "regions": {
+          "face": {
+            "vertices": 5155,
+            "areaMM2": 34943.9567703905,
+            "p50Deg": 0.9634468352788136,
+            "p95Deg": 6.696937583780591,
+            "p99Deg": 21.299634619915597,
+            "maxDeg": 43.00000214126699,
+            "unweightedP95Deg": 25.67215726102706,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "lids": {
+            "vertices": 1693,
+            "areaMM2": 5806.432626668144,
+            "p50Deg": 0.10208322159862374,
+            "p95Deg": 1.4900817601813339,
+            "p99Deg": 4.728164904372906,
+            "maxDeg": 12.00000098280899,
+            "unweightedP95Deg": 2.2704443329493293,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "underEyes": {
+            "vertices": 306,
+            "areaMM2": 2118.9376538993697,
+            "p50Deg": 0.37036062320720736,
+            "p95Deg": 3.8019067504791026,
+            "p99Deg": 4.2532482777873035,
+            "maxDeg": 4.961994673612027,
+            "unweightedP95Deg": 3.8039171903708193,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "cheeks": {
+            "vertices": 172,
+            "areaMM2": 3775.9137425296467,
+            "p50Deg": 1.0720351165641089,
+            "p95Deg": 4.268147385162269,
+            "p99Deg": 6.891512317691766,
+            "maxDeg": 12.211917049704711,
+            "unweightedP95Deg": 6.386936133638363,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "chin": {
+            "vertices": 316,
+            "areaMM2": 6095.062610766514,
+            "p50Deg": 2.0065360910388295,
+            "p95Deg": 5.471201962717894,
+            "p99Deg": 6.946249843886326,
+            "maxDeg": 10.375390146546808,
+            "unweightedP95Deg": 5.873610388089075,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "nose": {
+            "vertices": 772,
+            "areaMM2": 1801.688373520945,
+            "p50Deg": 3.204187457650563,
+            "p95Deg": 17.00000005750988,
+            "p99Deg": 24.360453010545946,
+            "maxDeg": 33.00000115531303,
+            "unweightedP95Deg": 19.6333825371301,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          },
+          "lips": {
+            "vertices": 908,
+            "areaMM2": 2195.8118490551647,
+            "p50Deg": 5.506449114049496,
+            "p95Deg": 27.0031348323033,
+            "p99Deg": 41.009434588213495,
+            "maxDeg": 43.00000214126699,
+            "unweightedP95Deg": 42.9467253739641,
+            "reversedVertices": 0,
+            "reversedAreaFraction": 0.0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "blender": "5.2.1 LTS",
+  "curves": {
+    "fringe": 42,
+    "side-left": 9,
+    "side-right": 9,
+    "rear": 13
+  },
+  "total": 73,
+  "samplesPerCurve": 33,
+  "sha256": "3ab5f0a615bffbb80c40b7c759dca0e8f889cc8e8d1288405e4fc5cfe0be705d",
+  "gameHairSHA256": "91b2527bca5aca8274d10752cbe6bdb914443e6bba4ee0111e0b356932cab183"
+}

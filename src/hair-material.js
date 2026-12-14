@@ -130,22 +130,22 @@ window.createHinakoFibreMap=function(T){
  const smooth=x=>{x=saturate(x);return x*x*(3-2*x);};
  for(let i=0;i<data.length;i+=4){data[i]=183;data[i+1]=179;data[i+2]=175;}
  for(let tile=0;tile<8;tile++){
-  const layer=tile>>1,count=[167,103,42,13][layer];
+  const layer=tile>>1,count=[167,98,39,11][layer];
   for(let i=0;i<count;i++){
    const u=(i+random())/count,base=6+(stripe-12)*u;
    // Vary length within each lock. Shorter neighbours break up the
    // silhouette below the temples, while narrow wisp tips extend farther.
-   const edge=4*u*(1-u),taper=[.106,.093,.088,.085][layer];
+   const edge=4*u*(1-u),taper=[.125,.108,.096,.080][layer];
    const stop=.998-taper*(.11+.75*random()+.54*(1-edge));
    const phase=random()*Math.PI*2,curl=(random()-.5)*.14,drift=random()-.5;
-   const tone=125+random()*97+22*Math.sin(u*18+tile);
-   const radius=[1.67,1.30,.98,1.21][layer]*(.70+random()*.58);
-   const strength=(.82+.18*random())*(.40+.60*smooth(edge*2.17));
+   const tone=124+random()*100+24*Math.sin(u*23+tile);
+   const radius=[1.67,1.20,1.02,1.33][layer]*(.70+random()*.58);
+   const strength=(.82+.18*random())*(.30+.70*smooth(edge*1.78));
    for(let y=1;y<height;y++){
     const t=y/(height-1),v=t/stop;
     if(v>=1)break;
-    const p=base+Math.sin(t*4+phase)*1.68+stripe*curl*t*t
-       +3.4*Math.sin(3.5*t+tile+u*9)+drift*3*Math.sin(6*t+phase);
+    const p=base+Math.sin(t*4+phase)*1.83+stripe*curl*t*t
+       +4.3*Math.sin(4.1*t+tile+u*9)+drift*3*Math.sin(6*t+phase);
     const span=radius*(1-.93*smooth((v-.78)/.22));
     const coverage=strength*smooth(t*58)*smooth((1-v)*14);
     for(let x=Math.max(2,Math.floor(p-span));x<=Math.min(stripe-3,Math.ceil(p+span));x++){
@@ -169,7 +169,7 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
  // One blended pass per module. Guides are emitted from the inside out
  // and write depth. Tiny coverages must not hide the next layer, even
  // when the GPU has no multisampled framebuffer.
- const m=new T.MeshPhysicalMaterial({color:atlas?0x493936:0x291d1b,roughness:.47,metalness:0,anisotropy:.55,clearcoat:0,specularIntensity:.48,side:T.DoubleSide,vertexColors:!!atlas,transparent:true,forceSinglePass:true});
+ const m=new T.MeshPhysicalMaterial({color:atlas?0x463735:0x291d1b,roughness:.47,metalness:0,anisotropy:.55,clearcoat:0,specularIntensity:.48,side:T.DoubleSide,vertexColors:!!atlas,transparent:true,forceSinglePass:true});
  if(atlas)m.color.multiplyScalar(3);
  m.name=atlas?'阳菜子 · 轻透栗发 · '+lod:'阳菜子 · 发根层 · '+lod;
  m.hinakoFibreMap=atlas;
@@ -199,23 +199,23 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
     float layer=floor(vHinakoLock.x*4.);
     float tail=smoothstep(.76,1.,vHinakoLock.y);
     float body=1.-smoothstep(.66,.88,vHinakoLock.y);
-    float coverage=min(1.,fibres.a*(1.34-.106*layer-.42*tail));
+    float coverage=min(1.,fibres.a*(1.32-.083*layer-.43*tail));
     coverage=mix(coverage,smoothstep(.04,.87,fibres.a),body*.48);
-    coverage*=smoothstep(.012,.105,coverage);
-    if(coverage<.012) discard;
+    coverage*=vHinakoFlow.w*smoothstep(.012,.105,coverage);
+    if(coverage<.025) discard;
     diffuseColor.a=coverage;
-    diffuseColor.rgb*=fibres.rgb*vec3(1.16,1.13,1.04);
-    float grain=(fibres.g-0.47)*(1.-.55*unresolved);
-    diffuseColor.rgb*=vec3(1.0)+grain*vec3(.76,.65,.57);`:`float grain=0.;
+    diffuseColor.rgb*=fibres.rgb*vec3(1.15,1.11,1.06);
+    float grain=(fibres.g-0.47)*(1.-.61*unresolved);
+    diffuseColor.rgb*=vec3(1.0)+grain*vec3(.89,.76,.59);`:`float grain=0.;
     diffuseColor.a=vHinakoLock.x;
-    if(diffuseColor.a<.025)discard;`}
-    diffuseColor.rgb*=vHinakoFlow.w;`)
+    if(diffuseColor.a<.025)discard;
+    diffuseColor.rgb*=vHinakoFlow.w;`}`)
    .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-    roughnessFactor=clamp(roughnessFactor-0.25*grain,0.38,0.65);`)
+    roughnessFactor=clamp(roughnessFactor-0.29*grain,0.38,0.65);`)
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-    normal=normalize(normal+cross(normal,vHinakoFlow.xyz)*(grain*0.22));`)
+    normal=normalize(normal+cross(normal,vHinakoFlow.xyz)*(grain*0.30));`)
    .replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
-    material.specularColor=vec3(0.018,0.0165,0.016);
+    material.specularColor=vec3(0.0155,0.014,0.0135);
     material.specularF90=0.45;
     #ifdef USE_ANISOTROPY
      vec3 fibreT=vHinakoFlow.xyz-normal*dot(normal,vHinakoFlow.xyz);
@@ -227,17 +227,20 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
      vec3 halfLight=directionalLights[0].direction+geometryViewDir;
      halfLight*=inversesqrt(max(0.0001,dot(halfLight,halfLight)));
      float incidence=dot(fibreT,halfLight)+0.173*grain;
-     float mainGlint=exp2(-63.0*pow2(incidence+0.068));
+     float mainGlint=exp2(-82.0*pow2(incidence+0.068));
      float warmGlint=exp2(-48.0*pow2(incidence-0.180));
-     vec3 sheen=(mainGlint*vec3(1.62,2.05,2.87)+warmGlint*vec3(1.0,0.87,0.83));
+     vec3 sheen=(mainGlint*vec3(2.11,2.65,3.78)+warmGlint*vec3(1.33,1.08,.96));
      // Fibre tips catch warm light against the sky. Scale the rim by
      // actual irradiance instead of adding a constant halo in the dark.
      float edge=pow2(1.0-max(0.0,dot(normal,geometryViewDir)));
-     vec3 rim=edge*vec3(3.08,1.83,1.09);
-     reflectedLight.directSpecular+=reflectedLight.directDiffuse*(sheen+rim)*(1.0+grain*1.35);
+     vec3 rim=edge*vec3(4.35,2.70,1.62);
+     // Diffuse skylight reaches the outward strands on the unlit side.
+     vec3 sky=reflectedLight.indirectDiffuse;
+     reflectedLight.directSpecular+=((reflectedLight.directDiffuse+sky*.31)*sheen+
+        (reflectedLight.directDiffuse+sky*.41)*rim)*(1.0+grain*1.35);
     #endif`);
  };
- m.customProgramCacheKey=()=>atlas?'hinako-chestnut-v15':'hinako-roots-v14';
+ m.customProgramCacheKey=()=>atlas?'hinako-chestnut-v18':'hinako-roots-v14';
  m.userData.hinakoHair={lod,anisotropy:m.anisotropy,roughness:m.roughness,attribute:'hinakoHairData',version:14,independentMesh:true,faceAtlasUsed:false,proceduralStrandUV:!!atlas,groomVolumeNormalTwoSided:true};return m;
 };
 })();

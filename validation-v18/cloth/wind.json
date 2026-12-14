@@ -1,0 +1,1300 @@
+{
+  "artVersion": 18,
+  "sourceSHA256": {
+    "secondary-motion.js": "a8f2dad2dd04248d689d7e1267dcaf30fac3574a64793a78a660f260ac9db237",
+    "meshy-character.js": "79761cc75bdfc5638a82a0e14460003d01f40f5b481456925e0ab825667468c7",
+    "assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd"
+  },
+  "checks": [
+    {
+      "name": "standing freezes at dt=0",
+      "passed": true
+    },
+    {
+      "name": "standing wind follows world heading",
+      "passed": true
+    },
+    {
+      "name": "standing tie and collar respond on both sides",
+      "passed": true
+    },
+    {
+      "name": "standing wave travels from waist to hem",
+      "passed": true
+    },
+    {
+      "name": "standing halts and settles",
+      "passed": true
+    },
+    {
+      "name": "standing keeps anchors and seams attached",
+      "passed": true
+    },
+    {
+      "name": "low freezes at dt=0",
+      "passed": true
+    },
+    {
+      "name": "low wind follows world heading",
+      "passed": true
+    },
+    {
+      "name": "low tie and collar respond on both sides",
+      "passed": true
+    },
+    {
+      "name": "low wave travels from waist to hem",
+      "passed": true
+    },
+    {
+      "name": "low halts and settles",
+      "passed": true
+    },
+    {
+      "name": "low keeps anchors and seams attached",
+      "passed": true
+    },
+    {
+      "name": "turned freezes at dt=0",
+      "passed": true
+    },
+    {
+      "name": "turned wind follows world heading",
+      "passed": true
+    },
+    {
+      "name": "turned tie and collar respond on both sides",
+      "passed": true
+    },
+    {
+      "name": "turned wave travels from waist to hem",
+      "passed": true
+    },
+    {
+      "name": "turned halts and settles",
+      "passed": true
+    },
+    {
+      "name": "turned keeps anchors and seams attached",
+      "passed": true
+    },
+    {
+      "name": "Responds consistently at lower sample rates",
+      "passed": true
+    },
+    {
+      "name": "Wind animation is present on the red tails",
+      "passed": true
+    },
+    {
+      "name": "walk thigh contact and coverage",
+      "passed": true
+    },
+    {
+      "name": "run thigh contact and coverage",
+      "passed": true
+    },
+    {
+      "name": "ride thigh contact and coverage",
+      "passed": true
+    },
+    {
+      "name": "Wind does not displace the hem beyond 30 mm",
+      "passed": true
+    }
+  ],
+  "tieVertices": 228,
+  "probes": {
+    "hem": 945,
+    "mid": 921,
+    "waist": 346,
+    "tie": 23,
+    "knot": 6,
+    "collar": 182
+  },
+  "scenarios": {
+    "standing": {
+      "quality": "high",
+      "hz": 60,
+      "heading": 0,
+      "updates": 450,
+      "rightMm": {
+        "hem": 18.425,
+        "tie": 19.002,
+        "collar": 11.614
+      },
+      "leftMm": {
+        "hem": -15.378,
+        "tie": -15.419,
+        "collar": -9.788
+      },
+      "tailwindMm": 17.039,
+      "headwindMm": -16.941,
+      "reversalMs": {
+        "mid": 233.333,
+        "hem": 350,
+        "tie": 250
+      },
+      "restMm": {
+        "t": 7.5,
+        "hem": 0,
+        "fore": 0,
+        "mid": 0,
+        "tie": 0,
+        "collar": 0
+      },
+      "anchorDriftMm": 0,
+      "seamErrorMm": 0,
+      "rippleMm": 9.362
+    },
+    "low": {
+      "quality": "low",
+      "hz": 30,
+      "heading": 0,
+      "updates": 150,
+      "rightMm": {
+        "hem": 18.434,
+        "tie": 18.935,
+        "collar": 11.586
+      },
+      "leftMm": {
+        "hem": -15.366,
+        "tie": -15.37,
+        "collar": -9.831
+      },
+      "tailwindMm": 17.09,
+      "headwindMm": -16.904,
+      "reversalMs": {
+        "mid": 233.333,
+        "hem": 333.333,
+        "tie": 233.333
+      },
+      "restMm": {
+        "t": 7.5,
+        "hem": 0,
+        "fore": 0,
+        "mid": 0,
+        "tie": 0,
+        "collar": 0
+      },
+      "anchorDriftMm": 0,
+      "seamErrorMm": 0,
+      "rippleMm": 9.207
+    },
+    "turned": {
+      "quality": "medium",
+      "hz": 60,
+      "heading": 3.141592653589793,
+      "updates": 225,
+      "rightMm": {
+        "hem": -18.622,
+        "tie": -16.942,
+        "collar": -11.449
+      },
+      "leftMm": {
+        "hem": 15.311,
+        "tie": 14.722,
+        "collar": 9.226
+      },
+      "tailwindMm": -15.951,
+      "headwindMm": 17.985,
+      "reversalMs": {
+        "mid": 250,
+        "hem": 350,
+        "tie": 250
+      },
+      "restMm": {
+        "t": 7.5,
+        "hem": 0,
+        "fore": 0,
+        "mid": 0,
+        "tie": 0,
+        "collar": 0
+      },
+      "anchorDriftMm": 0,
+      "seamErrorMm": 0,
+      "rippleMm": 10.691
+    }
+  },
+  "motion": [
+    {
+      "mode": "walk",
+      "speed": 1.55,
+      "vertices": 132400,
+      "rays": 160,
+      "coverageFailures": 0,
+      "maxPenetrationMm": 1.774,
+      "peakWindMm": 30,
+      "medianCpuPoseMs": 5.104
+    },
+    {
+      "mode": "run",
+      "speed": 3.05,
+      "vertices": 132400,
+      "rays": 160,
+      "coverageFailures": 0,
+      "maxPenetrationMm": 0,
+      "peakWindMm": 30,
+      "medianCpuPoseMs": 5.43
+    },
+    {
+      "mode": "ride",
+      "speed": 7.5,
+      "vertices": 132400,
+      "rays": 0,
+      "coverageFailures": 0,
+      "maxPenetrationMm": 0,
+      "peakWindMm": 30,
+      "medianCpuPoseMs": 5.264
+    }
+  ],
+  "sampledTrajectory": [
+    {
+      "t": 1.017,
+      "hem": 0,
+      "fore": 0,
+      "mid": 0.004,
+      "tie": 0,
+      "collar": 0
+    },
+    {
+      "t": 1.067,
+      "hem": 0.008,
+      "fore": 0,
+      "mid": 0.163,
+      "tie": 0.05,
+      "collar": 0.026
+    },
+    {
+      "t": 1.117,
+      "hem": 0.138,
+      "fore": 0,
+      "mid": 0.784,
+      "tie": 0.724,
+      "collar": 0.31
+    },
+    {
+      "t": 1.167,
+      "hem": 0.811,
+      "fore": 0.013,
+      "mid": 1.825,
+      "tie": 3.686,
+      "collar": 1.264
+    },
+    {
+      "t": 1.217,
+      "hem": 2.583,
+      "fore": 0.072,
+      "mid": 2.929,
+      "tie": 10.435,
+      "collar": 2.918
+    },
+    {
+      "t": 1.267,
+      "hem": 5.579,
+      "fore": 0.202,
+      "mid": 3.805,
+      "tie": 18.639,
+      "collar": 4.718
+    },
+    {
+      "t": 1.317,
+      "hem": 9.243,
+      "fore": 0.346,
+      "mid": 4.379,
+      "tie": 22.287,
+      "collar": 6.063
+    },
+    {
+      "t": 1.367,
+      "hem": 12.711,
+      "fore": 0.392,
+      "mid": 4.71,
+      "tie": 21.907,
+      "collar": 6.903
+    },
+    {
+      "t": 1.417,
+      "hem": 15.324,
+      "fore": 0.304,
+      "mid": 4.88,
+      "tie": 18.994,
+      "collar": 7.707
+    },
+    {
+      "t": 1.467,
+      "hem": 16.881,
+      "fore": 0.151,
+      "mid": 4.949,
+      "tie": 16.089,
+      "collar": 8.955
+    },
+    {
+      "t": 1.517,
+      "hem": 17.563,
+      "fore": 0.027,
+      "mid": 4.946,
+      "tie": 14.763,
+      "collar": 10.718
+    },
+    {
+      "t": 1.567,
+      "hem": 17.715,
+      "fore": 0.002,
+      "mid": 4.893,
+      "tie": 14.503,
+      "collar": 12.6
+    },
+    {
+      "t": 1.617,
+      "hem": 17.658,
+      "fore": 0.098,
+      "mid": 4.814,
+      "tie": 14.39,
+      "collar": 13.989
+    },
+    {
+      "t": 1.667,
+      "hem": 17.591,
+      "fore": 0.305,
+      "mid": 4.739,
+      "tie": 14.424,
+      "collar": 14.401
+    },
+    {
+      "t": 1.717,
+      "hem": 17.615,
+      "fore": 0.571,
+      "mid": 4.699,
+      "tie": 15.655,
+      "collar": 13.759
+    },
+    {
+      "t": 1.767,
+      "hem": 17.734,
+      "fore": 0.81,
+      "mid": 4.707,
+      "tie": 18.8,
+      "collar": 12.439
+    },
+    {
+      "t": 1.817,
+      "hem": 17.918,
+      "fore": 0.933,
+      "mid": 4.76,
+      "tie": 21.355,
+      "collar": 11.062
+    },
+    {
+      "t": 1.867,
+      "hem": 18.123,
+      "fore": 0.891,
+      "mid": 4.837,
+      "tie": 22.182,
+      "collar": 10.129
+    },
+    {
+      "t": 1.917,
+      "hem": 18.321,
+      "fore": 0.694,
+      "mid": 4.908,
+      "tie": 22.115,
+      "collar": 9.762
+    },
+    {
+      "t": 1.967,
+      "hem": 18.51,
+      "fore": 0.407,
+      "mid": 4.954,
+      "tie": 18.218,
+      "collar": 9.724
+    },
+    {
+      "t": 2.017,
+      "hem": 18.693,
+      "fore": 0.128,
+      "mid": 4.97,
+      "tie": 14.017,
+      "collar": 9.731
+    },
+    {
+      "t": 2.067,
+      "hem": 18.848,
+      "fore": -0.047,
+      "mid": 4.969,
+      "tie": 12.955,
+      "collar": 9.775
+    },
+    {
+      "t": 2.117,
+      "hem": 18.924,
+      "fore": -0.053,
+      "mid": 4.969,
+      "tie": 14.723,
+      "collar": 10.16
+    },
+    {
+      "t": 2.167,
+      "hem": 18.87,
+      "fore": 0.121,
+      "mid": 4.981,
+      "tie": 17.077,
+      "collar": 11.194
+    },
+    {
+      "t": 2.217,
+      "hem": 18.68,
+      "fore": 0.432,
+      "mid": 5.005,
+      "tie": 18.66,
+      "collar": 12.789
+    },
+    {
+      "t": 2.267,
+      "hem": 18.416,
+      "fore": 0.774,
+      "mid": 5.03,
+      "tie": 20.056,
+      "collar": 14.358
+    },
+    {
+      "t": 2.317,
+      "hem": 18.19,
+      "fore": 1.017,
+      "mid": 5.044,
+      "tie": 22.026,
+      "collar": 15.127
+    },
+    {
+      "t": 2.367,
+      "hem": 18.077,
+      "fore": 1.059,
+      "mid": 5.039,
+      "tie": 22.083,
+      "collar": 14.649
+    },
+    {
+      "t": 2.417,
+      "hem": 18.222,
+      "fore": 0.914,
+      "mid": 5.015,
+      "tie": 21.532,
+      "collar": 13.104
+    },
+    {
+      "t": 2.467,
+      "hem": 18.503,
+      "fore": 0.63,
+      "mid": 4.976,
+      "tie": 19.891,
+      "collar": 11.174
+    },
+    {
+      "t": 2.517,
+      "hem": 18.781,
+      "fore": 0.322,
+      "mid": 4.927,
+      "tie": 15.488,
+      "collar": 9.673
+    },
+    {
+      "t": 2.567,
+      "hem": 18.905,
+      "fore": 0.144,
+      "mid": 4.825,
+      "tie": 13.079,
+      "collar": 9.05
+    },
+    {
+      "t": 2.617,
+      "hem": 18.917,
+      "fore": 0.007,
+      "mid": 4.328,
+      "tie": 11.462,
+      "collar": 8.672
+    },
+    {
+      "t": 2.667,
+      "hem": 18.5,
+      "fore": -0.088,
+      "mid": 2.97,
+      "tie": 9.85,
+      "collar": 8.16
+    },
+    {
+      "t": 2.717,
+      "hem": 16.781,
+      "fore": -0.1,
+      "mid": 0.895,
+      "tie": 6.091,
+      "collar": 6.816
+    },
+    {
+      "t": 2.767,
+      "hem": 12.881,
+      "fore": -0.048,
+      "mid": -1.216,
+      "tie": -1.956,
+      "collar": 4.125
+    },
+    {
+      "t": 2.817,
+      "hem": 6.863,
+      "fore": 0.001,
+      "mid": -2.787,
+      "tie": -9.65,
+      "collar": 0.386
+    },
+    {
+      "t": 2.867,
+      "hem": -0.089,
+      "fore": 0.022,
+      "mid": -3.674,
+      "tie": -12.488,
+      "collar": -3.429
+    },
+    {
+      "t": 2.917,
+      "hem": -6.405,
+      "fore": 0.12,
+      "mid": -4.058,
+      "tie": -13.05,
+      "collar": -6.202
+    },
+    {
+      "t": 2.967,
+      "hem": -11.099,
+      "fore": 0.36,
+      "mid": -4.162,
+      "tie": -13.019,
+      "collar": -7.725
+    },
+    {
+      "t": 3.017,
+      "hem": -13.951,
+      "fore": 0.565,
+      "mid": -4.143,
+      "tie": -12.885,
+      "collar": -8.275
+    },
+    {
+      "t": 3.067,
+      "hem": -15.368,
+      "fore": 0.636,
+      "mid": -4.085,
+      "tie": -12.788,
+      "collar": -8.198
+    },
+    {
+      "t": 3.117,
+      "hem": -15.922,
+      "fore": 0.57,
+      "mid": -4.026,
+      "tie": -13.019,
+      "collar": -7.835
+    },
+    {
+      "t": 3.167,
+      "hem": -16.068,
+      "fore": 0.414,
+      "mid": -3.981,
+      "tie": -13.971,
+      "collar": -7.498
+    },
+    {
+      "t": 3.217,
+      "hem": -16.069,
+      "fore": 0.221,
+      "mid": -3.956,
+      "tie": -15.767,
+      "collar": -7.428
+    },
+    {
+      "t": 3.267,
+      "hem": -16.032,
+      "fore": 0.039,
+      "mid": -3.956,
+      "tie": -18.011,
+      "collar": -7.769
+    },
+    {
+      "t": 3.317,
+      "hem": -15.979,
+      "fore": -0.101,
+      "mid": -3.976,
+      "tie": -19.88,
+      "collar": -8.529
+    },
+    {
+      "t": 3.367,
+      "hem": -15.898,
+      "fore": -0.179,
+      "mid": -4.01,
+      "tie": -20.507,
+      "collar": -9.587
+    },
+    {
+      "t": 3.417,
+      "hem": -15.772,
+      "fore": -0.187,
+      "mid": -4.05,
+      "tie": -19.454,
+      "collar": -10.715
+    },
+    {
+      "t": 3.467,
+      "hem": -15.601,
+      "fore": -0.128,
+      "mid": -4.086,
+      "tie": -16.987,
+      "collar": -11.652
+    },
+    {
+      "t": 3.517,
+      "hem": -15.398,
+      "fore": -0.012,
+      "mid": -4.11,
+      "tie": -13.984,
+      "collar": -12.177
+    },
+    {
+      "t": 3.567,
+      "hem": -15.192,
+      "fore": 0.138,
+      "mid": -4.117,
+      "tie": -11.524,
+      "collar": -12.176
+    },
+    {
+      "t": 3.617,
+      "hem": -15.018,
+      "fore": 0.296,
+      "mid": -4.108,
+      "tie": -10.374,
+      "collar": -11.678
+    },
+    {
+      "t": 3.667,
+      "hem": -14.905,
+      "fore": 0.433,
+      "mid": -4.084,
+      "tie": -10.668,
+      "collar": -10.837
+    },
+    {
+      "t": 3.717,
+      "hem": -14.871,
+      "fore": 0.526,
+      "mid": -4.052,
+      "tie": -11.934,
+      "collar": -9.878
+    },
+    {
+      "t": 3.767,
+      "hem": -14.921,
+      "fore": 0.555,
+      "mid": -4.018,
+      "tie": -13.455,
+      "collar": -9.024
+    },
+    {
+      "t": 3.817,
+      "hem": -15.042,
+      "fore": 0.512,
+      "mid": -3.99,
+      "tie": -14.704,
+      "collar": -8.421
+    },
+    {
+      "t": 3.867,
+      "hem": -15.21,
+      "fore": 0.401,
+      "mid": -3.973,
+      "tie": -15.6,
+      "collar": -8.111
+    },
+    {
+      "t": 3.917,
+      "hem": -15.394,
+      "fore": 0.243,
+      "mid": -3.97,
+      "tie": -16.425,
+      "collar": -8.033
+    },
+    {
+      "t": 3.967,
+      "hem": -15.564,
+      "fore": 0.068,
+      "mid": -3.981,
+      "tie": -17.472,
+      "collar": -8.077
+    },
+    {
+      "t": 4.017,
+      "hem": -15.701,
+      "fore": -0.082,
+      "mid": -4.002,
+      "tie": -18.662,
+      "collar": -8.144
+    },
+    {
+      "t": 4.067,
+      "hem": -15.795,
+      "fore": -0.174,
+      "mid": -3.997,
+      "tie": -19.469,
+      "collar": -8.201
+    },
+    {
+      "t": 4.117,
+      "hem": -15.837,
+      "fore": -0.154,
+      "mid": -3.827,
+      "tie": -19.198,
+      "collar": -8.24
+    },
+    {
+      "t": 4.167,
+      "hem": -15.697,
+      "fore": 0.21,
+      "mid": -3.354,
+      "tie": -16.635,
+      "collar": -8.176
+    },
+    {
+      "t": 4.217,
+      "hem": -15.08,
+      "fore": 1.302,
+      "mid": -2.619,
+      "tie": -11.522,
+      "collar": -7.857
+    },
+    {
+      "t": 4.267,
+      "hem": -13.689,
+      "fore": 3.338,
+      "mid": -1.815,
+      "tie": -5.153,
+      "collar": -7.225
+    },
+    {
+      "t": 4.317,
+      "hem": -11.484,
+      "fore": 6.115,
+      "mid": -1.134,
+      "tie": 0.577,
+      "collar": -6.442
+    },
+    {
+      "t": 4.367,
+      "hem": -8.764,
+      "fore": 9.113,
+      "mid": -0.659,
+      "tie": 3.269,
+      "collar": -5.743
+    },
+    {
+      "t": 4.417,
+      "hem": -6.006,
+      "fore": 11.777,
+      "mid": -0.37,
+      "tie": 2.298,
+      "collar": -5.097
+    },
+    {
+      "t": 4.467,
+      "hem": -3.62,
+      "fore": 13.754,
+      "mid": -0.201,
+      "tie": -0.569,
+      "collar": -4.146
+    },
+    {
+      "t": 4.517,
+      "hem": -1.81,
+      "fore": 14.991,
+      "mid": -0.091,
+      "tie": -2.964,
+      "collar": -2.592
+    },
+    {
+      "t": 4.567,
+      "hem": -0.594,
+      "fore": 15.67,
+      "mid": -0.004,
+      "tie": -3.682,
+      "collar": -0.562
+    },
+    {
+      "t": 4.617,
+      "hem": 0.086,
+      "fore": 16.052,
+      "mid": 0.071,
+      "tie": -3.28,
+      "collar": 1.358
+    },
+    {
+      "t": 4.667,
+      "hem": 0.323,
+      "fore": 16.355,
+      "mid": 0.123,
+      "tie": -2.874,
+      "collar": 2.482
+    },
+    {
+      "t": 4.717,
+      "hem": 0.244,
+      "fore": 16.701,
+      "mid": 0.139,
+      "tie": -2.235,
+      "collar": 2.498
+    },
+    {
+      "t": 4.767,
+      "hem": 0.015,
+      "fore": 17.12,
+      "mid": 0.118,
+      "tie": 0.048,
+      "collar": 1.696
+    },
+    {
+      "t": 4.817,
+      "hem": -0.188,
+      "fore": 17.575,
+      "mid": 0.079,
+      "tie": 3.934,
+      "collar": 0.704
+    },
+    {
+      "t": 4.867,
+      "hem": -0.255,
+      "fore": 17.968,
+      "mid": 0.053,
+      "tie": 6.534,
+      "collar": -0.055
+    },
+    {
+      "t": 4.917,
+      "hem": -0.179,
+      "fore": 18.296,
+      "mid": 0.055,
+      "tie": 4.828,
+      "collar": -0.646
+    },
+    {
+      "t": 4.967,
+      "hem": -0.025,
+      "fore": 18.443,
+      "mid": 0.079,
+      "tie": -0.457,
+      "collar": -1.361
+    },
+    {
+      "t": 5.017,
+      "hem": 0.122,
+      "fore": 18.445,
+      "mid": 0.099,
+      "tie": -4.89,
+      "collar": -2.158
+    },
+    {
+      "t": 5.067,
+      "hem": 0.192,
+      "fore": 18.443,
+      "mid": 0.098,
+      "tie": -5.939,
+      "collar": -2.526
+    },
+    {
+      "t": 5.117,
+      "hem": 0.257,
+      "fore": 18.34,
+      "mid": 0.075,
+      "tie": -5.491,
+      "collar": -2.664
+    },
+    {
+      "t": 5.167,
+      "hem": 0.322,
+      "fore": 17.769,
+      "mid": 0.03,
+      "tie": -2.988,
+      "collar": -2.141
+    },
+    {
+      "t": 5.217,
+      "hem": 0.363,
+      "fore": 15.783,
+      "mid": -0.019,
+      "tie": -0.428,
+      "collar": -0.835
+    },
+    {
+      "t": 5.267,
+      "hem": 0.316,
+      "fore": 11.448,
+      "mid": -0.072,
+      "tie": 0.193,
+      "collar": 0.16
+    },
+    {
+      "t": 5.317,
+      "hem": 0.174,
+      "fore": 5.06,
+      "mid": -0.121,
+      "tie": 1.538,
+      "collar": 0.528
+    },
+    {
+      "t": 5.367,
+      "hem": 0.057,
+      "fore": -1.954,
+      "mid": -0.105,
+      "tie": 3.74,
+      "collar": 1.434
+    },
+    {
+      "t": 5.417,
+      "hem": 0.041,
+      "fore": -8.032,
+      "mid": -0.036,
+      "tie": 5.216,
+      "collar": 1.777
+    },
+    {
+      "t": 5.467,
+      "hem": -0.136,
+      "fore": -12.259,
+      "mid": 0.042,
+      "tie": 3.569,
+      "collar": 0.783
+    },
+    {
+      "t": 5.517,
+      "hem": -0.422,
+      "fore": -14.862,
+      "mid": 0.085,
+      "tie": -1.181,
+      "collar": -0.705
+    },
+    {
+      "t": 5.567,
+      "hem": -0.64,
+      "fore": -16.277,
+      "mid": 0.077,
+      "tie": -5.881,
+      "collar": -1.714
+    },
+    {
+      "t": 5.617,
+      "hem": -0.66,
+      "fore": -16.908,
+      "mid": 0.029,
+      "tie": -6.947,
+      "collar": -1.988
+    },
+    {
+      "t": 5.667,
+      "hem": -0.502,
+      "fore": -17.618,
+      "mid": -0.036,
+      "tie": -3.865,
+      "collar": -1.853
+    },
+    {
+      "t": 5.717,
+      "hem": -0.26,
+      "fore": -17.827,
+      "mid": -0.097,
+      "tie": 0.637,
+      "collar": -1.665
+    },
+    {
+      "t": 5.767,
+      "hem": -0.036,
+      "fore": -17.767,
+      "mid": -0.143,
+      "tie": 3.583,
+      "collar": -1.469
+    },
+    {
+      "t": 5.817,
+      "hem": 0.111,
+      "fore": -17.514,
+      "mid": -0.17,
+      "tie": 4.163,
+      "collar": -1.051
+    },
+    {
+      "t": 5.867,
+      "hem": 0.173,
+      "fore": -17.123,
+      "mid": -0.179,
+      "tie": 3.479,
+      "collar": -0.213
+    },
+    {
+      "t": 5.917,
+      "hem": 0.174,
+      "fore": -16.685,
+      "mid": -0.17,
+      "tie": 2.746,
+      "collar": 0.995
+    },
+    {
+      "t": 5.967,
+      "hem": 0.151,
+      "fore": -16.297,
+      "mid": -0.143,
+      "tie": 2.076,
+      "collar": 2.244
+    },
+    {
+      "t": 6.017,
+      "hem": 0.127,
+      "fore": -16.034,
+      "mid": -0.099,
+      "tie": 0.804,
+      "collar": 3.059
+    },
+    {
+      "t": 6.067,
+      "hem": 0.108,
+      "fore": -15.899,
+      "mid": -0.052,
+      "tie": -1.031,
+      "collar": 3.173
+    },
+    {
+      "t": 6.117,
+      "hem": 0.083,
+      "fore": -15.826,
+      "mid": -0.009,
+      "tie": -2.936,
+      "collar": 2.787
+    },
+    {
+      "t": 6.167,
+      "hem": 0.048,
+      "fore": -15.714,
+      "mid": 0.026,
+      "tie": -4.375,
+      "collar": 2.075
+    },
+    {
+      "t": 6.217,
+      "hem": 0,
+      "fore": -15.382,
+      "mid": 0.047,
+      "tie": -4.852,
+      "collar": 1.19
+    },
+    {
+      "t": 6.267,
+      "hem": -0.056,
+      "fore": -14.615,
+      "mid": 0.054,
+      "tie": -4.239,
+      "collar": 0.309
+    },
+    {
+      "t": 6.317,
+      "hem": -0.111,
+      "fore": -13.284,
+      "mid": 0.049,
+      "tie": -2.937,
+      "collar": -0.393
+    },
+    {
+      "t": 6.367,
+      "hem": -0.151,
+      "fore": -11.43,
+      "mid": 0.037,
+      "tie": -1.564,
+      "collar": -0.81
+    },
+    {
+      "t": 6.417,
+      "hem": -0.167,
+      "fore": -9.258,
+      "mid": 0.024,
+      "tie": -0.546,
+      "collar": -0.934
+    },
+    {
+      "t": 6.467,
+      "hem": -0.159,
+      "fore": -7.049,
+      "mid": 0.013,
+      "tie": 0.011,
+      "collar": -0.845
+    },
+    {
+      "t": 6.517,
+      "hem": -0.135,
+      "fore": -5.051,
+      "mid": 0.006,
+      "tie": 0.216,
+      "collar": -0.65
+    },
+    {
+      "t": 6.567,
+      "hem": -0.102,
+      "fore": -3.419,
+      "mid": 0.002,
+      "tie": 0.228,
+      "collar": -0.44
+    },
+    {
+      "t": 6.617,
+      "hem": -0.071,
+      "fore": -2.197,
+      "mid": 0,
+      "tie": 0.17,
+      "collar": -0.267
+    },
+    {
+      "t": 6.667,
+      "hem": -0.045,
+      "fore": -1.351,
+      "mid": -0.001,
+      "tie": 0.106,
+      "collar": -0.146
+    },
+    {
+      "t": 6.717,
+      "hem": -0.027,
+      "fore": -0.801,
+      "mid": -0.001,
+      "tie": 0.058,
+      "collar": -0.073
+    },
+    {
+      "t": 6.767,
+      "hem": -0.014,
+      "fore": -0.463,
+      "mid": -0.001,
+      "tie": 0.028,
+      "collar": -0.032
+    },
+    {
+      "t": 6.817,
+      "hem": -0.007,
+      "fore": -0.264,
+      "mid": -0.001,
+      "tie": 0.012,
+      "collar": -0.013
+    },
+    {
+      "t": 6.867,
+      "hem": -0.003,
+      "fore": -0.149,
+      "mid": 0,
+      "tie": 0.004,
+      "collar": -0.004
+    },
+    {
+      "t": 6.917,
+      "hem": -0.001,
+      "fore": -0.084,
+      "mid": 0,
+      "tie": 0.001,
+      "collar": -0.001
+    },
+    {
+      "t": 6.967,
+      "hem": 0,
+      "fore": -0.048,
+      "mid": 0,
+      "tie": 0,
+      "collar": 0
+    },
+    {
+      "t": 7.017,
+      "hem": 0,
+      "fore": -0.028,
+      "mid": 0,
+      "tie": 0,
+      "collar": 0.001
+    },
+    {
+      "t": 7.067,
+      "hem": 0,
+      "fore": -0.016,
+      "mid": 0,
+      "tie": 0,
+      "collar": 0.001
+    },
+    {
+      "t": 7.117,
+      "hem": 0,
+      "fore": -0.009,
+      "mid": 0,
+      "tie": 0,
+      "collar": 0
+    },
+    {
+      "t": 7.167,
+      "hem": 0,
+      "fore": -0.005,
+      "mid": 0,
+      "tie": 0,
+      "collar": 0
+    },
+    {
+      "t": 7.217,
+      "hem": 0,
+      "fore": -0.003,
+      "mid": 0,
+      "tie": 0,
+      "collar": 0
+    },
+    {
+      "t": 7.267,
+      "hem": 0,
+      "fore": -0.002,
+      "mid": 0,
+      "tie": 0,
+      "collar": 0
+    },
+    {
+      "t": 7.317,
+      "hem": 0,
+      "fore": -0.001,
+      "mid": 0,
+      "tie": 0,
+      "collar": 0
+    },
+    {
+      "t": 7.367,
+      "hem": 0,
+      "fore": -0.001,
+      "mid": 0,
+      "tie": 0,
+      "collar": 0
+    },
+    {
+      "t": 7.417,
+      "hem": 0,
+      "fore": 0,
+      "mid": 0,
+      "tie": 0,
+      "collar": 0
+    },
+    {
+      "t": 7.467,
+      "hem": 0,
+      "fore": 0,
+      "mid": 0,
+      "tie": 0,
+      "collar": 0
+    }
+  ],
+  "maxWindMm": {
+    "hair": 7.783,
+    "skirt": 30,
+    "collar": 20.755,
+    "tie": 26.259
+  },
+  "passed": true
+}

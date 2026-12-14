@@ -1,3 +1,21 @@
+# 阳菜子 V18.2 · 眼周、发束与面部法线
+
+[Blender 工程](hinako-v18.blend)　·　[发束引导线](hinako-v18-guides.blend)　·　[18 部件静态 GLB](hinako-head-modules-v18.glb)　·　[装配清单](hinako-head-modules-v18.json)　·　[设定与提示词](hinako-v18-design.md)
+
+[![新版设定与正交视图](hinako-v18-comparison.jpg)](../validation-v18/review.html#compare)
+
+打开主工程，正面开启集合 07 查看带发夹的短发，切到 08 检查眉眼和耳廓，转至右正交并启用 09 查看侧脸。一次只需要一个参考图层。集合 02 保留两套可编辑头模，集合 01 保存游戏的静态装配。独立的曲线工程包含 42 条刘海引导线、两侧各 9 条和后发 13 条。游戏只加载角色需要的网格和引导线数据。
+
+[正面比例](hinako-v18-proportions.jpg)和[眼部特写](hinako-v18-round-eyes.jpg)均以含双耳的头宽定标，游戏画面保留了实际的眼距差异。集合 02 中的第 17 个形态键 `Orbicularis and tarsal folds` 控制眼睑周围起伏，睑缘的开口形状与眨眼由游戏中的 `facial-landmarks.js` 和 `facial-rig.js` 控制。
+
+[![正视、转眼、半闭眼和合眼](hinako-v18-eyes.jpg)](../validation-v18/review.html#detail)
+
+用 `node tests/v17-portrait.mjs` 在 Chrome 重绘。三张正交图采用同一尺度。下方检查图隐藏了发束以观察皮肤，左、右分别从两侧打光，中间显示法线。更多信息见[计算方法与检查结果](../validation-v18/README.md)。
+
+[![侧光与法线检查](hinako-v18-surface.jpg)](../validation-v18/normals.json)
+
+---
+
 # 阳菜子 V17 · 圆脸三视图与游戏角色
 
 [Blender 工程](hinako-v17.blend)　·　[18 部件头模](hinako-head-modules-v17.glb)　·　[装配清单](hinako-head-modules-v17.json)　·　[设定](hinako-v17-design.png)　·　[设定生成记录](hinako-v17-design.md)　·　[Cycles 预览](../validation-v17/blender-preview.png)
@@ -6,7 +24,7 @@
 
 这一版按新设定的正面瞳距对齐镜头，在 Blender 中以 10 至 13 号形态键调整下巴、颊肉、鼻翼、唇线与人中。14 号保护狭长三角面，15 号柔化下颌轮廓。集合 06 内置新设定，集合 05 保留旧版参考。两组参考默认隐藏。发型保留原有贝塞尔引导线，展开时区分发夹侧、鬓发和脸颊旁的细束。
 
-用 `node tests/v17-portrait.mjs` 可在 Chrome 重绘三种角度，点击[本地对照页](../validation-v17/review.html)里的叠图滑块可直接比较。这组视图采用固定摄影棚光照和正交镜头。瞳距用作比例基准，侧面朝向和服装仍受现有角色骨架影响。游戏里的[实际微笑](../validation-v17/smile.jpg)与[有声问候](../validation-v17/summer.mp4)采用场景的光线和透视相机。重建顺序见[制作说明](../START_HERE_中文.md)。
+V17 的[本地对照页](../validation-v17/review.html)里的叠图滑块可直接比较。这组视图采用固定摄影棚光照和正交镜头。瞳距用作比例基准，侧面朝向和服装仍受现有角色骨架影响。游戏里的[实际微笑](../validation-v17/smile.jpg)与[有声问候](../validation-v17/summer.mp4)采用场景的光线和透视相机。重建顺序见[制作说明](../START_HERE_中文.md)。
 
 # 阳菜子 V16 · 脸颊与口腔
 

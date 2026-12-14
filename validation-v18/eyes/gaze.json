@@ -1,0 +1,117 @@
+{
+  "version": 18,
+  "passed": true,
+  "results": [
+    {
+      "name": "shared fixation point",
+      "passed": true,
+      "axisErrorsRadians": [
+        4.246177330248092e-7,
+        2.511188320272082e-7
+      ]
+    },
+    {
+      "name": "distance dependent convergence",
+      "passed": true,
+      "limitAngle": 0.09451214388916584,
+      "nearAngle": 0.061277838025687564,
+      "farAngle": 0.040054142132386505
+    },
+    {
+      "name": "smooth pursuit",
+      "passed": true,
+      "largestStep": 0.03588938863409607,
+      "angles": [
+        -0.1439854174159557,
+        -0.059304852281437496
+      ]
+    },
+    {
+      "name": "behind",
+      "passed": true,
+      "weight": 3.059023205018258e-7,
+      "inverseDepth": 2.780931074588032e-7,
+      "vergence": 5.674643551785557e-7
+    },
+    {
+      "name": "peripheral",
+      "passed": true,
+      "weight": 3.059010689238061e-7,
+      "inverseDepth": 2.7809188083982386e-7,
+      "vergence": 5.674618521947839e-7
+    },
+    {
+      "name": "distant",
+      "passed": true,
+      "weight": 3.059010689238061e-7,
+      "inverseDepth": 2.7809188083982386e-7,
+      "vergence": 5.674618521947839e-7
+    },
+    {
+      "name": "riding",
+      "passed": true,
+      "weight": 3.059010689238061e-7,
+      "inverseDepth": 2.7809188083982386e-7,
+      "vergence": 5.674618521947841e-7
+    },
+    {
+      "name": "indoor",
+      "passed": true,
+      "weight": 3.059010689238061e-7,
+      "inverseDepth": 2.7809188083982386e-7,
+      "vergence": 5.674618521947838e-7
+    },
+    {
+      "name": "manual pose stays conjugate",
+      "passed": true,
+      "angles": [
+        0.08,
+        -0.03
+      ]
+    },
+    {
+      "name": "distance removes only lash triangles from margins",
+      "passed": true,
+      "high": 6603,
+      "low": 6216,
+      "removedLashes": 129,
+      "drawCalls": 11
+    },
+    {
+      "name": "complete blink and reopen",
+      "passed": true,
+      "quality": "high",
+      "fps": 60,
+      "max": 1,
+      "finite": true,
+      "intermediate": true
+    },
+    {
+      "name": "complete blink and reopen",
+      "passed": true,
+      "quality": "medium",
+      "fps": 30,
+      "max": 1,
+      "finite": true,
+      "intermediate": true
+    },
+    {
+      "name": "complete blink and reopen",
+      "passed": true,
+      "quality": "low",
+      "fps": 24,
+      "max": 1,
+      "finite": true,
+      "intermediate": true
+    },
+    {
+      "name": "complete blink and reopen",
+      "passed": true,
+      "quality": "low",
+      "fps": 60,
+      "max": 1,
+      "finite": true,
+      "intermediate": true
+    }
+  ]
+}

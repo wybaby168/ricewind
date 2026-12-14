@@ -38,7 +38,7 @@ sheet.hide_render=True
 sheet.hide_viewport=True
 scene['Reference']='Toggle collection 05 in front orthographic view with overlays enabled. The reference is excluded from the render.'
 scene['Reference m per pixel']=scale
-if '--v17' in sys.argv:
+if '--v17' in sys.argv or '--v18' in sys.argv:
     # Keep the first reference available. Match the eyes of the front
     # portrait on the new sheet independently of the old reference scale.
     design=bpy.data.images.load(str(root/'art/hinako-v17-design.png'))
@@ -57,6 +57,43 @@ if '--v17' in sys.argv:
     newer.hide_render=newer.hide_viewport=True
     scene['V17 reference']='Enable collection 06 alone for the new front, three-quarter and profile views.'
     scene['V17 m per pixel']=face_scale
+
+if '--v18' in sys.argv:
+    # Use the full skin silhouette at the ears as the ruler for all views.
+    # Changing eye spacing should visibly move pupils against this sheet.
+    # Positive Y in the Blender scene points right in Right Orthographic.
+    from mathutils import Matrix
+    midpoint=(left+right)*.5
+    sculpt_skin=scene.objects['Skin_And_Neck']
+    extent=[(sculpt_skin.matrix_world @ v.co).x for v in sculpt_skin.data.vertices]
+    metres=(max(extent)-min(extent))/357.
+    for idx,kind,cx in [(7,'design',400.5),(8,'anatomy',391.)]:
+        study=bpy.data.images.load(str(root/f'art/hinako-v18-{kind}.png'))
+        study.name='Hinako • V18 '+kind
+        study.pack()
+        width,height=study.size
+        sc=bpy.data.collections.new(f'{idx:02d} • V18   |   Front {kind}')
+        scene.collection.children.link(sc)
+        front=card.copy()
+        front.name=f'Front • V18 {kind}'
+        sc.objects.link(front)
+        front.data=study
+        front.empty_display_size=width*metres
+        front.location=midpoint+Vector(((width*.5-cx)*metres,-.110,(280.-height*.5)*metres))
+        sc.hide_render=sc.hide_viewport=True
+        if kind=='design':
+            profile=bpy.data.collections.new('09 • V18   |   Right profile')
+            scene.collection.children.link(profile)
+            side=front.copy()
+            side.name='Right • V18 profile'
+            profile.objects.link(side)
+            side.rotation_euler=Matrix(((0,0,1),(1,0,0),(0,1,0))).to_euler()
+            near=max((left,right),key=lambda p:p.x)
+            side.location=near+Vector((.110,(width*.5-1637.)*metres,(280.-height*.5)*metres))
+            profile.hide_render=profile.hide_viewport=True
+    scene['V18 reference']='Turn overlays on. Front orthographic with 07 (hair) or 08 (brows), Right orthographic with 09 (profile). Enable only one reference at a time.'
+    scene['V18 m per pixel']=metres
+    scene['V18 reference ruler']='Skin width at ears, 357 pixels on the design sheet'
 
 # Break up the single hair gloss lobe with roughness directed along the lock.
 node_tree=scene.objects['Hair_Fringe'].active_material.node_tree

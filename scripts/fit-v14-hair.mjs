@@ -10,8 +10,8 @@ import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {THREE as T,loadGLTF,root} from '../tests/character-runtime.mjs';
 
-const version=process.argv.includes('--v16')?16:17;
-const args=process.argv.slice(2).filter(x=>x!=='--v16'&&x!=='--v17');
+const version=process.argv.includes('--v16')?16:process.argv.includes('--v17')?17:18;
+const args=process.argv.slice(2).filter(x=>x!=='--v16'&&x!=='--v17'&&x!=='--v18');
 const headPath=path.resolve(args[0]||path.join(root,`src/assets/hinako-head-v${version}.glb`));
 const output=path.resolve(args[1]||path.join(root,`src/assets/hinako-bob-v${version}.glb`));
 const reportPath=path.resolve(args[2]||path.join(root,`validation-v${version}/hair/hair-bake.json`));
@@ -64,9 +64,18 @@ for (const lod of ['high','low']) {
  assert.deepEqual(next.geometry.index.array,prev.geometry.index.array);
  const a=prev.geometry.attributes.position,b=next.geometry.attributes.position;
  assert.equal(a.count,b.count);
- const contour=version===17&&checkMandible(prev,head.scene.userData.hinakoFit);
+ const contour=version>=17&&checkMandible(prev,head.scene.userData.hinakoFit);
  for(let i=0;i<a.count;i++){
   if(a.getY(i)<.770&&a.getZ(i)>.062&&Math.abs(a.getX(i))<.059)continue;
+  // Only the new orbital relief may change the surface above the cheek.
+  // Keep scalp, eye corners and the registration of the cap unchanged.
+  if(version>=18&&a.getY(i)>.780&&a.getY(i)<.824&&a.getZ(i)>.073&&
+     Math.abs(a.getX(i))>.019&&Math.abs(a.getX(i))<.048){
+   assert.equal(a.getX(i),b.getX(i));
+   assert.equal(a.getY(i),b.getY(i));
+   assert.ok(Math.abs(a.getZ(i)-b.getZ(i))<.00062,'Orbital relief outside design range');
+   continue;
+  }
   if(contour&&contour(i,b))continue;
   for(const axis of ['getX','getY','getZ'])assert.equal(a[axis](i),b[axis](i),'Scalp registration changed');
  }

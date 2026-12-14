@@ -67,12 +67,12 @@
         'reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );',
         `vec3 wrap=vec3(.31,.24,.20);
          vec3 kernel=max(vec3(0.),dot(geometryNormal,directLight.direction)+wrap)/((1.+wrap)*(1.+wrap));
-         vec3 scatter=mix(vec3(dotNL),kernel,.59*(${coverage}));
+         vec3 scatter=mix(vec3(dotNL),kernel,.44*(${coverage}));
          reflectedLight.directDiffuse+=directLight.color*scatter*BRDF_Lambert(material.diffuseColor);`);
       shader.fragmentShader = shader.fragmentShader.replace('#include <lights_physical_pars_fragment>',chunk);
     };
-    material.customProgramCacheKey = () => key + '|hinako-surface-v17-' + coverage;
-    material.userData.hinakoSkinDiffusion = {version:17,method:'Energy-normalized wrapped diffuse, bounded local approximation',strength:.59,rgbWrap:[.31,.24,.20],emissive:false,fullSubsurfaceScattering:false};
+    material.customProgramCacheKey = () => key + '|hinako-surface-v18-' + coverage;
+    material.userData.hinakoSkinDiffusion = {version:18,method:'Energy-normalized wrapped diffuse, bounded local approximation',strength:.44,rgbWrap:[.31,.24,.20],emissive:false,fullSubsurfaceScattering:false};
   }
   const CANONICAL_HEIGHT = 1.9013540744781494;
   const clamp01 = x => Math.max(0, Math.min(1, x));
@@ -247,7 +247,7 @@
           shader.fragmentShader = 'uniform sampler2D hinakoToneMap;\nvarying float vHinakoFaceBlend;\n' + shader.fragmentShader;
           shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n#ifdef USE_MAP\nvec3 hinakoTone = texture2D(hinakoToneMap, vMapUv).rgb;\ndiffuseColor.rgb = mix(diffuseColor.rgb, hinakoTone * diffuse, clamp(vHinakoFaceBlend, 0.0, 1.0));\n#endif');
         };
-        material.customProgramCacheKey = () => precedingKey() + '|hinako-appearance-v17-' + (toneTexture ? 'tone' : 'clear');
+        material.customProgramCacheKey = () => precedingKey() + '|hinako-appearance-v18-' + (toneTexture ? 'tone' : 'clear');
         if (material.map) addSkinDiffusion(T, material, 'hinakoSkinCoverage');
         material.needsUpdate = true;
         return material;

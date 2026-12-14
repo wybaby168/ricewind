@@ -199,8 +199,8 @@ function guideSurface(T,part,lock){
   up.lerpVectors(a.up,b.up,f).normalize();
   edge.lerpVectors(a.edge,b.edge,f).normalize();
   const root=tucked?.87:(fringe?.49:.84)+(fringe?.51:.16)*smooth(.01,.44,t);
-  const tuft=fringe?1-(layer===0?.54:.32)*end:1+(layer===0?.23:.11)*end;
-  const fill=fringe&&layer===0?.19*smooth(.34,.62,t)*(1-smooth(.71,.87,t)):0;
+  const tuft=fringe?1-(layer===0?.62:.40)*end:1+(layer===0?.21:layer===1?.03:-.41)*end;
+  const fill=fringe&&layer===0?.12*smooth(.34,.57,t)*(1-smooth(.60,.80,t)):0;
   const splay=spread*width*[0,.87,fringe?2.62:1.91,fringe?4.31:3.8][layer];
   const offset=(width*e*(tuft+fill)*(cheek?1-.32*end:1)+splay*(1+(cheek?.64:-.18)*end))*root;
   const ripple=amplitude*(phase*Math.sin(5*t+side)+side*.63*Math.sin(9*t+phase))*t;
@@ -212,12 +212,12 @@ function guideSurface(T,part,lock){
    if(cheek)p.addScaledVector(edge,.0031*side*end);
    if(layer===3){
     const crown=Math.sin(Math.PI*Math.min(1,t/(.33+.085*phase)));
-    const lift=(fringe?.0018:.0030)*crown*(.58+.52*phase);
+    const lift=(fringe?.0039:.0068)*crown*(.67+.52*phase);
     p.addScaledVector(up,lift);
     if(!fringe){
      const loose=smooth(.24,.52,t)*(1-smooth(.75,.98,t));
-     p.addScaledVector(up,loose*(.0024+.0018*side));
-     p.addScaledVector(edge,.0044*Math.sin(10*t+2*phase)*loose);
+     p.addScaledVector(up,loose*(.0044+.0038*side));
+     p.addScaledVector(edge,.0062*Math.sin(10*t+2*phase)*loose);
     }
    }
   }
@@ -227,8 +227,8 @@ function guideSurface(T,part,lock){
   if(fringe&&wisp){
    const tip=smooth(.47,1,t);
    const temple=smooth(.043,.072,Math.abs(p.x));
-   const wave=phase*.0059+side*.0043;
-   p.x+=tip*(wave+temple*(.0055*phase-.0037*Math.sign(p.x)));
+   const wave=phase*.0045+side*.0025;
+   p.x+=tip*(wave+temple*(.0048*phase-.0037*Math.sign(p.x)));
    p.y-=tip*(temple*(.011+.009*phase)+.0031*side);
    // Allow the lower wisp to curve across the cheek without
    // dipping below the skin at the inner phase of its wave.
@@ -236,8 +236,36 @@ function guideSurface(T,part,lock){
    p.z+=tip*temple*(.005+.003*side)+.0065*wrap;
    p.x+=Math.sign(p.x)*.0078*wrap;
   }
+  if(fringe&&cheek){
+   // Round the cheekbone and let the side locks turn behind it. The
+   // wider outer arcs sit farther off the skin throughout the turn.
+   const wrap=smooth(.840,.758,p.y);
+   p.x+=Math.sign(p.x)*.005*wrap;
+   p.z-=wrap*(.008+.004*side);
+   p.x-=Math.sign(p.x)*.005*smooth(.779,.736,p.y);
+   // Keep loose wisps in the channel between the cheek and brushing palm.
+   const radius=.095-.007*smooth(.785,.739,p.y);
+   p.x-=Math.sign(p.x)*.84*wrap*Math.max(0,Math.abs(p.x)-radius);
+  }
   if(!fringe){
-   p.y+=(.0059*phase+.0028*side-.0018)*end;
+   p.y+=(.0068*phase+.0035*side-.0023)*end;
+   const bend=smooth(.734,.686,p.y);
+   // Turn the lower contour toward the nape in staggered ribbons.
+   // Keep an underlayer behind the wisps as the head moves.
+   p.y+=bend*(.0023*layer+.0057*Math.sin(seed*3.19));
+   p.addScaledVector(edge,bend*(.0039*phase+.002*side));
+   if(layer>=2){
+    const loose=smooth(.69,.98,t);
+    p.y-=loose*(.006+.0047*phase);
+    p.addScaledVector(up,.0041*side*loose);
+   }
+   p.addScaledVector(edge,.0048*phase*Math.sin(15*t+side)*smooth(.48,.90,t));
+   // A staggered crown and the longer outer envelope of the bob. Leave
+   // the temple clear for the clasp and keep the ends turned toward the nape.
+   const back=1-smooth(-.117,-.034,p.z);
+   const curl=smooth(.770,.669,p.y);
+   p.z+=back*(.013*curl+.005*phase*Math.sin(11*t+side)*smooth(.2,.52,t));
+   p.y+=back*curl*(.005+.005*phase);
    if(wisp){
     p.addScaledVector(edge,.0068*side*end);
     p.addScaledVector(up,(.0043*phase+.0048)*smooth(.62,1,t));
@@ -246,11 +274,15 @@ function guideSurface(T,part,lock){
   // Sweep the barrette side behind the ear in one arc. Keep a few
   // separate flyaways and the cheek wisps in front of the helix.
   if(part==='side-right'){
-   const arc=smooth(.687,.780,p.y)*(1-smooth(.805,.837,p.y));
+   const arc=(.54+.46*smooth(.718,.791,p.y))*(1-smooth(.805,.837,p.y));
    const sweep=smooth(-.079,.032,p.z)*arc*smooth(.054,.084,p.x);
    p.z-=(.054+.0036*phase)*sweep;
    p.x+=.0076*sweep;
    p.y+=.012*sweep*smooth(.755,.803,p.y);
+   const nape=(1-smooth(.718,.806,p.y))*smooth(-.123,-.010,p.z);
+   p.z+=nape*(.007+.005*side-.013*smooth(.752,.688,p.y));
+   p.x+=nape*.0014;
+   p.y+=.003*side*nape;
   }
   if(fringe&&p.x>0)p.x+=.00425*smooth(.076,.089,p.x)*(1-smooth(.818,.842,p.y));
   if(!fringe)p.y-=.0036*(1-smooth(.002,.024,Math.abs(p.x-.009)))*(1-smooth(.035,.12,t));
@@ -334,7 +366,7 @@ function groomLocks(T,part,lod,profile){
   const fine=layer===3,start=arrays.position.length/3,rows=near?19:11,cols=layer===0?(near?(lock.tucked?2:lock.frames?4:5):3):layer===1?2:1;
   const side=angle<0?-1:1,ridge=wave(seed+1.28),phase=wave(seed+2.61);
   const tile=layer*2+(Math.abs(seed)%2);
-  const tint=.94+.11*wave(seed+2.0)+.10*wave(seed*.91)+.043*layer;
+  const tint=.90+.13*wave(seed+2.0)+.12*wave(seed*.91)+.068*layer;
   const centre=.831,depth=Math.max(.001,centre-tip),reach=1+depth/.175;
   const surface=lock.frames?guideSurface(T,part,lock):legacySurface;
   function legacySurface(t,e,p){
@@ -404,13 +436,20 @@ function groomLocks(T,part,lod,profile){
     // Dense undercoat overlaps at the centre of the strand atlas.
     const inset=lock.frames&&layer===0?.086:.012;
     arrays.uv.push((tile+inset+(1-2*inset)*col/cols)/8,.005+.99*(lock.frames&&part!=='fringe'?t**1.38:t));
-    arrays.hinakoHairData.push(1,flow.x,flow.y,flow.z);
+    // Coverage is authored on the strip. A broad, translucent lining
+    // under the crisp filaments leaves the brows and ears discernible.
+    const fringe=part==='fringe'&&!lock.tucked;
+    const brow=fringe?(1-smooth(.044,.068,Math.abs(p.x)))*smooth(.891,.825,p.y):0;
+    const temple=fringe?smooth(.836,.766,p.y):0;
+    const feather=Math.max(brow,temple*.74);
+    const alpha=1-feather*[.81,.49,.13,.04][layer];
+    arrays.hinakoHairData.push(alpha,flow.x,flow.y,flow.z);
     arrays.hinakoHairRootWeight.push(1-motion);arrays.hinakoHairTipWeight.push(motion);
     arrays.hinakoHairRestClearance.push(finishClearance);arrays.hinakoHairCollisionBudget.push(budget);
-    const bounce=part==='fringe'?.75:.29;
+    const bounce=part==='fringe'?.41:.48;
     // Keep COLOR_0 in glTF's unit interval. The shared material restores
     // this scale in linear space, including the reflected light at the tips.
-    const gain=tint*(.72+.28*smooth(0,.16,t)+.08*t+bounce*smooth(.62,1,t))/3;
+    const gain=tint*(.64+.31*smooth(0,.25,t)+.075*t+bounce*smooth(.62,1,t))/3;
     arrays.color.push(gain,gain*(.99+.035*ridge),gain*(.98+.047*ridge));
    }
    if(j>0)for(let i=0;i<cols;i++){
