@@ -206,7 +206,7 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
     diffuseColor.a=coverage;
     diffuseColor.rgb*=fibres.rgb*vec3(1.218,1.098,1.025);
     float grain=(fibres.g-0.47)*(1.-.61*unresolved);
-    diffuseColor.rgb*=vec3(1.0)+grain*vec3(1.35,1.17,.98);`:`float grain=0.;
+    diffuseColor.rgb*=vec3(1.0)+grain*vec3(1.52,1.34,1.14);`:`float grain=0.;
     diffuseColor.a=vHinakoLock.x;
     if(diffuseColor.a<.025)discard;
     diffuseColor.rgb*=vHinakoFlow.w;`}`)
@@ -229,7 +229,7 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
      float incidence=dot(fibreT,halfLight)+0.245*grain;
      float mainGlint=exp2(-82.0*pow2(incidence+0.068));
      float warmGlint=exp2(-48.0*pow2(incidence-0.180));
-     vec3 sheen=(mainGlint*vec3(1.88,2.24,2.88)+warmGlint*vec3(1.47,1.13,.96));
+     vec3 sheen=(mainGlint*vec3(1.68,1.91,2.27)+warmGlint*vec3(1.47,1.13,.96));
      // Fibre tips catch warm light against the sky. Scale the rim by
      // actual irradiance instead of adding a constant halo in the dark.
      float edge=pow2(1.0-max(0.0,dot(normal,geometryViewDir)));
@@ -240,7 +240,7 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
         (reflectedLight.directDiffuse+sky*.41)*rim)*(1.0+grain*1.70);
     #endif`);
  };
- m.customProgramCacheKey=()=>atlas?'hinako-chestnut-v18':'hinako-roots-v14';
+ m.customProgramCacheKey=()=>atlas?'hinako-chestnut-v20':'hinako-roots-v14';
  m.userData.hinakoHair={lod,anisotropy:m.anisotropy,roughness:m.roughness,attribute:'hinakoHairData',version:14,independentMesh:true,faceAtlasUsed:false,proceduralStrandUV:!!atlas,groomVolumeNormalTwoSided:true};return m;
 };
 })();

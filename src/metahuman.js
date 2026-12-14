@@ -1,8 +1,28 @@
 /* Ricewind facial controls. Only the bundled, fixed-layout DNA is evaluated.
- * Meshes stay in the game's native GLBs. The behaviour layer runs locally. */
+ * The retopologized surface is carried by the head GLB. Native muscle fields
+ * are sampled once at bind time. The behaviour layer runs locally. */
 (function(){
 'use strict';
 const bound=window.HinakoRig={backend:'loading',version:'13.2.9',inputs:20,correctives:8,profile:window.RICEWIND_DNA?.profile};
+const fields=window.RICEWIND_DNA?.muscles;
+if(fields){
+ bound.surface=fields.surface;
+ // The two skin layouts sample the very same three displacement fields.
+ // Values are quantized to ten micrometres in canonical head coordinates.
+ bound.motion=(kind,x,y,out)=>{
+  const g=fields[kind];
+  const fx=Math.max(0,Math.min(g.cols-1,(x*1000-g.x)/g.steps));
+  const fy=Math.max(0,Math.min(g.rows-1,(y*1000-g.y)/g.steps));
+  const i=Math.min(g.cols-2,Math.floor(fx)),j=Math.min(g.rows-2,Math.floor(fy));
+  const ax=fx-i,ay=fy-j,a=g.values,k=(i+j*g.cols)*3,l=k+g.cols*3;
+  for(let n=0;n<3;n++){
+   const lo=a[k+n]+(a[k+n+3]-a[k+n])*ax;
+   const hi=a[l+n]+(a[l+n+3]-a[l+n])*ax;
+   out.setComponent(n,(lo+(hi-lo)*ay)/fields.scale);
+  }
+  return out;
+ };
+}
 function bytes(data){
  const raw=atob(data),array=new Uint8Array(raw.length);
  for(let i=0;i<raw.length;i++)array[i]=raw.charCodeAt(i);

@@ -1,4 +1,12 @@
-# 阳菜子 V19 · 表情动画
+# 阳菜子 V20 · 从 MetaHuman 到网页
+
+[Blender 工程](hinako-v20.blend)　·　[动画 GLB](hinako-poses-v20.glb)　·　[静态部件](hinako-head-modules-v20.glb)　·　[装配摘要](hinako-head-modules-v20.json)　·　[制作说明](../authoring/metahuman/README.md)
+
+[![圆脸设定、原生关卡和游戏的三视图](hinako-v20-angles.jpg)](../validation-v20/review.html)
+
+在集合 01 拖动时间线检查表情。隐藏集合 01 和 04 后，可在集合 02 切换近景和远景头模，用形态键 `V20 • MetaHuman face` 对照转移前后的轮廓。原生关卡和游戏各自的变化见[正面对照](hinako-v20-before-after.jpg)。网页材质、发丝运动和口型以[游戏实录](../validation-v20/play.mp4)为准。
+
+## 阳菜子 V19 · 表情动画
 
 [Blender 工程](hinako-v19.blend)　·　[动态 GLB](hinako-poses-v19.glb)　·　[静态部件](hinako-head-modules-v19.glb)　·　[装配摘要](hinako-head-modules-v19.json)　·　[制作说明](../authoring/metahuman/README.md)
 

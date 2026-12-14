@@ -1,4 +1,4 @@
-/* Hinako V18: independent complete eyes with fitted native eyelid and lip skin.
+/* Hinako V20: independent complete eyes with fitted native eyelid and lip skin.
  * Both near and far heads have real apertures. A far LOD never restores painted
  * eyeballs; only the independent ocular geometry changes detail.
  */
@@ -43,6 +43,12 @@ window.createHinakoFacialRig=function(T,options={}){
  report.eyes=eyeAssemblies.metrics;
  const channels=window.createHinakoChannels?.();
  if(channels)report.dna=channels.info;
+ const motion=graft.metrics.surface&&window.HinakoRig?.motion;
+ if(motion){
+  report.version=20;
+  report.surface=graft.metrics.surface;
+  report.dna.nativeMuscles=['brow','cheek','breath'];
+ }
  // Recorded from the saved MH_Hinako in UE. The neutral FBX is 167.573 mm
  // across the ears, or .20105 in canonical head space. Calibrate amplitudes
  // once at bind time, leaving the seam, eyelid and eye pivots untouched.
@@ -466,6 +472,20 @@ window.createHinakoFacialRig=function(T,options={}){
    if(upper)return front*smooth(.009,.022,d)*(1-smooth(.044,.062,d))*smooth(.820,.828,y)*(1-smooth(.830,.850,y))*(x<0?.90:1);
    return front*smooth(.013,.032,d)*(1-smooth(.038,.063,d))*smooth(.752,.768,y)*(1-smooth(.769,.787,y));
   }
+  // The solved joint and shape fields are spatially varying. Precompute the
+  // first and second order terms of cofactor(I+sJ) * n for each moving normal.
+  function bindMotion(x,y,z,upper,source){
+   const field=upper?'brow':'cheek';
+   const f=(x,y,z)=>motion(field,x,y,V()).multiplyScalar(muscle(x,y,z,upper));
+   const e=.00004,scale=.5/e;
+   const a=f(x+e,y,z).sub(f(x-e,y,z)).multiplyScalar(scale);
+   const b=f(x,y+e,z).sub(f(x,y-e,z)).multiplyScalar(scale);
+   const c=f(x,y,z+e).sub(f(x,y,z-e)).multiplyScalar(scale);
+   const linear=source.clone().multiplyScalar(a.x+b.y+c.z).sub(V(a.dot(source),b.dot(source),c.dot(source)));
+   const quadratic=V().crossVectors(b,c).multiplyScalar(source.x)
+    .addScaledVector(V().crossVectors(c,a),source.y).addScaledVector(V().crossVectors(a,b),source.z);
+   return {linear,quadratic,delta:motion(field,x,y,V())};
+  }
   for(let i=0;i<skinCount;i++){
    if(active[i])continue;
    const x=canon.getX(i),y=canon.getY(i),z=canon.getZ(i);
@@ -474,6 +494,10 @@ window.createHinakoFacialRig=function(T,options={}){
    if(weight<1e-5)continue;
    const source=V().fromArray(baseNormal,3*i).applyMatrix3(normalToCanonical).normalize();
    const side=x>0?0:1;
+   if(motion){
+    muscles.push({i,x,y,z,upper,side,outer:smooth(.019,.047,Math.abs(x)),source,weight,...bindMotion(x,y,z,upper,source)});
+    continue;
+   }
    const delta=upper?V(.00023*Math.sign(x),browLift[side],.00024):V(.00046*Math.sign(x),cheekLift[side],.00128);
    const gradient=V(muscle(x+e,y,z,upper)-muscle(x-e,y,z,upper),
      muscle(x,y+e,z,upper)-muscle(x,y-e,z,upper),muscle(x,y,z+e,upper)-muscle(x,y,z-e,upper)).multiplyScalar(.5/e);
@@ -488,7 +512,8 @@ window.createHinakoFacialRig=function(T,options={}){
    const r2=((Math.abs(x)-.0115)/.0075)**2+((y-.762)/.008)**2;
    if(z<.090||r2>=1)continue;
    const w=(1-r2)**2*smooth(.09,.103,z);
-   alae.push({i,x,y,z,side:x>0?0:1,dx:Math.sign(x)*alarTravel*w,dy:.00034*w,dz:.00026*w});
+   const d=motion?motion('breath',x,y,V()):V(Math.sign(x)*alarTravel,.00034,.00026);
+   alae.push({i,x,y,z,side:x>0?0:1,dx:d.x*w,dy:d.y*w,dz:d.z*w});
   }
   metrics.expressionVertices=muscles.length;
   metrics.breathVertices=alae.length;
@@ -521,7 +546,8 @@ window.createHinakoFacialRig=function(T,options={}){
      point.set(r.x,r.y,r.z).addScaledVector(r.delta,strength*r.weight).applyMatrix4(graft.canonicalToMesh);
      p.setXYZ(r.i,point.x,point.y,point.z);
      // Inverse transpose of I + displacement * gradient^T, in head space.
-     n.copy(r.source).addScaledVector(r.gradient,-strength*r.dot/(1+strength*r.divergence));
+     if(motion)n.copy(r.source).addScaledVector(r.linear,strength).addScaledVector(r.quadratic,strength*strength);
+     else n.copy(r.source).addScaledVector(r.gradient,-strength*r.dot/(1+strength*r.divergence));
      n.applyMatrix3(normalToMesh).normalize();
      g.attributes.normal.setXYZ(r.i,n.x,n.y,n.z);
     }

@@ -10,7 +10,7 @@ import {createHash} from 'node:crypto';
 import {packFace} from '../scripts/pack-face.mjs';
 import {packModel} from '../scripts/pack-character.mjs';
 
-process.env.RICEWIND_ART_VERSION??='18';
+process.env.RICEWIND_ART_VERSION??='20';
 const {root,sourceRoot,validationDir,artVersion,headAssetPath,hairAssetPath}=await import('./character-runtime.mjs');
 const profile=process.env.RICEWIND_SKIN_PROFILE||'mobile';
 if(!['desktop','mobile'].includes(profile))throw new Error('Unknown asset profile '+profile);

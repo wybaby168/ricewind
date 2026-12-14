@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 const [url='http://127.0.0.1:4194/',out,commit]=process.argv.slice(2);
 const version=JSON.parse(readFileSync('package.json')).version;
+const sculpt=JSON.parse(readFileSync('validation-v20/surface.json'));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const report={url,commit,runs:[],passed:false};
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--enable-unsafe-swiftshader']});
@@ -37,6 +38,10 @@ try{
   result.version=expected.version;
   assert.deepEqual(expected,{version,profile:result.profile});
   assert(result.assets.length===14&&result.assets.every(a=>a.match&&a.status===200),JSON.stringify(result));
+  result.surface=await page.evaluate(()=>Ricewind.getState().face.surface);
+  assert.equal(result.surface?.sha256,sculpt.surfaceSHA256);
+  assert.deepEqual(result.surface.positions,sculpt.levels.map(v=>v.positionSHA256));
+  assert.deepEqual(await page.evaluate(()=>Ricewind.getState().face.dna.nativeMuscles),['brow','cheek','breath']);
   const click=id=>mobile?page.tap('#'+id):page.click('#'+id);
   if(await page.getAttribute('#soundBtn','aria-pressed')==='false')await click('soundBtn');
   await click('startBtn');

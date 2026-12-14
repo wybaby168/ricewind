@@ -8,11 +8,11 @@ import {chromium} from 'playwright-core';
 import {buildSync} from 'esbuild';
 import assert from 'node:assert/strict';
 
-const out=process.argv[2]||'validation-v19/portrait';
+const out=process.argv[2]||'validation-v20/portrait';
 mkdirSync(out,{recursive:true});
 const scripts=['meshy-appearance','hair-material','hair-modules','meshy-head','facial-landmarks','meshy-mouth',
  'eye-parts','metahuman','facial-rig','secondary-motion','meshy-character','rider'];
-const assets=['hinako-game','hinako-head-v18','hinako-bob-v18','hinako-oral'].map(n=>n+'.glb');
+const assets=['hinako-game','hinako-head-v20','hinako-bob-v20','hinako-oral'].map(n=>n+'.glb');
 const read=f=>readFileSync(path.join('src',f),'utf8');
 const lib=buildSync({stdin:{contents:'import * as T from "three";import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";import {gunzipSync} from "three/addons/libs/fflate.module.js";window.RICEWIND_LOADERS={gunzipSync};window.THREE=T;window.GLTFLoader=GLTFLoader',
  resolveDir:process.cwd()},bundle:true,format:'iife',minify:true,write:false,target:['es2020']});
@@ -20,7 +20,7 @@ const reflections=read('main.js').match(/function buildStableReflections\(\)\{[\
 const js=[lib.outputFiles[0].text,'window.RICEWIND_DNA='+JSON.stringify(packFace())+';',...scripts.map(f=>read(f+'.js')),reflections].join('\n');
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--enable-unsafe-swiftshader']});
 const report={sourceSHA256:{},poses:[],inspections:[],errors:[]};
-for(const name of ['src/metahuman/profile.json','src/metahuman/openriglogic.wasm','src/metahuman/hinako.dna',...assets.map(n=>'src/assets/'+n),'art/hinako-v18-design.png','art/hinako-v18-anatomy.png','src/main.js',...scripts.map(f=>'src/'+f+'.js')]){
+for(const name of ['src/metahuman/muscles.json','src/metahuman/profile.json','src/metahuman/openriglogic.wasm','src/metahuman/hinako.dna',...assets.map(n=>'src/assets/'+n),'art/hinako-v18-design.png','art/hinako-v18-anatomy.png','src/main.js',...scripts.map(f=>'src/'+f+'.js')]){
  report.sourceSHA256[name]=createHash('sha256').update(readFileSync(name)).digest('hex');
 }
 try{

@@ -9,7 +9,7 @@ try{
   const errors=[];
   const p=await browser.newPage({viewport:{width,height:880},isMobile:width===360,hasTouch:width===360});
   p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(pathToFileURL(path.resolve('validation-v19/review.html')).href);
+  await p.goto(pathToFileURL(path.resolve(process.argv[2]||'validation-v19','review.html')).href);
   const files=await p.$$eval('a',aa=>aa.map(a=>a.href.split('#')[0]).filter(x=>x.startsWith('file:')));
   for(const address of files)accessSync(fileURLToPath(address));
   await p.evaluate(async()=>{await Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode()}))});

@@ -4,11 +4,11 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {strict as assert} from 'node:assert';
 import {inspect} from '../../scripts/pack-character.mjs';
-process.env.RICEWIND_ART_VERSION='18';
+process.env.RICEWIND_ART_VERSION='20';
 const {createCharacter,THREE:T,loadGLTF}=await import('../../tests/character-runtime.mjs');
 const output=process.argv[2]||'work/creator';
 mkdirSync(output,{recursive:true});
-const neutral=readFileSync('art/hinako-head-modules-v19.glb'),{doc}=inspect(neutral);
+const neutral=readFileSync('art/hinako-head-modules-v20.glb'),{doc}=inspect(neutral);
 const step=20+neutral.readUInt32LE(12)+8;
 const binary=[neutral.subarray(step)];
 let bytes=binary[0].length;
@@ -84,7 +84,7 @@ for(const {model,pr,deltas} of work){
  anim.channels.push({sampler:anim.samplers.length,target:{node,path:'weights'}});
  anim.samplers.push({input:times,output:buffer(weights,'SCALAR'),interpolation:'LINEAR'});
 }
-doc.scenes[0].name='Hinako · expression study';doc.nodes[0].name='Hinako_V19';doc.nodes[0].extras.animated=true;
+doc.scenes[0].name='Hinako · expression study';doc.nodes[0].name='Hinako_V20';doc.nodes[0].extras.animated=true;
 doc.asset.extras.purpose='Editable expression study sampled from the game. Runtime solves continuously.';
 doc.buffers[0].byteLength=bytes;doc.animations=[anim];
 const json=Buffer.from(JSON.stringify(doc)),pad=Buffer.alloc((4-json.length%4)%4,32);

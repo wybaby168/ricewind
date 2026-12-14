@@ -1,4 +1,4 @@
-# 稻风 V19 · 开发与模型制作
+# 稻风 V20 · 开发与模型制作
 
 游玩入口和按键见 [README](README.md)。构建后的文件已随项目提供。改动网页源码时需要重新构建，游戏本身无需安装 Blender、Python 或连接 Meshy。
 
@@ -55,10 +55,10 @@ ffmpeg -i work/audio-film/play.webm -vf 'fps=30,format=yuv420p' -c:v libx264 -cr
 
 ## 在 Blender 中继续加工
 
-打开 [art/hinako-v19.blend](art/hinako-v19.blend)。工程在 Blender 5.2.1 LTS 下制作，贴图已打包。可以按 F12 检查 Cycles 灯光下的微笑特写，将时间线拨回 0 帧可查看中性头部。游戏自定义的眼睛、皮肤与发丝着色以 WebGL 实际画面为准。
+打开 [art/hinako-v20.blend](art/hinako-v20.blend)。工程在 Blender 5.2.1 LTS 下制作，贴图已打包。可以按 F12 检查 Cycles 灯光下的微笑特写，将时间线拨回 0 帧可查看中性头部。游戏自定义的眼睛、皮肤与发丝着色以 WebGL 实际画面为准。
 
 - 集合 01 是游戏中性姿态导出的 18 个独立部件。可以单独选中 `Hair_Clip`、`Hair_Fringe`、`Skin_And_Neck`、左右眼等。
-- 集合 02 默认隐藏。隐藏集合 01 和 04，再启用 02，单独查看高模或低模并聚焦所选对象。每档均含 Basis 和 25 个形态键。集合 02 使用角色原始坐标，集合 01 使用头骨局部坐标。
+- 集合 02 默认隐藏。隐藏集合 01 和 04，再启用 02，单独查看高模或低模并聚焦所选对象。每档均含 Basis、原来的 25 个形态键和新增的 `V20 • MetaHuman face`。集合 02 使用角色原始坐标，集合 01 使用头骨局部坐标。
 - 集合 03 是相机与人像灯光。表情动画从第 0 帧到第 154 帧，包含转眼、眨眼、微笑、口型和吸气。头部工程不含骑行骨骼或游戏风场。角色运动由游戏代码与 `hinako-game.glb` 共同驱动。
 - 集合 04 的 2,019 条细发曲线供 Cycles 近景渲染。修改发束时先隐藏此集合，使用集合 01 中四组发片的 `Sweep` 和 `Lift` 形态键调整梳理方向和蓬松度。细发曲线根据中性姿态生成，修改发型后需要重新梳理。
 
@@ -72,7 +72,13 @@ ffmpeg -i work/audio-film/play.webm -vf 'fps=30,format=yuv420p' -c:v libx264 -cr
 
 第 22 至 25 键分别控制鼻梁与鼻尖、面颊起伏、下眼睑和外眼角支撑。新增局部曲面、眼球组件、发夹和后发内层使用 [Sculta 0.4.7](art/sculta/README.md) 制作。修改部件优先编辑 `art/sculta/` 中的 `.sculta` 文件。两档头模使用相同的曲面，Blender 负责将深度传入已有网格并保留 UV、骨骼和表情。游戏中的手腕轨迹随发夹与发束的贴合位置调整。
 
-普通的 `npm run build` 会直接使用已烘焙的资源。重做造型时先从 [Sculta 发布页](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7) 取得对应系统版本，再将 `sculta` 放到 PATH 中。MCP 可用于交互检查。以下离线重建命令调用 CLI，无需额外账户或生成积分。
+## 将面部接入游戏
+
+游戏构建直接读取 `src/assets/hinako-head-v20.glb`、`hinako-bob-v20.glb` 和 `src/metahuman/muscles.json`。修改源角色时，按[制作说明](authoring/metahuman/README.md)从原生曲面向两档模型投射，再导出表情位移。用 `node tests/v20-surface.mjs` 比较启用与关闭位移的结果，运行 `npm run export:head` 导出[当前 18 部件](art/hinako-head-modules-v20.glb)。[游戏三视图](art/hinako-v20-angles.jpg)与[眼周细节](validation-v20/review.html#lids)可用于检查轮廓和眨眼。
+
+## 重建 V18 基础网格
+
+下列步骤用于重建转移前的基础网格。要让这些改动进入 V20，请在重建基础网格后重新执行面部转移。重做造型时先从 [Sculta 发布页](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7) 取得对应系统版本，再将 `sculta` 放到 PATH 中。MCP 可用于交互检查。以下离线重建命令调用 CLI，无需额外账户或生成积分。
 
 [Meshy 7.5 来源记录](art/hinako-v18-meshy.json)列出四份原始 GLB 的 SHA-256、面数与采样字段。项目已包含 [拟合数据](art/hinako-v18-fit.npz)。常规重建从这份数据开始，无需调用生成服务。使用原始高模核对时，把 `anatomy.glb`、`face.glb`、`ear.glb` 和 `design.glb` 放在同一个目录，用安装了 NumPy 的 Python 3.11 或更新版本执行 `python3 scripts/sample-v18-meshy.py 目录路径`，会重新写入采样数据和来源记录。使用 `blender -b --factory-startup --python-exit-code 1 -P scripts/parts-v18.py -- 目录路径` 可生成四个独立的展示曲面，分体展示仅供造型检查。
 
@@ -93,7 +99,6 @@ node scripts/bake-sculta.mjs --check
 blender -b --factory-startup --python-exit-code 1 -P scripts/sculpt-v13.py -- --v18
 blender -b --factory-startup --python-exit-code 1 -P tests/verify-v18-normals.py
 RICEWIND_GUIDE_BLEND=art/hinako-v18-guides.blend npm run bake:hair
-npm run export:head
 blender -b --factory-startup --python-exit-code 1 -P scripts/sculpt-v13.py -- --assemble --v18
 blender -b art/hinako-v18.blend --python-exit-code 1 -P tests/verify-blender-v14.py -- --v18
 npm run verify:character
@@ -105,7 +110,7 @@ npm run verify:package
 
 烘焙时，设置 `BLENDER_BIN` 可指定 Blender 的可执行文件，设置 `RICEWIND_GUIDE_BLEND` 为另一个文件路径可保留可编辑的原始贝塞尔曲线。耳后弧线和碎发分布还受 `src/hair-modules.js` 控制。修改发束时从 `npm run bake:hair` 开始即可。它核对 V13 原始配对，验证头皮配准、下巴到颈部切面的保护距离和拓扑，再对着 `hinako-head-v18.glb` 检查全部十个发型模块，生成 `hinako-bob-v18.glb`。改动头顶或脸侧时需先重新适配发根。
 
-头模脚本从完整保留的 V11 资产开始，通过 Blender 求值获得两级网格。离线贴合脚本重新计算发根、发梢和风动预算。导出脚本将游戏实际装配写到 [18 部件静态 GLB](art/hinako-head-modules-v18.glb)，并在[配套清单](art/hinako-head-modules-v18.json)中记录文件、材质和结构校验。
+头模脚本从完整保留的 V11 资产开始，通过 Blender 求值获得两级网格。离线贴合脚本重新计算发根、发梢和风动预算。V18 的历史装配保存在 [18 部件静态 GLB](art/hinako-head-modules-v18.glb)，[配套清单](art/hinako-head-modules-v18.json)记录文件、材质和结构校验。
 
 ## 表情、风与光
 
@@ -122,13 +127,13 @@ npm run verify:package
 
 ## 动作和头发
 
-- `src/meshy-character.js` 从原有 Meshy 步行、跑步片段中测量脚踝的落地相位。步频按实际移动速度调整，肩和骨盆反向转动。用脚掌接地点求鞋跟抬起和脚尖离地，双腿由两段式逆向运动学求解。坡度、门槛和停步测试见 [run.json](validation-v19/run.json)。
+- `src/meshy-character.js` 从原有 Meshy 步行、跑步片段中测量脚踝的落地相位。步频按实际移动速度调整，肩和骨盆反向转动。用脚掌接地点求鞋跟抬起和脚尖离地，双腿由两段式逆向运动学求解。坡度、门槛和停步测试见 [run.json](validation-v20/run.json)。
 - `src/hair-modules.js` 控制发缝、刘海、鬓角和后发的弧线、深度与发梢运动。`src/hair-material.js` 生成八格发丝纹理，设置方向性高光和边缘覆盖率。着色调整需重新导出头模清单和构建网页，几何变化还需重做 Blender 组装与碰撞检查。
-- `src/facial-rig.js` 控制眼睑、注视距离与微小眼动。`src/eye-parts.js` 在眼球局部坐标中旋转虹膜、瞳孔和角膜。站定后切至正面近景可观察视线变化。用 `RICEWIND_ART_VERSION=18 RICEWIND_VALIDATION_DIR=validation-v19 node tests/v13-eye-socket.mjs` 检测两侧、不同俯仰角下的眼角漏缝，附加 `--far-detail` 复测远侧眼。
+- `src/facial-rig.js` 控制眼睑、注视距离与微小眼动。`src/eye-parts.js` 在眼球局部坐标中旋转虹膜、瞳孔和角膜。站定后切至正面近景可观察视线变化。用 `RICEWIND_ART_VERSION=20 RICEWIND_VALIDATION_DIR=validation-v20 node tests/v13-eye-socket.mjs` 检测两侧、不同俯仰角下的眼角漏缝，附加 `--far-detail` 复测远侧眼。
 
 ## 版本与交付
 
 - `main` 包含游戏、模型、开发工具和测试数据。`gh-pages` 只发布 `dist/` 的内容。
-- [验收说明](validation-v19/README.md)记录角色、触屏模拟与公开部署检查。下载工程后打开[表情手记](validation-v19/review.html)，可跳转到说话或撩发的时间点，叠看设定图和游戏模型。
-- `EXPORT_INFO.json`、[素材指南](docs/ASSET_GUIDE_中文.md)和 `validation-v5/` 至 `validation-v17/` 为历史资料。历史脚本可能依赖旧装配方式。V19 的角色检查通过 `tests/verify-character.mjs` 将既有几何断言显式应用到当前两级模型。
+- [验收说明](validation-v20/README.md)记录角色、触屏模拟与公开部署检查。下载工程后打开[表情手记](validation-v20/review.html)，可跳转到说话或撩发的时间点，叠看设定图和游戏模型。
+- `EXPORT_INFO.json`、[素材指南](docs/ASSET_GUIDE_中文.md)和 `validation-v5/` 至 `validation-v17/` 为历史资料。历史脚本可能依赖旧装配方式。V20 的角色检查通过 `tests/verify-character.mjs` 将既有几何断言显式应用到当前两级模型。
 - [V11 公共快照](https://github.com/wybaby168/ricewind/tree/v11.0.0)保留原游戏和离线文件，已移除旧站点配置及历史账户余额。

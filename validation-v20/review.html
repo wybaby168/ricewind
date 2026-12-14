@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>稻风　阳菜子的表情手记</title>
+<style>
+:root{--paper:#f6f5ed;--ink:#203e33;--muted:#54695e;--line:#d0d8c9;--active:#225341;--hint:#925331}
+*{box-sizing:border-box}body{margin:auto;padding:0 clamp(15px,4.4vw,65px);max-width:1260px;background:var(--paper);color:var(--ink);font:16px/1.72 system-ui,"PingFang SC",sans-serif}
+header,footer,nav,.row,.flex{display:flex;flex-wrap:wrap;align-items:center;gap:10px 17px}header,footer,.row{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--line);font-size:14px}a{color:var(--active);text-decoration-thickness:1px;text-underline-offset:.35em}
+header a{text-decoration:none}header a:hover{text-decoration:underline}header b{font-size:19px;letter-spacing:.05em}
+small{font:600 12px/1.8 system-ui,sans-serif;color:var(--hint);letter-spacing:.13em}h1,h2{margin:.21em 0;font:600 clamp(31px,4.3vw,58px)/1.3 "Songti SC",serif;letter-spacing:.04em}h2{font-size:clamp(26px,3vw,37px)}
+p{margin:.9em 0;max-width:38em;color:var(--muted)}section{padding:clamp(30px,4.5vw,66px) 0;border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(18px,4.2vw,52px);align-items:center}
+.intro{grid-template-columns:1fr 1.16fr}figure{margin:0;min-width:0}video,img{width:100%;height:auto;display:block}video{background:#e4e5ea}#film{aspect-ratio:1}
+button{font:inherit;font-size:15px;cursor:pointer;padding:7px 15px;min-height:42px;background:transparent;border:1px solid #9eafa3;border-radius:2px;color:var(--active)}
+button[aria-pressed=true],button:hover{background:var(--active);color:white;border-color:var(--active)}:focus-visible{outline:3px solid #bd7336;outline-offset:4px}
+.flex{gap:8px;padding:.7em 0}#seek button{border:none;background:none;text-decoration:underline;text-underline-offset:.36em;padding:0 8px 0 0;color:var(--active)}
+#seek button:hover{color:var(--hint)}.stage{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;background:#e4e5ea;--split:50%}
+.stage>*{position:absolute;top:0;left:0}.stage #left{width:300%;max-width:none;transform:translateX(var(--offset,0%));clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.stage #left.single{width:100%;transform:none;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.stage::after{content:"";position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;pointer-events:none;box-shadow:0 0 9px #29261988}
+.stage output{background:#15392de3;color:white;font-size:13px;padding:3px 12px;top:auto;bottom:12px;left:12px;z-index:2}.stage #v{left:auto;right:12px}
+.stage input{opacity:0;height:100%;width:100%;margin:0;cursor:ew-resize;z-index:3}.stage:focus-within{outline:3px solid var(--hint)}
+.stage i{top:50%;left:var(--split);transform:translate(-50%,-50%);background:#fff;color:var(--active);z-index:1;border-radius:50%;font:20px/36px system-ui;text-align:center;width:36px;box-shadow:0 1px 12px #0003}
+label,figcaption{font-size:14px;color:var(--muted)}figcaption{margin-top:.65em}#face{aspect-ratio:1;object-fit:cover}.detail{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:25px}.detail img{aspect-ratio:2.7;object-fit:cover}.detail img.side{aspect-ratio:2.25}footer{padding:25px 0 55px;font-size:14px}
+@media(max-width:740px){.split{grid-template-columns:1fr}#compare figure{order:2}header nav{font-size:13px}.detail{grid-template-columns:1fr}button{padding:6px 12px}.intro p{margin:.75em 0}h1{margin-top:5px}header{gap:7px}nav{gap:10px 15px}}
+</style>
+<header><b>稻风　<small>HINAKO &nbsp; / &nbsp; 20</small></b><nav><a href="#compare">三视图</a><a href="#expressions">表情</a><a href="#lids">眼睑</a><a href="#study">建模</a><a href="#field">游戏画面</a></nav></header>
+<main>
+<section class="split intro">
+<div><small>01　声音与动作</small><h1>风吹过刘海时</h1>
+<p>“你好呀！今天的风，很舒服呢。”</p>
+<p>按下播放，看阳菜子抬眼、挥手，说完最后一个字，再把被风吹乱的短发拨到耳后。点下方时间可跳到对应动作。</p>
+<div id="seek" class="flex"><button data-time=".88">00:01 问候</button><button data-time="2.73">00:03 圆唇</button><button data-time="5.68">00:06 撩发</button></div>
+<small>WEBGL　/　9.4 s　/　有声</small></div>
+<video id="film" playsinline preload="metadata" controls poster="portrait/front.png" src="portrait.mp4" aria-label="阳菜子打招呼和撩发的有声特写"></video>
+</section>
+<section id="compare" class="split">
+<figure><div class="stage" id="stage">
+<img id="right" src="portrait/front.png" alt="V20 游戏正面"><img id="left" src="../art/hinako-v18-design.png" alt="圆脸设定">
+<output id="caption">圆脸设定</output><output id="v">V20</output><i aria-hidden="true">↔</i><input id="range" type="range" aria-label="左图占比" value="50" min="0" max="100">
+</div><figcaption>拖动分界线可以对比设定和网页里的阳菜子。键盘方向键可微调。</figcaption></figure>
+<div><small>02　轮廓与比例</small><h2>从正面转向侧面</h2><p>对照时以两耳外缘的宽度定标。留意眼角、鼻尖和下巴的相对位置，也可以切换到上个版本，观察皮肤、眼神和发丝的变化。</p>
+<label>左侧图像</label><div id="source" class="flex"><button>圆脸设定</button><button>V19</button></div>
+<label>视角</label><div id="angles" class="flex"><button>正面</button><button>斜侧</button><button>侧面</button></div>
+<a href="../art/hinako-v20-angles.jpg">并排查看原画、UE 关卡和游戏</a><br><a href="../art/hinako-v20-front.jpg">并排查看原画和两版网页正面</a></div>
+</section>
+<section id="native"><small>03　角色制作</small><h2>从关卡走进网页</h2>
+<p>左图是上一版，中央是精修后的 MetaHuman，右图是游戏里的阳菜子。网页使用精修曲面重建两档头模，眼球、口腔和随风摆动的短发与骑行系统共用一副骨架。UE 关卡使用透视镜头，游戏近景使用正交镜头。</p>
+<a href="../art/hinako-v20-angles.jpg"><img style="width:100%;display:block" src="../art/hinako-v20-before-after.jpg" alt="V19、V20 关卡与游戏的正面特写"></a></section>
+<section id="expressions" class="split">
+<div><small>04　表情与视线</small><h2>一个笑容里的细节</h2>
+<p>切换姿态，看眼睑和颧部怎样随嘴角变化。这里固定相机和光线，使用网页游戏里的脸部、眼球和口腔模型逐帧求解。</p>
+<div id="pick" class="flex"><button>平视</button><button>看远处</button><button>微笑</button><button>闭眼</button><button>吸气</button><button>问候</button></div>
+<p id="note" aria-live="polite"></p><a href="../art/hinako-v20-expressions.jpg">并排查看六种表情</a></div>
+<figure><img id="face" src="portrait/neutral.png" alt="平视"></figure>
+</section>
+<section id="lids"><small>05　眼球与眼睑</small><h2>贴近眼角看</h2>
+<p>临时隐藏发束，观察角膜、睑缘和眼角内衬。点图片可以打开原始分辨率。</p>
+<div class="detail">
+<figure><a href="portrait/open.png"><img src="portrait/open.png" alt="平视"></a><figcaption>平视</figcaption></figure>
+<figure><a href="portrait/closed.png"><img src="portrait/closed.png" alt="闭眼"></a><figcaption>闭眼</figcaption></figure>
+<figure><a href="portrait/eye-turn.png"><img class="side" src="portrait/eye-turn.png" alt="斜侧眼睑"></a><figcaption>斜侧</figcaption></figure>
+<figure><a href="portrait/eye-side.png"><img class="side" src="portrait/eye-side.png" alt="接近侧脸时的角膜"></a><figcaption>接近侧面</figcaption></figure>
+</div></section>
+<section id="study" class="split">
+<figure><a href="Blender.png"><img src="Blender.png" alt="Blender 灯光下的头模" loading="lazy"></a></figure>
+<div><small>06　形态键</small><h2>在 Blender 里检查</h2><p>左眼和右眼各有独立的眼球、虹膜、瞳孔和角膜。打开工程，拖动时间线到第 27 帧看眨眼，第 50 帧看微笑，第 65 帧看问候，第 75 帧看圆唇。</p>
+<nav><a href="../art/hinako-v20.blend">Blender 工程</a><a href="../art/hinako-poses-v20.glb">动画 GLB</a><a href="portrait/normals.png">面部法线</a></nav></div></section>
+<section id="field"><small>07　田野里的光</small><h2>回到游戏里</h2><p>同一套表情放进日光和风里。下面是浏览器实际操作录像。</p><video playsinline preload="metadata" controls src="play.mp4" aria-label="浏览器游戏演示"></video></section>
+</main>
+<footer><a href="https://wybaby168.github.io/ricewind/">去田野骑车 ↗</a><a href="README.md">检查记录</a><a href="#">回到顶部 ↑</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const film=el('film');
+for(const b of el('seek').children)b.onclick=()=>{film.currentTime=Number(b.dataset.time);film.play()};
+for(const v of document.querySelectorAll('video'))v.onplay=()=>{for(const o of document.querySelectorAll('video'))if(o!==v)o.pause()};
+function select(group,callback){
+ const list=[...el(group).children];
+ list.forEach((b,i)=>b.onclick=()=>{list.forEach(item=>item.setAttribute('aria-pressed',String(item===b)));callback(i,b.textContent)});
+ list[0].click();
+}
+let v=0,a=0;
+function compare(){
+ const src=['front','turn','profile'][a]+'.png',left=el('left'),right=el('right'),stage=el('stage');
+ const title=['正面','斜侧','侧面'][a],tag=v?'V19':'圆脸设定';
+ el('caption').value=tag;
+ left.classList.toggle('single',Boolean(v));
+ left.alt=tag+title;right.alt='V20 游戏'+title;
+ left.src=v?'../validation-v19/portrait/'+src:'../art/hinako-v18-design.png';
+ right.src='portrait/'+src;stage.style.setProperty('--offset',(-a*100/3)+'%');slide();
+}
+function slide(){
+ const x=Number(el('range').value);
+ el('stage').style.setProperty('--split',x+'%');
+ el('stage').style.setProperty('--cut',(a*100+x)/3+'%');
+}
+el('range').oninput=slide;select('source',i=>{v=i;compare()});select('angles',i=>{a=i;compare()});
+select('pick',(i,title)=>{
+ el('face').src='portrait/'+['neutral','aside','smile','rest','inhale','word'][i]+'.png';
+ el('face').alt=title;
+ el('note').textContent=['观察眼睑和虹膜的交界。','瞳孔向一侧上方移动，上睑跟随。','嘴角上扬，脸颊抬高，眼裂轻微收窄。','上下眼睑在眼球前方相接。','下颌微降，鼻翼随吸气展开。','上牙和舌尖随口型露出。'][i];
+});
+</script>
+</html>

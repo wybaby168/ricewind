@@ -9,11 +9,36 @@
 3. [metahuman.js](../../src/metahuman.js) 在模型解码时加载求解器。它只接受随游戏打包的固定格式。若浏览器禁止运行 WASM，保留基础的程序表情。[facial-rig.js](../../src/facial-rig.js) 将结果传递给眉、颊、眼睑、口腔和鼻翼。眼球绕实测球心旋转，上下睑缘按视线和眨眼比例重新贴合。
 4. 播放器内的 `hinako.dna` 只保存为网页设计的精简行为。它没有网格、完整人脸绑定或 Creator 身体模型，不能作为 Creator 的整套角色 DNA 导入。游戏不连接 Epic 服务，玩家无需安装 Unreal Editor。
 
-## 如何传递 Creator 中的比例
+## V20 的曲面与表情
 
-[profile.json](../../src/metahuman/profile.json) 中的两侧顺序为人物自身的左、右。眉弓至上睑的高度决定眉毛抬升行程，下睑到唇角的高度决定笑时脸颊的位移。两侧鼻翼间距控制吸气时的鼻翼活动范围，唇角间距控制圆唇时前伸的距离。各项在绑定时按两耳宽度换回模型坐标。表情位移与原有网格法线一起更新，睑缘和眼角的遮挡仍由眼眶曲面计算。
+在 UE 5.9 的装配头模上，`Hinako_Contour20` 调整面颊、下颌、颏部、鼻翼与唇角，`Hinako_Round20` 调整睑缘。眨眼时后者逐渐减弱，保留原有闭眼校正。角色的 LOD0 面部区域有 24,049 个顶点。原生关卡和网页烘焙以同一份[精修曲面](../../validation-v20/surface.json)为基准。创作端保留未改动的原始 DNA 和独立的雕刻层。
 
-[测量摘要](../../validation-v19/creator.json)中保存了导入与回读的摘要值和两种定标结果。项目的验证脚本会核对网页使用的六个读数，随后验证近景与远景求解路径。
+[Blender 脚本](bake20.py)按头部坐标对齐模型，在原生表面的三角形上计算重心坐标，再把精修结果转到两档网格。面颊和额头直接贴合，边缘逐渐过渡。眼角、口腔、发根和颈部保留游戏的连接方式。转移后重算法线并检查三角面方向。短发采用独立引导线，网页装配时再生成细发。
+
+[sample-muscles.cpp](sample-muscles.cpp) 通过 OpenRigLogic 从原生绑定求解中性、笑、扬眉与吸气姿态，包括关节蒙皮和形态键。[muscles.py](muscles.py) 在[头部坐标系](head-space.json)内重采样 3,474 组向量。网页装配时插值并缓存顶点位移和法线修正，动画帧只更新活动网格。玩家不用下载原生绑定、高清纹理或摄影棚关卡。
+
+仓库已包含运行和打包所需的结果。以下可选步骤用于有原生制作工程的环境。需要该角色的原生 DNA、装配网格三角形、中性与精修顶点、雕刻摘要、Blender 5.2、NumPy、SciPy，以及下文构建的 OpenRigLogic 静态库。先完成原生工程的雕刻，再从游戏根目录运行。
+
+```sh
+project=../HinakoCreator
+blender -b --factory-startup --python-exit-code 1 -P authoring/metahuman/bake20.py -- "$project"
+c++ -O2 -std=c++17 -Iwork/OpenRigLogic/include authoring/metahuman/sample-muscles.cpp work/riglogic/build/libriglogic413_2_9.a -o work/sample-muscles
+mkdir -p "$project/Work/Muscles"
+work/sample-muscles "$project/Rig/MH_Hinako_Rig_Head.dna" "$project/Work/Muscles"
+python3 authoring/metahuman/muscles.py "$project"
+node tests/v20-surface.mjs
+npm run export:head
+npm run build
+npm run verify:character
+```
+
+[对照测试](../../tests/v20-surface.mjs)在两档头模上各装配两次。第二次置零三组位移，保持控制量与其余部件一致。两次中性位置一致，微笑、扬眉和吸气都能测得[顶点变化](../../validation-v20/fields-check.json)。
+
+## 从 V19 沿用的比例测量
+
+[profile.json](../../src/metahuman/profile.json) 中的两侧顺序为人物自身的左、右。唇角间距控制圆唇时前伸的距离。未绑定 V20 位移的旧头模使用眉弓至上睑、下睑到唇角的高度，以及鼻翼间距控制表情幅度。V20 则直接采样眉、颊、鼻翼的原生形变。表情位移与原有网格法线一起更新，睑缘和眼角的遮挡仍由眼眶曲面计算。
+
+[测量摘要](../../validation-v19/creator.json)中保存了导入与回读的摘要值和两种定标结果。项目的验证脚本会核对随包保存的六个读数，随后验证近景与远景求解路径。
 
 ## 重建求解器
 
@@ -52,5 +77,5 @@ blender -b --disable-autoexec work/studio/Hinako.blend --python-exit-code 1 --py
 ```sh
 node tests/v17-portrait.mjs work/portrait --motion
 ffmpeg -framerate 30 -i work/portrait/frames/%04d.jpg -i src/assets/hinako-greeting.wav -af 'adelay=920:all=1,apad' -shortest -c:v libx264 -pix_fmt yuv420p -crf 16 -c:a aac -b:a 128k -movflags +faststart work/portrait.mp4
-node tests/v19-review.mjs
+node tests/v19-review.mjs validation-v20
 ```

@@ -241,7 +241,14 @@ function guideSurface(T,part,lock){
   if(fringe&&!cheek&&!tucked){
    const loose=smooth(.42,1,t),centre=1-smooth(.034,.055,Math.abs(p.x));
    const wave=.0054*Math.sin(p.x*137+1.9*t)+.0032*side;
-   p.x+=loose*centre*(wave-.0032+.0033*phase);
+   // Separate the translucent ends into small arcs above the brows.
+   const sweep=smooth(.61,1.,t)*centre;
+   p.x+=loose*centre*(wave-.0032+.0033*phase)+sweep*(.0021*side-.0024);
+   if(layer>0){
+    const gap=1-smooth(.005,.019,Math.abs(p.x));
+    p.y+=sweep*(gap*(.0054+.002*phase)-.0018*(.74+.26*phase));
+    p.x-=sweep*gap*(.0023+.0016*side);
+   }
    p.y+=loose*centre*(.0031*phase+.0016*side);
    p.z+=loose*centre*(.0034+.0023*phase);
   }
@@ -497,14 +504,15 @@ function groomLocks(T,part,lod,profile){
     const brow=fringe?(1-smooth(.044,.068,Math.abs(p.x)))*smooth(.891,.825,p.y):0;
     const temple=fringe?smooth(.836,.766,p.y):0;
     const feather=Math.max(brow,temple*.74);
-    const alpha=1-feather*[.86,.58,.16,.04][layer];
+    const alpha=1-feather*[.82,.48,.115,.028][layer];
     arrays.hinakoHairData.push(alpha,flow.x,flow.y,flow.z);
     arrays.hinakoHairRootWeight.push(1-motion);arrays.hinakoHairTipWeight.push(motion);
     arrays.hinakoHairRestClearance.push(finishClearance);arrays.hinakoHairCollisionBudget.push(budget);
-    const bounce=part==='fringe'?.52:.61;
+    const bounce=part==='fringe'?.26:.49;
     // Keep COLOR_0 in glTF's unit interval. The shared material restores
     // this scale in linear space, including the reflected light at the tips.
-    const gain=tint*(.64+.31*smooth(0,.25,t)+.075*t+bounce*smooth(.62,1,t))/3;
+    const variation=fringe?(.885+.10*ridge):1.;
+    const gain=variation*tint*(.64+.31*smooth(0,.25,t)+.075*t+bounce*smooth(.62,1,t))/3;
     arrays.color.push(gain,gain*(.99+.035*ridge),gain*(.98+.047*ridge));
    }
    if(j>0)for(let i=0;i<cols;i++){

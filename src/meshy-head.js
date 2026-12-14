@@ -1,5 +1,5 @@
 /* Meshy head graft: true neck boundary correspondence and the existing body skeleton.
- * The source head surface/UVs come from Meshy. Only the concealed neck transition is fitted.
+ * Both LODs of the sculpted MetaHuman use the fitted UV and neck layout.
  * This module does not invent facial parts and is not a visual acceptance gate.
  */
 (function(){
@@ -30,6 +30,16 @@ window.graftHinakoMeshyHead=function(T,options){
  const originals=[],allocated=[],materials=[],seamPairs=[];
  const report={version:11,source:'New Meshy clean bald head with native independent bob and complete eyes',sharedSkeleton:true,cutY,blendHeight,skinHeight,removedBodyTriangles:0,sourceTriangles:0,headTriangles:0,bodyBoundaryVertices:0,headBoundaryVertices:0,seamSamples:0,maxBindSeamError:0,maxAnimatedSeamError:0,fit:null,visualAccepted:false};
  report.sourceHeadLODs=[sourceHigh,sourceLow].map(m=>({name:m.name,lod:m.userData.hinakoSourceLOD,vertices:m.geometry.attributes.position.count,triangles:(m.geometry.index?.count||m.geometry.attributes.position.count)/3}));
+ const surface=sourceHigh.userData.hinakoSurface;
+ if(surface){
+  const far=sourceLow.userData.hinakoSurface;
+  if(!far||surface.sha256!==far.sha256||surface.sha256!==window.HinakoRig?.surface)
+   throw Error('The face, far head and muscle fields must match');
+  report.source='MH_Hinako_Rig / sculpted MetaHuman in Ricewind topology';
+  report.version=surface.revision;
+  report.surface={character:surface.character,revision:surface.revision,sha256:surface.sha256,
+   high:surface.samples,low:far.samples,positions:[surface.positions,far.positions]};
+ }
  const key=v=>[v.x,v.y,v.z].map(x=>Math.round(x*1e7)).join('/');
  function normalizedWeights(entries){const accum=new Map();for(const [id,w]of entries)if(w>1e-9)accum.set(id,(accum.get(id)||0)+w);const top=[...accum].sort((a,b)=>b[1]-a[1]).slice(0,4),sum=top.reduce((s,a)=>s+a[1],0)||1;return{ids:[0,0,0,0].map((_,i)=>top[i]?.[0]??0),weights:[0,0,0,0].map((_,i)=>(top[i]?.[1]??0)/sum)};}
  function interpolate(a,b,t){
@@ -190,7 +200,7 @@ window.graftHinakoMeshyHead=function(T,options){
     float nostril=hinakoRegion(face-vec2(.0071,.7598),vec2(.00302,.0027))*inset;
     float smile=.73575+5.14*face.x*face.x;
     float crease=(1.0-smoothstep(.00015,.0019,abs(face.y-smile)))*(1.0-smoothstep(.0168,.02625,face.x));
-    vHinakoComplexion=front*vec4(trough,cheek,lips,.42*nostril+.22*crease);
+    vHinakoComplexion=front*vec4(trough,cheek,lips,.42*nostril+.31*crease);
     // Vascular tint of the vermilion and a narrow contact shadow that
     // follows the moving corners, in the UV-independent facial rest frame.
     float border=face.y-smile;
@@ -235,12 +245,12 @@ window.graftHinakoMeshyHead=function(T,options){
     float lips=vHinakoComplexion.z;
     // Ease the yellow cast under the jaw, keep a pink cheek and a
     // slightly translucent-looking outer ear without changing the eye meshes.
-    vec3 warmth=vec3(1.049,.954,1.042)+vec3(.124,-.037,-.04)*cheek;
+    vec3 warmth=vec3(1.049,.954,1.042)+vec3(.151,-.036,-.049)*cheek;
     warmth+=vec3(.128,-.009,-.068)*vHinakoSheen.x;
     warmth+=vec3(.127,.092,.248)*vHinakoSkinUV.z;
     warmth+=vec3(.075,.083,.099)*trough+vec3(.041,-.075,-.039)*lips;
-    warmth+=vec3(.137,-.167,-.093)*vHinakoTint.x;
-    warmth-=vec3(.31,.345,.34)*vHinakoTint.y+vec3(.074,.126,.117)*vHinakoTint.z;
+    warmth+=vec3(.153,-.184,-.115)*vHinakoTint.x;
+    warmth-=vec3(.414,.467,.462)*vHinakoTint.y+vec3(.074,.126,.117)*vHinakoTint.z;
     vec4 grain=texture2D(hinakoSurface,vHinakoSkinUV.xy)-.5;
     warmth+=grain.a*(.113+.044*vHinakoSheen.x+.067*cheek);
     warmth-=vec3(.038,.047,.041)*vHinakoSheen.y;
@@ -249,7 +259,7 @@ window.graftHinakoMeshyHead=function(T,options){
     float seam=clamp(vHinakoNeckBlend,.0,1.0);
     diffuseColor.rgb=mix(diffuseColor.rgb*warmth,vHinakoNeckColor,seam);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-    float skinShine=.792-.168*lips-.123*vHinakoSheen.x-.080*cheek-.054*vHinakoSheen.y+.126*vHinakoSheen.z;
+    float skinShine=.797-.141*lips-.094*vHinakoSheen.x-.077*cheek-.054*vHinakoSheen.y+.126*vHinakoSheen.z;
     roughnessFactor=mix(clamp(roughnessFactor*skinShine-grain.b*.143,.309,.88),.73-.10*grain.b,seam);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',
      `vec3 hinakoNeckGeometricNormal=normal;
@@ -282,13 +292,13 @@ window.graftHinakoMeshyHead=function(T,options){
     outgoingLight*=vHinakoSkinUV.w;
     #include <opaque_fragment>`);
   };
-  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v19-surface';material.needsUpdate=true;
+  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v20-surface';material.needsUpdate=true;
  }
 
  // Same wrapped diffuse on both sides of the skinned seam.
  window.HinakoAppearanceMath.addSkinDiffusion(T,material,'1.');
  material.addEventListener('dispose',()=>window.HinakoAppearanceMath.disposeSkinSurface(bodyMaterial));
- const mesh=new T.SkinnedMesh(geometry,material);mesh.name='阳菜子 · Meshy 连续头颈';mesh.position.copy(originalBody.position);mesh.quaternion.copy(originalBody.quaternion);mesh.scale.copy(originalBody.scale);mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;originalBody.parent.add(mesh);mesh.bind(originalBody.skeleton,originalBody.bindMatrix.clone());mesh.bindMode=originalBody.bindMode;mesh.userData.hinakoMeshyHead=true;mesh.userData.hinakoCanonicalPositions=new Float32Array(canonicals);meshes.push(mesh);
+ const mesh=new T.SkinnedMesh(geometry,material);mesh.name='阳菜子 · 连续头颈';mesh.position.copy(originalBody.position);mesh.quaternion.copy(originalBody.quaternion);mesh.scale.copy(originalBody.scale);mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;originalBody.parent.add(mesh);mesh.bind(originalBody.skeleton,originalBody.bindMatrix.clone());mesh.bindMode=originalBody.bindMode;mesh.userData.hinakoMeshyHead=true;mesh.userData.hinakoCanonicalPositions=new Float32Array(canonicals);meshes.push(mesh);
  for(const entry of boundaryRecords)report.maxBindSeamError=Math.max(report.maxBindSeamError,entry.point.distanceTo(entry.body?.p||entry.sample.p));
  report.headBoundaryVertices=boundaryRecords.length;report.seamSamples=seamPairs.length;report.headTriangles=resultIndices.length/3;report.triangles=report.headTriangles;
  // Both levels now originate from the new clean bald head. The far head no

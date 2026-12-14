@@ -1,5 +1,7 @@
 // Bundle the verified Epic runtime once. Both the hosted and the file:// build
 // can start it in parallel with GLB decoding without a separate network fetch.
+import {createHash} from 'node:crypto';
+import {inspect} from './pack-character.mjs';
 import {gzipSync} from 'node:zlib';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
@@ -12,5 +14,18 @@ export function packFace(source='src'){
   const values=profile[name];
   if(!Array.isArray(values)||values.length!==count||!values.every(v=>Number.isFinite(v)&&v>=min&&v<=max))throw Error('Invalid Creator dimension '+name);
  }
- return {profile,wasm:gzipSync(wasm,{level:9}).toString('base64'),dna:dna.toString('base64')};
+ const muscles=JSON.parse(read('muscles.json'));
+ for(const key of ['brow','cheek','breath']){
+  const {values,cols,rows,steps}=muscles[key];
+  if(!Number.isInteger(steps)||steps<1||values.length!==cols*rows*3||!values.every(v=>Number.isInteger(v)&&Math.abs(v)<800))throw Error('Invalid muscle grid '+key);
+ }
+ const {doc,views}=inspect(readFileSync(path.join(source,'assets/hinako-head-v20.glb')));
+ for(const n of doc.nodes){
+  const a=doc.accessors[doc.meshes[n.mesh].primitives[0].attributes.POSITION];
+  const meta=n.extras.hinakoSurface;
+  const hash=createHash('sha256').update(views[a.bufferView]).digest('hex');
+  if(meta.positions!==hash||meta.sha256!==muscles.surface||doc.extras.portrait20.sourceSHA256!==muscles.source)
+   throw Error('MetaHuman geometry and expressions must come from the same sculpt');
+ }
+ return {profile,muscles,wasm:gzipSync(wasm,{level:9}).toString('base64'),dna:dna.toString('base64')};
 }

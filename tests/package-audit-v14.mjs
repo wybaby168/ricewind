@@ -29,6 +29,7 @@ function get(url) {
 const scriptURL=host.match(/<script src="([^"]+)"/)[1],game=get(scriptURL).toString();
 new Script(game);
 const solver=JSON.parse(game.match(/window\.RICEWIND_DNA=(\{[^;]+\});/)[1]);
+assert.deepEqual(solver.muscles,JSON.parse(load('src/metahuman/muscles.json')));
 assert.deepEqual(solver.profile,JSON.parse(load('src/metahuman/profile.json')));
 assert(gunzipSync(Buffer.from(solver.wasm,'base64')).equals(read('src/metahuman/openriglogic.wasm')));
 assert(Buffer.from(solver.dna,'base64').equals(read('src/metahuman/hinako.dna')));
@@ -52,7 +53,7 @@ for(const [key,url] of Object.entries(web.textures)){
   assert(bytes.equals(read('src/assets/'+key+'.webp')));
   assert.equal('data:image/webp;base64,'+bytes.toString('base64'),self.textures[key]);
 }
-const modelFiles={rig:'hinako-game.glb',head:'hinako-head-v18.glb',hair:'hinako-bob-v18.glb',oral:'hinako-oral.glb'};
+const modelFiles={rig:'hinako-game.glb',head:'hinako-head-v20.glb',hair:'hinako-bob-v20.glb',oral:'hinako-oral.glb'};
 const profiles={};
 for(const profile of ['desktop','mobile']){
   const files=[scriptURL,...Object.values(web.textures),...Object.values(web[profile])];

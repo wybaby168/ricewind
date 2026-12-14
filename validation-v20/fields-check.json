@@ -1,0 +1,23 @@
+{
+  "surface": "74bb7592422c55bb3fa7cbcd1ec77ae0ef84793a9d50bd8f323e8e4fc17bf18f",
+  "fields": "453b69b5132018263e616cb6416cd5d821a28aa60669e182f2825711336a0db4",
+  "changedPositions": {
+    "neutral": {
+      "high": 0,
+      "low": 0
+    },
+    "cheek": {
+      "high": 509,
+      "low": 509
+    },
+    "brow": {
+      "high": 288,
+      "low": 181
+    },
+    "breath": {
+      "high": 521,
+      "low": 521
+    }
+  },
+  "passed": true
+}

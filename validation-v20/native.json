@@ -1,0 +1,74 @@
+{
+  "editor": "UE 5.9",
+  "layers": [
+    "Hinako_Contour20",
+    "Hinako_Round20",
+    "Hinako_RightBlinkClearance"
+  ],
+  "fringe": "SM_Hinako_Bangs20C",
+  "sculpt": {
+    "source": "MH_Hinako_Rig_Head.dna",
+    "sourceSHA256": "81cad6e4229c0e14839c422b727393a36429efc78d6a651c465ed474b5d14b53",
+    "sectionVertices": 24049,
+    "sectionFaces": 48004,
+    "sculptedVertices": 14854,
+    "maxShiftMm": 3.3132,
+    "minimumNormalDot": 0.95203,
+    "lidApertureMm": {
+      "left": [
+        10.452,
+        12.319
+      ],
+      "right": [
+        10.484,
+        12.346
+      ]
+    },
+    "surfaceSHA256": "74bb7592422c55bb3fa7cbcd1ec77ae0ef84793a9d50bd8f323e8e4fc17bf18f"
+  },
+  "animation": {
+    "asset": "/Game/Hinako/A_Hinako_Greeting",
+    "voice": "/Game/Hinako/Hinako_Greeting",
+    "notifyCount": 1,
+    "onsetSeconds": 0.92,
+    "duration": 9.399999618530273,
+    "fps": 30,
+    "frames": 282,
+    "curves": 53,
+    "peakError": 2.9610959573211915e-08,
+    "webSampleError": 0
+  },
+  "playback": {
+    "accessoryCenterCm": [
+      -0.0558,
+      3.3303,
+      145.6734
+    ],
+    "actor": "/Game/MetaHumans/Hinako/BP_Hinako",
+    "map": "/Game/Hinako/Studio",
+    "attached": true,
+    "frames": 336,
+    "first": 0.0,
+    "range": [
+      0.0,
+      9.37914
+    ],
+    "peakChangeMm": {
+      "FACIAL_C_Jaw": 1.7128,
+      "FACIAL_L_LipCorner": 4.2555,
+      "FACIAL_L_EyelidUpperA": 0.1667,
+      "FACIAL_L_EyelidUpperB": 10.8902,
+      "FACIAL_L_Eye": 0.4807,
+      "FACIAL_C_Nose": 0.0242,
+      "head": 0.0
+    }
+  },
+  "recording": {
+    "frames": 282,
+    "clipSHA256": "030997510471b0641aa18fcf9139d701788ca4fb9c9fbf8131eea3d8d77eec20",
+    "onsetSeconds": 0.92,
+    "audioCorrelation": 0.999805,
+    "maxTimeDeviationSeconds": 6.66666666759852e-07,
+    "uniqueRoundedLipSamples": 196
+  }
+}

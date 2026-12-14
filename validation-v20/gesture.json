@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "hair": [
+    {
+      "lod": "high",
+      "tests": 55,
+      "hairGapMm": 1.9795,
+      "skinGapMm": 20,
+      "clipGapMm": 3.5795,
+      "loadedFrames": 32,
+      "rebound": -0.1186,
+      "maxLockShiftMeshUnits": 0.006
+    },
+    {
+      "lod": "low",
+      "tests": 55,
+      "hairGapMm": 2.2115,
+      "skinGapMm": 20,
+      "clipGapMm": 2.3005,
+      "loadedFrames": 32,
+      "rebound": -0.1359,
+      "maxLockShiftMeshUnits": 0.0059
+    }
+  ],
+  "greet": {
+    "tipExcursionMm": 102.4984,
+    "wristAboveHeadJointMm": 51,
+    "minPalmFacing": 0.9968,
+    "openWidthMm": 63.9942,
+    "nodRange": 0.1039,
+    "returnErrorMm": 1.0078
+  },
+  "autoToGreetingMaxStepMm": 35.0235,
+  "interruptionMaxStepMm": 48.4143,
+  "sharedWind": 4
+}

@@ -1,0 +1,73 @@
+{
+  "character": "MH_Hinako_Rig",
+  "version": 20,
+  "method": "MetaHuman LOD0 sculpt, barycentric retopology to two UV and skinning layouts",
+  "source": "MH_Hinako_Rig_Head.dna",
+  "sourceSHA256": "81cad6e4229c0e14839c422b727393a36429efc78d6a651c465ed474b5d14b53",
+  "sectionVertices": 24049,
+  "sectionFaces": 48004,
+  "sculptedVertices": 14854,
+  "maxShiftMm": 3.3132,
+  "minimumNormalDot": 0.95203,
+  "lidApertureMm": {
+    "left": [
+      10.452,
+      12.319
+    ],
+    "right": [
+      10.484,
+      12.346
+    ]
+  },
+  "surfaceSHA256": "74bb7592422c55bb3fa7cbcd1ec77ae0ef84793a9d50bd8f323e8e4fc17bf18f",
+  "levels": [
+    {
+      "lod": "high",
+      "triangles": 31568,
+      "uniquePositions": 15830,
+      "transferred": 5730,
+      "exactSurfaceSamples": 1116,
+      "sourceTriangles": 1112,
+      "displacedOver1mm": 1079,
+      "maximumMm": 4.5439,
+      "minNormalDot": 0.6856,
+      "reversals": 0,
+      "positionSHA256": "d8110e2b9b8d79f6d6391ea320a7fc899a529521ebec3de711291062eb193aaa"
+    },
+    {
+      "lod": "low",
+      "triangles": 15784,
+      "uniquePositions": 7938,
+      "transferred": 3120,
+      "exactSurfaceSamples": 1060,
+      "sourceTriangles": 1056,
+      "displacedOver1mm": 563,
+      "maximumMm": 4.5545,
+      "minNormalDot": 0.7146,
+      "reversals": 0,
+      "positionSHA256": "3b4ee63ec0232f06357cdab7bac45b6308eac12bf1a080a9afd3b657e43eebc1"
+    }
+  ],
+  "headSHA256": "e6954e0e8affb4e6803c222d242d4e815a73d289eda6a1a28aea16a1f3e91f84",
+  "hairSHA256": "f6af182b20f6f69b7ed8b7a8184fdd9458f90d4e7eed334289f7eca58a0ba67c",
+  "fringe": {
+    "guides": 15,
+    "tipExtensionCanonicalMm": [
+      1.17,
+      2.05,
+      2.94,
+      1.36,
+      4.06,
+      4.46,
+      3.22,
+      4.47,
+      1.86,
+      2.1,
+      1.03,
+      3.8,
+      3.36,
+      2.61,
+      1.88
+    ]
+  }
+}
