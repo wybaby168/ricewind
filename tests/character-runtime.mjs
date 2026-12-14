@@ -31,6 +31,14 @@ export const validationDir=process.env.RICEWIND_VALIDATION_DIR||'validation-v'+a
 export const headVersion=artVersion===14?13:artVersion;
 export const headAssetPath=path.resolve(process.env.HINAKO_HEAD_ASSET||path.join(sourceRoot,'assets/hinako-head-v'+headVersion+'.glb'));
 export const hairAssetPath=path.resolve(process.env.HINAKO_HAIR_ASSET||path.join(sourceRoot,'assets/hinako-bob-v'+artVersion+'.glb'));
+if(artVersion===18 && fs.existsSync(path.join(sourceRoot,'metahuman.js'))){
+ const {packFace}=await import('../scripts/pack-face.mjs');
+ window.RICEWIND_DNA=packFace(sourceRoot);
+ window.RICEWIND_LOADERS=await import('three/addons/libs/fflate.module.js');
+ vm.runInThisContext(fs.readFileSync(path.join(sourceRoot,'metahuman.js'),'utf8'),{filename:'metahuman.js'});
+ await window.HinakoRig.ready;
+ if(window.HinakoRig.backend!=='OpenRigLogic')throw Error('Unable to evaluate DNA');
+}
 export async function createCharacter(file=path.join(sourceRoot,'assets/hinako-game.glb')){
  for(const name of ['meshy-appearance.js','hair-material.js','hair-modules.js','meshy-head.js','facial-landmarks.js','meshy-mouth.js','eye-parts.js','facial-rig.js','secondary-motion.js','meshy-character.js','rider.js']){const modulePath=path.join(sourceRoot,name);if(fs.existsSync(modulePath))vm.runInThisContext(fs.readFileSync(modulePath,'utf8'),{filename:name});}
  const rig=await loadGLTF(file),toneTexture=artVersion>=12?null:new THREE.Texture(await loadImage(path.join(sourceRoot,'assets/hinako-tone.jpg')));if(toneTexture){toneTexture.colorSpace=THREE.SRGBColorSpace;toneTexture.flipY=false;toneTexture.needsUpdate=true;}

@@ -1,4 +1,12 @@
-# 阳菜子 V18.5 · 眼球与眼睑贴合
+# 阳菜子 V19 · 表情动画
+
+[Blender 工程](hinako-v19.blend)　·　[动态 GLB](hinako-poses-v19.glb)　·　[静态部件](hinako-head-modules-v19.glb)　·　[装配摘要](hinako-head-modules-v19.json)　·　[制作说明](../authoring/metahuman/README.md)
+
+[![阳菜子在游戏内的六种表情](hinako-v19-expressions.jpg)](../validation-v19/review.html)
+
+[三视图对比](hinako-v19-angles.jpg)以两耳外缘宽度定标。在 Blender 中打开集合 01，拖动时间线至第 27、50、65、75 和 122 帧，分别查看眨眼、微笑、问候、圆唇和吸气。第 0 帧是中性状态。集合 02 保留雕刻用的两档模型和调整键。网页使用独立材质和连续的表情求解。
+
+## 阳菜子 V18.5 · 眼球与眼睑贴合
 
 [Blender 工程](hinako-v18.blend)　·　[发束引导线](hinako-v18-guides.blend)　·　[18 部件静态 GLB](hinako-head-modules-v18.glb)　·　[装配清单](hinako-head-modules-v18.json)　·　[设定与提示词](hinako-v18-design.md)
 

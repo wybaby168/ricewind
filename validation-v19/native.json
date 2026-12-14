@@ -1,0 +1,30 @@
+{
+  "editor": "5.9.0",
+  "editableAndRiggedReadBack": true,
+  "lods": 8,
+  "joints": 870,
+  "rawControls": 263,
+  "blendShapeChannels": 782,
+  "sourceTextures": {
+    "face": 4096,
+    "body": 2048
+  },
+  "maxLandmarkDriftMm": 0.0,
+  "individualControlTests": 2104,
+  "allFinite": true,
+  "jointOrBlendShapeResponseCountByLOD": [
+    242,
+    242,
+    238,
+    238,
+    230,
+    230,
+    216,
+    180
+  ],
+  "browserAnimationSampling": {
+    "frames": 282,
+    "fps": 30,
+    "maxErrorVsRecordedBlinkAndJaw": 0
+  }
+}

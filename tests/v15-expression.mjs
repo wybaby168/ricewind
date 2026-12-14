@@ -63,7 +63,7 @@ try{
  check('Full blink can occur during the smile',[...opening,...idle].some(s=>s.blink===1&&s.smile>.35));
  check('Shoulders and chest follow respiration',max(idle,'shoulder')-min(idle,'shoulder')>1&&max(idle,'chest')-min(idle,'chest')>1);
  const greet=take('greeting',.7,{speed:0,gesture:'greet'}),drink=take('drink',.5,{speed:0,gesture:'drink'});
- check('Greet and drink retain their own jaw poses',max(greet,'open')>.27&&drink.every(s=>s.open===.14));
+ check('Greet and drink retain their own jaw poses',max(greet,'open')>.27&&drink.every(s=>Math.abs(s.open-.14)<1e-8));
  for(const [name,speed,pedaling,ride] of [['pedal',5,true,true],['coast',5,false,true],['run',3.05,false,false]]){
   const sequence=take(name,10,{speed,pedaling},ride),a=sequence.slice(120);
   const peaks=a.filter((s,i)=>i&&s.phase>=.32&&a[i-1].phase<.32);

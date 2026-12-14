@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {Script} from 'node:vm';
 import {build} from 'esbuild';
+import {packFace} from './scripts/pack-face.mjs';
 import {packModel} from './scripts/pack-character.mjs';
 
 const root=process.cwd();
@@ -11,7 +12,7 @@ const dist=path.join(root,'dist');
 const version=JSON.parse(fs.readFileSync('package.json')).version;
 const sha=data=>crypto.createHash('sha256').update(data).digest('hex');
 const read=file=>fs.readFileSync(path.join(source,file));
-const parts=['vegetation.js','landscape.js','world.js','meshy-appearance.js','hair-material.js','hair-modules.js','meshy-head.js','facial-landmarks.js','meshy-mouth.js','eye-parts.js','facial-rig.js','secondary-motion.js','meshy-character.js','rider.js','physics.js','gameplay.js','soundscape.js','hinako-breath.js','hinako-voice.js','summer-light.js','main.js'];
+const parts=['vegetation.js','landscape.js','world.js','meshy-appearance.js','hair-material.js','hair-modules.js','meshy-head.js','facial-landmarks.js','metahuman.js','meshy-mouth.js','eye-parts.js','facial-rig.js','secondary-motion.js','meshy-character.js','rider.js','physics.js','gameplay.js','soundscape.js','hinako-breath.js','hinako-voice.js','summer-light.js','main.js'];
 const assetNames=['bark','road','wood','roof','ground','fabric','hair','mountainPanorama'];
 const models={rig:'hinako-game.glb',head:'hinako-head-v18.glb',hair:'hinako-bob-v18.glb',oral:'hinako-oral.glb'};
 const engine=await build({stdin:{contents:`import * as THREE from 'three';
@@ -35,7 +36,8 @@ function pcm(name){
   return wav.subarray(44).toString('base64');
 }
 const bank={greeting:pcm('greeting'),breath:pcm('breath')};
-const main=engine.outputFiles[0].text+'\nwindow.RICEWIND_PCM='+JSON.stringify(bank)+';'+'\n'+parts.map(p=>read(p).toString()).join('\n');
+const epic='/*! '+fs.readFileSync('third_party/OpenRigLogic-LICENSE.txt','utf8')+' */';
+const main=engine.outputFiles[0].text+'\n'+epic+'\nwindow.RICEWIND_DNA='+JSON.stringify(packFace(source))+';'+'\nwindow.RICEWIND_PCM='+JSON.stringify(bank)+';'+'\n'+parts.map(p=>read(p).toString()).join('\n');
 new Script(main,{filename:'ricewind.js'});
 const files=new Map();
 function resource(key,extension,bytes) {

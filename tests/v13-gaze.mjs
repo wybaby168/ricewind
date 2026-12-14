@@ -57,7 +57,8 @@ try{
   settle(near);
   face.setExpression({blink:.5,gazeX:.08,gazeY:-.03});
   face.update(1/60,.5,{gazeTarget:near});
-  check('manual pose stays conjugate',metrics.blink===.5&&metrics.gaze[0]===.08&&metrics.gaze[1]===-.03&&Math.abs(eyes.metrics.vergence)<1e-8,{angles:metrics.gaze.slice()});
+  // The joint rotation crosses the DNA/WASM float32 boundary in degrees.
+  check('manual pose stays conjugate',metrics.blink===.5&&Math.abs(metrics.gaze[0]-.08)<1e-8&&Math.abs(metrics.gaze[1]+.03)<1e-8&&Math.abs(eyes.metrics.vergence)<1e-8,{angles:metrics.gaze.slice()});
   const high=metrics.lidMarginTriangles,drawCalls=metrics.drawCalls;
   pose(9);
   const low=metrics.lidMarginTriangles,removedLashes=metrics.upperLashes+metrics.lowerLashes;

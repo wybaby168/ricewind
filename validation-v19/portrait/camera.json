@@ -1,0 +1,159 @@
+{
+  "sourceSHA256": {
+    "src/metahuman/profile.json": "086a3c9320aa20ea96ad62b321b080995ee2d4290cdd4f244791ffab673fff6d",
+    "src/metahuman/openriglogic.wasm": "1847f4d0845c0f330909cc09cc56812ea833b0d7f885ed12f78664bf614ad7b5",
+    "src/metahuman/hinako.dna": "ecebdaa887f93fdeb2f2ab6f6cc3abf13b1d96ab14281e51506b0c18b2135f3e",
+    "src/assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+    "src/assets/hinako-head-v18.glb": "b21f11435c6d3e1584c28f28bd37b7a1d0b6262345cca145ab301193d7c29fa8",
+    "src/assets/hinako-bob-v18.glb": "319b484bf06ded44b8d3ab4762478100db73cd1c1fecda9d8a79876ff0d339bc",
+    "src/assets/hinako-oral.glb": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31",
+    "art/hinako-v18-design.png": "fcf98aa9658706fce6d1bbafe982008b7123b4b685f3928111a3fed9c383d5d6",
+    "art/hinako-v18-anatomy.png": "ec496fe04190606dd632af2ad14cedef5b37ac40bc6584c838711beec1efcf36",
+    "src/main.js": "5d01237e47f96512ecfa52333e880845cee139b9aa6906cfcd40325f56d48649",
+    "src/meshy-appearance.js": "6ad98a195d8e59b64607e6f1f692ce7cc013d16204cc65ed1c24a7f0b1560f20",
+    "src/hair-material.js": "116a42e07e382578cf5127693fbf4e58bf75c37fa62677bcd1dd1fe134459f2d",
+    "src/hair-modules.js": "faa6475a700a5ff4c758e02d28db21245557596afb96683d500053a7f1bd4d14",
+    "src/meshy-head.js": "96d6f11a0f36118d0ccf754dc84ce01904f5581b582e7312f016539fc52d088c",
+    "src/facial-landmarks.js": "156c5b8129b083f0609bc987970c7e2e4de857445311c48b62d60f687c0c3248",
+    "src/meshy-mouth.js": "69ca0ec0e4faf0c957a388bda85728cfc69f8aa4da8fcfadb53e091126c3488e",
+    "src/eye-parts.js": "dfa3af15370ab2d5af47d078360f2924f9516580720a771f0191ccdec9a1008c",
+    "src/metahuman.js": "241c845e97fb519ca1d73e8d32777175719c0f5028f1695435298900c5862007",
+    "src/facial-rig.js": "dc75c10eaf029f60fe804f4034dee86fbfcb0bcf737e387d3dc5fad8b7932161",
+    "src/secondary-motion.js": "a8f2dad2dd04248d689d7e1267dcaf30fac3574a64793a78a660f260ac9db237",
+    "src/meshy-character.js": "45ffa87fdaa894fd4eeb5159408ed9743685ca50b9f7f34e4883b466552bceaa",
+    "src/rider.js": "1643158eb01daf04384b9e03693d06cee0d38ad58f10ef5e1edc7510b9ba8ff0"
+  },
+  "poses": [
+    {
+      "name": "front",
+      "angle": 0,
+      "shift": 0,
+      "eyes": [
+        [
+          340.3,
+          283.06
+        ],
+        [
+          461.23,
+          280.95
+        ]
+      ]
+    },
+    {
+      "name": "turn",
+      "angle": 0.674,
+      "shift": 126,
+      "eyes": [
+        [
+          248.08,
+          283.06
+        ],
+        [
+          342.87,
+          280.95
+        ]
+      ]
+    },
+    {
+      "name": "profile",
+      "angle": 1.5707963267948966,
+      "shift": 212,
+      "eyes": [
+        [
+          221.53,
+          283.06
+        ],
+        [
+          222.02,
+          280.95
+        ]
+      ]
+    }
+  ],
+  "inspections": [
+    {
+      "name": "open",
+      "mode": "eye",
+      "sha256": "35a354ce864e60488ca8171f45788ede950c729444edd4aacf9db9ee428f2a63"
+    },
+    {
+      "name": "glance",
+      "mode": "eye",
+      "gazeX": 0.105,
+      "sha256": "e77c091a6efaf7606819657a90627832b3b5e099e0128287acc6ba85860b811f"
+    },
+    {
+      "name": "eye-turn",
+      "mode": "eye",
+      "angle": 0.87,
+      "sha256": "60edd222de341269574f5fa53087c04c0eda244924550238d28723077715e85f"
+    },
+    {
+      "name": "eye-side",
+      "mode": "eye",
+      "angle": 1.39,
+      "sha256": "f4b1fe5f928fb9b70630c09cffb4bb5bedecc2d6ac955a36f3a86bba5c5e6d82"
+    },
+    {
+      "name": "eye-opposite",
+      "mode": "eye",
+      "angle": -1.13,
+      "sha256": "30f9fb8ee2bb6f59f842a609b2342b76262c708e26db9726dca929ecbfc704bf"
+    },
+    {
+      "name": "eye-half",
+      "mode": "eye",
+      "angle": 1.15,
+      "blink": 0.62,
+      "sha256": "640a05a3d68efa2484f5454d7132ca993a8346f4075c57f7a4c2ebcd8c1988d8"
+    },
+    {
+      "name": "blink",
+      "mode": "eye",
+      "blink": 0.52,
+      "sha256": "5ad6277e3f85ff9da7479ef6fac0ec998fc2eb86165deb344dd586afe1503c6c"
+    },
+    {
+      "name": "closed",
+      "mode": "eye",
+      "blink": 1,
+      "sha256": "cf7883c62f1eb463e872a9c51f99fcfbab52192b17899e234159ff62c12da191"
+    },
+    {
+      "name": "clay-left",
+      "mode": "clay",
+      "side": -1,
+      "sha256": "e812f30ed844da9ff3104060e14318fc7680515c6172244e3e05976d37009177"
+    },
+    {
+      "name": "clay-right",
+      "mode": "clay",
+      "side": 1,
+      "sha256": "2dea6ad796c90c566e1690e29dc2c615fb8cc04e44f924f9160c7551bcc25ad4"
+    },
+    {
+      "name": "normals",
+      "mode": "normal",
+      "sha256": "1baf7234e24bd0b88caef60aacb89ce89ce992e9429ed0ae3ec9b23168f52dc2"
+    }
+  ],
+  "errors": [],
+  "proportions": {
+    "ruler": "Full skin width across both ears, excluding hair",
+    "widthPx": 357,
+    "widthMm": 201.05,
+    "pxPerUnit": 1775.68,
+    "eyeWidthsPx": [
+      63.75,
+      63.21
+    ],
+    "outerCanthiPx": 190,
+    "irisDiametersPx": [
+      26.74,
+      26.74
+    ],
+    "lipWidthPx": 111.87
+  },
+  "frontEyeSeparation": 120.93,
+  "passed": true
+}

@@ -65,11 +65,13 @@ try{
    const s=Ricewind.getState(),c=s.characterDiagnostics;
    return {audible:s.audioAudible,voice:s.voice.playing,seconds:s.voice.seconds,elapsed:s.gestureTime,
     gesture:s.gesture,shot:s.render.gestureCamera,mouth:s.face.mouthOpen,tongue:s.face.tongueDrive,
-    wave:c.greetGestureWeight,contact:c.secondary.brush.weight};
+    dna:s.face.dna,wave:c.greetGestureWeight,contact:c.secondary.brush.weight};
   });
   if(mobile)await click('greetBtn');else await page.keyboard.press('g');
   await page.waitForFunction(()=>{const s=Ricewind.getState();return s.voice.playing&&s.face.mouthOpen>.45&&s.characterDiagnostics.greetGestureWeight>.6});
   result.wave=await pose();
+  assert.equal(result.wave.dna.backend,'OpenRigLogic');assert.equal(result.wave.dna.creator,true);
+  assert(result.wave.dna.solves>10 && result.wave.dna.cheekL>0);
   assert(result.wave.audible&&result.wave.gesture==='greet');
   await page.waitForFunction(()=>!Ricewind.getState().gesture&&!document.querySelector('#hairBtn').disabled);
   if(mobile)await click('hairBtn');else await page.keyboard.press('j');

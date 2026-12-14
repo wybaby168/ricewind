@@ -1,0 +1,309 @@
+{
+  "url": "https://wybaby168.github.io/ricewind/",
+  "commit": "174807b3a796ad018ab09e32402beb4b39dd0990",
+  "runs": [
+    {
+      "profile": "mobile",
+      "assets": [
+        {
+          "name": "assets/bark-0fbc49b723d8.webp",
+          "status": 200,
+          "bytes": 131574,
+          "match": true
+        },
+        {
+          "name": "assets/fabric-2f25d1470809.webp",
+          "status": 200,
+          "bytes": 102380,
+          "match": true
+        },
+        {
+          "name": "assets/ground-1b2eb82625a0.webp",
+          "status": 200,
+          "bytes": 129678,
+          "match": true
+        },
+        {
+          "name": "assets/hair-13743a3fa866.bin",
+          "status": 200,
+          "bytes": 176351,
+          "match": true
+        },
+        {
+          "name": "assets/hair-ce7e1dd25bda.webp",
+          "status": 200,
+          "bytes": 37178,
+          "match": true
+        },
+        {
+          "name": "assets/head-04d151e5d3cc.bin",
+          "status": 200,
+          "bytes": 1938763,
+          "match": true
+        },
+        {
+          "name": "assets/mountainPanorama-ecb0c8407143.webp",
+          "status": 200,
+          "bytes": 488586,
+          "match": true
+        },
+        {
+          "name": "assets/oral-e2c5bf4f6341.bin",
+          "status": 200,
+          "bytes": 358391,
+          "match": true
+        },
+        {
+          "name": "assets/ricewind-63bc3ff8d3a8.js",
+          "status": 200,
+          "bytes": 2220160,
+          "match": true
+        },
+        {
+          "name": "assets/rig-f62bc2a4e253.bin",
+          "status": 200,
+          "bytes": 2414688,
+          "match": true
+        },
+        {
+          "name": "assets/road-cc6ffdf5deec.webp",
+          "status": 200,
+          "bytes": 124134,
+          "match": true
+        },
+        {
+          "name": "assets/roof-fcbaa0c579a7.webp",
+          "status": 200,
+          "bytes": 83746,
+          "match": true
+        },
+        {
+          "name": "assets/wood-38c38818716f.webp",
+          "status": 200,
+          "bytes": 78582,
+          "match": true
+        },
+        {
+          "name": "index.html",
+          "status": 200,
+          "bytes": 43724,
+          "match": true
+        }
+      ],
+      "errors": [],
+      "version": "19.0.0",
+      "ride": {
+        "mode": "ride",
+        "x": 6.660693605514333,
+        "breaths": 2,
+        "bpm": 24.776991165187987,
+        "quality": "medium",
+        "triangles": 769656,
+        "speed": 2.621105314456244
+      },
+      "moving": true,
+      "quality": "medium",
+      "wave": {
+        "audible": true,
+        "voice": true,
+        "seconds": 0.1773333333333333,
+        "elapsed": 0.5973333333333333,
+        "gesture": "greet",
+        "shot": "greet",
+        "mouth": 0.7763065814971923,
+        "tongue": 0.348153293132782,
+        "dna": {
+          "backend": "OpenRigLogic",
+          "version": "13.2.9",
+          "solves": 144,
+          "lod": 0,
+          "creator": true,
+          "cheekL": 0.17940357327461243,
+          "cheekR": 0.1667499989271164,
+          "nostril": 0.079172782599926,
+          "round": 0.1689571589231491
+        },
+        "wave": 0.6197878515089162,
+        "contact": 0
+      },
+      "hair": {
+        "audible": true,
+        "voice": false,
+        "seconds": 3.3773333333333326,
+        "elapsed": 1.8331999999999713,
+        "gesture": "hair",
+        "shot": "hair",
+        "mouth": 0.13999999761581422,
+        "tongue": 0.3400000035762787,
+        "dna": {
+          "backend": "OpenRigLogic",
+          "version": "13.2.9",
+          "solves": 383,
+          "lod": 0,
+          "creator": true,
+          "cheekL": 0.11702247709035873,
+          "cheekR": 0.10876872390508652,
+          "nostril": 0.10149094462394714,
+          "round": 0
+        },
+        "wave": 0,
+        "contact": 0.72027098269142
+      }
+    },
+    {
+      "profile": "desktop",
+      "assets": [
+        {
+          "name": "assets/bark-0fbc49b723d8.webp",
+          "status": 200,
+          "bytes": 131574,
+          "match": true
+        },
+        {
+          "name": "assets/fabric-2f25d1470809.webp",
+          "status": 200,
+          "bytes": 102380,
+          "match": true
+        },
+        {
+          "name": "assets/ground-1b2eb82625a0.webp",
+          "status": 200,
+          "bytes": 129678,
+          "match": true
+        },
+        {
+          "name": "assets/hair-13743a3fa866.bin",
+          "status": 200,
+          "bytes": 176351,
+          "match": true
+        },
+        {
+          "name": "assets/hair-ce7e1dd25bda.webp",
+          "status": 200,
+          "bytes": 37178,
+          "match": true
+        },
+        {
+          "name": "assets/head-a2f12e8577c5.bin",
+          "status": 200,
+          "bytes": 4467017,
+          "match": true
+        },
+        {
+          "name": "assets/mountainPanorama-ecb0c8407143.webp",
+          "status": 200,
+          "bytes": 488586,
+          "match": true
+        },
+        {
+          "name": "assets/oral-e2c5bf4f6341.bin",
+          "status": 200,
+          "bytes": 358391,
+          "match": true
+        },
+        {
+          "name": "assets/ricewind-63bc3ff8d3a8.js",
+          "status": 200,
+          "bytes": 2220160,
+          "match": true
+        },
+        {
+          "name": "assets/rig-b16b28900ee9.bin",
+          "status": 200,
+          "bytes": 3397566,
+          "match": true
+        },
+        {
+          "name": "assets/road-cc6ffdf5deec.webp",
+          "status": 200,
+          "bytes": 124134,
+          "match": true
+        },
+        {
+          "name": "assets/roof-fcbaa0c579a7.webp",
+          "status": 200,
+          "bytes": 83746,
+          "match": true
+        },
+        {
+          "name": "assets/wood-38c38818716f.webp",
+          "status": 200,
+          "bytes": 78582,
+          "match": true
+        },
+        {
+          "name": "index.html",
+          "status": 200,
+          "bytes": 43724,
+          "match": true
+        }
+      ],
+      "errors": [],
+      "version": "19.0.0",
+      "ride": {
+        "mode": "ride",
+        "x": 6.881747334373482,
+        "breaths": 2,
+        "bpm": 24.894910864582123,
+        "quality": "high",
+        "triangles": 3109963,
+        "speed": 2.685527465908827
+      },
+      "moving": true,
+      "quality": "high",
+      "wave": {
+        "audible": true,
+        "voice": true,
+        "seconds": 0.1773333333333333,
+        "elapsed": 0.5973333333333333,
+        "gesture": "greet",
+        "shot": "greet",
+        "mouth": 0.7763065814971923,
+        "tongue": 0.348153293132782,
+        "dna": {
+          "backend": "OpenRigLogic",
+          "version": "13.2.9",
+          "solves": 218,
+          "lod": 0,
+          "creator": true,
+          "cheekL": 0.17940357327461243,
+          "cheekR": 0.1667499989271164,
+          "nostril": 0.13994908332824707,
+          "round": 0.1689571589231491
+        },
+        "wave": 0.6197878515089162,
+        "contact": 0
+      },
+      "hair": {
+        "audible": true,
+        "voice": false,
+        "seconds": 3.374666666666667,
+        "elapsed": 1.816599999999978,
+        "gesture": "hair",
+        "shot": "hair",
+        "mouth": 0.13999999761581422,
+        "tongue": 0.3400000035762787,
+        "dna": {
+          "backend": "OpenRigLogic",
+          "version": "13.2.9",
+          "solves": 486,
+          "lod": 0,
+          "creator": true,
+          "cheekL": 0.11702247709035873,
+          "cheekR": 0.10876872390508652,
+          "nostril": 0.0573161281645298,
+          "round": 0
+        },
+        "wave": 0,
+        "contact": 0.571580068073583
+      },
+      "download": {
+        "filename": "ricewind.html",
+        "bytes": 15030080,
+        "sha256": "fe13984263bc783f10575dd51f082e6e41e15eaf22ee7f94ab6742772a1d553b",
+        "match": true
+      }
+    }
+  ],
+  "passed": true
+}

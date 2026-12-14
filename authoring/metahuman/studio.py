@@ -1,0 +1,132 @@
+"""Attach solved shape keys to the portrait studio, preserving its strand groom."""
+from pathlib import Path
+import bpy, sys, json, math, hashlib
+from mathutils import Vector
+root=Path(__file__).resolve().parents[2]
+out=Path(sys.argv[sys.argv.index('--')+1]).resolve()
+scene=bpy.context.scene
+assert scene.camera and scene.render.engine=='CYCLES'
+collection=next(c for c in scene.collection.children if c.name.startswith('01'))
+old={o.name:o for o in collection.objects if o.type=='MESH'}
+assert len(old)==18
+known=set(bpy.data.objects)
+bpy.ops.import_scene.gltf(filepath=str(out/'Hinako-poses.glb'),merge_vertices=False)
+created=[o for o in bpy.data.objects if o not in known]
+byname={o.name.split('.')[0]:o for o in created if o.type=='MESH'}
+assert set(old)==set(byname)
+keys={}
+for name,ob in byname.items():
+ if name.startswith('Hair_'):continue
+ src=old[name]
+ assert len(src.data.vertices)==len(ob.data.vertices),name
+ assert ob.data.shape_keys and ob.data.shape_keys.animation_data.action
+ assert all(abs(v)<1e-6 for row in src.matrix_world-ob.matrix_world for v in row)
+ ob.data.materials.clear()
+ for mat in src.data.materials:ob.data.materials.append(mat)
+ keys[name]=[k.name for k in ob.data.shape_keys.key_blocks][1:]
+ for c in list(ob.users_collection):c.objects.unlink(ob)
+ collection.objects.link(ob)
+ ob.parent=src.parent
+ bpy.data.objects.remove(src,do_unlink=True)
+ ob.name=name
+for o in created:
+ if o.type!='MESH' or o.name.startswith('Hair_'):bpy.data.objects.remove(o,do_unlink=True)
+for o in collection.objects:
+ if o.type=='EMPTY' and 'STATIC_AUTHORING' in o.name:
+  o.name='Hinako • V19'
+  o['animated']=True
+  o['liveRuntime']='Ricewind · OpenRigLogic 13.2.9 · WebGL 2'
+scene.frame_start=0;scene.frame_end=154
+scene.timeline_markers.clear()
+for name,frame in [('平视',0),('转眼',16),('眨眼',27),('微笑',50),('招呼',65),('圆唇',75),('回望',94),('吸气',122),('低头看',143)]:
+ scene.timeline_markers.new(name,frame=frame)
+for frame,obj,key,minimum in [(27,'Eyelid_Inner_Margins','Blink',.99),(27,'Skin_And_Neck','Blink',.99),
+ (50,'Skin_And_Neck','Smile',.99),(65,'Oral_LowerArch_And_Tongue','Greeting',.90),
+ (16,'Eye_Left_Iris','LookLeft',.99),(122,'Skin_And_Neck','Inhale',.9)]:
+ scene.frame_set(frame)
+ assert bpy.data.objects[obj].data.shape_keys.key_blocks[key].value>minimum,(frame,obj,key)
+# Cycles materials. Local cavity occlusion under the moving eyelid gives the
+# sclera a shaded edge even when the key and fill cover the entire sky.
+def bsdf(name):
+ return bpy.data.objects[name].active_material.node_tree.nodes['Principled BSDF']
+def multiply(bsdf, colour, weight=1.0):
+ tree=bsdf.id_data
+ base=bsdf.inputs['Base Color']
+ m=tree.nodes.new('ShaderNodeMixRGB')
+ m.blend_type='MULTIPLY'
+ m.inputs[0].default_value=weight
+ m.location=bsdf.location-Vector((275,0))
+ if base.is_linked:tree.links.new(base.links[0].from_socket,m.inputs[1])
+ else:m.inputs[1].default_value=base.default_value
+ if isinstance(colour,tuple):m.inputs[2].default_value=colour
+ else:tree.links.new(colour,m.inputs[2])
+ tree.links.new(m.outputs[0],base)
+def local_shadow(name,distance,colour,weight):
+ mat=bsdf(name);tree=mat.id_data
+ ao=tree.nodes.new('ShaderNodeAmbientOcclusion');ao.inputs['Distance'].default_value=distance
+ ao.samples=10;ao.location=mat.location-Vector((810,285))
+ ramp=tree.nodes.new('ShaderNodeValToRGB');ramp.location=mat.location-Vector((550,282))
+ r=ramp.color_ramp;r.interpolation='EASE'
+ r.elements[0].position=.08;r.elements[0].color=colour
+ r.elements[1].position=.88
+ tree.links.new(ao.outputs['AO'],ramp.inputs[0])
+ multiply(mat,ramp.outputs[0],weight)
+globe=bsdf('Eye_Left_Globe');globe.inputs['Base Color'].default_value=(.412,.358,.351,1)
+globe.inputs['Roughness'].default_value=.36
+globe.inputs['Specular IOR Level'].default_value=.25
+local_shadow('Eye_Left_Globe',.0085,(.26,.16,.14,1),.85)
+local_shadow('Eye_Left_Iris',.005,(.52,.43,.36,1),.48)
+local_shadow('Eyelid_Inner_Margins',.0035,(.43,.32,.29,1),.54)
+local_shadow('Skin_And_Neck',.005,(.55,.406,.38,1),.44)
+skin=bsdf('Skin_And_Neck');tree=skin.id_data
+skin.inputs['Subsurface Weight'].default_value=.158
+skin.inputs['Subsurface Scale'].default_value=.00132
+skin.inputs['Specular IOR Level'].default_value=.31
+tree.nodes['Normal Map'].inputs['Strength'].default_value=.30
+noise=tree.nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=543
+noise.inputs['Detail'].default_value=2.3;noise.inputs['Roughness'].default_value=.63
+noise.location=skin.location-Vector((620,765))
+bump=tree.nodes.new('ShaderNodeBump');bump.inputs['Distance'].default_value=.000055
+bump.inputs['Strength'].default_value=.27;bump.location=skin.location-Vector((248,735))
+tree.links.new(noise.outputs[0],bump.inputs['Height'])
+tree.links.new(tree.nodes['Normal Map'].outputs['Normal'],bump.inputs['Normal'])
+tree.links.new(bump.outputs[0],skin.inputs['Normal'])
+# Two small catchlights beside the broad window simulate the break between
+# panes. Keep the larger panel as soft key light on the cheeks.
+cornea=bpy.data.objects['Eye_Left_Cornea'].active_material.node_tree
+cornea.nodes['Glossy BSDF'].inputs['Roughness'].default_value=.026
+cornea.nodes['Mix Shader'].inputs[0].default_value=.058
+bpy.data.objects['Window'].data.energy=4.84
+bpy.data.objects['Window'].data.size=.318
+bpy.data.objects['Sky bounce'].data.energy=1.42
+bpy.data.objects['Sunset rim'].data.energy=4.73
+for name,watts,width,height in [('Eye light',.48,.027,.035),('Window • transom',.21,.018,.025)]:
+ light=bpy.data.objects[name].data
+ light.energy=watts;light.size=width;light.size_y=height
+bpy.data.objects['Eye light'].location.x+=.011
+scene.cycles.samples=64
+scene.cycles.use_denoising=True
+
+scene.frame_set(50)
+scene['FaceSolver']='Epic OpenRigLogic 13.2.9 · custom behaviour'
+scene['DNA_SHA256']=hashlib.sha256((root/'src/metahuman/hinako.dna').read_bytes()).hexdigest()
+scene['Version']='19.0.0'
+note=bpy.data.texts.new('V19 · 表情与校准')
+note.write('阳菜子　/　动作检查\n\n时间线上从第 0 帧开始播放。第 27 帧闭眼，第 50 帧微笑，第 65 帧开口，第 122 帧吸气。\n')
+note.write('第一组包含从游戏中采样的表情形态键。眼球和下颌在游戏里由关节连续旋转，样片用顶点插值记录关键姿态。\n编辑单个形态前先静音对应的动作轨道。第二组是保留的中性雕刻模型。\n')
+bpy.ops.object.select_all(action='DESELECT')
+target=bpy.data.objects['Skin_And_Neck']
+target.select_set(True);bpy.context.view_layer.objects.active=target
+bpy.ops.outliner.orphans_purge(do_recursive=True)
+bpy.ops.file.pack_all()
+scene.render.use_stamp_filename=False
+scene.render.filepath='//Hinako.png'
+scene.render.image_settings.file_format='PNG'
+scene.render.resolution_percentage=100
+bpy.context.preferences.filepaths.save_version=0
+bpy.ops.wm.save_as_mainfile(filepath=str(out/'Hinako.blend'),compress=True,relative_remap=False)
+(out/'blender.json').write_text(json.dumps(dict(version=bpy.app.version_string,animatedMeshes=keys,frames=154,poseChecks=6,dna=scene['DNA_SHA256']),indent=2)+'\n')
+scene.render.resolution_percentage=100
+scene.cycles.samples=48
+scene.render.filepath=str(out/'Blender.png')
+bpy.ops.render.render(write_still=True)

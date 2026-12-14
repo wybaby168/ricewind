@@ -1,4 +1,4 @@
-# 稻风 V18.5 · 开发与模型制作
+# 稻风 V19 · 开发与模型制作
 
 游玩入口和按键见 [README](README.md)。构建后的文件已随项目提供。改动网页源码时需要重新构建，游戏本身无需安装 Blender、Python 或连接 Meshy。
 
@@ -12,6 +12,7 @@
 | 骑行、步行、互动、环境声 | `src/physics.js`、`src/gameplay.js`、`src/soundscape.js` |
 | 车体、动作与身体 | `src/rider.js`、`src/meshy-character.js`、`src/secondary-motion.js` |
 | 头颈接合与肤色 | `src/meshy-head.js`、`src/meshy-appearance.js` |
+| 实时面部求解与行为数据 | [制作说明](authoring/metahuman/README.md)、`src/metahuman.js`、`src/metahuman/` |
 | 表情、眼睛、睫毛、口腔 | `src/facial-landmarks.js`、`src/facial-rig.js`、`src/eye-parts.js`、`src/meshy-mouth.js` |
 | 刘海、发根、发夹与发丝受光 | `src/hair-modules.js`、`src/hair-material.js` |
 | 全分辨率模型与参考 | `src/assets/`、`src/references/` |
@@ -26,6 +27,7 @@ npm ci
 npm run build
 npm run verify:package
 npm run verify:character
+npm run verify:riglogic
 npm run preview
 ```
 
@@ -53,11 +55,11 @@ ffmpeg -i work/audio-film/play.webm -vf 'fps=30,format=yuv420p' -c:v libx264 -cr
 
 ## 在 Blender 中继续加工
 
-打开 [art/hinako-v18.blend](art/hinako-v18.blend)。工程在 Blender 5.2.1 LTS 下制作，贴图已打包。可以按 F12 检查 Cycles 灯光下的中性头部。游戏自定义的眼睛、皮肤与发丝着色以 WebGL 实际画面为准。
+打开 [art/hinako-v19.blend](art/hinako-v19.blend)。工程在 Blender 5.2.1 LTS 下制作，贴图已打包。可以按 F12 检查 Cycles 灯光下的微笑特写，将时间线拨回 0 帧可查看中性头部。游戏自定义的眼睛、皮肤与发丝着色以 WebGL 实际画面为准。
 
 - 集合 01 是游戏中性姿态导出的 18 个独立部件。可以单独选中 `Hair_Clip`、`Hair_Fringe`、`Skin_And_Neck`、左右眼等。
 - 集合 02 默认隐藏。隐藏集合 01 和 04，再启用 02，单独查看高模或低模并聚焦所选对象。每档均含 Basis 和 25 个形态键。集合 02 使用角色原始坐标，集合 01 使用头骨局部坐标。
-- 集合 03 是相机与人像灯光。静态模型不含骑行骨骼、眨眼或风动。角色运动由游戏代码与 `hinako-game.glb` 共同驱动。
+- 集合 03 是相机与人像灯光。表情动画从第 0 帧到第 154 帧，包含转眼、眨眼、微笑、口型和吸气。头部工程不含骑行骨骼或游戏风场。角色运动由游戏代码与 `hinako-game.glb` 共同驱动。
 - 集合 04 的 2,019 条细发曲线供 Cycles 近景渲染。修改发束时先隐藏此集合，使用集合 01 中四组发片的 `Sweep` 和 `Lift` 形态键调整梳理方向和蓬松度。细发曲线根据中性姿态生成，修改发型后需要重新梳理。
 
 - 集合 05 是历史原画。按数字键盘 1 切换到正面，切到正交视图，开启视图叠加层后显示该集合，可以查看原画和模型的眼睛、发缝及轮廓。它对齐了瞳距，其他五官存在透视和造型差异。
@@ -120,13 +122,13 @@ npm run verify:package
 
 ## 动作和头发
 
-- `src/meshy-character.js` 从原有 Meshy 步行、跑步片段中测量脚踝的落地相位。步频按实际移动速度调整，肩和骨盆反向转动。用脚掌接地点求鞋跟抬起和脚尖离地，双腿由两段式逆向运动学求解。坡度、门槛和停步测试见 [run.json](validation-v18/run.json)。
+- `src/meshy-character.js` 从原有 Meshy 步行、跑步片段中测量脚踝的落地相位。步频按实际移动速度调整，肩和骨盆反向转动。用脚掌接地点求鞋跟抬起和脚尖离地，双腿由两段式逆向运动学求解。坡度、门槛和停步测试见 [run.json](validation-v19/run.json)。
 - `src/hair-modules.js` 控制发缝、刘海、鬓角和后发的弧线、深度与发梢运动。`src/hair-material.js` 生成八格发丝纹理，设置方向性高光和边缘覆盖率。着色调整需重新导出头模清单和构建网页，几何变化还需重做 Blender 组装与碰撞检查。
-- `src/facial-rig.js` 控制眼睑、注视距离与微小眼动。`src/eye-parts.js` 在眼球局部坐标中旋转虹膜、瞳孔和角膜。站定后切至正面近景可观察视线变化。用 `RICEWIND_ART_VERSION=18 RICEWIND_VALIDATION_DIR=validation-v18 node tests/v13-eye-socket.mjs` 检测两侧、不同俯仰角下的眼角漏缝，附加 `--far-detail` 复测远侧眼。
+- `src/facial-rig.js` 控制眼睑、注视距离与微小眼动。`src/eye-parts.js` 在眼球局部坐标中旋转虹膜、瞳孔和角膜。站定后切至正面近景可观察视线变化。用 `RICEWIND_ART_VERSION=18 RICEWIND_VALIDATION_DIR=validation-v19 node tests/v13-eye-socket.mjs` 检测两侧、不同俯仰角下的眼角漏缝，附加 `--far-detail` 复测远侧眼。
 
 ## 版本与交付
 
 - `main` 包含游戏、模型、开发工具和测试数据。`gh-pages` 只发布 `dist/` 的内容。
-- [验收说明](validation-v18/README.md)记录角色、触屏模拟与公开部署检查。下载工程后打开[动作与光照对照页](validation-v18/review.html)，可跳转短片时间点，叠看设定图与新模型，切换风向，比较前后两版的笑容。
-- `EXPORT_INFO.json`、[素材指南](docs/ASSET_GUIDE_中文.md)和 `validation-v5/` 至 `validation-v17/` 为历史资料。历史脚本可能依赖旧装配方式。V18 的角色检查通过 `tests/verify-character.mjs` 将既有几何断言显式应用到当前两级模型。
+- [验收说明](validation-v19/README.md)记录角色、触屏模拟与公开部署检查。下载工程后打开[表情手记](validation-v19/review.html)，可跳转到说话或撩发的时间点，叠看设定图和游戏模型。
+- `EXPORT_INFO.json`、[素材指南](docs/ASSET_GUIDE_中文.md)和 `validation-v5/` 至 `validation-v17/` 为历史资料。历史脚本可能依赖旧装配方式。V19 的角色检查通过 `tests/verify-character.mjs` 将既有几何断言显式应用到当前两级模型。
 - [V11 公共快照](https://github.com/wybaby168/ricewind/tree/v11.0.0)保留原游戏和离线文件，已移除旧站点配置及历史账户余额。

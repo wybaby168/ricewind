@@ -28,7 +28,7 @@ async function exercise(quality){
   const hold=async(id,ms)=>{await touch('Start',[await key(id)]);await wait(ms)};
   async function test(label,ms){
    const sample=await page.evaluate(async ms=>{
-    const first=await new Promise(requestAnimationFrame),initial=Ricewind.getState(),breaths=initial.voice?.breath.played||0;
+    const first=await new Promise(requestAnimationFrame),initial=Ricewind.getState(),dnaStart=initial.face.dna.solves,breaths=initial.voice?.breath.played||0;
     let last=first,frames=initial.render.frame,changed=0,worst=0,hidden=false;
     const times=[],triangles=[],speeds=[],lips=[],smiles=[],brush=[],wave=[];
     while(last-first<ms){
@@ -43,7 +43,7 @@ async function exercise(quality){
     }
     times.sort((a,b)=>a-b);
     const s=Ricewind.getState(),r=s.render,seconds=(last-first)/1000,f=v=>+v.toFixed(3),range=a=>[f(Math.min(...a)),f(Math.max(...a))];
-    return {audio:s.audioAudible,breaths:(s.voice?.breath.played||0)-breaths,greetings:s.voice?.starts,mode:s.mode,camera:r.cameraMode,preset:s.quality,mobile:r.mobile,post:r.postProcessing,profile:s.assetProfile,
+    return {dna:s.face.dna,solves:s.face.dna.solves-dnaStart,audio:s.audioAudible,breaths:(s.voice?.breath.played||0)-breaths,greetings:s.voice?.starts,mode:s.mode,camera:r.cameraMode,preset:s.quality,mobile:r.mobile,post:r.postProcessing,profile:s.assetProfile,
      buffer:[r.width,r.height],scale:r.resolutionScale,seconds:f(seconds),callbacks:times.length,changed,hidden,
      renderedFPS:f(changed/seconds),p95IntervalMs:f(times[Math.ceil(times.length*.95)-1]),worstIntervalMs:f(worst),
      intervalsOver50ms:times.filter(x=>x>50.1).length,meanTriangles:Math.round(triangles.reduce((a,b)=>a+b,0)/triangles.length),
@@ -51,6 +51,8 @@ async function exercise(quality){
    },ms);
    result.samples[label]=sample;
    console.log(quality,label,sample.renderedFPS,sample.p95IntervalMs,sample.intervalsOver50ms,sample.speed,sample.lips,sample.smiles);
+   assert.equal(sample.dna.backend,'OpenRigLogic');assert.equal(sample.dna.creator,true);
+   assert(sample.solves>0);
    assert(sample.audio&&sample.preset===quality&&sample.profile==='mobile'&&sample.mobile&&!sample.post&&!sample.hidden&&sample.changed>20);
    if(label==='ride'||label==='run'){
     assert(sample.mode===(label==='ride'?'ride':'walk')&&sample.breaths>=2&&sample.distance>4&&sample.lips[1]>.25);

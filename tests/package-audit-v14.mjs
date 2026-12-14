@@ -28,6 +28,11 @@ function get(url) {
 }
 const scriptURL=host.match(/<script src="([^"]+)"/)[1],game=get(scriptURL).toString();
 new Script(game);
+const solver=JSON.parse(game.match(/window\.RICEWIND_DNA=(\{[^;]+\});/)[1]);
+assert.deepEqual(solver.profile,JSON.parse(load('src/metahuman/profile.json')));
+assert(gunzipSync(Buffer.from(solver.wasm,'base64')).equals(read('src/metahuman/openriglogic.wasm')));
+assert(Buffer.from(solver.dna,'base64').equals(read('src/metahuman/hinako.dna')));
+assert(game.includes(load('third_party/OpenRigLogic-LICENSE.txt')));
 assert(offline.includes(game.replace(/<\/script/gi,'<\\/script')));
 const pcm=JSON.parse(game.match(/window\.RICEWIND_PCM=(\{[^;]+\});/)[1]),audio={};
 for(const name of ['greeting','breath']){

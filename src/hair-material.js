@@ -204,16 +204,16 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
     coverage*=vHinakoFlow.w*smoothstep(.012,.105,coverage);
     if(coverage<.025) discard;
     diffuseColor.a=coverage;
-    diffuseColor.rgb*=fibres.rgb*vec3(1.19,1.12,1.07);
+    diffuseColor.rgb*=fibres.rgb*vec3(1.218,1.098,1.025);
     float grain=(fibres.g-0.47)*(1.-.61*unresolved);
-    diffuseColor.rgb*=vec3(1.0)+grain*vec3(1.05,.91,.71);`:`float grain=0.;
+    diffuseColor.rgb*=vec3(1.0)+grain*vec3(1.35,1.17,.98);`:`float grain=0.;
     diffuseColor.a=vHinakoLock.x;
     if(diffuseColor.a<.025)discard;
     diffuseColor.rgb*=vHinakoFlow.w;`}`)
    .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
     roughnessFactor=clamp(roughnessFactor-0.29*grain,0.38,0.65);`)
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-    normal=normalize(normal+cross(normal,vHinakoFlow.xyz)*(grain*0.30));`)
+    normal=normalize(normal+cross(normal,vHinakoFlow.xyz)*(grain*0.41));`)
    .replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
     material.specularColor=vec3(0.0155,0.014,0.0135);
     material.specularF90=0.45;
@@ -226,10 +226,10 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
     #if NUM_DIR_LIGHTS > 0 && defined(USE_ANISOTROPY)
      vec3 halfLight=directionalLights[0].direction+geometryViewDir;
      halfLight*=inversesqrt(max(0.0001,dot(halfLight,halfLight)));
-     float incidence=dot(fibreT,halfLight)+0.173*grain;
+     float incidence=dot(fibreT,halfLight)+0.245*grain;
      float mainGlint=exp2(-82.0*pow2(incidence+0.068));
      float warmGlint=exp2(-48.0*pow2(incidence-0.180));
-     vec3 sheen=(mainGlint*vec3(2.11,2.65,3.78)+warmGlint*vec3(1.33,1.08,.96));
+     vec3 sheen=(mainGlint*vec3(1.88,2.24,2.88)+warmGlint*vec3(1.47,1.13,.96));
      // Fibre tips catch warm light against the sky. Scale the rim by
      // actual irradiance instead of adding a constant halo in the dark.
      float edge=pow2(1.0-max(0.0,dot(normal,geometryViewDir)));
@@ -237,7 +237,7 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
      // Diffuse skylight reaches the outward strands on the unlit side.
      vec3 sky=reflectedLight.indirectDiffuse;
      reflectedLight.directSpecular+=((reflectedLight.directDiffuse+sky*.40)*sheen+
-        (reflectedLight.directDiffuse+sky*.41)*rim)*(1.0+grain*1.35);
+        (reflectedLight.directDiffuse+sky*.41)*rim)*(1.0+grain*1.70);
     #endif`);
  };
  m.customProgramCacheKey=()=>atlas?'hinako-chestnut-v18':'hinako-roots-v14';

@@ -1,5 +1,6 @@
 // Orthographic review of the actual game assembly. Only the camera and
 // studio lighting are staged. The reference is not bound to any material.
+import {packFace} from '../scripts/pack-face.mjs';
 import path from 'node:path';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -7,19 +8,19 @@ import {chromium} from 'playwright-core';
 import {buildSync} from 'esbuild';
 import assert from 'node:assert/strict';
 
-const out=process.argv[2]||'validation-v18/portrait';
+const out=process.argv[2]||'validation-v19/portrait';
 mkdirSync(out,{recursive:true});
 const scripts=['meshy-appearance','hair-material','hair-modules','meshy-head','facial-landmarks','meshy-mouth',
- 'eye-parts','facial-rig','secondary-motion','meshy-character','rider'];
+ 'eye-parts','metahuman','facial-rig','secondary-motion','meshy-character','rider'];
 const assets=['hinako-game','hinako-head-v18','hinako-bob-v18','hinako-oral'].map(n=>n+'.glb');
 const read=f=>readFileSync(path.join('src',f),'utf8');
-const lib=buildSync({stdin:{contents:'import * as T from "three";import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";window.THREE=T;window.GLTFLoader=GLTFLoader',
+const lib=buildSync({stdin:{contents:'import * as T from "three";import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";import {gunzipSync} from "three/addons/libs/fflate.module.js";window.RICEWIND_LOADERS={gunzipSync};window.THREE=T;window.GLTFLoader=GLTFLoader',
  resolveDir:process.cwd()},bundle:true,format:'iife',minify:true,write:false,target:['es2020']});
 const reflections=read('main.js').match(/function buildStableReflections\(\)\{[\s\S]*?\n\}/)[0];
-const js=[lib.outputFiles[0].text,...scripts.map(f=>read(f+'.js')),reflections].join('\n');
+const js=[lib.outputFiles[0].text,'window.RICEWIND_DNA='+JSON.stringify(packFace())+';',...scripts.map(f=>read(f+'.js')),reflections].join('\n');
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--enable-unsafe-swiftshader']});
 const report={sourceSHA256:{},poses:[],inspections:[],errors:[]};
-for(const name of [...assets.map(n=>'src/assets/'+n),'art/hinako-v18-design.png','art/hinako-v18-anatomy.png','src/main.js',...scripts.map(f=>'src/'+f+'.js')]){
+for(const name of ['src/metahuman/profile.json','src/metahuman/openriglogic.wasm','src/metahuman/hinako.dna',...assets.map(n=>'src/assets/'+n),'art/hinako-v18-design.png','art/hinako-v18-anatomy.png','src/main.js',...scripts.map(f=>'src/'+f+'.js')]){
  report.sourceSHA256[name]=createHash('sha256').update(readFileSync(name)).digest('hex');
 }
 try{
@@ -37,6 +38,8 @@ try{
  });
  await page.goto('http://local.game/');
  await page.evaluate(async files=>{
+  await window.HinakoRig.ready;
+  if(window.HinakoRig.backend!=='OpenRigLogic')throw Error('Missing face solver');
   window.mobileGPU=false;
   window.T=THREE;
   window.renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
@@ -91,9 +94,12 @@ try{
   const surface=face.levels[0].mesh,skin=surface.material;
   const clay=new T.MeshStandardMaterial({color:0xb7b4b0,side:T.DoubleSide,roughness:.68});
   const normal=new T.MeshNormalMaterial({side:T.DoubleSide});
-  window.capture=({angle=0,shift=0,mode='beauty',blink=0,side=-1,gazeX=0})=>{
+  window.capture=({angle=0,shift=0,mode='beauty',blink=0,side=-1,gazeX=0,pose})=>{
    const detail=mode==='eye',study=mode==='clay'||mode==='normal';
    surface.material=study?(mode==='clay'?clay:normal):skin;
+   if(mode==='beauty'){
+    face.setExpression(pose||{blink,smile:.45,mouthOpen:0,gazeX,gazeY:0});
+   }
    if(mode!=='beauty'){
     face.setExpression({blink,smile:.45,mouthOpen:0,gazeX,gazeY:0});
     scene.updateMatrixWorld(true);
@@ -124,11 +130,49 @@ try{
    };
    return {image:renderer.domElement.toDataURL().split(',')[1],eyes:face.eyes.map(e=>project(e.centre))};
   };
+  // Reuse the production input/gesture path after all static tests. The
+  // camera eases around the head and trails vertical motion by a few frames.
+  window.filmFrame=(frame)=>{
+   const time=frame/30,t=time+1.6;
+   if(frame===-45){
+    for(const l of rider.parts.headGraft.hairModules.levels)for(const m of l.modules)m.visible=true;
+    surface.material=skin;
+    sun.position.set(-.61,.59,.66);sun.intensity=3.13;sun.color.set('#fff6f0');
+    ambient.intensity=.88;fill.intensity=.59;scene.environmentIntensity=.47;
+    renderer.setSize(1080,1080);
+    rider.bike.visible=false;face.setExpression(null);
+    window.orbit=new T.OrthographicCamera(-396*span,396*span,308*span,-484*span,.01,8);
+   }
+   const ease=x=>{x=T.MathUtils.clamp(x,0,1);return x*x*(3-2*x)};
+   const greet=time>=.5&&time<4.3,hair=time>=4.9&&time<8.8;
+   const a=.31*(1-ease((time+.6)/1.67))-.11*ease((time-1)/3.85)-.58*ease((time-4.72)/3.53);
+   const angle=new T.Vector3(Math.sin(a),.008,Math.cos(a)).applyQuaternion(orientation);
+   const focus=face.root.localToWorld(new T.Vector3(0,.804,.098));
+   const gazeTarget=focus.clone().addScaledVector(angle,1.28);
+   rider.updateWalk({...actor,gazeTarget,quality:'high',gesture:greet?'greet':hair?'hair':'',gestureTime:greet?time-.5:hair?time-4.9:0,
+    windSpeed:1.15+.65*Math.sin(t*1.51),windDirection:1.35},1/30,t);
+   scene.updateMatrixWorld(true);
+   point.lerp(focus,.18);
+   if(frame<0)return null;
+   orbit.position.copy(point).add(angle);orbit.up.set(0,1,0).applyQuaternion(orientation);orbit.lookAt(point);
+   orbit.zoom=.94+.24*ease((time-1.1)/3.55);orbit.updateProjectionMatrix();
+   renderer.render(scene,orbit);
+   return {image:renderer.domElement.toDataURL('image/jpeg',.975).split(',')[1],
+    jaw:face.metrics.mouthOpen,blink:face.metrics.blink,solves:face.metrics.dna.solves};
+  };
  },assets);
  for(const pose of [{name:'front',angle:0,shift:0},{name:'turn',angle:.674,shift:126},{name:'profile',angle:Math.PI/2,shift:212}]){
   const {image,eyes}=await page.evaluate(p=>capture(p),pose);
   writeFileSync(path.join(out,pose.name+'.png'),Buffer.from(image,'base64'));
   report.poses.push({...pose,eyes});
+ }
+ for(const [name,pose] of Object.entries({
+  neutral:{},smile:{smile:.94,brow:.17},word:{mouthOpen:.8,tongue:.36,smile:.47,brow:.75,purse:.19},
+  rest:{blink:1,smile:.12},inhale:{mouthOpen:.52,breath:{effort:1,expansion:2.85}},
+  aside:{gazeX:.109,gazeY:.059,smile:.22,brow:.12}
+ })){
+  const {image}=await page.evaluate(p=>capture(p),{pose});
+  writeFileSync(path.join(out,name+'.png'),Buffer.from(image,'base64'));
  }
  for(const pose of [{name:'open',mode:'eye'},{name:'glance',mode:'eye',gazeX:.105},
   {name:'eye-turn',mode:'eye',angle:.87},{name:'eye-side',mode:'eye',angle:1.39},
@@ -156,4 +200,18 @@ try{
  report.passed=true;
  writeFileSync(path.join(out,'camera.json'),JSON.stringify(report,null,2)+'\n');
  console.log(report.poses,report.frontEyeSeparation);
+ if(process.argv.includes('--motion')){
+  const dir=path.join(out,'frames');mkdirSync(dir,{recursive:true});
+  const samples=[];
+  for(let n=-45;n<282;n++){
+   const frame=await page.evaluate(n=>filmFrame(n),n);
+   if(n<0)continue;
+   const {image,...s}=frame;samples.push(s);
+   writeFileSync(path.join(dir,String(n).padStart(4,'0')+'.jpg'),Buffer.from(image,'base64'));
+  }
+  assert(samples.at(-1).solves-samples[0].solves>=samples.length-1);
+  assert(Math.max(...samples.map(s=>s.jaw))>.8&&Math.max(...samples.map(s=>s.blink))>.97);
+  assert.deepEqual(report.errors,[]);
+  writeFileSync(path.join(out,'motion.json'),JSON.stringify({fps:30,lead:.92,samples})+'\n');
+ }
 }finally{await browser.close()}

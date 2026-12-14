@@ -1,0 +1,75 @@
+{
+  "engine": "5.9.0",
+  "name": "MH_Hinako",
+  "markerCount": 79,
+  "heightCm": 158.5,
+  "maxReloadDeltaMm": 0.0,
+  "inputSHA256": "0a7c20edf84057e5d3f8391af0563b60acc76e0b5c7704ae0f1b1ea6b5a06561",
+  "sampleSHA256": "abca161d45a91958b221138412c73884aa41e826817863896247e122b417e2cf",
+  "all": {
+    "alignedPoints": 79,
+    "beforeAndAfterRmsMm": {
+      "alignmentSet": [
+        5.7943,
+        2.6893
+      ],
+      "lids": [
+        5.1699,
+        0.5186
+      ],
+      "lips": [
+        7.884,
+        1.0691
+      ],
+      "nose": [
+        4.0705,
+        0.6036
+      ],
+      "jaw": [
+        8.0491,
+        1.5243
+      ]
+    }
+  },
+  "head": {
+    "alignedPoints": 74,
+    "beforeAndAfterRmsMm": {
+      "alignmentSet": [
+        5.3129,
+        0.4711
+      ],
+      "lids": [
+        5.3465,
+        0.0565
+      ],
+      "lips": [
+        6.9131,
+        0.0628
+      ],
+      "nose": [
+        4.1736,
+        0.0272
+      ],
+      "jaw": [
+        6.9076,
+        0.1435
+      ]
+    }
+  },
+  "profileMm": {
+    "browHeight": [
+      12.7121,
+      13.8828
+    ],
+    "cheekHeight": [
+      49.4858,
+      48.8187
+    ],
+    "alarWidth": [
+      29.1758
+    ],
+    "lipWidth": [
+      51.2506
+    ]
+  }
+}

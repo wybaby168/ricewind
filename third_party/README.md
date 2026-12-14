@@ -15,3 +15,7 @@
 
 - [普通话问候与音色制作记录](hinako-voice.md)
 - [运动呼吸的原始录音、许可与剪辑记录](hinako-breath.md)
+
+## OpenRigLogic
+
+网页内嵌 [Epic Games OpenRigLogic](https://github.com/EpicGames/OpenRigLogic) 的 WebAssembly 构建。对应提交为 `d3d329bbd6992ac38adc1c1b24203ceb998f75c0`。参见 [MIT 许可全文](OpenRigLogic-LICENSE.txt)和[重建步骤](../authoring/metahuman/README.md)。

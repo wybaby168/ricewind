@@ -684,7 +684,7 @@ async function init(){try{
  renderer.shadowMap.enabled=quality!=='low';renderer.shadowMap.type=mobileGPU?T.PCFShadowMap:T.PCFSoftShadowMap;renderer.domElement.setAttribute('aria-label','阳菜子的三维乡间世界，可拖动环顾');$('scene').append(renderer.domElement);
  renderer.domElement.addEventListener('webglcontextlost',onContextLost);
  renderer.domElement.addEventListener('webglcontextrestored',onContextRestored);
- modelAssets=await loadModelAssets();
+ [modelAssets]=await Promise.all([loadModelAssets(),window.HinakoRig.ready]);
  if(contextLost)await new Promise(resolve=>renderer.domElement.addEventListener('webglcontextrestored',resolve,{once:true}));
  scene=new T.Scene();scene.fog=new T.FogExp2('#dbe0ce',.00067);camera=new T.PerspectiveCamera(49,innerWidth/innerHeight,.06,1500);
  ambient=new T.HemisphereLight('#d8e8ef','#7c8963',.95);scene.add(ambient);sun=new T.DirectionalLight('#fff0db',2.3);sun.castShadow=true;sun.shadow.mapSize.set(mobileGPU?768:4096,mobileGPU?768:4096);

@@ -7,6 +7,7 @@ import {chromium} from 'playwright-core';
 import {buildSync} from 'esbuild';
 import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
+import {packFace} from '../scripts/pack-face.mjs';
 import {packModel} from '../scripts/pack-character.mjs';
 
 process.env.RICEWIND_ART_VERSION??='18';
@@ -17,12 +18,12 @@ if(!['desktop','mobile'].includes(profile))throw new Error('Unknown asset profil
 const out=path.resolve(root,validationDir,'skin');
 fs.mkdirSync(out,{recursive:true});
 const files=['meshy-appearance','hair-material','hair-modules','meshy-head','facial-landmarks','meshy-mouth',
- 'eye-parts','facial-rig','secondary-motion','meshy-character','rider','summer-light'];
-const three=buildSync({stdin:{contents:'import * as THREE from "three";import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";Object.assign(window,{THREE,GLTFLoader});',resolveDir:root},
+ 'eye-parts','metahuman','facial-rig','secondary-motion','meshy-character','rider','summer-light'];
+const three=buildSync({stdin:{contents:'import * as THREE from "three";import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";import {gunzipSync} from "three/addons/libs/fflate.module.js";Object.assign(window,{THREE,GLTFLoader,RICEWIND_LOADERS:{gunzipSync}});',resolveDir:root},
  bundle:true,format:'iife',write:false,minify:true,target:'es2020'}).outputFiles[0].text;
 const code=name=>fs.readFileSync(path.join(sourceRoot,name+'.js'),'utf8');
 const probe=code('main').match(/function buildStableReflections\(\)\{[\s\S]*?\n\}/)[0];
-const bundle=[three,...files.map(code),probe].join('\n');
+const bundle=[three,'window.RICEWIND_DNA='+JSON.stringify(packFace(sourceRoot))+';',...files.map(code),probe].join('\n');
 const sources={rig:path.join(sourceRoot,'assets/hinako-game.glb'),head:headAssetPath,
  hair:hairAssetPath,oral:path.join(sourceRoot,'assets/hinako-oral.glb')};
 const assets={},hash=b=>createHash('sha256').update(b).digest('hex');
@@ -50,6 +51,8 @@ try {
  });
  await page.goto('http://skin.test/');
  const info=await page.evaluate(async mobile=>{
+   await window.HinakoRig.ready;
+   if(window.HinakoRig.backend!=='OpenRigLogic')throw Error('Missing face solver');
    const T=window.T=THREE,loader=new GLTFLoader(),[rig,head,hair,oral]=await Promise.all(
      ['rig','head','hair','oral'].map(name=>loader.loadAsync('/'+name+'.glb')));
    const clip=name=>({animations:rig.animations.filter(c=>c.name===name||c.name.startsWith(name+'_'))});

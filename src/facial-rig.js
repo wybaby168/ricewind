@@ -41,6 +41,17 @@ window.createHinakoFacialRig=function(T,options={}){
  root.matrix.copy(bones.head.matrixWorld).invert().multiply(head.matrixWorld).multiply(graft.canonicalToMesh);
  const eyeAssemblies=window.createHinakoEyeParts(T,{regions:data.eyes,parent:root}),eyeParts=eyeAssemblies.eyes;
  report.eyes=eyeAssemblies.metrics;
+ const channels=window.createHinakoChannels?.();
+ if(channels)report.dna=channels.info;
+ // Recorded from the saved MH_Hinako in UE. The neutral FBX is 167.573 mm
+ // across the ears, or .20105 in canonical head space. Calibrate amplitudes
+ // once at bind time, leaving the seam, eyelid and eye pivots untouched.
+ const fit=window.HinakoRig?.profile,unit=.20105/167.573;
+ const browLift=fit?fit.browHeight.map(h=>h*unit*.196):[.0029,.0029];
+ const cheekLift=fit?fit.cheekHeight.map(h=>h*unit*.042):[.00223,.00223];
+ const alarTravel=fit?fit.alarWidth[0]*unit*.024:.00094;
+ const lipRoll=fit?fit.lipWidth[0]*unit*.014:.00078;
+ let solved=null;
  const mouthCurve=data.mouth,mouthCentre=mouthCurve.reduce((p,q)=>p.add(V(...q)),V()).multiplyScalar(1/mouthCurve.length),mouthHalfWidth=(mouthCurve.at(-1)[0]-mouthCurve[0][0])*.5;
  const jawPivot=V(...(data.jawPivot||[mouthCentre.x,mouthCentre.y+.023,mouthCentre.z-.120]));report.jawPivot=jawPivot.toArray();
  function curveAt(curve,x){if(x<=curve[0][0])return curve[0].slice(1);if(x>=curve.at(-1)[0])return curve.at(-1).slice(1);for(let i=1;i<curve.length;i++)if(x<=curve[i][0]){const a=curve[i-1],b=curve[i],t=(x-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}}
@@ -65,8 +76,10 @@ window.createHinakoFacialRig=function(T,options={}){
  // weights and output vectors around between frames, including on mobile.
  const corners=V();
  function lipOffsets(open,smile,purse){
-  const round=open*(1-smile)+1.6*purse;
-  return corners.set(.0017*smile-.0018*round,.00245*smile-.0020*open*(1-smile),-.0006*smile+.0005*round+.0009*purse);
+  const smilingJaw=solved ? .5*(solved[22]+solved[23]):open*smile;
+  const round=open-smilingJaw+1.6*purse;
+  const projection=solved ? lipRoll*solved[26]:0;
+  return corners.set(.0017*smile-.0018*round,.00245*smile-.0020*open*(1-smile),-.00093*smile+.00050*round+.0009*purse+projection);
  }
  const lips=[false,true].map(lower=>mouthCurve.map(([x,y,z])=>({
   x,y:y-jawPivot.y,z:z-jawPivot.z,weight:jawWeightAt(x,y,lower),
@@ -451,7 +464,7 @@ window.createHinakoFacialRig=function(T,options={}){
   function muscle(x,y,z,upper){
    const d=Math.abs(x),front=smooth(.055,.081,z);
    if(upper)return front*smooth(.009,.022,d)*(1-smooth(.044,.062,d))*smooth(.820,.828,y)*(1-smooth(.830,.850,y))*(x<0?.90:1);
-   return front*smooth(.013,.034,d)*(1-smooth(.039,.064,d))*smooth(.753,.769,y)*(1-smooth(.769,.788,y));
+   return front*smooth(.013,.032,d)*(1-smooth(.038,.063,d))*smooth(.752,.768,y)*(1-smooth(.769,.787,y));
   }
   for(let i=0;i<skinCount;i++){
    if(active[i])continue;
@@ -460,25 +473,51 @@ window.createHinakoFacialRig=function(T,options={}){
    const upper=y>.8,e=.00002,weight=muscle(x,y,z,upper);
    if(weight<1e-5)continue;
    const source=V().fromArray(baseNormal,3*i).applyMatrix3(normalToCanonical).normalize();
-   const delta=V(0,upper?.0021:.00125,upper?.00017:.0007);
+   const side=x>0?0:1;
+   const delta=upper?V(.00023*Math.sign(x),browLift[side],.00024):V(.00046*Math.sign(x),cheekLift[side],.00128);
    const gradient=V(muscle(x+e,y,z,upper)-muscle(x-e,y,z,upper),
      muscle(x,y+e,z,upper)-muscle(x,y-e,z,upper),muscle(x,y,z+e,upper)-muscle(x,y,z-e,upper)).multiplyScalar(.5/e);
-   muscles.push({i,x,y,z,upper,source,delta,weight,gradient,dot:delta.dot(source),divergence:gradient.dot(delta)});
+   muscles.push({i,x,y,z,upper,side,outer:smooth(.019,.047,Math.abs(x)),source,delta,weight,gradient,dot:delta.dot(source),divergence:gradient.dot(delta)});
+  }
+  // The lateral wall of each ala opens on inhalation. Skin weights are
+  // computed once in head coordinates and never affect the nasal tip or lip.
+  const alae=[];
+  for(let i=0;i<skinCount;i++){
+   if(active[i])continue;
+   const x=canon.getX(i),y=canon.getY(i),z=canon.getZ(i);
+   const r2=((Math.abs(x)-.0115)/.0075)**2+((y-.762)/.008)**2;
+   if(z<.090||r2>=1)continue;
+   const w=(1-r2)**2*smooth(.09,.103,z);
+   alae.push({i,x,y,z,side:x>0?0:1,dx:Math.sign(x)*alarTravel*w,dy:.00034*w,dz:.00026*w});
   }
   metrics.expressionVertices=muscles.length;
+  metrics.breathVertices=alae.length;
+  let lastAir=-1,lastOuter=-1;
   let lastBlink=-1,lastOpen=-1,lastSmile=-1,lastBrow=-1,lastPurse=-1;
   function deform(blink,open,smile=0,brow=0,purse=0){
    const changeLids=Math.abs(blink-lastBlink)>=1e-5,changeJaw=Math.abs(purse-lastPurse)>=1e-5||Math.abs(open-lastOpen)>=1e-5||Math.abs(smile-lastSmile)>=1e-5;
-   const changeUpper=Math.abs(smile-lastSmile)>=1e-5||Math.abs(brow-lastBrow)>=1e-5;
-   if(!changeLids&&!changeJaw&&!changeUpper)return;
+   const air=solved?solved[18]+.2*solved[27]:0,outer=solved?solved[8]:0;
+   const changeAir=Math.abs(air-lastAir)>1e-5;
+   const changeUpper=Math.abs(smile-lastSmile)>=1e-5||Math.abs(brow-lastBrow)>=1e-5||Math.abs(outer-lastOuter)>1e-5;
+   if(!changeLids&&!changeJaw&&!changeUpper&&!changeAir)return;
    const g=mesh.geometry,p=g.attributes.position;
    if(changeLids){
     positionLids(p,blink);
     updateLidNormals(g,blink);lastBlink=blink;
    }
+   if(changeAir){
+    for(const a of alae){
+     const weight=solved?solved[18+a.side]+.2*solved[27]:0;
+     point.set(a.x+a.dx*weight,a.y+a.dy*weight,a.z+a.dz*weight).applyMatrix4(graft.canonicalToMesh);
+     p.setXYZ(a.i,point.x,point.y,point.z);
+    }
+    lastAir=air;
+   }
    if(changeUpper){
     for(const r of muscles){
-     const strength=r.upper?brow:smile;
+     const strength=solved?(r.upper?
+      solved[6+r.side]*(1-r.outer)+solved[8+r.side]*r.outer-solved[13]:
+      solved[4+r.side]*.85+solved[20+r.side]*.38):(r.upper?brow:smile);
      point.set(r.x,r.y,r.z).addScaledVector(r.delta,strength*r.weight).applyMatrix4(graft.canonicalToMesh);
      p.setXYZ(r.i,point.x,point.y,point.z);
      // Inverse transpose of I + displacement * gradient^T, in head space.
@@ -486,7 +525,7 @@ window.createHinakoFacialRig=function(T,options={}){
      n.applyMatrix3(normalToMesh).normalize();
      g.attributes.normal.setXYZ(r.i,n.x,n.y,n.z);
     }
-    lastBrow=brow;
+    lastBrow=brow;lastOuter=outer;
    }
    if(changeJaw){moveJaw(p,g.attributes.normal,open,smile,purse);lastPurse=purse;lastOpen=open;lastSmile=smile;}
    p.needsUpdate=true;g.attributes.normal.needsUpdate=true;metrics.geometryUpdates++;report.geometryUpdates++;
@@ -502,7 +541,7 @@ window.createHinakoFacialRig=function(T,options={}){
   const regions=regionSpecs().filter(r=>r.kind==='eye'),steps=64;
   // The two film channels carry local wetness and soft tissue fill.
   const positions=[],indices=[],samples=[],lining=[],lashes=[],colours=[],moisture=[];
-  const rimTop=new T.Color(0x543027),rimOuter=new T.Color(0x7e4f40),rimBottom=new T.Color(0xae6862);
+  const rimTop=new T.Color(0x432820),rimOuter=new T.Color(0x7e4f40),rimBottom=new T.Color(0xae6862);
   const tearDuct=new T.Color(0xc6877a),lashBase=new T.Color(0x452f26),lashTip=new T.Color(0x764932);
   const lowerBase=new T.Color(0x886059),lowerTip=new T.Color(0xb58072);
   const canthalSkin=new T.Color(0xa65e56),outerSkin=new T.Color(0x915c50),lashRoot=new T.Color(0x41251b);
@@ -574,7 +613,7 @@ window.createHinakoFacialRig=function(T,options={}){
   // Under the lids the last row enters the opaque sclera, including at
   // oblique views where a front-only depth projection would miss the globe.
   const folds=[],anchors=[],layer=[0,.13,.34,.58,.81,1],perEye=2*(steps+1);
-  const white=new T.Color(0xc7b1b3),warm=new T.Color(0xb6796a),duct=new T.Color(0xbc8178);
+  const white=new T.Color(0xc7b1b3),warm=new T.Color(0xca998a),duct=new T.Color(0xd1998e);
   for(let h=0;h<regions.length;h++){
    const eye=eyeParts[h],base=h*perEye,loops=[];
    for(let side=0;side<2;side++){
@@ -626,9 +665,9 @@ window.createHinakoFacialRig=function(T,options={}){
    // spacing and curvature together so the roots follow the wet margin.
    const cluster=Math.sin(1.49*i+.42*Math.sin(i*.57));
    const variation=.89+.117*cluster+.104*Math.sin(2.32*i);
-   const length=(s.upper?.00183+.00433*Math.sin(Math.PI*(u-.12)):.00188)*variation;
+   const length=(s.upper?.00167+.00383*Math.sin(Math.PI*(u-.12)):.00188)*variation;
    const base=positions.length/3,dx=s.side*length*(u*.675+.171*Math.cos(i*1.49)+.053*Math.sin(i*.43));
-   lashes.push({base,root:i*3+1,upper:s.upper,length,dx,tilt:.096*cluster+.079*Math.sin(i*2.31),width:(s.upper?.000123:.000073)*variation});
+   lashes.push({base,root:i*3+1,upper:s.upper,length,dx,tilt:.096*cluster+.079*Math.sin(i*2.31),width:(s.upper?.000098:.000058)*variation});
    for(let j=0;j<5;j++){
     positions.push(s.x,s.y,s.z);moisture.push(-1,0);
     const tip=s.upper?lashTip:lowerTip,rootColour=s.upper?lashBase:lowerBase;
@@ -661,8 +700,8 @@ window.createHinakoFacialRig=function(T,options={}){
      vec3 tissue=illumination*diffuseColor.rgb*.54;
      float lash=step(vHinakoFilm.x,-.5);
      outgoingLight=mix(totalDiffuse,tissue,vHinakoFilm.y)+.084*totalSpecular;
-     outgoingLight=mix(outgoingLight,tissue*.77,lash);
-     outgoingLight+=illumination*film*(.039+.147*incidence);
+     outgoingLight=mix(outgoingLight,tissue*.91,lash);
+     outgoingLight+=illumination*film*(.045+.181*incidence);
      #include <opaque_fragment>`);
   };
   material.customProgramCacheKey=()=> 'hinako-lid-wet-margin-v18';
@@ -747,11 +786,24 @@ window.createHinakoFacialRig=function(T,options={}){
  report.drawCalls=eyeAssemblies.metrics.drawCalls+1+(oral?(oral.metrics?.drawCalls||2):0);report.nativeLidVertices=levels[0].metrics.lidVertices;report.nativeJawVertices=levels[0].metrics.jawVertices;
  let manual=null,quality='high',accumulator=1,disposed=false,lastBlink=-1,lastOpen=-1,lastGazeX=-9,lastGazeY=-9,lastFocus=-1;
  function syncLod(){const lod=head.visible!==false?'high':'low';root.visible=levels.some(level=>level.mesh.visible!==false);eyeAssemblies.setDetail(lod);lidMargins.setDetail(lod);report.lidMarginTriangles=lidMargins.triangles;report.activeLod=lod;report.visible=root.visible;report.triangles=eyeAssemblies.metrics.triangles+lidMargins.triangles+(oral?.metrics?.triangles||0);return lod;}
- function expression(blink,open,gazeX,gazeY,focus=0,smile=0,tongue=.42,brow=0,purse=0){
+ function expression(blink,open,gazeX,gazeY,focus=0,smile=0,tongue=.42,brow=0,purse=0,breath=null){
   blink=clamp(blink,0,1);open=clamp(open,0,1);smile=clamp(smile,0,1);
   const lod=syncLod();
-  // Keep a small natural overlap of the upper lid on the resting iris.
-  const lidPose=.093+.907*blink+(.068*smile-.061*brow)*(1-blink);
+  solved=channels?.solve(blink,open,gazeX,gazeY,smile,tongue,brow,purse,Number(lod==='low'),breath);
+  let follow=0,engagement=smile;
+  if(solved){
+   // Use the actual jaw and eye joint rotations. Nonlinear lip seals, eye
+   // convergence and corneal contact are applied in the local frame below.
+   const rad=Math.PI/180;
+   open=clamp(solved[40]/5,0,1);
+   gazeX=(solved[50]+solved[59])*.5*rad;
+   gazeY=-(solved[49]+solved[58])*.5*rad;
+   blink=.5*(solved[0]+solved[1]);smile=.5*(solved[2]+solved[3]);
+   brow=solved[6]-solved[13];tongue=solved[12];purse=solved[11];
+   engagement=.35*(solved[4]+solved[5])+.15*(solved[20]+solved[21]);
+   follow=.091*(solved[15]-.5*(solved[24]+solved[25]))-.038*solved[14]*(1-blink);
+  }
+  const lidPose=clamp(.078+.922*blink+(.074*engagement-.042*brow)*(1-blink)+follow,0,1);
   for(const level of levels)if(level.lod===lod||manual)level.deform(lidPose,open,smile,brow,purse);
   if(Math.abs(lidPose-lastBlink)>1e-5)lidMargins.update(lidPose);
   if(Math.abs(gazeX-lastGazeX)>1e-5||Math.abs(gazeY-lastGazeY)>1e-5||Math.abs(focus-lastFocus)>1e-5){
@@ -862,13 +914,13 @@ window.createHinakoFacialRig=function(T,options={}){
    brow=report.brow*release;
   }
   pursue(state,elapsed,time,greet,hair,down);
-  expression(blink,open,tracking.x,tracking.y,tracking.z,smile,tongue,brow,purse);
+  expression(blink,open,tracking.x,tracking.y,tracking.z,smile,tongue,brow,purse,state.breath);
   gazeFocus.vergence=eyeAssemblies.metrics.vergence;
  }
  function setManual(value){
   tracking.set(clamp(value.gazeX??0,-.11,.11),clamp(value.gazeY??0,-.065,.065),0);
   gazeFocus.weight=gazeFocus.inverseDepth=gazeFocus.vergence=0;
-  expression(value.blink??0,value.mouthOpen??0,tracking.x,tracking.y,0,value.smile??0,value.tongue,value.brow);
+  expression(value.blink??0,value.mouthOpen??0,tracking.x,tracking.y,0,value.smile??0,value.tongue,value.brow,value.purse,value.breath);
  }
  function setExpression(value){manual=value?{...value}:null;accumulator=1;if(manual)setManual(manual);}
  expression(0,0,0,0);

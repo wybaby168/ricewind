@@ -1,0 +1,69 @@
+{
+  "backend": "OpenRigLogic",
+  "version": "13.2.9",
+  "samples": 1024,
+  "lods": 2,
+  "raw": [
+    "CTRL_expressions.eyeBlinkL",
+    "CTRL_expressions.eyeBlinkR",
+    "CTRL_expressions.mouthCornerPullL",
+    "CTRL_expressions.mouthCornerPullR",
+    "CTRL_expressions.eyeCheekRaiseL",
+    "CTRL_expressions.eyeCheekRaiseR",
+    "CTRL_expressions.browRaiseInL",
+    "CTRL_expressions.browRaiseInR",
+    "CTRL_expressions.browRaiseOuterL",
+    "CTRL_expressions.browRaiseOuterR",
+    "CTRL_expressions.jawOpen",
+    "CTRL_expressions.mouthLipsPurseUL",
+    "CTRL_expressions.tongueUp",
+    "CTRL_expressions.browDownL",
+    "CTRL_expressions.eyeLookUpL",
+    "CTRL_expressions.eyeLookDownL",
+    "CTRL_expressions.eyeLookLeftL",
+    "CTRL_expressions.eyeLookRightL",
+    "CTRL_expressions.noseNostrilDilateL",
+    "CTRL_expressions.noseNostrilDilateR"
+  ],
+  "correctiveTerms": [
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      0,
+      15
+    ],
+    [
+      1,
+      15
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      18
+    ]
+  ],
+  "joints": 4,
+  "geometryInDNA": false,
+  "dna": "ecebdaa887f93fdeb2f2ab6f6cc3abf13b1d96ab14281e51506b0c18b2135f3e",
+  "wasm": "1847f4d0845c0f330909cc09cc56812ea833b0d7f885ed12f78664bf614ad7b5",
+  "outputs": "6bcc98750e660061f971aa1f75da779f3952a2879136bbc4f7f3aabb15e150b3",
+  "maximumError": 9.5367431640625e-7,
+  "nativeMaximumError": 0
+}

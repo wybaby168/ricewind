@@ -132,21 +132,21 @@ window.createHinakoEyeParts=function(T,options={}){
     fibres+=.25*(crypt-.5)*smoothstep(.32,.58,r)*(1.0-smoothstep(.68,.90,r))*(1.0-smoothstep(.09,.34,arc));
     float collarette=r-.54+.033*sin(12.0*a)+.014*sin(21.0*a);
     float glintRing=(1.0-smoothstep(.00,.078,abs(collarette)))*(1.0-smoothstep(.12,.45,arc));
-    float outer=1.-smoothstep(.79,.959,r);
+    float outer=1.-smoothstep(.75,.968,r);
     float inner=smoothstep(.345,.458,r);
     diffuseColor.rgb*=1.0+fibres+glintRing*vec3(.29,.17,.05);
-    diffuseColor.rgb*=mix(.87,1.,outer)*mix(.81,1.,inner);`);
+    diffuseColor.rgb*=mix(.65,1.,outer)*mix(.74,1.,inner);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
     float top=vHinakoMargin.x,bottom=vHinakoMargin.y;
     float horizontal=vHinakoMargin.z;
-    float lidShadow=mix(.26,1.0,smoothstep(-.023,.376,top))*mix(.63,1.0,smoothstep(-.012,.132,bottom));
+    float lidShadow=mix(.31,1.0,smoothstep(-.023,.317,top))*mix(.73,1.0,smoothstep(-.014,.109,bottom));
     ${iris?
       'outgoingLight=(totalDiffuse+.075*totalSpecular)*lidShadow;':
       `float along=horizontal;
        float canthus=1.0-smoothstep(.065,.365,along);
        float temple=smoothstep(.59,.98,along);
        float corner=max(.86*canthus,temple);
-       vec3 vascular=mix(vec3(1.0),vec3(.73,.51,.47),corner);
+       vec3 vascular=mix(vec3(1.0),vec3(.80,.615,.58),corner);
        float edge=smoothstep(hinakoLimbus-.005,hinakoLimbus+.031,vHinakoPolar.y);
        // A thin peach transition into the tarsal surfaces, with deeper
        // occlusion where the upper lid overhangs the eye white.
@@ -154,7 +154,7 @@ window.createHinakoEyeParts=function(T,options={}){
        float wetRim=1.0-smoothstep(-.025,.134,bottom);
        vec3 fold=mix(vec3(1.0),vec3(.60,.47,.44),upperFold);
        fold*=mix(vec3(1.0),vec3(.82,.57,.53),wetRim);
-       outgoingLight=(totalDiffuse*vascular+.20*totalSpecular)*fold*lidShadow*mix(.32,.953,edge)*(1.-.21*temple);`}
+       outgoingLight=(totalDiffuse*vascular+.20*totalSpecular)*fold*lidShadow*mix(.32,.975,edge)*(1.-.16*temple);`}
     #include <opaque_fragment>`);
   };
   m.customProgramCacheKey=()=>iris?'hinako-iris-v18':'hinako-sclera-v18';
@@ -165,7 +165,7 @@ window.createHinakoEyeParts=function(T,options={}){
   const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
   // Linear reflectance. A warm pupillary zone, an umber collarette and a
   // narrow dark limbus are preserved as vertex colours in the editable GLB.
-  const core=[.026,.013,.011],stroma=[.067,.036,.023],limbus=[.041,.024,.021];
+  const core=[.026,.013,.011],stroma=[.075,.040,.024],limbus=[.035,.019,.016];
   for(let i=0;i<uv.count;i++){
    const a=uv.getX(i)*TAU,r=uv.getY(i);
    const fibre=.105*Math.sin(17*a+Math.sin(10*r))+.087*Math.sin(9*a-8*r)+.068*Math.sin(5*a+11*r);
@@ -202,7 +202,7 @@ window.createHinakoEyeParts=function(T,options={}){
    vHinakoCornea=vec4(normalMatrix*capNormal,normalize(normalMatrix[2]).x);`);
   shader.fragmentShader='varying vec4 vHinakoCornea;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
    vec3 reflected=reflect(-geometryViewDir,normalize(vHinakoCornea.xyz));
-   vec3 opening=vec3(.382,.379,1.);
+   vec3 opening=vec3(.365,.435,1.);
    vec3 skyRadiance=vec3(0.);
    #if NUM_HEMI_LIGHTS > 0
     skyRadiance=hemisphereLights[0].skyColor;
@@ -217,8 +217,8 @@ window.createHinakoEyeParts=function(T,options={}){
    vec2 footprint=fwidth(delta);
    float blur=clamp(max(footprint.x,footprint.y),.012,.55);
    vec2 d=vec2(delta.x+.10*delta.y,delta.y-.084*delta.x);
-   float glint=1.-smoothstep(.075-.10*blur,.205+.42*blur,length((d+vec2(.122,.022))*vec2(.92,1.14)));
-   float echo=1.-smoothstep(.055-.08*blur,.158+.39*blur,length((d-vec2(.198,-.035))*vec2(.832,1.11)));
+   float glint=1.-smoothstep(.052-.10*blur,.187+.42*blur,length((d+vec2(.122,.022))*vec2(.92,1.14)));
+   float echo=1.-smoothstep(.039-.08*blur,.13+.39*blur,length((d-vec2(.198,-.035))*vec2(.832,1.11)));
    float oblique=smoothstep(.21,.57,abs(vHinakoCornea.w));
    vec2 perimeter=reflected.xy-vec2(sign(vHinakoCornea.w)*.575,.26);
    float sideGlow=1.-smoothstep(.020-.11*blur,.139+.33*blur,length(perimeter));
@@ -226,9 +226,9 @@ window.createHinakoEyeParts=function(T,options={}){
    float halo=1.-smoothstep(.079,.475,length(d*vec2(.74,1.17)));
    float facing=smoothstep(.23,.79,reflected.z);
    float visible=smoothstep(-.035,.085,vHinakoMargin.x)*smoothstep(-.015,.10,vHinakoMargin.y);
-   float energy=clamp(glint+.82*echo+.70*sideGlow*oblique,0.,1.)*visible*facing;
+   float energy=clamp(glint+.795*echo+.70*sideGlow*oblique,0.,1.)*visible*facing;
    energy*=smoothstep(.01,.67,skyRadiance.g)*(1.-smoothstep(.22,.55,blur));
-   outgoingLight=min(outgoingLight,vec3(1.25))+skyRadiance*vec3(.115,.139,.184)*(horizon+halo*1.31)*facing*visible;
+   outgoingLight=min(outgoingLight,vec3(1.25))+skyRadiance*vec3(.115,.139,.184)*(horizon+halo*.92)*facing*visible;
    outgoingLight=mix(outgoingLight,skyRadiance*vec3(4.9,5.6,6.1),energy);
    diffuseColor.a=mix(.047+.124*(horizon+.61*halo)*facing*visible,.995,energy);
    #include <opaque_fragment>`);
