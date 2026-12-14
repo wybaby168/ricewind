@@ -29,6 +29,13 @@ function get(url) {
 const scriptURL=host.match(/<script src="([^"]+)"/)[1],game=get(scriptURL).toString();
 new Script(game);
 assert(offline.includes(game.replace(/<\/script/gi,'<\\/script')));
+const pcm=JSON.parse(game.match(/window\.RICEWIND_PCM=(\{[^;]+\});/)[1]),audio={};
+for(const name of ['greeting','breath']){
+  const wav=read('src/assets/hinako-'+name+'.wav'),data=Buffer.from(pcm[name],'base64');
+  assert(wav.subarray(44).equals(data));
+  assert.equal(wav.readUInt32LE(24),24000);
+  audio[name]={sha256:sha(wav),duration:data.length/48000};
+}
 const build=load('build.mjs');
 const parts=JSON.parse(build.match(/const parts=(\[[^;]+\]);/)[1].replaceAll("'",'"'));
 assert(game.endsWith(parts.map(p=>load('src/'+p)).join('\n')));
@@ -40,7 +47,7 @@ for(const [key,url] of Object.entries(web.textures)){
   assert(bytes.equals(read('src/assets/'+key+'.webp')));
   assert.equal('data:image/webp;base64,'+bytes.toString('base64'),self.textures[key]);
 }
-const modelFiles={rig:'hinako-game.glb',head:'hinako-head-v16.glb',hair:'hinako-bob-v16.glb',oral:'hinako-oral.glb'};
+const modelFiles={rig:'hinako-game.glb',head:'hinako-head-v17.glb',hair:'hinako-bob-v17.glb',oral:'hinako-oral.glb'};
 const profiles={};
 for(const profile of ['desktop','mobile']){
   const files=[scriptURL,...Object.values(web.textures),...Object.values(web[profile])];
@@ -110,7 +117,7 @@ assert.equal(inspect(read('src/assets/'+modelFiles.hair)).doc.extras.hinakoPrepa
 assert.deepEqual(fs.readdirSync('dist/assets').sort(),Object.keys(artifacts).map(f=>path.basename(f)).sort());
 assert.deepEqual(fs.readdirSync('dist').filter(n=>n!=='.DS_Store').sort(),['.nojekyll','assets','index.html','ricewind.html']);
 const summary={version,passed:true,hostBytes:Buffer.byteLength(host),indexSHA256:sha(host),profiles,
-  offline:{bytes:Buffer.byteLength(offline),sha256:sha(offline)},sourceModules:parts.length,artifacts};
+  offline:{bytes:Buffer.byteLength(offline),sha256:sha(offline)},sourceModules:parts.length,audio,artifacts};
 const output='validation-v'+edition;
 fs.mkdirSync(output,{recursive:true});
 fs.writeFileSync(output+'/package.json',JSON.stringify(summary,null,2)+'\n');

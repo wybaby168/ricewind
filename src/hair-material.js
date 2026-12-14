@@ -169,7 +169,7 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
  // One blended pass per module. Guides are emitted from the inside out
  // and write depth. Tiny coverages must not hide the next layer, even
  // when the GPU has no multisampled framebuffer.
- const m=new T.MeshPhysicalMaterial({color:atlas?0x443738:0x251c1b,roughness:.47,metalness:0,anisotropy:.55,clearcoat:0,specularIntensity:.48,side:T.DoubleSide,vertexColors:!!atlas,transparent:true,forceSinglePass:true});
+ const m=new T.MeshPhysicalMaterial({color:atlas?0x493936:0x291d1b,roughness:.47,metalness:0,anisotropy:.55,clearcoat:0,specularIntensity:.48,side:T.DoubleSide,vertexColors:!!atlas,transparent:true,forceSinglePass:true});
  if(atlas)m.color.multiplyScalar(3);
  m.name=atlas?'阳菜子 · 轻透栗发 · '+lod:'阳菜子 · 发根层 · '+lod;
  m.hinakoFibreMap=atlas;
@@ -183,7 +183,7 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
    .replace('#include <common>','#include <common>\nattribute vec3 hinakoCanonical;')
    .replace('vHinakoLock=uv;',`vec3 rest=hinakoCanonical;
     float front=smoothstep(.012,.070,rest.z);
-    float rim=mix(.835,.865,front);
+    float rim=mix(.835,.865,front)-.035*smoothstep(.056,.082,abs(rest.x))*(1.-smoothstep(.021,.060,rest.z));
     float fade=smoothstep(rim-.002,rim+.031,rest.y);
     vHinakoLock=vec2(mix(1.,fade,smoothstep(-.022,.036,rest.z)),0.);`);
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vHinakoFlow;\nvarying vec2 vHinakoLock;'+(atlas?'\nuniform sampler2D hinakoFibreMap;':''))
@@ -199,14 +199,14 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
     float layer=floor(vHinakoLock.x*4.);
     float tail=smoothstep(.76,1.,vHinakoLock.y);
     float body=1.-smoothstep(.66,.88,vHinakoLock.y);
-    float coverage=min(1.,fibres.a*(1.38-.095*layer-.38*tail));
+    float coverage=min(1.,fibres.a*(1.34-.106*layer-.42*tail));
     coverage=mix(coverage,smoothstep(.04,.87,fibres.a),body*.48);
     coverage*=smoothstep(.012,.105,coverage);
     if(coverage<.012) discard;
     diffuseColor.a=coverage;
     diffuseColor.rgb*=fibres.rgb*vec3(1.16,1.13,1.04);
     float grain=(fibres.g-0.47)*(1.-.55*unresolved);
-    diffuseColor.rgb*=vec3(1.0)+grain*vec3(.53,.45,.42);`:`float grain=0.;
+    diffuseColor.rgb*=vec3(1.0)+grain*vec3(.76,.65,.57);`:`float grain=0.;
     diffuseColor.a=vHinakoLock.x;
     if(diffuseColor.a<.025)discard;`}
     diffuseColor.rgb*=vHinakoFlow.w;`)

@@ -84,7 +84,7 @@ function hair(lod){
   const {weight}=secondary.metrics.brush;
   if(weight>.4)loads++;
   if(i>81)rebound=Math.min(rebound,weight);
-  if(i>=33&&i<=87&&i%3===0){
+  if(i>=33&&i<=87){
    const c=handCollider();
    for(const mesh of level.modules)hairGap=Math.min(hairGap,distance(mesh,c));
    skinGap=Math.min(skinGap,distance(level.skin,c));

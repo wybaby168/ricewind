@@ -24,10 +24,15 @@ for(const open of [0,1]){
  for(let j=0;j<g.index.count;j+=3){const ids=[g.index.getX(j),g.index.getX(j+1),g.index.getX(j+2)];if(ids.some(i=>c.getY(i)<.790&&c.getZ(i)>.006))indices.push(...ids);}
  const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.BufferAttribute(points,3));geometry.setIndex(indices);geometry.computeBoundingSphere();
  const surface=new T.Mesh(geometry,new T.MeshBasicMaterial({side:T.DoubleSide})),ray=new T.Raycaster(),axis=new T.Vector3(),origin=new T.Vector3(),target=new T.Vector3();surface.updateMatrixWorld(true);
- for(const direction of [[1,0,0],[-1,0,0],[0,-1,0],[0,-.5,.866],[0,0,1]]){
+ // The inside of each lip should stay in contact when seen from below,
+ // even between coarse samples at the corner of the mouth.
+ const dense=artVersion>=17&&open===0;
+ const directions=[[1,0,0],[-1,0,0],[0,-1,0],[0,-.5,.866],[0,0,1]];
+ if(dense)directions.push([0,-.3,.95],[0,-.45,.9],[0,-.6,.8]);
+ for(const direction of directions){
   axis.fromArray(direction).normalize();let tested=0,visible=0,minimumCover=Infinity;
   for(const oral of [rider.parts.face.oral.upper,rider.parts.face.oral.lowerMesh]){const p=oral.geometry.attributes.position;
-   for(let i=0;i<p.count;i+=19){target.fromBufferAttribute(p,i).applyMatrix4(oral.matrixWorld);origin.copy(target).addScaledVector(axis,1);ray.set(origin,axis.clone().negate());const hit=ray.intersectObject(surface,false)[0];tested++;if(!hit||hit.distance>1-.00001)visible++;else minimumCover=Math.min(minimumCover,1-hit.distance);}
+   for(let i=0;i<p.count;i+=dense&&direction[2]>0?2:19){target.fromBufferAttribute(p,i).applyMatrix4(oral.matrixWorld);origin.copy(target).addScaledVector(axis,1);ray.set(origin,axis.clone().negate());const hit=ray.intersectObject(surface,false)[0];tested++;if(!hit||hit.distance>1-.00001)visible++;else minimumCover=Math.min(minimumCover,1-hit.distance);}
   }
   oralClearance.push({mouthOpen:open,direction,tested,visible,minimumCover:Number.isFinite(minimumCover)?minimumCover:null});
  }

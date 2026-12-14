@@ -1,10 +1,10 @@
 # 稻风 · 阳菜子的夏日
 
-**[直接游玩](https://wybaby168.github.io/ricewind/)**　·　[下载离线版](https://github.com/wybaby168/ricewind/raw/main/standalone/ricewind.html)　·　[头部建模工程](art/hinako-v16.blend)　·　[实测记录](validation-v16/README.md)
+**[直接游玩](https://wybaby168.github.io/ricewind/)**　·　[下载离线版](https://github.com/wybaby168/ricewind/raw/main/standalone/ricewind.html)　·　[头部建模工程](art/hinako-v17.blend)　·　[实测记录](validation-v17/README.md)
 
 在水田与山林之间骑行，在外婆的老屋门口停下车，翻翻相册，听一会儿风铃。沿途有五张明信片可以收集。天气和光线随时间改变，也可以在旅途设置里选择清晨、晴空或一场阵雨。
 
-[![稻风 · 日落时分的游戏画面](validation-v16/sunset.jpg)](https://wybaby168.github.io/ricewind/)
+[![稻风 · 日落时分的游戏画面](validation-v17/sunset.jpg)](https://wybaby168.github.io/ricewind/)
 
 ## 开始游玩
 
@@ -18,19 +18,23 @@
 
 <br clear="right">
 
-## 阳菜子 · V16
+## 阳菜子 · V17
 
-[![阳菜子挥手、微笑、撩发时的游戏画面](art/hinako-v16-motion.jpg)](https://github.com/wybaby168/ricewind/raw/main/validation-v16/summer.mp4)
+[![上排是圆脸三视图，下排是游戏角色的三维正交视图](art/hinako-v17-comparison.jpg)](art/hinako-v17-comparison.jpg)
 
-[看 42 秒游戏短片](https://github.com/wybaby168/ricewind/raw/main/validation-v16/summer.mp4)　·　[查看各时段与动作记录](validation-v16/README.md)
+对照[新版设定](art/hinako-v17-design.png)，收小鼻尖，放松唇角，圆润下巴与脸颊之间的转折。眼睛用深茶色虹膜，保留上眼睑遮住的部分。耳边的发束从发夹下方绕到耳后。下载工程后打开[对照页](validation-v17/review.html)，可拖动滑块重叠查看三张脸。
 
-下车站定，按 **G**。阳菜子会抬眼看过来，扬眉、点头、挥手，打完招呼再收起笑容。镜头拉近时能看到张口时上下牙和舌头的动作。问候配有口型和字幕，没有配音。按 **J**，她会把鬓发拨到耳边。移动可以打断手势。
+[![阳菜子挥手、微笑、撩发时的游戏画面](art/hinako-v17-motion.jpg)](https://github.com/wybaby168/ricewind/raw/main/validation-v17/summer.mp4)
+
+[看有声游戏短片](https://github.com/wybaby168/ricewind/raw/main/validation-v17/summer.mp4)　·　[查看各时段与动作记录](validation-v17/README.md)
+
+下车站定，按 **G**。阳菜子会抬眼看过来，扬眉、点头、挥手，打完招呼再收起笑容。镜头拉近时能看到张口时上下牙和舌头的动作。打开声音，能听到她说「你好呀！今天的风，很舒服呢。」嘴唇和舌尖会跟着音节动，停顿时轻轻吸气。按 **J**，她会把鬓发拨到耳边。移动可以打断手势。
 
 在旅途设置里选「田野的风」，试试从静风切到强风，再改变风向。看稻穗和枝叶如何倒向另一边，也可以走到老屋檐下，观察风铃下的纸签。
 
 把时间调到「日落」，沿着水渠骑一段路。停稳后切到人物特写，等阳菜子缓过气来。她会轻轻张口吸气，视线先移向远处，接着抬起下巴，嘴角慢慢扬起。坐在车上和下车站立都能看到这组动作。
 
-跑起来时注意她的肩膀和嘴唇。跑步时换气比骑车更快，松开按键后呼吸逐渐放缓。风向改变时，刘海、发尾、领结和裙摆先后转向。侧拍和特写时按前进仍沿原来的方向移动。
+跑起来时注意她的肩膀和嘴唇。用力踩踏或奔跑时，会听到随体力消耗变化的吸气和呼气。松开按键后呼吸逐渐放缓。风向改变时，刘海、发尾、领结和裙摆先后转向。侧拍和特写时按前进仍沿原来的方向移动。
 
 细腻画质下，桌面版能看到夕阳穿过树冠。切到特写，焦点落在脸上，远处的田野变柔。手机保留分时光照、山雾、风动和水面反光，省去景深和光束的额外采样。
 
@@ -53,14 +57,14 @@
 
 [![V14 与 V15 日落对照](art/hinako-v15-light.jpg)](art/hinako-v15-light.jpg)
 
-| 文件合计 | V15 | V16 |
+| 文件合计 | V16 | V17 |
 | --- | ---: | ---: |
-| 手机网页首载 | 7.32 MB | 7.35 MB |
-| 完整离线 HTML | 13.49 MB | 13.50 MB |
+| 手机网页首载 | 7.35 MB | 8.03 MB |
+| 完整离线 HTML | 13.50 MB | 14.21 MB |
 
 网页加载发根、发束范围和 Blender 引导曲线，再按距离生成 503 束或 146 束头发。压缩前后两档共十个模块的渲染数据完全一致。桌面和移动版分别使用不同尺寸的纹理。首载为浏览器选择的文件总大小，实际网络流量受缓存和传输压缩影响。
 
-[角色与动作检查、手机测试范围和网页验证](validation-v16/README.md)　·　[移动版人物特写](validation-v16/mobile-face.jpg)
+[角色与动作检查、手机测试范围和网页验证](validation-v17/README.md)　·　[移动版人物特写](validation-v17/mobile-face.jpg)
 
 ## 开发与美术
 
@@ -73,10 +77,10 @@ npm run verify:package
 npm run preview
 ```
 
-访问 [本地游戏](http://127.0.0.1:4173/)。保留预览服务，在另一个终端运行 `npm run verify:mobile` 可使用本机 Chrome 做触屏、布局及 WebGL 恢复测试。运行 `npm run verify:input` 检查特写拾取、手势中断和风力设置，`npm run verify:wind` 检查植被和风铃。`npm run verify:character` 可检查头颈接合、眼角穿透、眨眼、口腔、发束碰撞、跑步和衣物运动。
+访问 [本地游戏](http://127.0.0.1:4173/)。保留预览服务，在另一个终端运行 `npm run verify:mobile` 可使用本机 Chrome 做触屏、布局及 WebGL 恢复测试。运行 `npm run verify:input` 检查特写拾取、手势中断和风力设置，`npm run verify:wind` 检查植被和风铃。`npm run verify:character` 可检查头颈接合、眼角穿透、眨眼、口腔、发束碰撞、跑步和衣物运动。`npm run verify:audio` 测试有声问候和换气，`npm run verify:skin` 检查身体、脸与颈部的底色。
 
 [开发与模型制作说明](START_HERE_中文.md)列出 Blender 工程、GLB 资源、重建顺序和各项检查。网页只需部署 `dist/` 目录，包含下载按钮对应的完整 HTML。最初的公开版本保留在 [v11.0.0](https://github.com/wybaby168/ricewind/tree/v11.0.0)。
 
 ## 素材与依赖
 
-角色身体、基础动作、头发、头模和口腔沿用原工程中的 Meshy 素材，V16 沿用角色骨骼，在本地用 Blender 与游戏着色器完成精修。原工程保留了角色设定、场景参考与资源来源。游戏以 Three.js 驱动，环境声由浏览器合成。第三方依赖声明见 [third_party](third_party/README.md)，参考模型的原始许可见 [MakeHuman 资源目录](src/references/makehuman/)。
+角色身体、基础动作、头发、头模和口腔沿用原工程中的 Meshy 素材，V17 沿用角色骨骼，在本地用 Blender 与游戏着色器完成精修。原工程保留了角色设定、场景参考与资源来源。游戏以 Three.js 驱动，环境声由浏览器合成。[问候](third_party/hinako-voice.md)在本地用 Qwen3-TTS 设计原创音色，[运动呼吸](third_party/hinako-breath.md)取自 Ashe Kirk 的 CC0 录音。两者都能离线播放。第三方依赖声明见 [third_party](third_party/README.md)，参考模型的原始许可见 [MakeHuman 资源目录](src/references/makehuman/)。

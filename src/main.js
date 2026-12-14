@@ -103,8 +103,8 @@ const soundPath='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path
 const mutePath='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm13 1 5 5m0-5-5 5"/></svg>';
 function syncSound(){$('soundBtn').innerHTML=audioEnabled?soundPath:mutePath;$('soundBtn').setAttribute('aria-pressed',String(audioEnabled));updateSwitch('audioSwitch',audioEnabled)}
 function syncAudioGate(){
- if(!audioSys)return false;const audible=!!(audioEnabled&&started&&!paused&&!contextLost&&!document.hidden&&pageFocused);
- if(audible!==audioSys.audible){audioSys.audible=audible;audioSys.master.gain.setTargetAtTime(audible?.28:0,audioSys.ctx.currentTime,.045);audioSys.soundscape?.setEnabled(audible);if(!audible)audioSys.nextRadio=0;}
+ if(!audioSys)return false;const audible=!!(audioEnabled&&started&&!paused&&!memoryOpen&&!contextLost&&!document.hidden&&pageFocused);
+ if(audible!==audioSys.audible){audioSys.audible=audible;audioSys.master.gain.setTargetAtTime(audible?.28:0,audioSys.ctx.currentTime,.045);audioSys.soundscape?.setEnabled(audible);if(!audible){audioSys.nextRadio=0;audioSys.voice?.stop();}}
  return audible;
 }
 function resumeAudio(){if(!audioSys||!audioEnabled||paused||document.hidden||!pageFocused)return;try{const request=audioSys.ctx.resume();if(request&&typeof request.catch==='function')request.catch(()=>{});}catch(_){}syncAudioGate();}
@@ -114,11 +114,13 @@ function ensureAudio(){
  if(!AudioContextClass){audioEnabled=false;syncSound();return;}let candidate=null;
  try{
   const ctx=candidate=new AudioContextClass(),master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+  const ambience=ctx.createGain();ambience.connect(master);
   const size=ctx.sampleRate*3,buffer=ctx.createBuffer(1,size,ctx.sampleRate),d=buffer.getChannelData(0);for(let i=0;i<size;i++)d[i]=Math.random()*2-1;
-  function noise(type,freq){const n=ctx.createBufferSource();n.buffer=buffer;n.loop=true;const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;const g=ctx.createGain();g.gain.value=0;n.connect(f);f.connect(g);g.connect(master);n.start();return{gain:g,filter:f};}
-  const radioGain=ctx.createGain(),radioFilter=ctx.createBiquadFilter();radioGain.gain.value=0;radioFilter.type='lowpass';radioFilter.frequency.value=2100;radioGain.connect(radioFilter);radioFilter.connect(master);
-  audioSys={ctx,master,radioGain,radioStep:0,nextRadio:0,wind:noise('lowpass',420),rain:noise('highpass',1300),gravel:noise('bandpass',900),nextBird:0,audible:null,nextHabitat:0,habitat:{waterDistance:1000,waterPan:0,waterStrength:1,vegetation:.5}};
-  if(window.createRicewindSoundscape)audioSys.soundscape=window.createRicewindSoundscape({ctx,output:master});
+  function noise(type,freq){const n=ctx.createBufferSource();n.buffer=buffer;n.loop=true;const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;const g=ctx.createGain();g.gain.value=0;n.connect(f);f.connect(g);g.connect(ambience);n.start();return{gain:g,filter:f};}
+  const radioGain=ctx.createGain(),radioFilter=ctx.createBiquadFilter();radioGain.gain.value=0;radioFilter.type='lowpass';radioFilter.frequency.value=2100;radioGain.connect(radioFilter);radioFilter.connect(ambience);
+  audioSys={ctx,master,ambience,radioGain,radioStep:0,nextRadio:0,wind:noise('lowpass',420),rain:noise('highpass',1300),gravel:noise('bandpass',900),nextBird:0,audible:null,nextHabitat:0,habitat:{waterDistance:1000,waterPan:0,waterStrength:1,vegetation:.5}};
+  if(window.createRicewindSoundscape)audioSys.soundscape=window.createRicewindSoundscape({ctx,output:ambience});
+  if(window.createHinakoVoice)audioSys.voice=window.createHinakoVoice({ctx,output:master,ambience});
   syncAudioGate();resumeAudio();
  }catch(_){audioSys=null;audioEnabled=false;syncSound();try{const closing=candidate?.close();if(closing&&typeof closing.catch==='function')closing.catch(()=>{});}catch(_){} }
 }
@@ -132,7 +134,9 @@ function updateAudio(dt){
  const rolling=play.mode==='ride'?(physics.state.surface==='road'?.016:.03)*Math.min(sp,6):0;
  gravel.gain.gain.setTargetAtTime(rolling,ctx.currentTime,.08);
  if(ctx.currentTime>=audioSys.nextHabitat){audioSys.nextHabitat=ctx.currentTime+.05;audioSys.habitat=world.getSoundEnvironment?.(s.x,s.z,s.heading)||audioSys.habitat;}
- const motion=rider.metrics||{};audioSys.soundscape?.update(dt,{...audioSys.habitat,mode:play.mode,speed:sp,surface:s.surface,grounded:s.grounded!==false&&!rider.transitioning,indoor,heading:s.heading,walkBlend:motion.walkBlend,footstepSerial:motion.footstepSerial,lastFootstepSide:motion.lastFootstepSide,footContacts:motion.footContacts,walkPhase:motion.walkPhase,wind:env.wind,windDirection:env.windDirection,night:env.night,wetness,paused:false});
+ const motion=rider.metrics||{};
+ audioSys.voice?.breath.update(dt,{breath:motion.breath,mode:play.mode,speed:sp,indoor,speaking:gesture==='greet',active:audible&&ctx.state==='running'});
+ audioSys.soundscape?.update(dt,{...audioSys.habitat,mode:play.mode,speed:sp,surface:s.surface,grounded:s.grounded!==false&&!rider.transitioning,indoor,heading:s.heading,walkBlend:motion.walkBlend,footstepSerial:motion.footstepSerial,lastFootstepSide:motion.lastFootstepSide,footContacts:motion.footContacts,walkPhase:motion.walkPhase,wind:env.wind,windDirection:env.windDirection,night:env.night,wetness,paused:false});
  const radio=world.interactionSpots.find(p=>p.kind==='radio'),range=radio?Math.hypot(s.x-radio.x,s.z-radio.z):100;
  const radioAudible=radioOn&&range<16,level=radioAudible?Math.pow(1-clamp(range/16,0,1),2)*(indoor?.18:.09):0;
  radioGain.gain.setTargetAtTime(level,ctx.currentTime,.35);
@@ -236,7 +240,7 @@ function updateUI(){
  $('hairBtn').classList.toggle('acting',action==='hair');
  document.body.classList.toggle('acting',posing);
  const elapsed=gameTime-gestureStart;
- setLabel('line',action==='greet'&&elapsed>.36&&elapsed<3.45?'你好呀！今天的风，很舒服呢。':'');
+ setLabel('line',action==='greet'&&elapsed>.36&&elapsed<3.45?window.HinakoGreeting.caption:'');
  const spot=walking?play.nearestInteraction():null;const ready=spot&&spot.kind!=='mount';$('interactBtn').disabled=walking&&!ready;setLabel('interactBtn',walking?(compact?'':'E · ')+(ready?(spot.actionLabel||({door:'开关木门',tea:'喝杯麦茶',album:'翻看相册',radio:'听收音机',waterflowers:'给花浇水',pump:'压一压水泵',skipstone:'打水漂',windchime:'听听风铃',rest:'歇一会儿',rice:'闻闻稻香'})[spot.kind]||'互动'):compact?'互动':'看看四周'):compact?'车铃':'E · 车铃');
  $('interactionHint').classList.toggle('visible',!!spot&&!posing&&started&&!memoryOpen&&!paused&&(cameraMode!==3||spot.kind!=='mount'));$('hintKey').textContent=spot?.kind==='mount'?'F':'E';$('hintTitle').textContent=spot?.title||'';$('hintText').textContent=compact?(spot?.kind==='door'?'轻触开关木门，沿台阶走进老屋':spot?.kind==='mount'?'轻触上车，继续骑行':'靠近后轻触互动'):spot?.kind==='door'?(world.houses.find(h=>h.id===spot.houseId)?.door.open?'木门开着 · 走进去看看，或按 E 关门':'按 E 推开木门，再沿门前台阶走进去'):spot?.prompt||'';
  setLabel('touchGas',held.sprint?(walking?'跑步':'加速'):walking?'前进':'踩踏');setLabel('touchBrake',walking?'后退':'刹车');document.body.classList.toggle('walking',walking);document.body.classList.toggle('indoors',!!indoor);
@@ -583,7 +587,17 @@ function syncAvatar(dt){
   gesture='';gestureUntil=0;gestureView=null;
  }
  const cameraDistance=camera&&rider.getHeadPosition?camera.position.distanceTo(rider.getHeadPosition(avatarHeadTarget)):1;
- const motionState={...s,gestureTime:gesture?gameTime-gestureStart:0,windGust:env.windGust,windDirection:env.windDirection,windSpeed:s.indoorId?env.wind*.12:env.wind,quality,cameraDistance,
+ let elapsed=gesture?gameTime-gestureStart:0;
+ // The same clock drives the voice, face, nod, wave and captions. The game
+ // clock alone can fall behind audio when the renderer caps a long frame.
+ if(audioSys?.audible&&audioSys.voice){
+  elapsed=audioSys.voice.sync(gesture==='greet',elapsed);
+  if(gesture==='greet'){
+   gestureStart=gameTime-elapsed;
+   gestureUntil=gestureStart+3.8;
+  }
+ }
+ const motionState={...s,gestureTime:elapsed,windGust:env.windGust,windDirection:env.windDirection,windSpeed:s.indoorId?env.wind*.12:env.wind,quality,cameraDistance,
    gazeTarget:started&&(cameraMode===3||!!gestureView)&&!s.indoorId?camera.position:null};
  if(mode==='ride')rider.update(motionState,dt,gameTime);else{rider.updateBike?.(b);rider.updateWalk({...motionState,getWalkGround:world.getWalkGround,gesture:gameTime<gestureUntil?gesture:''},dt,gameTime);}
 }
@@ -596,6 +610,7 @@ function perform(kind){
  if(Math.abs(play.actor.speed||0)>.12||rider.transitioning){toast('站定一下，让脚步慢下来。');return;}
  if(gameTime<gestureUntil)return;
  clearInputs();clearTimeout(toastTimer);$('toast').classList.remove('show');
+ if(kind==='greet'&&audioEnabled)ensureAudio();
  gesture=kind;gestureStart=gameTime;gestureUntil=gameTime+(kind==='greet'?3.8:3.9);
  // Use a temporary shot. The player's camera, its zoom and the walking
  // controls remain unchanged. An explicit camera switch takes precedence.
@@ -624,12 +639,12 @@ function processGameplayEvents(){if(!play)return;for(const e of play.drainEvents
  interactionSound(e.kind);
  }}
 function interactionSound(kind){if(!audioEnabled||paused||document.hidden||!pageFocused)return;ensureAudio();if(!audioSys)return;const {ctx,master}=audioSys;const tones=kind==='windchime'?[1568,2093,2637]:kind==='pump'||kind==='water'||kind==='waterflowers'?[390,520]:kind==='stone'||kind==='skipstone'?[520,440,330]:[659,784,988];tones.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.14;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.8);o.connect(g);g.connect(master);releaseTone(o,g);o.start(t);o.stop(t+.85)})}
-function openMemoryBook(focus){memoryOpen=true;clearInputs();$('memoryOverlay').classList.add('visible');$('memoryList').replaceChildren();const entries=play?play.memories:[];$('bookProgress').textContent=(play?play.progress.collected:0)+' / '+(play?play.progress.total:0)+' 段夏日记忆';
+function openMemoryBook(focus){memoryOpen=true;syncAudioGate();clearInputs();$('memoryOverlay').classList.add('visible');$('memoryList').replaceChildren();const entries=play?play.memories:[];$('bookProgress').textContent=(play?play.progress.collected:0)+' / '+(play?play.progress.total:0)+' 段夏日记忆';
  if(focus){$('memoryFocus').hidden=false;$('memoryFocusTitle').textContent=focus.title;$('memoryFocusText').textContent=focus.text}else $('memoryFocus').hidden=true;
  if(!entries.length){const p=document.createElement('p');p.className='empty-memory';p.textContent='先把自行车停稳，去老屋坐坐，或者沿着花田走一会儿。小时候喜欢的小事，都可以慢慢找回来。';$('memoryList').append(p)}
  entries.forEach((entry,i)=>{const article=document.createElement('article'),num=document.createElement('small'),h=document.createElement('h3'),p=document.createElement('p');num.textContent=String(i+1).padStart(2,'0')+' / 夏日片段';h.textContent=entry.title;p.textContent=entry.text;article.append(num,h,p);$('memoryList').append(article)});
 }
-function closeMemoryBook(){memoryOpen=false;$('memoryOverlay').classList.remove('visible');clearInputs();lastFrame=performance.now()}
+function closeMemoryBook(){memoryOpen=false;syncAudioGate();resumeAudio();$('memoryOverlay').classList.remove('visible');clearInputs();lastFrame=performance.now()}
 
 function onContextLost(e){
  e.preventDefault();contextLost=true;clearInputs();
@@ -686,7 +701,7 @@ async function init(){try{
  summer=window.createSummerLight(T,{mobile:mobileGPU,env,world,scene,renderer,sun,ambient});sky=summer.sky;rain=buildRain();buildParticles();buildBirds();makeMarkers();buildStableReflections();setupPostProcessing();
  visited=visited.filter(i=>i>=0&&i<world.landmarks.length);finished=visited.length>=world.landmarks.length;const s=activeActor();camera.position.set(s.x-3,s.y+2.1,s.z+4);lookAt.set(s.x,s.y+1.05,s.z);
  bind();advanceWeather(0);syncAvatar(0);updateCamera(3);updateEnvironment(1);updateUI();lastFrame=performance.now();requestAnimationFrame(frame);
- window.Ricewind={version:modelAssets.ricewindPackage.version,heroine:'阳菜子',age:16,getState:()=>({...activeActor(),mode:play.mode,bikePark:{...play.bikePark},weather,clockHours,visited:[...visited],memories:play.memories,progress:play.progress,fps,quality,character:'meshy-refined-head-independent-eyes-pbr-lod',characterDiagnostics:rider.getDiagnostics?.(),face:rider.parts.face?.metrics||null,soundscape:audioSys?.soundscape?.metrics||null,vegetation:world.getVegetationDiagnostics?.(),landscape:world.getLandscapeDiagnostics?.(),embeddedTextures:modelAssets.ricewindPackage.textures,assetProfile:modelAssets.ricewindPackage.profile,atmosphere:{warmth:env.warmth,daylight:env.daylight,wind:env.wind,windBase:env.windBase,windGust:env.windGust,windDirection:env.windDirection,windVector:env.windVector.toArray(),windTravel:env.windTravel.toArray(),night:env.night,fogDensity:env.fogDensity,shafts:lens?.shafts.value.z||0,skyLight:ambient.intensity,sun:sun.intensity,exposure:renderer.toneMappingExposure,focus:env.portrait?camera.position.distanceTo(rider.getHeadPosition(avatarHeadTarget)):0},drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,render:{...renderer.info.render,mobile:mobileGPU,shadows:renderer.shadowMap.enabled,postProcessing:!!composer,paused,contextLost,cameraMode,gestureCamera:gestureView?.kind||'',zoom,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,pixelRatio:renderer.getPixelRatio(),width:renderer.domElement.width,height:renderer.domElement.height,resolutionScale:adaptive.scale,smoothedFrameMs:adaptive.frameMs,adaptiveAdjustments:adaptive.adjustments,adaptiveReason:adaptive.lastReason},gesture:gameTime<gestureUntil?gesture:'',gestureTime:gesture?gameTime-gestureStart:0,audioAudible:!!audioSys?.audible})};
+ window.Ricewind={version:modelAssets.ricewindPackage.version,heroine:'阳菜子',age:16,getState:()=>({...activeActor(),mode:play.mode,bikePark:{...play.bikePark},weather,clockHours,visited:[...visited],memories:play.memories,progress:play.progress,fps,quality,character:'meshy-refined-head-independent-eyes-pbr-lod',characterDiagnostics:rider.getDiagnostics?.(),face:rider.parts.face?.metrics||null,voice:audioSys?.voice?.metrics||null,soundscape:audioSys?.soundscape?.metrics||null,vegetation:world.getVegetationDiagnostics?.(),landscape:world.getLandscapeDiagnostics?.(),embeddedTextures:modelAssets.ricewindPackage.textures,assetProfile:modelAssets.ricewindPackage.profile,atmosphere:{warmth:env.warmth,daylight:env.daylight,wind:env.wind,windBase:env.windBase,windGust:env.windGust,windDirection:env.windDirection,windVector:env.windVector.toArray(),windTravel:env.windTravel.toArray(),night:env.night,fogDensity:env.fogDensity,shafts:lens?.shafts.value.z||0,skyLight:ambient.intensity,sun:sun.intensity,exposure:renderer.toneMappingExposure,focus:env.portrait?camera.position.distanceTo(rider.getHeadPosition(avatarHeadTarget)):0},drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,render:{...renderer.info.render,mobile:mobileGPU,shadows:renderer.shadowMap.enabled,postProcessing:!!composer,paused,contextLost,cameraMode,gestureCamera:gestureView?.kind||'',zoom,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,pixelRatio:renderer.getPixelRatio(),width:renderer.domElement.width,height:renderer.domElement.height,resolutionScale:adaptive.scale,smoothedFrameMs:adaptive.frameMs,adaptiveAdjustments:adaptive.adjustments,adaptiveReason:adaptive.lastReason},gesture:gameTime<gestureUntil?gesture:'',gestureTime:gesture?gameTime-gestureStart:0,audioAudible:!!audioSys?.audible})};
  }catch(e){fatal(e)}
 }
 requestAnimationFrame(init);

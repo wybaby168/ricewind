@@ -16,8 +16,8 @@ src, art = root/'src/assets', root/'art'
 # its skin maps. Keep its snapshots separate from the original V13 master.
 # V15 uses the same baked face and groom. Its evaluated neutral assembly
 # includes the new mouth lining and must not overwrite the earlier study.
-edition = 16 if '--v16' in sys.argv else 15 if '--v15' in sys.argv else 14 if '--v14' in sys.argv else 13
-face_version = 16 if edition >= 16 else 13
+edition = 17 if '--v17' in sys.argv else 16 if '--v16' in sys.argv else 15 if '--v15' in sys.argv else 14 if '--v14' in sys.argv else 13
+face_version = edition if edition >= 16 else 13
 groom_version = min(edition,14)
 evidence = root/f'validation-v{edition}'
 evidence.mkdir(exist_ok=True)
@@ -127,6 +127,47 @@ def sculpt(p):
         dy = -.00175*brush(.031,.741,.016,.012)
         layers['09  Relaxed cheeks and lip corners'] = np.stack((
             -.021*x*mask*corner,mask*dy,mask*dz),axis=1)
+    if edition >= 17:
+        # Work in the evaluated V16 face. Taper to exact zero at the original
+        # groom's registration limits, neck, mouth slit and articulating lip.
+        X,Y,Z = (p+sum(layers.values())).T
+        U = abs(X)
+        def bell(cx,cy,sx,sy):
+            return np.exp(-((U-cx)/sx)**2-((Y-cy)/sy)**2)
+        plane = ramp(.0625,.083,Z)*(1-ramp(.042,.0585,U))
+        plane *= np.maximum(ramp(.720,.737,y),ramp(.073,.087,z))*ramp(.682,.693,y)
+        seal = ((U/.033)**2+((Y-.735)/.009)**2)**.5
+        plane *= ramp(1.04,1.88,seal)*(1-ramp(.761,.7698,Y))
+        def plane_key(name,dx,dy,dz):
+            layers[name] = np.stack((plane*dx,plane*dy,plane*dz),axis=1)
+        # Round the point of the chin, blend out the hard roll just under
+        # the lower lip and give the chin two broad, continuous shoulders.
+        chin = np.exp(-(U/.032)**2)*(1-ramp(.699,.728,Y))
+        chin *= .36+.64*ramp(.073,.100,z)
+        flank = bell(.025,.707,.021,.017)
+        plane_key('10  Rounded chin and jaw',
+            X*(.090*flank+.047*chin),.0069*chin-.00046*flank,
+            -.0016*chin+.00122*bell(.010,.718,.023,.009)+.0012*flank)
+        # Broaden the jaw arc below the mouth. Bring the low cheek forward
+        # to soften the hollow between the smile and the mandibular angle.
+        cheek = bell(.037,.740,.023,.026)*(1-ramp(.745,.765,Y))
+        apple = bell(.035,.750,.017,.014)
+        plane_key('11  Soft lower cheeks',
+            X*.065*cheek,-.00042*cheek,.00235*cheek+.00085*apple)
+        # Draw the alae in, ease the projection of the tip and lift the
+        # columella slightly. Leave the bridge and both inner canthi fixed.
+        nose = bell(0,.762,.024,.010)*ramp(.098,.110,Z)
+        ala = bell(.016,.763,.008,.010)*ramp(.096,.106,Z)
+        plane_key('12  Petite nasal tip and wings',
+            -X*(.079*nose+.061*ala),.0019*nose+.0006*ala+.0019*bell(0,.755,.008,.006),
+            -.00054*nose-.00105*ala)
+        # Register the entire mobile lip region with the new portrait.
+        # Both arches, the tongue and the jaw axis follow the new landmarks.
+        lips = ramp(.066,.084,z)*ramp(.720,.729,y)*(1-ramp(.742,.753,y))
+        lips *= 1-ramp(.033,.050,u)
+        rise=.00205+.00050*((x-.002)/.030)**2
+        layers['13  Smile line and philtrum'] = np.stack((
+            -.00148*lips,lips*rise,np.zeros_like(lips)),axis=1)
     return layers
 
 def blender_coord(xyz):
@@ -137,7 +178,8 @@ def normals(p,norm):
     def field(q): return q+sum(sculpt(q).values())
     eps = 1e-5
     jac = np.stack([(field(p+axis)-field(p-axis))/(2*eps) for axis in np.eye(3)*eps],axis=2)
-    assert np.min(np.linalg.det(jac))>.28, 'folding deformation field'
+    det=np.linalg.det(jac)
+    assert np.min(det)>.28, ('folding deformation field',det.min(),p[det.argmin()])
     n = np.linalg.solve(jac.transpose(0,2,1),norm[...,None])[:,:,0]
     n /= np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-15)
     return n
@@ -170,7 +212,100 @@ def relaxed_normals(p,n):
         v = np.exp(-.5*r2[active]) @ ns[active]
         normal = n[i]*(1-mask[i])+mask[i]*v/max(np.linalg.norm(v),1e-8)
         result[i] = normal/max(np.linalg.norm(normal),1e-8)
+    if edition>=17:
+        # Blend over the underside as well as the front of the chin. Use a
+        # 3D kernel with a normal agreement term to keep the neck separate.
+        jaw = ramp(.060,.078,z)*(1-ramp(.710,.729,y))*(1-ramp(.041,.055,u))
+        soft = ramp(.008,.024,u)*ramp(.060,.082,z)*(1-ramp(.047,.059,u))
+        soft *= 1-ramp(.748,.770,y)
+        jaw = np.maximum(jaw,.985*soft)
+        def soften(mask,radius):
+            use = np.flatnonzero(mask>.001)
+            # UV duplicates must receive the same normal on both sides.
+            bounds = p[use]
+            keep = np.all((p>bounds.min(0)-3*radius)&(p<bounds.max(0)+3*radius),axis=1)
+            samples = np.flatnonzero(keep)
+            samples = samples[np.unique(p[samples],axis=0,return_index=True)[1]]
+            q,ns = p[samples],result[samples]
+            for i in use:
+                r2 = np.sum((q-p[i])**2,axis=1)/radius**2
+                w = np.exp(-.5*r2)*ramp(-.5,.72,ns@n[i])
+                v = w@ns
+                normal = result[i]*(1-mask[i])+mask[i]*v/max(np.linalg.norm(v),1e-8)
+                result[i] = normal/max(np.linalg.norm(normal),1e-8)
+        soften(jaw,.0066)
+        # A narrower kernel blends the two sides of the tip without
+        # blurring the rim of the nostrils. Leave mobile lid margins intact.
+        tip = ramp(.096,.110,z)*(1-ramp(.012,.024,u))
+        tip *= ramp(.751,.764,y)*(1-ramp(.772,.782,y))
+        soften(tip,.0051)
+        # Smooth the irregular underside left by the scan around the two
+        # alar openings. Preserve the natural concavity of each aperture.
+        under = ramp(.094,.109,z)*(1-ramp(.013,.021,u))*ramp(.749,.755,y)*(1-ramp(.765,.776,y))
+        soften(.89*under,.0045)
+        soften(.70*under,.0045)
+        lower = np.empty_like(y)
+        for sign,eye in zip((-1,1),land['eyes']):
+            path = np.array(eye['lower'])
+            side = p[:,0]<0 if sign<0 else p[:,0]>=0
+            lower[side] = np.interp(p[side,0],path[:,0],path[:,1])
+        pad = ramp(.070,.085,z)*ramp(.012,.024,u)*(1-ramp(.039,.051,u))
+        pad *= ramp(.002,.0045,lower-y)*(1-ramp(.008,.015,lower-y))
+        soften(.91*pad,.0044)
     return result
+
+def jaw_contour(p,n,tri,fit):
+    # The old rectangular neck exclusion also contains the underside of the
+    # chin. Reconstruct the actual neck cut from the unmodified mesh, and
+    # lock every vertex in the full skinning/colour transition around it.
+    cut = fit['cutY']
+    radius = max(fit['skinHeight'],fit['blendHeight'])
+    # Intersect each triangle separately so disconnected islands and UV
+    # duplicates cannot create false segments on the neck boundary.
+    sections = []
+    vertices = p[tri]
+    for face in vertices[(vertices[:,:,1].min(1)<cut)&(vertices[:,:,1].max(1)>=cut)]:
+        segment = []
+        for a,b in zip(face,face[[1,2,0]]):
+            if (a[1]<cut)!=(b[1]<cut):
+                segment.append(a+(b-a)*((cut-a[1])/(b[1]-a[1])))
+        if len(segment)==2 and np.linalg.norm(segment[0]-segment[1])>1.e-10:
+            sections.append(segment)
+    assert len(sections)>8
+    x,y,z = p.T
+    u = abs(x)
+    distance = np.full(len(p),np.inf)
+    near = (y<cut+radius+.02)&(y>cut-.02)
+    distance[near] = stroke_distance(p[near],sections)
+    influence = ramp(radius+.0005,radius+.009,distance)
+    influence *= (1-ramp(.062,.069,u))*ramp(.689,.707,y)*(1-ramp(.725,.756,y))
+    # Project onto local tangent planes. Triangle area is one vote per
+    # surface patch, independent of the number of duplicated UV vertices.
+    a,b,c = p[tri].transpose(1,0,2)
+    size = np.linalg.norm(np.cross(b-a,c-a),axis=1)
+    area = np.bincount(tri.ravel(),weights=np.repeat(size,3),minlength=len(p))
+    mask = influence*ramp(.007,.028,z)*(1-ramp(.072,.097,z))*ramp(.028,.042,u)
+    mask *= 1-ramp(.069,.086,z)*(1-ramp(.033,.043,u))
+    q,ns = p.copy(),n.astype(float)
+    for i in np.flatnonzero(mask>.001):
+        r2 = np.sum((p-p[i])**2,axis=1)
+        use = r2<.036**2
+        weight = area[use]*np.exp(-.5*r2[use]/.012**2)*ramp(-.6,.65,n[use]@n[i])
+        weight /= weight.sum()
+        target = weight@n[use]
+        target /= np.linalg.norm(target)
+        q[i] += mask[i]*target*((weight@p[use]-p[i])@target)
+        normal = mask[i]*target+(1-mask[i])*n[i]
+        ns[i] = normal/np.linalg.norm(normal)
+    chin = np.exp(-(u/.037)**2-((y-.694)/.013)**2)
+    chin *= ramp(.040,.060,z)*(1-ramp(.076,.100,z))*(1-ramp(.704,.716,y))
+    chin *= ramp(radius+.0005,radius+.009,distance)*ramp(.689,.693,y)
+    q[:,1] += .00295*chin
+    locked = (distance<=radius)|(y<=.689)|(y>=.756)|(z<=.007)|(u>=.069)
+    locked |= (u<=.033)&(z>=.086)&(y>=.716) # articulating lip margins
+    assert np.array_equal(q[locked],p[locked])
+    assert np.array_equal(ns[locked],n[locked])
+    return q,ns,locked,distance
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -257,7 +392,41 @@ for m in doc['meshes']:
     assert np.array_equal(final,final[first][index.ravel()])
     surface_normals = normals(points,normals_in.copy())
     if edition>=16: surface_normals=relaxed_normals(final,surface_normals)
-    normals_in[delta>0] = surface_normals[delta>0]
+    changed = delta>0
+    if edition>=17:
+        # A smooth normal transition spans the untouched underside of the chin.
+        changed |= (points[:,1]<.721)&(points[:,1]>.686)&(points[:,2]>.060)
+    normals_in[changed] = surface_normals[changed]
+    contour_stats = {}
+    if edition>=17:
+        previous = final.copy()
+        fit = doc['scenes'][0]['extras']['hinakoFit']
+        q,normals_out,locked,distance = jaw_contour(previous,normals_in.astype(float),tri,fit)
+        label = '15  Mandibular contour'
+        key = obj.shape_key_add(name=label,from_mix=False)
+        key.data.foreach_set('co',blender_coord(points+q-previous).ravel())
+        key.value=1.
+        bpy.context.view_layer.update()
+        obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices.foreach_get('co',coords.ravel())
+        final = coords[:,[0,2,1]]*[1,1,-1]
+        assert np.max(abs(q-final))<5.e-7
+        assert np.array_equal(final,final[first][index.ravel()])
+        assert np.array_equal(previous[locked],final[locked])
+        affected = np.linalg.norm(final-previous,axis=1)
+        assert 0<affected.max()<.004
+        assert np.all(distance[affected>0]-affected[affected>0]>fit['skinHeight'])
+        inverted = int(np.count_nonzero(np.sum(areas(final)*areas(points),axis=1)<0))
+        assert not inverted, (m['name'],inverted)
+        normals_in[:] = normals_out
+        delta = np.linalg.norm(final-points,axis=1)
+        # The seam band and crown are unchanged across the complete stack.
+        protected &= locked
+        assert np.max(delta[protected])==0
+        contour_stats = dict(vertices=int((affected>0).sum()),maxDelta=float(affected.max()),
+            lockedVertices=int(locked.sum()),protectedMaxDelta=float(affected[locked].max()),
+            minimumNeckCutDistance=float(np.min((distance-affected)[affected>0])),
+            skinBlendRadius=fit['skinHeight'])
+        layers[label] = final-previous
     me.normals_split_custom_set_from_vertices(blender_coord(normals_in).tolist())
     base[:] = final
     doc['accessors'][att['POSITION']].update(min=final.min(axis=0).tolist(),max=final.max(axis=0).tolist())
@@ -265,14 +434,17 @@ for m in doc['meshes']:
     report.append(dict(mesh=m['name'],vertices=len(points),triangles=len(tri),shapeKeys=[k.name for k in me.shape_keys.key_blocks][1:],
                        moved=int((delta>1e-7).sum()),maxDelta=float(delta.max()),inverted=inverted,
                        protectedNeckAndCrown=int(protected.sum()),protectedMaxDelta=float(delta[protected].max())))
+    if contour_stats: report[-1]['jawContour']=contour_stats
     print(report[-1])
     obj.hide_render = 'Low' in m['name']
     obj.hide_set(obj.hide_render)
 doc['asset']['generator']=f'Ricewind {face_version} / Blender evaluated shape keys'
 doc['extras'][f'ricewindV{face_version}']={'baseSHA256':sha256(raw).hexdigest(),'layers':list(layers)}
+if edition>=17:
+    portrait = json.JSONDecoder().raw_decode((root/'src/facial-landmarks.js').read_text().split('HINAKO_PORTRAIT_LANDMARKS=')[1])[0]
 import runpy
 transfer = runpy.run_path(str(root/'scripts/skin-v13.py'))['bake']
-binary, skin_stats = transfer(root,doc,binary,read,land,skin,face_version)
+binary, skin_stats = transfer(root,doc,binary,read,portrait if edition>=17 else land,skin,face_version)
 encoded = json.dumps(doc,separators=(',',':'),ensure_ascii=False).encode()
 encoded += b' '*(-len(encoded)%4)
 payload = struct.pack('<4s4I',b'glTF',2,28+len(encoded)+len(binary),len(encoded),0x4e4f534a)+encoded+struct.pack('<II',len(binary),0x004e4942)+binary

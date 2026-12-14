@@ -28,7 +28,7 @@ async function exercise(quality){
   const hold=async(id,ms)=>{await touch('Start',[await key(id)]);await wait(ms)};
   async function test(label,ms){
    const sample=await page.evaluate(async ms=>{
-    const first=await new Promise(requestAnimationFrame),initial=Ricewind.getState();
+    const first=await new Promise(requestAnimationFrame),initial=Ricewind.getState(),breaths=initial.voice?.breath.played||0;
     let last=first,frames=initial.render.frame,changed=0,worst=0,hidden=false;
     const times=[],triangles=[],speeds=[],lips=[],smiles=[],brush=[],wave=[];
     while(last-first<ms){
@@ -43,7 +43,7 @@ async function exercise(quality){
     }
     times.sort((a,b)=>a-b);
     const s=Ricewind.getState(),r=s.render,seconds=(last-first)/1000,f=v=>+v.toFixed(3),range=a=>[f(Math.min(...a)),f(Math.max(...a))];
-    return {mode:s.mode,camera:r.cameraMode,preset:s.quality,mobile:r.mobile,post:r.postProcessing,profile:s.assetProfile,
+    return {audio:s.audioAudible,breaths:(s.voice?.breath.played||0)-breaths,greetings:s.voice?.starts,mode:s.mode,camera:r.cameraMode,preset:s.quality,mobile:r.mobile,post:r.postProcessing,profile:s.assetProfile,
      buffer:[r.width,r.height],scale:r.resolutionScale,seconds:f(seconds),callbacks:times.length,changed,hidden,
      renderedFPS:f(changed/seconds),p95IntervalMs:f(times[Math.ceil(times.length*.95)-1]),worstIntervalMs:f(worst),
      intervalsOver50ms:times.filter(x=>x>50.1).length,meanTriangles:Math.round(triangles.reduce((a,b)=>a+b,0)/triangles.length),
@@ -51,12 +51,12 @@ async function exercise(quality){
    },ms);
    result.samples[label]=sample;
    console.log(quality,label,sample.renderedFPS,sample.p95IntervalMs,sample.intervalsOver50ms,sample.speed,sample.lips,sample.smiles);
-   assert(sample.preset===quality&&sample.profile==='mobile'&&sample.mobile&&!sample.post&&!sample.hidden&&sample.changed>20);
+   assert(sample.audio&&sample.preset===quality&&sample.profile==='mobile'&&sample.mobile&&!sample.post&&!sample.hidden&&sample.changed>20);
    if(label==='ride'||label==='run'){
-    assert(sample.mode===(label==='ride'?'ride':'walk')&&sample.distance>4&&sample.lips[1]>.25);
+    assert(sample.mode===(label==='ride'?'ride':'walk')&&sample.breaths>=2&&sample.distance>4&&sample.lips[1]>.25);
    }else assert(sample.camera===3&&sample.speed[1]<.05);
   }
-  if(await page.locator('#soundBtn').getAttribute('aria-pressed')!=='false')await page.tap('#soundBtn');
+  if(await page.locator('#soundBtn').getAttribute('aria-pressed')==='false')await page.tap('#soundBtn');
   await page.tap('#startBtn');await wait(900);
   if(await page.evaluate(()=>Ricewind.getState().quality)!==quality){
    await page.tap('#settingsBtn');await wait(480);
@@ -79,7 +79,7 @@ async function exercise(quality){
   assert(result.samples.close.smiles[1]>.6||result.samples.portrait.smiles[1]>.6);
   if(await page.locator('#hairBtn').count()){
    await page.tap('#greetBtn');await test('wave',3200);
-   assert(result.samples.wave.wave[1]>.93&&result.samples.wave.lips[1]>.7);
+   assert(result.samples.wave.greetings===1&&result.samples.wave.wave[1]>.93&&result.samples.wave.lips[1]>.7);
    await page.waitForFunction(()=>!document.getElementById('hairBtn').disabled);
    await page.tap('#hairBtn');await test('hair',3300);
    assert(result.samples.hair.brush[1]>.45);

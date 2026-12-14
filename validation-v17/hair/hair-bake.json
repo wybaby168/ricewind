@@ -1,0 +1,262 @@
+{
+  "version": 14,
+  "sourceHead": "src/assets/hinako-head-v17.glb",
+  "headSHA256": "7d145cc599e31340d27677bd25d7d6c83d8c906e47d76b8edb14f29b9285b97b",
+  "sourceWig": "src/assets/hinako-bob-v13.glb",
+  "sourceWigSHA256": "50be6c6c38b830af8316f0fae3d6112f8d520cfbfd091a645a21c1ebc93bc739",
+  "file": "src/assets/hinako-bob-v17.glb",
+  "bytes": 3218920,
+  "sha256": "0f42b27ea80f5a23f206f12928b22ef61e070d76dc3e86b335117007afbd4a26",
+  "parts": [
+    {
+      "name": "Hair_high_fringe",
+      "lod": "high",
+      "part": "fringe",
+      "vertices": 12420,
+      "triangles": 13908
+    },
+    {
+      "name": "Hair_high_side-left",
+      "lod": "high",
+      "part": "side-left",
+      "vertices": 3780,
+      "triangles": 4446
+    },
+    {
+      "name": "Hair_high_side-right",
+      "lod": "high",
+      "part": "side-right",
+      "vertices": 3780,
+      "triangles": 4446
+    },
+    {
+      "name": "Hair_high_rear",
+      "lod": "high",
+      "part": "rear",
+      "vertices": 5460,
+      "triangles": 6422
+    },
+    {
+      "name": "Hair_high_roots",
+      "lod": "high",
+      "part": "roots",
+      "vertices": 2121,
+      "triangles": 3636
+    },
+    {
+      "name": "Hair_low_fringe",
+      "lod": "low",
+      "part": "fringe",
+      "vertices": 2916,
+      "triangles": 3498
+    },
+    {
+      "name": "Hair_low_side-left",
+      "lod": "low",
+      "part": "side-left",
+      "vertices": 756,
+      "triangles": 990
+    },
+    {
+      "name": "Hair_low_side-right",
+      "lod": "low",
+      "part": "side-right",
+      "vertices": 756,
+      "triangles": 990
+    },
+    {
+      "name": "Hair_low_rear",
+      "lod": "low",
+      "part": "rear",
+      "vertices": 1092,
+      "triangles": 1430
+    },
+    {
+      "name": "Hair_low_roots",
+      "lod": "low",
+      "part": "roots",
+      "vertices": 375,
+      "triangles": 495
+    }
+  ],
+  "guideScriptSHA256": "cd56caf1a333267d2b20c512e58ec964351a3f0f9fb80a0676ae03ceca457443",
+  "fitChecks": [
+    {
+      "lod": "high",
+      "module": "fringe",
+      "rest": 0.0014600626039608052,
+      "wind": 0.0010565650321366867
+    },
+    {
+      "lod": "high",
+      "module": "side-left",
+      "rest": 0.006636516456670713,
+      "wind": 0.0053492005097832435
+    },
+    {
+      "lod": "high",
+      "module": "side-right",
+      "rest": 0.00466207843438192,
+      "wind": 0.0030887257091368617
+    },
+    {
+      "lod": "high",
+      "module": "rear",
+      "rest": 0.014544788876153306,
+      "wind": 0.014544788876153306
+    },
+    {
+      "lod": "high",
+      "module": "roots",
+      "rest": 0.0016120237011550947,
+      "wind": 0.0016120237011550947
+    },
+    {
+      "lod": "low",
+      "module": "fringe",
+      "rest": 0.0014244838926837239,
+      "wind": 0.000906596421905646
+    },
+    {
+      "lod": "low",
+      "module": "side-left",
+      "rest": 0.006450429925092291,
+      "wind": 0.005304001877808714
+    },
+    {
+      "lod": "low",
+      "module": "side-right",
+      "rest": 0.0044851369699215795,
+      "wind": 0.0017331278891986514
+    },
+    {
+      "lod": "low",
+      "module": "rear",
+      "rest": 0.014697336389126228,
+      "wind": 0.014697336389126228
+    },
+    {
+      "lod": "low",
+      "module": "roots",
+      "rest": 0.0015644117588492715,
+      "wind": 0.0015644117588492715
+    }
+  ],
+  "metrics": {
+    "version": 14,
+    "method": "Blender Bezier guides on the paired Meshy root cap",
+    "faceAtlasUsedByHair": false,
+    "independentSourceAsset": true,
+    "syntheticScalp": false,
+    "levels": [
+      {
+        "lod": "high",
+        "hairTriangles": 32858,
+        "totalWithClasp": 33498
+      },
+      {
+        "lod": "low",
+        "hairTriangles": 7403,
+        "totalWithClasp": 8043
+      }
+    ],
+    "addedDrawCalls": 6,
+    "modules": [
+      "fringe",
+      "side-left",
+      "side-right",
+      "rear",
+      "roots"
+    ],
+    "colliderTriangles": 31568,
+    "clearanceCanonical": 0.0014244838926837239,
+    "fit": {
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "sourceBounds": {
+        "min": [
+          -0.12250000238418579,
+          0.698003888130188,
+          -0.14699609577655792
+        ],
+        "max": [
+          0.12250000238418579,
+          0.9589999914169312,
+          0.0961344987154007
+        ]
+      }
+    },
+    "rootCap": "Conforming independent hair root mesh offset from the actual skull, not a replacement scalp.",
+    "preprocessed": true,
+    "runtimeCollisionQueries": 0,
+    "clasp": {
+      "material": "阳菜子 · 象牙白珐琅",
+      "triangles": 640,
+      "sharedBetweenLevels": true
+    },
+    "finishedLevels": [
+      {
+        "lod": "high",
+        "hairTriangles": 32858,
+        "totalWithClasp": 33498
+      },
+      {
+        "lod": "low",
+        "hairTriangles": 7403,
+        "totalWithClasp": 8043
+      }
+    ],
+    "groom": {
+      "version": 14,
+      "atlas": [
+        1024,
+        128
+      ],
+      "sharedAcrossLods": true,
+      "levels": [
+        {
+          "lod": "high",
+          "locks": 503
+        },
+        {
+          "lod": "low",
+          "locks": 146
+        }
+      ],
+      "blenderGuides": 73
+    },
+    "minimumWindClearance": 0.000906596421905646
+  },
+  "preprocessed": true,
+  "runtimeCollisionQueries": 0,
+  "checks": [
+    {
+      "name": "All ten near and far modules survive the GLB round trip",
+      "passed": true
+    },
+    {
+      "name": "All guide samples and the head dependency survive the GLB round trip",
+      "passed": true
+    },
+    {
+      "name": "Every triangle clears the paired scalp throughout its wind budget",
+      "passed": true
+    }
+  ]
+}

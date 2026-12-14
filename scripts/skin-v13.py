@@ -72,7 +72,7 @@ def sample(source,x,y):
     tx,ty=(x-u)[:,None],(y-v)[:,None]
     return (source[v,u]*(1-tx)+source[v,u+1]*tx)*(1-ty)+(source[v+1,u]*(1-tx)+source[v+1,u+1]*tx)*ty
 
-def complexion(world,original,ref,land,version=13):
+def complexion(world,original,ref,land,version=13,design=None):
     # Rigid landmarks in sculpt space in millimetres. Reference units are
     # pixels in the supplied 1086 x 1448 design, at the centre of each feature.
     x,y,z=world.T*1000
@@ -211,7 +211,107 @@ def complexion(world,original,ref,land,version=13):
             assert np.isfinite(high+low).all()
             skin=low+(high-low)*ramp(724,754,y[sel,None])
             colour[sel]+=(skin-colour[sel])*blend[sel,None]
+    if version>=17:
+        # Project the facial portrait in millimetres with separate charts for
+        # the malar planes, mouth and nose. The colour charts overlap, while
+        # the mobile lid arcs and contact line follow the measured skin curve.
+        # Leave the specular lobes in the game material.
+        front=ramp(47,83,z)
+        ex=400.5+x*1.865
+        ey=278+(804-y)*1.865
+        front*=1-ramp(52,69,u)
+        zone=front*ramp(696,712,y)*(1-ramp(807,818,y))
+        boundary=np.interp(u,[0,13,27,36,47,55,63,70],[696,699,706,713,724,740,768,796])
+        zone*=ramp(boundary,boundary+8,y)
+        def transfer_detail(px,py):
+            at=sample(design,px,py)
+            blurred=(sample(design,px+2,py)+sample(design,px-2,py)+
+                     sample(design,px,py-2)+sample(design,px,py+2))*.25
+            # Keep pores, peach fuzz and freckles but reject sharp lighting
+            # transitions that belong to hair occlusion, not skin albedo.
+            return at+np.clip(at-blurred,-.035,.035)*.75
+        # Follow each canthus independently. Sample only tissue outside the
+        # sclera. This outline moves with the eye cut, including on blinks.
+        edge_dist=np.maximum(y-upper,lower-y)
+        span=[12,16,20,24,28,32,36,40,44,48,52,55]
+        nasal=np.interp(u,span,[291,290,289,289,289,289,289,288,286,284,282,280])
+        arch=np.interp(u,span,[291,287,280,274,269,266,266,267,270,275,279,281])
+        tilt=np.where(x<0,1.1,-1.1)
+        band=ramp(10,18,u)*(1-ramp(49,56,u))*(1-ramp(8,17,edge_dist))
+        high=arch+tilt-1.5-1.92*(y-upper)
+        low=nasal+tilt+1.6+1.88*(lower-y)
+        offset=np.where(y>(upper+lower)*.5,high,low)
+        mapped=ey+(offset-ey)*band
+        clean=transfer_detail(ex,mapped)
+        clean=np.clip(clean,[.63,.385,.31],[.94,.77,.72])
+        clean+=np.array([.031,.004,-.009])[None,:]
+        clean+=gauss(41,775,21,22)[:,None]*[.014,-.007,.003]
+        clean-=gauss(0,788,23,25)[:,None]*[.011,.015,.005]
+        # Register the tarsal fold with the 3D rim. Keep it soft at the
+        # temporal edge, especially in the low-resolution skin atlas.
+        canthi=ramp(12,21,u)*(1-ramp(46,53,u))
+        crease=np.exp(-((y-upper-2.2)/1.13)**2)
+        margin=np.exp(-((y-upper-.18)/1.13)**2)
+        warm_lid=gauss(32,798,18,12)*canthi
+        clean+=warm_lid[:,None]*[.024,-.015,-.039]
+        clean-=(canthi*(.69*crease+margin))[:,None]*[.161,.172,.170]
+        zone*=1-ramp(44,58,u)*ramp(771,802,y)
+        zone*=1-ramp(785,814,y)*(1-ramp(10,17,u))
+        zone*=1-ramp(787,805,y)*ramp(.58,.76,1-clean[:,0])
+        zone*=1-ramp(798,818,y)*ramp(28,48,u)
+        zone*=1-(1-ramp(-1,.55,edge_dist))*ramp(13,19,u)*(1-ramp(47,53,u))
+        zone*=.89*(1-.55*gauss(0,753,21,30))
+        colour+=zone[:,None]*(clean-colour)
+        # Register the tip, both alae and the undersurface of the columella.
+        ny=np.interp(y,[745,754,759,764,769,777,789,798],[386,372,364,355,346,330,306,289])
+        nx=402.0+x*1.998
+        tissue=transfer_detail(nx,ny)
+        tissue=np.clip(tissue,[.57,.306,.221],[.91,.73,.66])
+        alar=front*(1-ramp(15,25,u))*ramp(748,754,y)*(1-ramp(774,789,y))
+        tissue+=gauss(6.8,762,9,5)[:,None]*[.063,.039,.031]
+        tissue+=gauss(0,758,5,8)[:,None]*[.076,.009,-.026]
+        colour+=.89*alar[:,None]*(tissue-colour)
+        # Anchor a continuous vermilion margin to the actual contact spline.
+        # The dark lip-line is intentionally narrow. No corner muscle crease
+        # or surrounding expression is permanently painted into either cheek.
+        mouth_x=x-.52
+        v=abs(mouth_x)
+        mouth_y=np.interp(v,[0,6,13,21,25,30,34],[405,405,403,401,399,396,394])
+        pigment=transfer_detail(402+2.025*mouth_x,mouth_y-1.855*(y-smile))
+        tone=np.clip(pigment,[.41,.182,.163],[.927,.689,.632])
+        lip_zone=front*(1-ramp(23.5,31,v))*(1-ramp(8.4,13.8,dy))
+        lip_zone*=ramp(717,726,y)*(1-ramp(744,754,y))
+        warm=(1-ramp(6.1,10,dy))*(1-ramp(19,28,v))
+        tone+=warm[:,None]*[.016,-.057,-.036]
+        tone-=(1-ramp(0,1.0,dy))[:,None]*[.039,.022,.022]
+        colour+=.95*lip_zone[:,None]*(tone-colour)
     return np.clip(colour,0,1),int(np.sum(weight>.01))
+
+def pad_jaw_gutters(image,i,j,xyz):
+    # At grazing angles the jaw uses several levels of mipmaps. Extend
+    # island colours only across empty atlas pixels, growing the padding
+    # from the jaw's texels. The UV coordinates and PBR maps stay intact.
+    x,y,z=xyz.T
+    area=(abs(x)<.064)&(y<.738)&(z>.044)
+    active=np.zeros(image.shape[:2],bool)
+    active[i[area],j[area]]=True
+    active &= image[:,:,0]>.65
+    empty=image.max(2)<.20
+    step=np.array([[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]])
+    for _ in range(48):
+        bank=np.zeros_like(active)
+        bank[1:] |= active[:-1]
+        bank[:-1] |= active[1:]
+        bank[:,1:] |= active[:,:-1]
+        bank[:,:-1] |= active[:,1:]
+        r,c=np.nonzero(bank&empty)
+        if not len(r): break
+        yy=np.clip(r[:,None]+step[:,0],0,image.shape[0]-1)
+        xx=np.clip(c[:,None]+step[:,1],0,image.shape[1]-1)
+        valid=active[yy,xx]
+        image[r,c]=(image[yy,xx]*valid[:,:,None]).sum(1)/valid.sum(1)[:,None]
+        active[r,c]=True
+        empty[r,c]=False
 
 def bake(root,doc,binary,read,land,skin,version=13):
     ref_path=root/'src/references/hinako-head-reference-v7.png'
@@ -233,7 +333,15 @@ def bake(root,doc,binary,read,land,skin,version=13):
         ref=rgb(concept)
         height,width=target.shape[:2]
         i,j,xyz=surface_samples(verts,uv,tris,width,height)
-        target[i,j],count=complexion(xyz,target[i,j],ref,land,version)
+        design=None
+        if version>=17:
+            sheet_path=root/'art/hinako-v17-design.png'
+            sheet=bpy.data.images.load(str(sheet_path),check_existing=False)
+            assert tuple(sheet.size)==(2172,724)
+            design=rgb(sheet)
+            bpy.data.images.remove(sheet)
+        target[i,j],count=complexion(xyz,target[i,j],ref,land,version,design)
+        if version>=17: pad_jaw_gutters(target,i,j,xyz)
         pixels=np.ones((height,width,4),np.float32)
         pixels[:,:,:3]=target[::-1]
         img.pixels.foreach_set(pixels.ravel())
@@ -258,6 +366,7 @@ def bake(root,doc,binary,read,land,skin,version=13):
     stats=dict(uvSize=[width,height],texels=count,
         method='UV projection onto evaluated high-LOD triangles. Common scalp, neck, PBR maps and facial UVs across LODs.',
         albedoSHA256=sha256(payload[tex]).hexdigest(),referenceSHA256=sha256(ref_path.read_bytes()).hexdigest())
+    if version>=17: stats['designSHA256']=sha256(sheet_path.read_bytes()).hexdigest()
     mat=doc['materials'][0]
     mat['name']=f'Hinako_V{version}_Skin'
     mat['extras']['hinakoSurface'].update(version=version,albedo='Blender facial surface projection on the native UV layout')

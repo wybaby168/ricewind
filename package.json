@@ -1,6 +1,6 @@
 {
   "name": "ricewind-cycling",
-  "version": "16.0.0",
+  "version": "17.0.0",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -17,6 +17,9 @@
     "verify:files": "node tools/verify-files.mjs",
     "verify:wind": "node tests/v16-wind.mjs",
     "verify:input": "node tests/v16-input.mjs",
+    "verify:audio": "node tests/v17-audio.mjs",
+    "verify:breath": "node tests/v17-breath.mjs",
+    "verify:skin": "node tests/v17-skin.mjs",
     "verify:mobile": "node tests/mobile-browser.mjs"
   },
   "devDependencies": {

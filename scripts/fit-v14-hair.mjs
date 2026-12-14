@@ -10,9 +10,11 @@ import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {THREE as T,loadGLTF,root} from '../tests/character-runtime.mjs';
 
-const headPath=path.resolve(process.argv[2]||path.join(root,'src/assets/hinako-head-v16.glb'));
-const output=path.resolve(process.argv[3]||path.join(root,'src/assets/hinako-bob-v16.glb'));
-const reportPath=path.resolve(process.argv[4]||path.join(root,'validation-v16/hair/hair-bake.json'));
+const version=process.argv.includes('--v16')?16:17;
+const args=process.argv.slice(2).filter(x=>x!=='--v16'&&x!=='--v17');
+const headPath=path.resolve(args[0]||path.join(root,`src/assets/hinako-head-v${version}.glb`));
+const output=path.resolve(args[1]||path.join(root,`src/assets/hinako-bob-v${version}.glb`));
+const reportPath=path.resolve(args[2]||path.join(root,`validation-v${version}/hair/hair-bake.json`));
 const rawPath=path.join(root,'src/assets/hinako-bob-v13.glb');
 const script=path.join(root,'scripts/groom-v14.py');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -24,6 +26,37 @@ const headSHA256=sha(fs.readFileSync(headPath));
 const referencePath=path.join(root,'src/assets/hinako-head-v13.glb');
 assert.equal(original.headSHA256,sha(fs.readFileSync(referencePath)));
 const reference=await loadGLTF(referencePath);
+// The mandibular angle lies outside the original frontal sculpt box.
+// Independently reconstruct the same neck sections as the Blender study,
+// then prove the contour cannot enter the skinning or colour transition.
+function checkMandible(surface,fit){
+ const {cutY,skinHeight,blendHeight}=fit;
+ const radius=Math.max(skinHeight,blendHeight),segments=[];
+ const {index,attributes:{position}}=surface.geometry;
+ const face=[new T.Vector3(),new T.Vector3(),new T.Vector3()];
+ for(let k=0;k<index.count;k+=3){
+  face.forEach((p,j)=>p.fromBufferAttribute(position,index.getX(k+j)));
+  const cross=[];
+  for(let j=0;j<3;j++){
+   const p=face[j],q=face[(j+1)%3];
+   if((p.y<cutY)!==(q.y<cutY))cross.push(p.clone().lerp(q,(cutY-p.y)/(q.y-p.y)));
+  }
+  if(cross.length===2&&cross[0].distanceTo(cross[1])>1e-10)segments.push(new T.Line3(...cross));
+ }
+ assert.ok(segments.length>8&&radius>0,'Missing neck blend boundary');
+ return (i,target)=>{
+  const p=new T.Vector3().fromBufferAttribute(position,i),q=new T.Vector3().fromBufferAttribute(target,i);
+  const delta=p.distanceTo(q);
+  if(!delta)return false;
+  assert.ok(p.y>.689&&p.y<.756&&p.z>.007&&p.z<.100&&Math.abs(p.x)<.069&&delta<.004,'Outside jaw contour');
+  const near=new T.Vector3();
+  for(const line of segments){
+   line.closestPointToPoint(p,true,near);
+   assert.ok(near.distanceTo(p)-delta>radius,'Neck blend changed');
+  }
+  return true;
+ };
+}
 for (const lod of ['high','low']) {
  const surface=file=>{let out;file.scene.traverse(m=>{if(m.isMesh&&m.name.toLowerCase().endsWith('head_'+lod))out=m;});return out;};
  const prev=surface(reference),next=surface(head);
@@ -31,8 +64,10 @@ for (const lod of ['high','low']) {
  assert.deepEqual(next.geometry.index.array,prev.geometry.index.array);
  const a=prev.geometry.attributes.position,b=next.geometry.attributes.position;
  assert.equal(a.count,b.count);
+ const contour=version===17&&checkMandible(prev,head.scene.userData.hinakoFit);
  for(let i=0;i<a.count;i++){
   if(a.getY(i)<.770&&a.getZ(i)>.062&&Math.abs(a.getX(i))<.059)continue;
+  if(contour&&contour(i,b))continue;
   for(const axis of ['getX','getY','getZ'])assert.equal(a[axis](i),b[axis](i),'Scalp registration changed');
  }
 }

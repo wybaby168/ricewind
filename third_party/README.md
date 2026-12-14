@@ -10,3 +10,8 @@
 
 - Three.js 随附的 fflate 0.8.2 用于在浏览器解压模型，原文见 [fflate-LICENSE.txt](fflate-LICENSE.txt)。
 - playwright-core 1.57.0 仅用于开发时的 Chrome 触控与人物渲染检查，原文见 [playwright-core-LICENSE.txt](playwright-core-LICENSE.txt)。
+
+## V17 角色音频
+
+- [普通话问候与音色制作记录](hinako-voice.md)
+- [运动呼吸的原始录音、许可与剪辑记录](hinako-breath.md)

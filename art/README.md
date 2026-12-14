@@ -1,3 +1,13 @@
+# 阳菜子 V17 · 圆脸三视图与游戏角色
+
+[Blender 工程](hinako-v17.blend)　·　[18 部件头模](hinako-head-modules-v17.glb)　·　[装配清单](hinako-head-modules-v17.json)　·　[设定](hinako-v17-design.png)　·　[设定生成记录](hinako-v17-design.md)　·　[Cycles 预览](../validation-v17/blender-preview.png)
+
+[![设定图与 WebGL 正交渲染](hinako-v17-comparison.jpg)](../validation-v17/review.html)
+
+这一版按新设定的正面瞳距对齐镜头，在 Blender 中以 10 至 13 号形态键调整下巴、颊肉、鼻翼、唇线与人中。14 号保护狭长三角面，15 号柔化下颌轮廓。集合 06 内置新设定，集合 05 保留旧版参考。两组参考默认隐藏。发型保留原有贝塞尔引导线，展开时区分发夹侧、鬓发和脸颊旁的细束。
+
+用 `node tests/v17-portrait.mjs` 可在 Chrome 重绘三种角度，点击[本地对照页](../validation-v17/review.html)里的叠图滑块可直接比较。这组视图采用固定摄影棚光照和正交镜头。瞳距用作比例基准，侧面朝向和服装仍受现有角色骨架影响。游戏里的[实际微笑](../validation-v17/smile.jpg)与[有声问候](../validation-v17/summer.mp4)采用场景的光线和透视相机。重建顺序见[制作说明](../START_HERE_中文.md)。
+
 # 阳菜子 V16 · 脸颊与口腔
 
 [Blender 工程](hinako-v16.blend)　·　[18 部件静态装配](hinako-head-modules-v16.glb)　·　[装配清单](hinako-head-modules-v16.json)　·　[Cycles 预览](../validation-v16/blender-preview.png)　·　[游戏动作](../validation-v16/review.html)

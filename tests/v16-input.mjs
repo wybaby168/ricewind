@@ -35,6 +35,22 @@ try{
   if(key){report.samples[key]=info;await page.screenshot({path:join(out,key+'.jpg'),scale:'css',quality:95});}
   return info;
  };
+ // The hand follows the temple and the padded tips contact different
+ // strands as the wind changes. Measure the stroke over the same time
+ // window in both entry paths, including frames with no contact.
+ const stroke=async key=>{
+  const weights=[];
+  await advance(38);
+  for(let i=40;i<=70;i+=2){
+   const s=await advance(2);
+   weights.push({t:s.t,weight:s.brush.weight,gap:s.brush.gapMetres});
+  }
+  const pose=await advance(0,key);
+  pose.contact=weights;
+  assert(weights.filter(s=>s.weight>.22).length>=4,'sustained hair contact during sweep');
+  assert(weights.some(s=>s.gap!=null&&s.gap<.0085),'fingertips reach locks');
+  return pose;
+ };
  await advance(6);
  await page.waitForFunction(()=>document.getElementById('loading').style.display==='none');
  report.script=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>e.name.split('/').pop()).find(n=>n.endsWith('.js')));
@@ -47,15 +63,15 @@ try{
  check(await gated(),'both actions gated on the bicycle');
  await page.tap('#mountBtn');await advance(40);
  check(!await gated(),'both actions available at rest');
- await page.tap('#greetBtn');const hi=await advance(35,'wave');
- check(hi.profile===report.profile&&hi.gesture==='greet'&&hi.shot==='greet'&&hi.weight>.98&&hi.line&&hi.open>.45,'tap to wave, look up and speak');
+ await page.tap('#greetBtn');const vowel=await advance(22),hi=await advance(13,'wave');
+ check(hi.profile===report.profile&&hi.gesture==='greet'&&hi.shot==='greet'&&hi.weight>.98&&hi.line&&vowel.open>.88&&hi.open<.36,'tap to wave, look up and speak');
  check(await gated(),'a second tap cannot interrupt the gesture');
  await page.tap('#pauseBtn');const paused=await advance(16);
  check(paused.paused&&paused.t===hi.t,'pausing freezes the action');
  await page.tap('#resumeBtn');const back=await advance(91);
  check(!back.gesture&&!back.shot&&back.camera===0&&!back.line,'returns to the original view without a lingering caption');
- await page.tap('#hairBtn');const brush=await advance(53,'brush');
- check(brush.gesture==='hair'&&brush.shot==='hair'&&brush.brush.weight>.22,'hair button moves the hand and displaces locks');
+ await page.tap('#hairBtn');const brush=await stroke('brush');
+ check(brush.gesture==='hair'&&brush.shot==='hair'&&brush.contact.some(s=>s.weight>.55),'hair button moves the hand and displaces locks');
  const cdp=await page.context().newCDPSession(page);
  const touch=(action,points=[])=>cdp.send('Input.dispatchTouchEvent',{type:'touch'+action,touchPoints:points.map(([x,y],id)=>({x,y,id}))});
  const r=await page.locator('#touchGas').boundingBox();
@@ -71,8 +87,8 @@ try{
  const zoomed=await advance(15,'zoom');
  check(!zoomed.gesture&&zoomed.zoom<.9,'pinch zoom does not start a gesture');
  await page.touchscreen.tap(206,227);
- const hit=await advance(56,'tap');
- check(hit.gesture==='hair'&&hit.brush.weight>.22,'tapping the visible groom triggers a brush stroke');
+ const hit=await stroke('tap');
+ check(hit.gesture==='hair'&&hit.contact.some(s=>s.weight>.55),'tapping the visible groom triggers a brush stroke');
  await page.tap('#cameraBtn');
  check(!(await advance(6)).shot,'manual camera switch takes precedence');
  await advance(75);

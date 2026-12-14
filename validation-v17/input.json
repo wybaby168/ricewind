@@ -1,0 +1,565 @@
+{
+  "mobileEmulation": true,
+  "physicalDevice": false,
+  "checks": [
+    "both actions gated on the bicycle",
+    "both actions available at rest",
+    "tap to wave, look up and speak",
+    "a second tap cannot interrupt the gesture",
+    "pausing freezes the action",
+    "returns to the original view without a lingering caption",
+    "hair button moves the hand and displaces locks",
+    "movement releases the pose and restores steering",
+    "a tap on the face does not pick through to the back of the head",
+    "pinch zoom does not start a gesture",
+    "tapping the visible groom triggers a brush stroke",
+    "manual camera switch takes precedence",
+    "landscape controls still reach the gesture",
+    "calm sets both weather and character airflow to zero",
+    "cloud and vegetation drift stops at rest",
+    "wind turns continuously by a quarter turn",
+    "gust applied once",
+    "automatic wind follows weather again"
+  ],
+  "errors": [],
+  "samples": {
+    "wave": {
+      "mode": "walk",
+      "camera": 0,
+      "gesture": "greet",
+      "shot": "greet",
+      "weight": 1,
+      "t": 1.166666666666673,
+      "line": "你好呀！今天的风，很舒服呢。",
+      "profile": "mobile",
+      "paused": false,
+      "speed": 0,
+      "open": 0.21278999983143868,
+      "smile": 0.5760294340767587,
+      "tongue": 0.18799018864108044,
+      "brow": 0.2173366037863065,
+      "brush": {
+        "weight": 0,
+        "gapMetres": null
+      },
+      "zoom": 1,
+      "wind": 2.9772490463370755,
+      "base": 2.4,
+      "vector": [
+        2.36254495866946,
+        1.8117376195742432
+      ],
+      "flow": {
+        "x": -1.772748755898594,
+        "z": 2.2330918204958645
+      },
+      "travel": [
+        4.8632248523755575,
+        4.276106942425758
+      ],
+      "direction": 0.9165928117719486,
+      "contextLost": false
+    },
+    "brush": {
+      "mode": "walk",
+      "camera": 0,
+      "gesture": "hair",
+      "shot": "hair",
+      "weight": 1,
+      "t": 2.333333333333374,
+      "line": "",
+      "profile": "mobile",
+      "paused": false,
+      "speed": 0,
+      "open": 0.14,
+      "smile": 0.38,
+      "tongue": 0.34,
+      "brow": 0.19,
+      "brush": {
+        "weight": 0.9547592093569978,
+        "gapMetres": 0.00529810857120232
+      },
+      "zoom": 1,
+      "wind": 2.22775524823054,
+      "base": 2.4,
+      "vector": [
+        1.7290347332750509,
+        1.404753479136887
+      ],
+      "flow": {
+        "x": -1.4092223656673306,
+        "z": 1.6865257897807489
+      },
+      "travel": [
+        15.379447455095525,
+        12.240693308686295
+      ],
+      "direction": 0.8885101655036975,
+      "contextLost": false,
+      "contact": [
+        {
+          "t": 1.3333333333333544,
+          "weight": 0.3211947430463169,
+          "gap": 0.006756096479699444
+        },
+        {
+          "t": 1.4000000000000226,
+          "weight": 0.46128838111637793,
+          "gap": 0.0068440884616885155
+        },
+        {
+          "t": 1.4666666666666908,
+          "weight": 0.6018299573206953,
+          "gap": 0.006071056860342546
+        },
+        {
+          "t": 1.533333333333359,
+          "weight": 0.6250415584149622,
+          "gap": 0.007058267009157378
+        },
+        {
+          "t": 1.6000000000000272,
+          "weight": 0.1944205748216149,
+          "gap": 0.00846724458645068
+        },
+        {
+          "t": 1.6666666666666954,
+          "weight": -0.07238623598842786,
+          "gap": 0.010533328248885698
+        },
+        {
+          "t": 1.7333333333333636,
+          "weight": -0.06755426457253569,
+          "gap": 0.013134031010242988
+        },
+        {
+          "t": 1.8000000000000318,
+          "weight": -0.0068721419601929755,
+          "gap": 0.008620271643154185
+        },
+        {
+          "t": 1.8666666666667,
+          "weight": 0.4569856887836714,
+          "gap": 0.004714647453258187
+        },
+        {
+          "t": 1.9333333333333682,
+          "weight": 1.0169931326377015,
+          "gap": 0.002281348461717091
+        },
+        {
+          "t": 2.0000000000000364,
+          "weight": 1.125928190234972,
+          "gap": 0.003367957270147514
+        },
+        {
+          "t": 2.0666666666667046,
+          "weight": 1.0215305199639355,
+          "gap": 0.003480531508212642
+        },
+        {
+          "t": 2.133333333333373,
+          "weight": 0.9768447074640753,
+          "gap": 0.003154479380075718
+        },
+        {
+          "t": 2.200000000000041,
+          "weight": 0.9812350140889899,
+          "gap": 0.004375553200406026
+        },
+        {
+          "t": 2.2666666666667075,
+          "weight": 0.9978510879775193,
+          "gap": 0.004064994534581922
+        },
+        {
+          "t": 2.333333333333374,
+          "weight": 0.9547592093569978,
+          "gap": 0.00529810857120232
+        }
+      ]
+    },
+    "head": {
+      "mode": "walk",
+      "camera": 3,
+      "gesture": "",
+      "shot": "",
+      "weight": 0,
+      "t": 0,
+      "line": "",
+      "profile": "mobile",
+      "paused": false,
+      "speed": 0,
+      "open": 0.04182684350661216,
+      "smile": 0,
+      "tongue": 0.34,
+      "brow": 0,
+      "brush": {
+        "weight": 0,
+        "gapMetres": null
+      },
+      "zoom": 1,
+      "wind": 3.080862668850646,
+      "base": 2.4,
+      "vector": [
+        2.4208747432751303,
+        1.9055393624089996
+      ],
+      "flow": {
+        "x": -1.9338442850736557,
+        "z": 2.389336869965592
+      },
+      "travel": [
+        21.994261695564177,
+        17.511484831423502
+      ],
+      "direction": 0.9039533226435941,
+      "contextLost": false
+    },
+    "zoom": {
+      "mode": "walk",
+      "camera": 3,
+      "gesture": "",
+      "shot": "",
+      "weight": 0,
+      "t": 0,
+      "line": "",
+      "profile": "mobile",
+      "paused": false,
+      "speed": 0,
+      "open": 0.00021121426013539108,
+      "smile": 0,
+      "tongue": 0.34,
+      "brow": 0,
+      "brush": {
+        "weight": 0,
+        "gapMetres": null
+      },
+      "zoom": 0.6842105263157894,
+      "wind": 2.8637809005307298,
+      "base": 2.4,
+      "vector": [
+        2.236123009382737,
+        1.7891324526579047
+      ],
+      "flow": {
+        "x": -1.8447806889756038,
+        "z": 2.246994623736025
+      },
+      "travel": [
+        23.405962306065813,
+        18.630693788216796
+      ],
+      "direction": 0.8959915673431943,
+      "contextLost": false
+    },
+    "tap": {
+      "mode": "walk",
+      "camera": 3,
+      "gesture": "hair",
+      "shot": "hair",
+      "weight": 1,
+      "t": 2.333333333333325,
+      "line": "",
+      "profile": "mobile",
+      "paused": false,
+      "speed": 0,
+      "open": 0.14,
+      "smile": 0.38,
+      "tongue": 0.34,
+      "brow": 0.19,
+      "brush": {
+        "weight": 0.954758429201831,
+        "gapMetres": 0.005298146076097313
+      },
+      "zoom": 0.6842105263157894,
+      "wind": 2.139977662402625,
+      "base": 2.4,
+      "vector": [
+        1.5167797032956056,
+        1.5095972069571073
+      ],
+      "flow": {
+        "x": -1.5308052589321945,
+        "z": 1.5110526500133956
+      },
+      "travel": [
+        27.884864930553174,
+        22.544885244770118
+      ],
+      "direction": 0.7877714576255938,
+      "contextLost": false,
+      "contact": [
+        {
+          "t": 1.3333333333333286,
+          "weight": 0.3178323356999428,
+          "gap": 0.006771874574752016
+        },
+        {
+          "t": 1.399999999999995,
+          "weight": 0.45236422916910257,
+          "gap": 0.006868574736520146
+        },
+        {
+          "t": 1.4666666666666615,
+          "weight": 0.5926827571835143,
+          "gap": 0.0060888319185721474
+        },
+        {
+          "t": 1.5333333333333279,
+          "weight": 0.6204355968435328,
+          "gap": 0.007060461214231617
+        },
+        {
+          "t": 1.5999999999999943,
+          "weight": 0.19450160966748908,
+          "gap": 0.008460896795388074
+        },
+        {
+          "t": 1.6666666666666607,
+          "weight": -0.07131619436433004,
+          "gap": 0.010368986400610916
+        },
+        {
+          "t": 1.7333333333333272,
+          "weight": -0.06720960511495289,
+          "gap": 0.013124555563877777
+        },
+        {
+          "t": 1.7999999999999936,
+          "weight": -0.006992153107373194,
+          "gap": 0.008616239259988364
+        },
+        {
+          "t": 1.86666666666666,
+          "weight": 0.45673280735049426,
+          "gap": 0.004716287633013213
+        },
+        {
+          "t": 1.9333333333333265,
+          "weight": 1.0169137978171332,
+          "gap": 0.002281363152850963
+        },
+        {
+          "t": 1.999999999999993,
+          "weight": 1.1259572700247291,
+          "gap": 0.0033679693982007035
+        },
+        {
+          "t": 2.0666666666666593,
+          "weight": 1.0215570712670135,
+          "gap": 0.0034805570595924317
+        },
+        {
+          "t": 2.1333333333333258,
+          "weight": 0.9768471414534364,
+          "gap": 0.0031544763084891234
+        },
+        {
+          "t": 2.199999999999992,
+          "weight": 0.9812303799054537,
+          "gap": 0.004375580695120056
+        },
+        {
+          "t": 2.2666666666666586,
+          "weight": 0.997849040953819,
+          "gap": 0.0040650011036802445
+        },
+        {
+          "t": 2.333333333333325,
+          "weight": 0.954758429201831,
+          "gap": 0.005298146076097313
+        }
+      ]
+    },
+    "landscape": {
+      "mode": "walk",
+      "camera": 0,
+      "gesture": "greet",
+      "shot": "greet",
+      "weight": 1,
+      "t": 1.2666666666665947,
+      "line": "你好呀！今天的风，很舒服呢。",
+      "profile": "mobile",
+      "paused": false,
+      "speed": 0,
+      "open": 0.2849809480262846,
+      "smile": 0.5266793679824769,
+      "tongue": 0.19999237921051383,
+      "brow": 0.2049961896052569,
+      "brush": {
+        "weight": 0,
+        "gapMetres": null
+      },
+      "zoom": 1,
+      "wind": 1.852324693586936,
+      "base": 2.4,
+      "vector": [
+        1.0480596882551954,
+        1.5273105972022714
+      ],
+      "flow": {
+        "x": -1.569976998702434,
+        "z": 1.043592660381398
+      },
+      "travel": [
+        34.18697193387177,
+        30.648440775243582
+      ],
+      "direction": 0.6014125789612571,
+      "contextLost": false
+    },
+    "still": {
+      "mode": "walk",
+      "camera": 0,
+      "gesture": "",
+      "shot": "",
+      "weight": 0,
+      "t": 0,
+      "line": "",
+      "profile": "mobile",
+      "paused": false,
+      "speed": 0,
+      "open": 4.3086660201276255e-9,
+      "smile": 0.5608347715936144,
+      "tongue": 0.34,
+      "brow": 0.07851686802310602,
+      "brush": {
+        "weight": 0,
+        "gapMetres": null
+      },
+      "zoom": 1,
+      "wind": 0,
+      "base": 0,
+      "vector": [
+        0,
+        0
+      ],
+      "flow": {
+        "x": -6.348463277841181e-8,
+        "z": 5.3202224843722704e-8
+      },
+      "travel": [
+        39.84155674328194,
+        38.076555057114135
+      ],
+      "direction": 0.7121030678618426,
+      "contextLost": false
+    },
+    "wind": {
+      "mode": "walk",
+      "camera": 0,
+      "gesture": "",
+      "shot": "",
+      "weight": 0,
+      "t": 0,
+      "line": "",
+      "profile": "mobile",
+      "paused": false,
+      "speed": 0,
+      "open": 2.6887176530606435e-20,
+      "smile": 0.644104272086949,
+      "tongue": 0.34,
+      "brow": 0.09017459809217286,
+      "brush": {
+        "weight": 0,
+        "gapMetres": null
+      },
+      "zoom": 1,
+      "wind": 6.625428936057137,
+      "base": 5.9844169869349955,
+      "vector": [
+        4.7416438962774095,
+        4.627431441700503
+      ],
+      "flow": {
+        "x": -4.67743500374065,
+        "z": 4.622319265650195
+      },
+      "travel": [
+        48.20384201701687,
+        47.000988261589725
+      ],
+      "direction": 0.7975879252946353,
+      "contextLost": false
+    },
+    "turn": {
+      "mode": "walk",
+      "camera": 0,
+      "gesture": "",
+      "shot": "",
+      "weight": 0,
+      "t": 0,
+      "line": "",
+      "profile": "mobile",
+      "paused": false,
+      "speed": 0,
+      "open": 1.2333636540017396e-28,
+      "smile": 7.031871458289577e-8,
+      "tongue": 0.34,
+      "brow": 9.844620041605409e-9,
+      "brush": {
+        "weight": 0,
+        "gapMetres": null
+      },
+      "zoom": 1,
+      "wind": 8.151049434538665,
+      "base": 5.999896393158994,
+      "vector": [
+        5.054458021932899,
+        -6.394690061981993
+      ],
+      "flow": {
+        "x": 6.272162268817689,
+        "z": 5.195721918586243
+      },
+      "travel": [
+        61.3343200375628,
+        39.153968151275706
+      ],
+      "direction": 2.4727236999778905,
+      "contextLost": false
+    },
+    "shower": {
+      "mode": "walk",
+      "camera": 0,
+      "gesture": "",
+      "shot": "",
+      "weight": 0,
+      "t": 0,
+      "line": "",
+      "profile": "mobile",
+      "paused": false,
+      "speed": 0,
+      "open": 0.000012650793652094405,
+      "smile": 2.2188400394263342e-26,
+      "tongue": 0.34,
+      "brow": 3.106376055196868e-27,
+      "brush": {
+        "weight": 0,
+        "gapMetres": null
+      },
+      "zoom": 1,
+      "wind": 4.214844320666923,
+      "base": 5.2229767356542105,
+      "vector": [
+        2.5894212625170097,
+        -3.325629289725935
+      ],
+      "flow": {
+        "x": 3.3248111168298884,
+        "z": 2.645111510521537
+      },
+      "travel": [
+        75.0097002097872,
+        19.623397809664205
+      ],
+      "direction": 2.480021225860287,
+      "contextLost": false
+    }
+  },
+  "script": "ricewind-924b46671964.js",
+  "version": "17.0.0",
+  "profile": "mobile",
+  "passed": true
+}

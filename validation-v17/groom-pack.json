@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "rawBytes": 3218920,
+  "packedBytes": 177174,
+  "packedSHA256": "8976ffdb32d9920194be8c3d4b2ffefe45349f2f9c85df28c99da216029b6f5b",
+  "sourceSHA256": "0f42b27ea80f5a23f206f12928b22ef61e070d76dc3e86b335117007afbd4a26",
+  "gpuBufferMatches": [
+    {
+      "level": "high",
+      "part": "fringe",
+      "vertices": 12420,
+      "triangles": 13908,
+      "sha256": "394eee04b51cd5b16932b3fe6f545aebabd440c4b00f9e712c7b6007ef1300e2"
+    },
+    {
+      "level": "high",
+      "part": "side-left",
+      "vertices": 3780,
+      "triangles": 4446,
+      "sha256": "e10a736940cca6e3bbe2a92980aa903b5d68d6e8f78db395b1bf5173ca540169"
+    },
+    {
+      "level": "high",
+      "part": "side-right",
+      "vertices": 3780,
+      "triangles": 4446,
+      "sha256": "b54b7bc4ce30ca7d90c18645486ee144bedffc4141d62043087208e86eca7eec"
+    },
+    {
+      "level": "high",
+      "part": "rear",
+      "vertices": 5460,
+      "triangles": 6422,
+      "sha256": "6db1cae7ad7a97ea062942201fe841a1181ee06558e91821b2b4b7f77a87a39d"
+    },
+    {
+      "level": "high",
+      "part": "roots",
+      "vertices": 2121,
+      "triangles": 3636,
+      "sha256": "b039fbc31eca49745f0653a7d1c35e6318a6541be4fdbf56b41e45ddf1333dc9"
+    },
+    {
+      "level": "low",
+      "part": "fringe",
+      "vertices": 2916,
+      "triangles": 3498,
+      "sha256": "9ec50ce48f86a3561b5a573bb99090c598c9d9496def4d049452a5fa074cc696"
+    },
+    {
+      "level": "low",
+      "part": "side-left",
+      "vertices": 756,
+      "triangles": 990,
+      "sha256": "37b204087b2311cb21a8b2e1001c20638cc1c13e484490ae11254497a5f88112"
+    },
+    {
+      "level": "low",
+      "part": "side-right",
+      "vertices": 756,
+      "triangles": 990,
+      "sha256": "a1a25b4980fa1dc58fcfe6f57253bacdbfe4956e4fe48ce8671379a78b865d5e"
+    },
+    {
+      "level": "low",
+      "part": "rear",
+      "vertices": 1092,
+      "triangles": 1430,
+      "sha256": "bb784e602acdb6f7823e706b6c7213ed6090a493e9c256fabfb48e93dfd0ad98"
+    },
+    {
+      "level": "low",
+      "part": "roots",
+      "vertices": 375,
+      "triangles": 495,
+      "sha256": "a60ee0d9233f61224d7ae1c4b8a0f2e1a124ac4f62473448b6a12ad4bb2ec530"
+    }
+  ]
+}

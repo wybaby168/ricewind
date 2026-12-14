@@ -45,7 +45,10 @@
           const t = i / sr, n = rand() * 2 - 1;
           low += (n - low) * .055; middle += (n - middle) * (.14 + cfg.brightness * .36); low2 += (n - low2) * .013;
           if (rand() < .004 + cfg.grit * .008) grain += (rand() * 2 - 1) * cfg.grit; grain *= .71;
-          const heel = envelope(t, cfg.heel, name === 'wood' ? .068 : .042), toe = envelope(t - cfg.toe, .012, .059);
+          // Vary the roll and the mass of each landing independently of
+          // foot-contact timing. A short toe scuff leaves space for the breath.
+          const heel = envelope(t, cfg.heel * (.91 + variant * .072), name === 'wood' ? .068 : .042);
+          const toe = envelope(t - cfg.toe * (.77 + variant * .115), .012, .047) * (.38 + variant * .105);
           const impact = Math.sin(TAU * tone * t) * heel + .23 * Math.sin(TAU * tone * 2.47 * t) * heel * Math.exp(-t * 9);
           const grit = (middle - low * .65 + grain) * (heel + toe * .57);
           let v = impact * cfg.resonance + low * (heel + toe * .6) * .95 + grit * cfg.grit;
@@ -115,7 +118,7 @@
     if (!ctx || !output) throw new Error('Ricewind soundscape requires the game AudioContext and master output.');
     let bank = BANKS.get(ctx), createdBank = false; if (!bank) { bank = createBank(ctx); BANKS.set(ctx, bank); createdBank = true; }
     const rand = random(903115), bus = ctx.createGain(); bus.gain.value = 1; bus.connect(output);
-    const footBus = ctx.createGain(), ambienceBus = ctx.createGain(); footBus.gain.value = .90; ambienceBus.gain.value = 1; footBus.connect(bus); ambienceBus.connect(bus);
+    const footBus = ctx.createGain(), ambienceBus = ctx.createGain(); footBus.gain.value = .36; ambienceBus.gain.value = 1; footBus.connect(bus); ambienceBus.connect(bus);
     const loops = {}, voices = [], contactState = new Map(), variants = Object.create(null);
     let enabled = true, paused = false, disposed = false, lastSerial = null, lastPhase = null, lastMode = '', nextInsect = ctx.currentTime + 1.8, nextMix = 0, lastStepAt = -100;
     const metrics = { bufferCount: bank.count, bufferBytes: bank.bytes, sampleRate: bank.sampleRate, createdBank, loopSources: 3, voiceCapacity: 8, activeVoices: 0, peakVoices: 0, footstepsPlayed: 0, insectCalls: 0, droppedVoices: 0, lastSurface: null, lastFootstepSide: 0, enabled: true, paused: false, disposed: false, levels: { leaves: 0, water: 0, cicadas: 0, insects: 0 }, surfaceCounts: {} };
@@ -144,8 +147,8 @@
       const now = ctx.currentTime, speed = Math.abs(number(state.speed));
       if (state.mode !== 'walk' || speed < .12 || state.grounded === false || number(state.walkBlend, 1) < .35 || now - lastStepAt < .115) return;
       const surface = surfaceName(state.surface), previous = variants[surface] ?? -1; let variant = Math.floor(rand() * 3); if (variant >= previous) variant++; variant %= 4; variants[surface] = variant;
-      const volume = (.36 + Math.sqrt(clamp(speed, 0, 3.5)) * .14) * (surface === 'tatami' ? .66 : surface === 'stone' ? .86 : 1);
-      if (play(bank.steps[surface][variant], volume, number(side) * .085, .97 + rand() * .065, true)) { lastStepAt = now; metrics.footstepsPlayed++; metrics.lastSurface = surface; metrics.lastFootstepSide = number(side); metrics.surfaceCounts[surface] = (metrics.surfaceCounts[surface] || 0) + 1; }
+      const volume = (.82 + rand() * .30) * (.36 + Math.sqrt(clamp(speed, 0, 3.5)) * .10) * (surface === 'tatami' ? .66 : surface === 'stone' ? .86 : 1);
+      if (play(bank.steps[surface][variant], volume, number(side) * .085, .905 + rand() * .127, true)) { lastStepAt = now; metrics.footstepsPlayed++; metrics.lastSurface = surface; metrics.lastFootstepSide = number(side); metrics.surfaceCounts[surface] = (metrics.surfaceCounts[surface] || 0) + 1; }
     }
     function updateContacts(dt, state) {
       const moving = state.mode === 'walk' && Math.abs(number(state.speed)) >= .12 && state.grounded !== false && !state.paused && enabled;

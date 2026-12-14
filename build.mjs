@@ -11,9 +11,9 @@ const dist=path.join(root,'dist');
 const version=JSON.parse(fs.readFileSync('package.json')).version;
 const sha=data=>crypto.createHash('sha256').update(data).digest('hex');
 const read=file=>fs.readFileSync(path.join(source,file));
-const parts=['vegetation.js','landscape.js','world.js','meshy-appearance.js','hair-material.js','hair-modules.js','meshy-head.js','facial-landmarks.js','meshy-mouth.js','eye-parts.js','facial-rig.js','secondary-motion.js','meshy-character.js','rider.js','physics.js','gameplay.js','soundscape.js','summer-light.js','main.js'];
+const parts=['vegetation.js','landscape.js','world.js','meshy-appearance.js','hair-material.js','hair-modules.js','meshy-head.js','facial-landmarks.js','meshy-mouth.js','eye-parts.js','facial-rig.js','secondary-motion.js','meshy-character.js','rider.js','physics.js','gameplay.js','soundscape.js','hinako-breath.js','hinako-voice.js','summer-light.js','main.js'];
 const assetNames=['bark','road','wood','roof','ground','fabric','hair','mountainPanorama'];
-const models={rig:'hinako-game.glb',head:'hinako-head-v16.glb',hair:'hinako-bob-v16.glb',oral:'hinako-oral.glb'};
+const models={rig:'hinako-game.glb',head:'hinako-head-v17.glb',hair:'hinako-bob-v17.glb',oral:'hinako-oral.glb'};
 const engine=await build({stdin:{contents:`import * as THREE from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -23,7 +23,19 @@ import {gunzipSync} from 'three/addons/libs/fflate.module.js';
 window.THREE=THREE;
 window.RICEWIND_FX={EffectComposer,RenderPass,OutputPass};
 window.RICEWIND_LOADERS={GLTFLoader,gunzipSync};`,resolveDir:root},bundle:true,format:'iife',minify:true,write:false,target:['es2020'],legalComments:'inline'});
-const main=engine.outputFiles[0].text+'\n'+parts.map(p=>read(p).toString()).join('\n');
+// Canonical WAV files are packed as PCM, so the first syllable is ready
+// even on a slow connection or a file:// launch.
+function pcm(name){
+  const wav=read('assets/hinako-'+name+'.wav');
+  if(wav.toString('ascii',0,4)!=='RIFF'||wav.toString('ascii',8,16)!=='WAVEfmt '||
+     wav.readUInt32LE(16)!==16||wav.readUInt16LE(20)!==1||wav.readUInt16LE(22)!==1||
+     wav.readUInt32LE(24)!==24000||wav.readUInt16LE(34)!==16||
+     wav.toString('ascii',36,40)!=='data'||wav.readUInt32LE(40)!==wav.length-44||wav.length%2)
+    throw Error('Expected 24 kHz mono 16-bit PCM WAV for '+name);
+  return wav.subarray(44).toString('base64');
+}
+const bank={greeting:pcm('greeting'),breath:pcm('breath')};
+const main=engine.outputFiles[0].text+'\nwindow.RICEWIND_PCM='+JSON.stringify(bank)+';'+'\n'+parts.map(p=>read(p).toString()).join('\n');
 new Script(main,{filename:'ricewind.js'});
 const files=new Map();
 function resource(key,extension,bytes) {

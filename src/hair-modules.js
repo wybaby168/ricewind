@@ -188,7 +188,7 @@ function guideSurface(T,part,lock){
  const up=new T.Vector3(),edge=new T.Vector3(),fringe=part==='fringe';
  const cheek=fringe&&frames[frames.length-1].p.y<.792;
  const phase=Math.sin(seed*3.76),side=Math.cos(seed*1.42);
- const amplitude=fringe?.0024:.0042;
+ const amplitude=fringe?.0031:.0052;
  return function(t,e,p){
   if(layer===3)t*=.58+.42*t;
   const end=smooth(.60,1,t);
@@ -221,7 +221,38 @@ function guideSurface(T,part,lock){
     }
    }
   }
-  if(!fringe)p.y+=(.0036*phase+.0019*side-.0022)*end;
+  // A soft face frame at the temples. Separate wisps with different
+  // lengths and curl toward the cheek, retaining the combed root layer.
+  const wisp=(narrow||layer>=2)&&!tucked;
+  if(fringe&&wisp){
+   const tip=smooth(.47,1,t);
+   const temple=smooth(.043,.072,Math.abs(p.x));
+   const wave=phase*.0059+side*.0043;
+   p.x+=tip*(wave+temple*(.0055*phase-.0037*Math.sign(p.x)));
+   p.y-=tip*(temple*(.011+.009*phase)+.0031*side);
+   // Allow the lower wisp to curve across the cheek without
+   // dipping below the skin at the inner phase of its wave.
+   const wrap=smooth(.040,.064,Math.abs(p.x))*(1-smooth(.781,.814,p.y));
+   p.z+=tip*temple*(.005+.003*side)+.0065*wrap;
+   p.x+=Math.sign(p.x)*.0078*wrap;
+  }
+  if(!fringe){
+   p.y+=(.0059*phase+.0028*side-.0018)*end;
+   if(wisp){
+    p.addScaledVector(edge,.0068*side*end);
+    p.addScaledVector(up,(.0043*phase+.0048)*smooth(.62,1,t));
+   }
+  }
+  // Sweep the barrette side behind the ear in one arc. Keep a few
+  // separate flyaways and the cheek wisps in front of the helix.
+  if(part==='side-right'){
+   const arc=smooth(.687,.780,p.y)*(1-smooth(.805,.837,p.y));
+   const sweep=smooth(-.079,.032,p.z)*arc*smooth(.054,.084,p.x);
+   p.z-=(.054+.0036*phase)*sweep;
+   p.x+=.0076*sweep;
+   p.y+=.012*sweep*smooth(.755,.803,p.y);
+  }
+  if(fringe&&p.x>0)p.x+=.00425*smooth(.076,.089,p.x)*(1-smooth(.818,.842,p.y));
   if(!fringe)p.y-=.0036*(1-smooth(.002,.024,Math.abs(p.x-.009)))*(1-smooth(.035,.12,t));
   if(p.x>.04&&p.z>-.008){
    const radial=Math.hypot(p.x,p.z+.025);

@@ -1,6 +1,7 @@
 """Complete the V14 study after the neutral GLB has been imported in Blender."""
 from pathlib import Path
 from math import pi
+import sys
 from mathutils import Vector
 import bpy
 
@@ -37,6 +38,25 @@ sheet.hide_render=True
 sheet.hide_viewport=True
 scene['Reference']='Toggle collection 05 in front orthographic view with overlays enabled. The reference is excluded from the render.'
 scene['Reference m per pixel']=scale
+if '--v17' in sys.argv:
+    # Keep the first reference available. Match the eyes of the front
+    # portrait on the new sheet independently of the old reference scale.
+    design=bpy.data.images.load(str(root/'art/hinako-v17-design.png'))
+    design.name='Hinako • V17 design'
+    design.pack()
+    w,h=design.size
+    face_scale=abs(right.x-left.x)/(461.-340.)
+    newer=bpy.data.collections.new('06 • Reference   |   V17 face')
+    scene.collection.children.link(newer)
+    overlay=card.copy()
+    overlay.name='Front • V17 design overlay'
+    newer.objects.link(overlay)
+    overlay.data=design
+    overlay.empty_display_size=max(w,h)*face_scale
+    overlay.location=(left+right)*.5 + Vector(((w*.5-400.5)*face_scale,-.110,(278.-h*.5)*face_scale))
+    newer.hide_render=newer.hide_viewport=True
+    scene['V17 reference']='Enable collection 06 alone for the new front, three-quarter and profile views.'
+    scene['V17 m per pixel']=face_scale
 
 # Break up the single hair gloss lobe with roughness directed along the lock.
 node_tree=scene.objects['Hair_Fringe'].active_material.node_tree

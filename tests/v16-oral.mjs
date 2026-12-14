@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-process.env.RICEWIND_ART_VERSION??='16';
+process.env.RICEWIND_ART_VERSION??='17';
 const {THREE:T,createCharacter,root,sourceRoot,headAssetPath,artVersion,validationDir}=await import('./character-runtime.mjs');
 const rider=await createCharacter(),face=rider.parts.face,oral=face.oral;
 const checks=[],views=[],actions=[];
@@ -100,7 +100,8 @@ try{
    advance('greet',i/30,dist);
    const {mouthOpen,smile,brow,blink,tongueLift,gazeFocus}=face.metrics;
    poses.push({t:round(i/30),mouthOpen:round(mouthOpen),smile:round(smile),brow:round(brow),blink:round(blink),tongueLift:round(tongueLift),focus:round(gazeFocus.weight)});
-   if([17,35,58,70].includes(i))record('greet-'+i,i===35?front.concat(sides):[[0]]);
+   // Frame 22 is the open vowel in 呀. Also inspect f and rounded u.
+   if([17,22,35,58,65,70,87,90,92].includes(i))record('greet-'+i,[22,87].includes(i)?front.concat(sides):[[0]]);
   }
   actions.push({quality,poses});
   const after=poses.at(-1);
@@ -119,14 +120,14 @@ try{
   check(quality+' tongue lifts and returns at fixed jaw angle',excursion>.001&&tongue[0].distanceTo(tongue[2])<1e-7,{excursionMm:round(excursion*1000)});
   face.setExpression(null);
  }
- const closed=views.filter(v=>v.label.startsWith('sealed')),wide=views.filter(v=>v.label==='greet-35'&&Math.abs(v.yaw)<=25);
+ const closed=views.filter(v=>v.label.startsWith('sealed')),wide=views.filter(v=>v.label==='greet-22'&&Math.abs(v.yaw)<=25);
  check('Both closed lip poses cover all internal geometry',closed.every(v=>!v.upper&&!v.lower&&!v.tongue&&!v.gum&&!v.lining));
  check('No exposed background or rear skin within the face silhouette',views.every(v=>!v.empty&&!v.rear&&v.skin>10000));
- check('Visible upper and lower teeth at peak greeting on both LODs',wide.every(v=>v.upper>80&&v.lower>15));
+ check('Visible upper and lower teeth at peak greeting on both LODs',wide.length>0&&wide.every(v=>v.upper>80&&v.lower>15));
  check('Tongue is visible between the arches at peak greeting',wide.every(v=>v.tongue>30));
 }finally{rider.dispose();}
 const hashes=Object.fromEntries([headAssetPath,...['facial-rig.js','meshy-mouth.js','meshy-character.js','assets/hinako-oral.glb'].map(f=>path.join(sourceRoot,f))].map(f=>[path.basename(f),createHash('sha256').update(fs.readFileSync(f)).digest('hex')]));
-const report={version:16,artVersion,passed:checks.every(c=>c.passed),checks,hashes,views,actions,
+const report={version:artVersion,artVersion,passed:checks.every(c=>c.passed),checks,hashes,views,actions,
  method:'Perspective first hits on the evaluated lip surface and native oral assembly. Samples use a 0.2 mm grid at the canonical lip plane. Peripheral windows can include exterior background. Appearance and lighting require WebGL review.'};
 const output=path.resolve(process.argv[2]||path.join(root,validationDir,'oral.json'));
 fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');

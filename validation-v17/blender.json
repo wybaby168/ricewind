@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "version": "5.2.1 LTS",
+  "sha256": "c9d41659cb6f1dcd1cf561a4cdc68c0f3d509f946fc42f694763f659f934843b",
+  "assemblySHA256": "cb748032512eea6e63cede207e8cd33874352b6bc4ea343059f71537fcf4deb0",
+  "parts": 18,
+  "editableGroom": 4,
+  "fineStrands": {
+    "Hair_Fringe • silhouette": 1275,
+    "Hair_SideLeft • silhouette": 216,
+    "Hair_SideRight • silhouette": 216,
+    "Hair_Rear • silhouette": 312
+  },
+  "studies": [
+    {
+      "name": "Hinako_Head_High_Sculpt",
+      "shapeKeys": [
+        "Basis | V11",
+        "01  Nasal bridge and alae",
+        "02  Malar arc and orbit",
+        "03  Smile and philtrum",
+        "04  Oval jaw and chin",
+        "05  Eyelid and tear trough",
+        "06  Smile support",
+        "07  Alar and glabella planes",
+        "08  Lip bow and chin",
+        "09  Relaxed cheeks and lip corners",
+        "10  Rounded chin and jaw",
+        "11  Soft lower cheeks",
+        "12  Petite nasal tip and wings",
+        "13  Smile line and philtrum",
+        "14  Triangle guards",
+        "15  Mandibular contour"
+      ]
+    },
+    {
+      "name": "Hinako_Head_Low_Sculpt",
+      "shapeKeys": [
+        "Basis | V11",
+        "01  Nasal bridge and alae",
+        "02  Malar arc and orbit",
+        "03  Smile and philtrum",
+        "04  Oval jaw and chin",
+        "05  Eyelid and tear trough",
+        "06  Smile support",
+        "07  Alar and glabella planes",
+        "08  Lip bow and chin",
+        "09  Relaxed cheeks and lip corners",
+        "10  Rounded chin and jaw",
+        "11  Soft lower cheeks",
+        "12  Petite nasal tip and wings",
+        "13  Smile line and philtrum",
+        "14  Triangle guards",
+        "15  Mandibular contour"
+      ]
+    }
+  ],
+  "packedTextures": [
+    {
+      "name": "Hinako • Front reference",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "51eec5e7095329de7f30bf1cd93030f26dfdec6d5df871a06be1866911b35dee"
+    },
+    {
+      "name": "Hinako • Groom fibre coverage",
+      "size": [
+        1024,
+        128
+      ],
+      "sha256": "2b80ffee167e41041d37530c37bc23aa9f221bd6062d7d632e7992ea7294a988"
+    },
+    {
+      "name": "Hinako • V17 design",
+      "size": [
+        2172,
+        724
+      ],
+      "sha256": "0f26ee2c837910c8d0b40684f9793fd1db4d27c51cec42c1db5db67229fe450d"
+    },
+    {
+      "name": "Hinako_Skin_V17",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "9ecf5a9f0c749ce0733fa29491596233b941ce715deeb180cab420c08f1de3f1"
+    },
+    {
+      "name": "Hinako_V11_Fine_Skin_Normal_Linear",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "a61c5d161971bcfa6264a78c281e6a5684bf231ccbe6831f9d95cbe120504a82"
+    },
+    {
+      "name": "Hinako_V11_Fine_Skin_Normal_Linear.001",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "a61c5d161971bcfa6264a78c281e6a5684bf231ccbe6831f9d95cbe120504a82"
+    },
+    {
+      "name": "Hinako_V11_Regional_Roughness_Linear",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "e41349f0e5eb201c8eb71d6a6d47ee4c383a4bdbc7bc49ba9e49a92246d63342"
+    },
+    {
+      "name": "Hinako_V11_Regional_Roughness_Linear.001",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "e41349f0e5eb201c8eb71d6a6d47ee4c383a4bdbc7bc49ba9e49a92246d63342"
+    },
+    {
+      "name": "Image_0.001",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "9ecf5a9f0c749ce0733fa29491596233b941ce715deeb180cab420c08f1de3f1"
+    },
+    {
+      "name": "Original Meshy N1 colour map",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "161f2092ed8f02eb6a95f29dd742865ad22d02b52e5925aca27bc0af38d75b6b"
+    }
+  ],
+  "packedBytesMatchSources": true
+}
