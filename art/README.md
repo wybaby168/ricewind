@@ -1,6 +1,14 @@
-# 阳菜子 V18.2 · 眼周、发束与面部法线
+# 阳菜子 V18.3 · 下颌、脸颊与耳廓
 
 [Blender 工程](hinako-v18.blend)　·　[发束引导线](hinako-v18-guides.blend)　·　[18 部件静态 GLB](hinako-head-modules-v18.glb)　·　[装配清单](hinako-head-modules-v18.json)　·　[设定与提示词](hinako-v18-design.md)
+
+[![头颈、脸部、耳廓、短发四组参考曲面](hinako-v18-parts.png)](hinako-v18-meshy.json)
+
+四件均由 Meshy 7.5 生成。头颈和发型使用三视图，面部和耳廓使用单图与 4K 几何分辨率。上图是局部裁剪、减面后的造型参考，四件按各自展示范围缩放。原始几何的文件摘要、三角形数和采样字段见[来源记录](hinako-v18-meshy.json)。角色重建使用[曲面采样](hinako-v18-fit.npz)，游戏包不加载该文件。
+
+[![下颌线与颏下曲线](hinako-v18-jaw.jpg)](../validation-v18/review.html#mandible)
+
+集合 02 的两档头模都可以独立调整第 18 至 21 个形态键。依次切换下颌、面颊与鼻翼、耳轮与耳甲腔，以及颏下弧线和面颊饱满度。保留第 17 键控制的眼周和独立眼球。发型只提取外轮廓，使用原有根部配准和动态发束。
 
 [![新版设定与正交视图](hinako-v18-comparison.jpg)](../validation-v18/review.html#compare)
 

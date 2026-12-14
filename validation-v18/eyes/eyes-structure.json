@@ -1,8 +1,8 @@
 {
   "version": 18,
   "passed": true,
-  "headAssetHash": "02bf2d5affadb3d219c2f0a9d31c781918d2477652d7ad7867e7a8015af5905d",
-  "hairAssetHash": "91b2527bca5aca8274d10752cbe6bdb914443e6bba4ee0111e0b356932cab183",
+  "headAssetHash": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
+  "hairAssetHash": "d20f6ac2aafb18125a76d059d2a698b37f315cb634afec1f6ef7e03757fcc4a1",
   "sourceHashes": {
     "eye-parts.js": "12f77afdc5525761773167c5e4b0840fa940a54fa257ca1846fa8aa535170797",
     "facial-rig.js": "f4344deb0af9e9adec9f45d906d2c119429936acc3371e46f656509f6ae1895a",
@@ -118,12 +118,12 @@
     {
       "name": "neutral cheeks and jaw retain authored smooth normals",
       "passed": true,
-      "neutralJawNormalChange": 1.4901161193847656e-8
+      "neutralJawNormalChange": 0
     },
     {
       "name": "articulated jaw preserves normal continuity across UV seams",
       "passed": true,
-      "groupsTested": 1864,
+      "groupsTested": 1844,
       "maximumUVSeamNormalDegrees": 0.0000017075472925031877
     },
     {
@@ -272,24 +272,24 @@
         "cutEyeTriangles": 3447,
         "cutLipTriangles": 132,
         "lidVertices": 1504,
-        "jawVertices": 2944,
+        "jawVertices": 2943,
         "neutralLidFitMax": 0.0028500000000000053,
         "geometryUpdates": 4,
         "stitchedTriangles": 264,
         "innerLipTriangles": 448,
-        "expressionVertices": 843
+        "expressionVertices": 845
       },
       {
         "lod": "low",
         "cutEyeTriangles": 3447,
         "cutLipTriangles": 132,
         "lidVertices": 1504,
-        "jawVertices": 2944,
+        "jawVertices": 2943,
         "neutralLidFitMax": 0.0028500000000000053,
         "geometryUpdates": 3,
         "stitchedTriangles": 264,
         "innerLipTriangles": 448,
-        "expressionVertices": 736
+        "expressionVertices": 738
       }
     ],
     "eyes": {
@@ -463,7 +463,7 @@
       "visualAcceptance": false
     },
     "nativeLidVertices": 1504,
-    "nativeJawVertices": 2944,
+    "nativeJawVertices": 2943,
     "gazeFocus": {
       "weight": 0,
       "inverseDepth": 0,

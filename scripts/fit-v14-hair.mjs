@@ -21,8 +21,8 @@ const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const [head,hair]=await Promise.all([loadGLTF(headPath),loadGLTF(rawPath)]);
 const original=hair.userData.hinakoPreparedWig;
 const headSHA256=sha(fs.readFileSync(headPath));
-// Reuse the registered root cap only if every vertex outside the lower
-// face is bit-identical. Recompute the clearance of all ten modules below.
+// Reuse the registered root cap only if every vertex outside the facial
+// regions and pinnae is bit-identical. Recompute the clearance of all ten modules below.
 const referencePath=path.join(root,'src/assets/hinako-head-v13.glb');
 assert.equal(original.headSHA256,sha(fs.readFileSync(referencePath)));
 const reference=await loadGLTF(referencePath);
@@ -48,7 +48,12 @@ function checkMandible(surface,fit){
   const p=new T.Vector3().fromBufferAttribute(position,i),q=new T.Vector3().fromBufferAttribute(target,i);
   const delta=p.distanceTo(q);
   if(!delta)return false;
-  assert.ok(p.y>.689&&p.y<.756&&p.z>.007&&p.z<.100&&Math.abs(p.x)<.069&&delta<.004,'Outside jaw contour');
+  const u=Math.abs(p.x);
+  const chin=p.y>.689&&p.y<.756&&p.z>.007&&p.z<.100&&u<.069&&delta<.004;
+  const arch=p.y>.682&&p.y<.759&&p.z>.005&&p.z<.110&&u<.076&&delta<.012;
+  const cheek=p.y>.715&&p.y<.785&&p.z>.047&&p.z<.126&&u<.066&&delta<.00365;
+  const pinna=p.y>.750&&p.y<.814&&p.z>-.037&&p.z<.007&&u>.075&&u<.099&&delta<.001;
+  assert.ok(chin||(version>=18&&(arch||cheek||pinna)),`Out of bounds: ${p.toArray()} by ${delta}`);
   const near=new T.Vector3();
   for(const line of segments){
    line.closestPointToPoint(p,true,near);
@@ -87,6 +92,7 @@ const sampled=path.join(temp,'curves.json');
 let guides;
 try{
  const args=['-b','--factory-startup','--python-exit-code','1','--python',script,'--','--bake-guides',sampled];
+ if(version>=18)args.push('--fit-v18');
  if(process.env.RICEWIND_GUIDE_BLEND)args.push('--save-guides',path.resolve(process.env.RICEWIND_GUIDE_BLEND));
  execFileSync(blender,args,{stdio:'inherit'});
  guides=JSON.parse(fs.readFileSync(sampled,'utf8'));

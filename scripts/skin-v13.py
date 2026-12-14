@@ -353,6 +353,20 @@ def complexion(world,original,ref,land,version=13,design=None,anatomy=None):
             # Keep the resting smile crease away from the lip pigments.
             outer=gauss(31.5,740,8.5,9)*ramp(23,30.5,u)*ramp(69,86,z)
             colour+=(np.array([.889,.679,.629])-colour)*(.75*outer)[:,None]
+            # Pinna colour follows the oblique helix from the side chart.
+            # Restrict the sampling to tissue to avoid the hair and the clip.
+            ear=ramp(75,84,u)*ramp(-39,-29,z)*(1-ramp(-3,7,z))
+            ear*=ramp(749,762,y)*(1-ramp(809,821,y))
+            select=ear>.001
+            ex=np.clip(377-1.59*z[select],379,427)
+            ey=np.clip(313-(y[select]-786)*1.50,285,355)
+            cartilage=np.clip(sample(design,1448+ex,ey),[.64,.365,.29],[.94,.74,.68])
+            colour[select]+=(cartilage-colour[select])*(.49*ear[select,None])
+            # Lower-lip blush is diffuse. Keep the wet reflection dynamic.
+            blush=front*(1-ramp(16,29,v))*np.exp(-((y-smile+3.7)/3.8)**2)
+            colour+=blush[:,None]*[.039,-.034,-.017]
+            seal=front*(1-ramp(21,31,v))*np.exp(-((y-smile)/.95)**2)
+            colour-=seal[:,None]*[.064,.066,.051]
     return np.clip(colour,0,1),int(np.sum(weight>.01))
 
 def pad_jaw_gutters(image,i,j,xyz):
@@ -427,7 +441,7 @@ def bake_visibility(vertices,normals,tris,uv,doc,payload,skin,tmp):
     # transmission through thin tissue matters most.
     ear=ramp(.058,.080,abs(p[:,0]))
     lips=(1-ramp(.018,.036,abs(p[:,0])))*(1-ramp(.006,.014,abs(y-.737)))
-    visibility=1-np.clip(1.65*blocked*(1-.48*ear-.45*lips),0,.78)
+    visibility=1-np.clip(1.65*blocked*(1-.28*ear-.45*lips),0,.78)
     pbr=doc['materials'][0]['pbrMetallicRoughness']
     tex=doc['textures'][pbr['metallicRoughnessTexture']['index']]['source']
     image=doc['images'][tex]

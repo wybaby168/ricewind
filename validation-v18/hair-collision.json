@@ -1,14 +1,14 @@
 {
   "version": 18,
   "passed": true,
-  "headSHA256": "02bf2d5affadb3d219c2f0a9d31c781918d2477652d7ad7867e7a8015af5905d",
-  "hairSHA256": "91b2527bca5aca8274d10752cbe6bdb914443e6bba4ee0111e0b356932cab183",
+  "headSHA256": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
+  "hairSHA256": "d20f6ac2aafb18125a76d059d2a698b37f315cb634afec1f6ef7e03757fcc4a1",
   "checks": [
     {
       "name": "baked clearance belongs to the delivered head",
       "passed": true,
-      "headSHA256": "02bf2d5affadb3d219c2f0a9d31c781918d2477652d7ad7867e7a8015af5905d",
-      "bakedAgainst": "02bf2d5affadb3d219c2f0a9d31c781918d2477652d7ad7867e7a8015af5905d"
+      "headSHA256": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
+      "bakedAgainst": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840"
     },
     {
       "name": "head vertex buffers are unchanged by hair attachment",
@@ -29,22 +29,22 @@
     {
       "name": "high actual triangle surfaces are outside and disjoint",
       "passed": true,
-      "minimumSeparation": 0.0015865466993853043
+      "minimumSeparation": 0.0013576274594941963
     },
     {
       "name": "high bounded wind cannot cross the neutral skin surface",
       "passed": true,
-      "minimumRemainingSeparation": 0.001223048180676211
+      "minimumRemainingSeparation": 0.000997282719164886
     },
     {
       "name": "low actual triangle surfaces are outside and disjoint",
       "passed": true,
-      "minimumSeparation": 0.0015644117588492715
+      "minimumSeparation": 0.0012919913713936905
     },
     {
       "name": "low bounded wind cannot cross the neutral skin surface",
       "passed": true,
-      "minimumRemainingSeparation": 0.001097355284530577
+      "minimumRemainingSeparation": 0.000813760081504027
     },
     {
       "name": "all hair hidden leaves complete low bald head intact",
@@ -70,44 +70,44 @@
         {
           "module": "fringe",
           "triangles": 13908,
-          "minimumTriangleClearance": 0.0015865466993853043,
+          "minimumTriangleClearance": 0.0013576274594941963,
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.0013229999458417296,
-          "minimumProvenRemainingSeparation": 0.001223048180676211,
+          "minimumProvenRemainingSeparation": 0.000997282719164886,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },
         {
           "module": "side-left",
           "triangles": 4446,
-          "minimumTriangleClearance": 0.006636382258683321,
+          "minimumTriangleClearance": 0.007013665984160058,
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.006200000178068876,
-          "minimumProvenRemainingSeparation": 0.0028553650619272137,
+          "minimumProvenRemainingSeparation": 0.0020757276930390006,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },
         {
           "module": "side-right",
           "triangles": 4446,
-          "minimumTriangleClearance": 0.004640385887984853,
+          "minimumTriangleClearance": 0.004479257484875073,
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.006200000178068876,
-          "minimumProvenRemainingSeparation": 0.003068075196285467,
+          "minimumProvenRemainingSeparation": 0.0012322582540389747,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },
         {
           "module": "rear",
           "triangles": 6422,
-          "minimumTriangleClearance": 0.014102844491377057,
+          "minimumTriangleClearance": 0.014384175835743149,
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.006200000178068876,
-          "minimumProvenRemainingSeparation": 0.00790284431330818,
+          "minimumProvenRemainingSeparation": 0.008628101063076266,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },
@@ -130,44 +130,44 @@
         {
           "module": "fringe",
           "triangles": 3498,
-          "minimumTriangleClearance": 0.0015769894081520855,
+          "minimumTriangleClearance": 0.0012919913713936905,
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.0013229999458417296,
-          "minimumProvenRemainingSeparation": 0.001097355284530577,
+          "minimumProvenRemainingSeparation": 0.000813760081504027,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },
         {
           "module": "side-left",
           "triangles": 990,
-          "minimumTriangleClearance": 0.006450160981497384,
+          "minimumTriangleClearance": 0.006930817131544744,
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.006200000178068876,
-          "minimumProvenRemainingSeparation": 0.0027246438325074576,
+          "minimumProvenRemainingSeparation": 0.0019155801153282748,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },
         {
           "module": "side-right",
           "triangles": 990,
-          "minimumTriangleClearance": 0.0044876852514072075,
+          "minimumTriangleClearance": 0.004282046035101383,
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.006200000178068876,
-          "minimumProvenRemainingSeparation": 0.0017452254867030993,
+          "minimumProvenRemainingSeparation": 0.0014629034979098728,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },
         {
           "module": "rear",
           "triangles": 1430,
-          "minimumTriangleClearance": 0.01424057540779311,
+          "minimumTriangleClearance": 0.014394433970454729,
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.006200000178068876,
-          "minimumProvenRemainingSeparation": 0.008040575229724234,
+          "minimumProvenRemainingSeparation": 0.008783092032103484,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },

@@ -45,7 +45,7 @@
     {
       "name": "high and low bald head have distinct geometry",
       "passed": true,
-      "high": 29806,
+      "high": 29807,
       "low": 14031
     },
     {
@@ -63,13 +63,13 @@
       "regions": [
         {
           "lod": "high",
-          "samples": 55,
+          "samples": 89,
           "maxNeckColour": 0,
           "minHeadWeight": 1
         },
         {
           "lod": "low",
-          "samples": 55,
+          "samples": 89,
           "maxNeckColour": 0,
           "minHeadWeight": 1
         }
@@ -124,13 +124,13 @@
     {
       "name": "wind moves independent strand tips within a bounded range",
       "passed": true,
-      "tipChange": 0.005880022525394371,
-      "maximumHairChange": 0.005880022525394371,
+      "tipChange": 0.005884570026959919,
+      "maximumHairChange": 0.005884570026959919,
       "worldMotion": {
-        "hair": 0.007627218527015729,
+        "hair": 0.007627218622847414,
         "skirt": 0.03,
-        "collar": 0.012525678565649616,
-        "tie": 0.024804220389111096
+        "collar": 0.012525369864923433,
+        "tie": 0.02480855858679103
       }
     },
     {

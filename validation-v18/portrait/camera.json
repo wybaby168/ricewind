@@ -1,8 +1,8 @@
 {
   "sourceSHA256": {
     "src/assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
-    "src/assets/hinako-head-v18.glb": "02bf2d5affadb3d219c2f0a9d31c781918d2477652d7ad7867e7a8015af5905d",
-    "src/assets/hinako-bob-v18.glb": "91b2527bca5aca8274d10752cbe6bdb914443e6bba4ee0111e0b356932cab183",
+    "src/assets/hinako-head-v18.glb": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
+    "src/assets/hinako-bob-v18.glb": "d20f6ac2aafb18125a76d059d2a698b37f315cb634afec1f6ef7e03757fcc4a1",
     "src/assets/hinako-oral.glb": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31",
     "art/hinako-v18-design.png": "fcf98aa9658706fce6d1bbafe982008b7123b4b685f3928111a3fed9c383d5d6",
     "art/hinako-v18-anatomy.png": "ec496fe04190606dd632af2ad14cedef5b37ac40bc6584c838711beec1efcf36",
@@ -10,7 +10,7 @@
     "src/meshy-appearance.js": "6ad98a195d8e59b64607e6f1f692ce7cc013d16204cc65ed1c24a7f0b1560f20",
     "src/hair-material.js": "195ea29fa55f3baac8f54816fe4e7914920ffe236b3e642f112bcee0f48be651",
     "src/hair-modules.js": "80d03ab285bd1b033808669c2d5dc09b38e1778413149ecf9d12431489733762",
-    "src/meshy-head.js": "354db089e173a3c68db8a5a1462c968031336de4890702e1160886b90d84f181",
+    "src/meshy-head.js": "d5718ac1445f52b6bbe4306feba0bada8c20154fca9f1fc391649aac04b7e307",
     "src/facial-landmarks.js": "156c5b8129b083f0609bc987970c7e2e4de857445311c48b62d60f687c0c3248",
     "src/meshy-mouth.js": "69ca0ec0e4faf0c957a388bda85728cfc69f8aa4da8fcfadb53e091126c3488e",
     "src/eye-parts.js": "12f77afdc5525761773167c5e4b0840fa940a54fa257ca1846fa8aa535170797",
@@ -70,42 +70,42 @@
     {
       "name": "open",
       "mode": "eye",
-      "sha256": "a844767d6115cd7a6632832d29054e4875539d8161bb81ecf2c1d2f35a5447b7"
+      "sha256": "28836b779eb5244fd647b45d8b2a7ada8b8777c25cbfb0c5cec04f828fddb925"
     },
     {
       "name": "glance",
       "mode": "eye",
       "gazeX": 0.105,
-      "sha256": "44e4a0b3cbd617f73cef09292d012c4f8224c4bea84a4a8b965b37aa59723cdd"
+      "sha256": "3642fe4dc8c06ab22e6b47fbc701126760c2437ec94f568794733b2b8b8efb74"
     },
     {
       "name": "blink",
       "mode": "eye",
       "blink": 0.52,
-      "sha256": "1b119a3e599ee1e0ff39b88a069f42ba46f2e2afd55263be488bb5f3b59d6a6e"
+      "sha256": "ca762483444d4aa57114cdc4cc590035605671a02e61790cd4b65eba5e69e808"
     },
     {
       "name": "closed",
       "mode": "eye",
       "blink": 1,
-      "sha256": "ad5af33bc38366419594b7ca8e2e6b4bc30ec167da7e296ae15da542562c8348"
+      "sha256": "6d863ea1f00ced825621cd386c2c6ff1b8f092e2e85d861e201bcf42b3177794"
     },
     {
       "name": "clay-left",
       "mode": "clay",
       "side": -1,
-      "sha256": "3ba59b7f5bfa27c2d86ec406c9fac010d131d43b5e2afbd7fc0f9c0c67da618e"
+      "sha256": "2c6ceecb1df8cbda46873bc00bd2bfe4516e0f33d2ef0c5535458dc123b1c124"
     },
     {
       "name": "clay-right",
       "mode": "clay",
       "side": 1,
-      "sha256": "ef9197af992fe2707aee8707fbc4b2e20ee477c7339367e90d0baa7fbf6d962f"
+      "sha256": "46e0ec647b3ee9e29fa5aae4b0762c5535ff45d7f3bb1a76e2ef13dd373867fd"
     },
     {
       "name": "normals",
       "mode": "normal",
-      "sha256": "700ed049d1d22b7a43a4c0f8266a46033a4fc5d5535beefa5e2c618defb3a3c2"
+      "sha256": "774a5ee6f850bec4b08b5d40278c1471b35cb4ce85f154e4841eb847601b853e"
     }
   ],
   "errors": [],

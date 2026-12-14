@@ -1,8 +1,8 @@
 {
   "passed": true,
   "version": "5.2.1 LTS",
-  "sha256": "c418b0866cb4d79dd413c9b46d943f1d5b6687eb4533dca54400d4d9c2f70610",
-  "assemblySHA256": "54aaddbf95469ba856447511e165edbe9561a15a7d381c232eafdbd476662e24",
+  "sha256": "47e2a283dbdccf942a9509a5bcf97f6f9efbe00d3f06e825f4f137c9ec9f8f2a",
+  "assemblySHA256": "bac12472aff39949127864162230166f0b476231eaf7ccef400df4f3eceff11a",
   "parts": 18,
   "editableGroom": 4,
   "fineStrands": {
@@ -32,7 +32,11 @@
         "14  Triangle guards",
         "15  Mandibular contour",
         "16  Cheek and alar transitions",
-        "17  Orbicularis and tarsal folds"
+        "17  Orbicularis and tarsal folds",
+        "18  Meshy - chin and mandibular arch",
+        "19  Meshy 4K - malar and nasal planes",
+        "20  Meshy 4K - helix and concha",
+        "21  Submental arc and buccal volume"
       ]
     },
     {
@@ -55,7 +59,11 @@
         "14  Triangle guards",
         "15  Mandibular contour",
         "16  Cheek and alar transitions",
-        "17  Orbicularis and tarsal folds"
+        "17  Orbicularis and tarsal folds",
+        "18  Meshy - chin and mandibular arch",
+        "19  Meshy 4K - malar and nasal planes",
+        "20  Meshy 4K - helix and concha",
+        "21  Submental arc and buccal volume"
       ]
     }
   ],
@@ -106,7 +114,7 @@
         2048,
         2048
       ],
-      "sha256": "57d8d698f00f1b47a5398ca54b91a346a7829ebbef959af79fa14f3c6e0189de"
+      "sha256": "b8744cdebc128f3d69d6b29f2d9eaae027d2b16edf361000dfc10604cbef7a3f"
     },
     {
       "name": "Hinako_V11_Fine_Skin_Normal_Linear",
@@ -130,7 +138,7 @@
         2048,
         2048
       ],
-      "sha256": "14192ca1a1899d9dbe60e2a0cc900e3a2495730dd28c938b262e4f0461e2c617"
+      "sha256": "1d97cc4faa4f44195dc5ed6f61d64e5b3aa12d292e49c080a27326484c49930c"
     },
     {
       "name": "Hinako_V18_Visibility_Roughness_Linear.001",
@@ -138,7 +146,7 @@
         2048,
         2048
       ],
-      "sha256": "14192ca1a1899d9dbe60e2a0cc900e3a2495730dd28c938b262e4f0461e2c617"
+      "sha256": "1d97cc4faa4f44195dc5ed6f61d64e5b3aa12d292e49c080a27326484c49930c"
     },
     {
       "name": "Image_0.001",
@@ -146,7 +154,7 @@
         2048,
         2048
       ],
-      "sha256": "57d8d698f00f1b47a5398ca54b91a346a7829ebbef959af79fa14f3c6e0189de"
+      "sha256": "b8744cdebc128f3d69d6b29f2d9eaae027d2b16edf361000dfc10604cbef7a3f"
     },
     {
       "name": "Original Meshy N1 colour map",

@@ -1,7 +1,7 @@
 {
   "blender": "5.2.1 LTS",
   "base": "daf4cd4f72ba7a540e480f91939f0fac937c981634e6eb7456c91e6679f1e091",
-  "output": "02bf2d5affadb3d219c2f0a9d31c781918d2477652d7ad7867e7a8015af5905d",
+  "output": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
   "lod": [
     {
       "mesh": "Hinako_Head_High_Geometry",
@@ -24,12 +24,16 @@
         "14  Triangle guards",
         "15  Mandibular contour",
         "16  Cheek and alar transitions",
-        "17  Orbicularis and tarsal folds"
+        "17  Orbicularis and tarsal folds",
+        "18  Meshy - chin and mandibular arch",
+        "19  Meshy 4K - malar and nasal planes",
+        "20  Meshy 4K - helix and concha",
+        "21  Submental arc and buccal volume"
       ],
-      "moved": 6156,
-      "maxDelta": 0.006685438911388007,
+      "moved": 10929,
+      "maxDelta": 0.010838158935482674,
       "inverted": 0,
-      "protectedNeckAndCrown": 4121,
+      "protectedNeckAndCrown": 2938,
       "protectedMaxDelta": 0.0,
       "jawContour": {
         "vertices": 486,
@@ -41,9 +45,27 @@
       },
       "portraitNormals": {
         "welded": 15830,
-        "rebuilt": 5281,
-        "oldP95": 56.799621874126316,
-        "newP95": 26.356461268365667
+        "rebuilt": 9633,
+        "oldP95": 53.37275898889417,
+        "newP95": 22.209172221777038
+      },
+      "meshy": {
+        "18  Meshy - chin and mandibular arch": {
+          "vertices": 1159,
+          "peakMM": 10.582270908118879
+        },
+        "19  Meshy 4K - malar and nasal planes": {
+          "vertices": 1800,
+          "peakMM": 1.3342389157459493
+        },
+        "20  Meshy 4K - helix and concha": {
+          "vertices": 4764,
+          "peakMM": 0.8499954477292975
+        },
+        "21  Submental arc and buccal volume": {
+          "vertices": 1020,
+          "peakMM": 2.364635467529297
+        }
       }
     },
     {
@@ -67,12 +89,16 @@
         "14  Triangle guards",
         "15  Mandibular contour",
         "16  Cheek and alar transitions",
-        "17  Orbicularis and tarsal folds"
+        "17  Orbicularis and tarsal folds",
+        "18  Meshy - chin and mandibular arch",
+        "19  Meshy 4K - malar and nasal planes",
+        "20  Meshy 4K - helix and concha",
+        "21  Submental arc and buccal volume"
       ],
-      "moved": 6075,
-      "maxDelta": 0.006685438911388007,
+      "moved": 6854,
+      "maxDelta": 0.010838158935482674,
       "inverted": 0,
-      "protectedNeckAndCrown": 2406,
+      "protectedNeckAndCrown": 1223,
       "protectedMaxDelta": 0.0,
       "jawContour": {
         "vertices": 445,
@@ -84,9 +110,27 @@
       },
       "portraitNormals": {
         "welded": 7938,
-        "rebuilt": 5243,
-        "oldP95": 56.799621874126316,
-        "newP95": 26.356461268365667
+        "rebuilt": 5651,
+        "oldP95": 56.69121760835173,
+        "newP95": 25.408282625442194
+      },
+      "meshy": {
+        "18  Meshy - chin and mandibular arch": {
+          "vertices": 1112,
+          "peakMM": 10.582270908118879
+        },
+        "19  Meshy 4K - malar and nasal planes": {
+          "vertices": 1800,
+          "peakMM": 1.3342389157459493
+        },
+        "20  Meshy 4K - helix and concha": {
+          "vertices": 779,
+          "peakMM": 0.8499925173626355
+        },
+        "21  Submental arc and buccal volume": {
+          "vertices": 1020,
+          "peakMM": 2.364635467529297
+        }
       }
     }
   ],
@@ -95,9 +139,9 @@
       2048,
       2048
     ],
-    "texels": 342304,
+    "texels": 331631,
     "method": "UV projection onto evaluated high-LOD triangles. Common scalp, neck, PBR maps and facial UVs across LODs.",
-    "albedoSHA256": "57d8d698f00f1b47a5398ca54b91a346a7829ebbef959af79fa14f3c6e0189de",
+    "albedoSHA256": "b8744cdebc128f3d69d6b29f2d9eaae027d2b16edf361000dfc10604cbef7a3f",
     "referenceSHA256": "51eec5e7095329de7f30bf1cd93030f26dfdec6d5df871a06be1866911b35dee",
     "designSHA256": "fcf98aa9658706fce6d1bbafe982008b7123b4b685f3928111a3fed9c383d5d6",
     "visibility": {
@@ -108,12 +152,12 @@
         2048
       ],
       "vertices": 12982,
-      "texels": 843315,
+      "texels": 880640,
       "range": [
         0.2199999988079071,
         1.0
       ],
-      "sha256": "14192ca1a1899d9dbe60e2a0cc900e3a2495730dd28c938b262e4f0461e2c617"
+      "sha256": "1d97cc4faa4f44195dc5ed6f61d64e5b3aa12d292e49c080a27326484c49930c"
     },
     "anatomySHA256": "ec496fe04190606dd632af2ad14cedef5b37ac40bc6584c838711beec1efcf36"
   }

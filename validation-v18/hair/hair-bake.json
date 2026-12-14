@@ -1,12 +1,12 @@
 {
   "version": 14,
   "sourceHead": "src/assets/hinako-head-v18.glb",
-  "headSHA256": "02bf2d5affadb3d219c2f0a9d31c781918d2477652d7ad7867e7a8015af5905d",
+  "headSHA256": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
   "sourceWig": "src/assets/hinako-bob-v13.glb",
   "sourceWigSHA256": "50be6c6c38b830af8316f0fae3d6112f8d520cfbfd091a645a21c1ebc93bc739",
   "file": "src/assets/hinako-bob-v18.glb",
-  "bytes": 3218928,
-  "sha256": "91b2527bca5aca8274d10752cbe6bdb914443e6bba4ee0111e0b356932cab183",
+  "bytes": 3218912,
+  "sha256": "d20f6ac2aafb18125a76d059d2a698b37f315cb634afec1f6ef7e03757fcc4a1",
   "parts": [
     {
       "name": "Hair_high_fringe",
@@ -79,31 +79,31 @@
       "triangles": 495
     }
   ],
-  "guideScriptSHA256": "32fbd0fe8b87ee5f349efcad49ee5fba07296423260fa9e6cd9696b689da28c1",
+  "guideScriptSHA256": "8cc75e4ef69d90e5022909d456561405f2bc8f8f2c7ecc1c01e603bfe4c83a9b",
   "fitChecks": [
     {
       "lod": "high",
       "module": "fringe",
-      "rest": 0.0015865466993853043,
-      "wind": 0.001223048180676211
+      "rest": 0.0013576274594941963,
+      "wind": 0.000997282719164886
     },
     {
       "lod": "high",
       "module": "side-left",
-      "rest": 0.006636382258683321,
-      "wind": 0.0028553650619272137
+      "rest": 0.007013665984160058,
+      "wind": 0.0020757276930390006
     },
     {
       "lod": "high",
       "module": "side-right",
-      "rest": 0.004640385887984853,
-      "wind": 0.003068075196285467
+      "rest": 0.004479257484875073,
+      "wind": 0.0012322582540389747
     },
     {
       "lod": "high",
       "module": "rear",
-      "rest": 0.014102844491377057,
-      "wind": 0.00790284431330818
+      "rest": 0.014384175835743149,
+      "wind": 0.008628101063076266
     },
     {
       "lod": "high",
@@ -114,26 +114,26 @@
     {
       "lod": "low",
       "module": "fringe",
-      "rest": 0.0015769894081520855,
-      "wind": 0.001097355284530577
+      "rest": 0.0012919913713936905,
+      "wind": 0.000813760081504027
     },
     {
       "lod": "low",
       "module": "side-left",
-      "rest": 0.006450160981497384,
-      "wind": 0.0027246438325074576
+      "rest": 0.006930817131544744,
+      "wind": 0.0019155801153282748
     },
     {
       "lod": "low",
       "module": "side-right",
-      "rest": 0.0044876852514072075,
-      "wind": 0.0017452254867030993
+      "rest": 0.004282046035101383,
+      "wind": 0.0014629034979098728
     },
     {
       "lod": "low",
       "module": "rear",
-      "rest": 0.01424057540779311,
-      "wind": 0.008040575229724234
+      "rest": 0.014394433970454729,
+      "wind": 0.008783092032103484
     },
     {
       "lod": "low",
@@ -169,7 +169,7 @@
       "roots"
     ],
     "colliderTriangles": 31568,
-    "clearanceCanonical": 0.0015644117588492715,
+    "clearanceCanonical": 0.0012919913713936905,
     "fit": {
       "matrix": [
         1,
@@ -241,7 +241,7 @@
       ],
       "blenderGuides": 73
     },
-    "minimumWindClearance": 0.001097355284530577
+    "minimumWindClearance": 0.000813760081504027
   },
   "preprocessed": true,
   "runtimeCollisionQueries": 0,

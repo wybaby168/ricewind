@@ -25,7 +25,7 @@ assert len(flyaways)==4 and min(flyaways.values())>0
 assert len(panels)==4 and all(set(o.data.shape_keys.key_blocks.keys())=={'Basis | Game','Sweep','Lift'} for o in panels)
 assert all(not k.value for o in panels for k in o.data.shape_keys.key_blocks[1:])
 assert len(ms)==20 and len(studies)==2
-assert all(len(o.data.shape_keys.key_blocks)==(18 if edition==18 else 16 if edition==17 else 11 if edition==16 else 10) for o in studies)
+assert all(len(o.data.shape_keys.key_blocks)==(22 if edition==18 else 16 if edition==17 else 11 if edition==16 else 10) for o in studies)
 assert sc['Assembly SHA256']==sha256((p/f'art/hinako-head-modules-v{edition}.glb').read_bytes()).hexdigest()
 images=[im for im in bpy.data.images if im.source=='FILE']
 actual=[sha256(im.packed_file.data).hexdigest() for im in images]
@@ -67,24 +67,24 @@ if edition>=18:
         assert abs(overlay.empty_display_size - overlay.data.size[0]*ref_scale) < 1.e-6
     # Exercise the editable layer in memory on each LOD, then restore it.
     for study in studies:
-        key=study.data.shape_keys.key_blocks['17  Orbicularis and tarsal folds']
-        basis=study.data.shape_keys.key_blocks[0]
-        idx=max(range(len(key.data)),key=lambda i:(key.data[i].co-basis.data[i].co).length)
-        group=study.users_collection[0]
-        hidden=group.hide_viewport
-        group.hide_viewport=False
-        bpy.context.view_layer.update()
-        was_hidden=study.hide_get()
-        study.hide_set(False)
-        def evaluate(v):
-            key.value=v
+        for key in list(study.data.shape_keys.key_blocks)[17:]:
+            basis=study.data.shape_keys.key_blocks[0]
+            idx=max(range(len(key.data)),key=lambda i:(key.data[i].co-basis.data[i].co).length)
+            group=study.users_collection[0]
+            hidden=group.hide_viewport
+            group.hide_viewport=False
             bpy.context.view_layer.update()
-            return study.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices[idx].co.copy()
-        before=evaluate(1.)
-        assert (before-evaluate(0.)).length>.0001
-        assert (before-evaluate(1.)).length<1.e-7
-        study.hide_set(was_hidden)
-        group.hide_viewport=hidden
+            was_hidden=study.hide_get()
+            study.hide_set(False)
+            def evaluate(v):
+                key.value=v
+                bpy.context.view_layer.update()
+                return study.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices[idx].co.copy()
+            before=evaluate(1.)
+            assert (before-evaluate(0.)).length>.0001
+            assert (before-evaluate(1.)).length<1.e-7
+            study.hide_set(was_hidden)
+            group.hide_viewport=hidden
 assert sorted(actual)==sorted(expected)
 assert all(im.size[0]>0 and im.size[1]>0 and im.filepath.startswith('//textures/') for im in images)
 assert 'Bob • Chestnut fibres' in sc.objects['Hair_Fringe'].active_material.node_tree.nodes

@@ -93,9 +93,29 @@ def bob(part):
             points.append((x,y,-25+z*((145 if z>0 else 121)*radius+1.)))
         yield (18.9 if rear else 15.8,*points)
 
+def shell_fit(x,y,z,part,shell):
+    # Sample the smoothed asymmetric bob envelope. Decouple the wisps
+    # below the eyebrows and preserve each part's rooted attachment.
+    az=np.arctan2(x,z+25)*36/pi%72
+    h=float(np.clip((y-685)/5,0,54.999))
+    a,b=int(az),int(h)
+    def row(k):
+        return shell[k,a]*(1-az+a)+shell[k,(a+1)%72]*(az-a)
+    target=row(b)*(1-h+b)+row(b+1)*(h-b)
+    radius=np.hypot(x,z+25)
+    base=802 if part=='fringe' else 684
+    gate=np.clip((y-base)/32,0,1)*np.clip((940-y)/38,0,1)
+    change=gate*np.clip(.20*(target-radius),-2.,2.4)
+    ratio=1+change/max(1.,radius)
+    return x*ratio,y,(z+25)*ratio-25
+
 def bake_guides(destination):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene
+    shell=None
+    if '--fit-v18' in sys.argv:
+        with np.load(Path(__file__).resolve().parents[1]/'art/hinako-v18-fit.npz',allow_pickle=False) as fit:
+            shell=fit['bob']
     data={'scale':100000,'samples':33}
     data['undercoat']=len(fringe())
     for part in ['fringe','side-left','side-right','rear']:
@@ -107,6 +127,8 @@ def bake_guides(destination):
             spline=curve.splines.new('BEZIER')
             spline.bezier_points.add(len(points)-1)
             for p,(x,y,z) in zip(spline.bezier_points,points):
+                if shell is not None:
+                    x,y,z=shell_fit(x,y,z,part,shell)
                 p.co=(x*.001,-z*.001,y*.001)
                 p.handle_left_type=p.handle_right_type='AUTO'
             ob=bpy.data.objects.new(curve.name,curve)

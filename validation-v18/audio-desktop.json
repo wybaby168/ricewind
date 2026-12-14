@@ -41,15 +41,15 @@
     }
   ],
   "errors": [],
-  "version": "18.2.0",
+  "version": "18.3.0",
   "profile": "desktop",
-  "script": "ricewind-4c9769757a50.js",
+  "script": "ricewind-534bcf3eb586.js",
   "sampleRate": 48000,
   "clipSeconds": 3.04,
   "sections": {
     "intro": {
-      "frames": 112,
-      "duration": 1.96267,
+      "frames": 107,
+      "duration": 2.016,
       "speed": [
         0,
         0
@@ -62,17 +62,17 @@
         12.76596,
         12.76596
       ],
-      "peak": 0.02107,
+      "peak": 0.02226,
       "rms": [
-        0.00228,
-        0.00654
+        0.0046,
+        0.00659
       ],
       "inhales": 0,
       "exhales": 0
     },
     "hello": {
-      "frames": 230,
-      "duration": 3.81867,
+      "frames": 183,
+      "duration": 3.808,
       "speed": [
         0,
         0
@@ -85,17 +85,17 @@
         12.76596,
         12.76596
       ],
-      "peak": 0.46948,
+      "peak": 0.47467,
       "rms": [
-        0.00187,
-        0.19999
+        0.00193,
+        0.19729
       ],
       "inhales": 0,
       "exhales": 0
     },
     "rest": {
-      "frames": 73,
-      "duration": 1.2,
+      "frames": 55,
+      "duration": 1.21067,
       "speed": [
         0,
         0
@@ -108,115 +108,115 @@
         12.76596,
         12.76596
       ],
-      "peak": 0.02383,
+      "peak": 0.02542,
       "rms": [
-        0.00221,
-        0.00764
+        0.00231,
+        0.00791
       ],
       "inhales": 0,
       "exhales": 0
     },
     "ride": {
-      "frames": 465,
-      "duration": 7.73333,
+      "frames": 395,
+      "duration": 7.584,
       "speed": [
-        0.00024,
-        4.28681
+        0.00026,
+        4.28528
       ],
       "effort": [
         0,
-        0.67232
+        0.67189
       ],
       "bpm": [
         12.76596,
-        27.2209
+        27.21169
       ],
-      "peak": 0.08166,
+      "peak": 0.07232,
       "rms": [
-        0.00499,
-        0.02489
+        0.00493,
+        0.02078
       ],
       "inhales": 3,
       "exhales": 3
     },
     "brake": {
-      "frames": 88,
-      "duration": 1.44533,
+      "frames": 72,
+      "duration": 1.46667,
       "speed": [
         0,
-        4.07912
+        4.02765
       ],
       "effort": [
-        0.45508,
-        0.67041
+        0.44965,
+        0.66809
       ],
       "bpm": [
-        22.55025,
-        27.17971
+        22.43343,
+        27.12987
       ],
-      "peak": 0.05719,
+      "peak": 0.04813,
       "rms": [
-        0.00489,
-        0.01975
+        0.0048,
+        0.0168
       ],
       "inhales": 1,
       "exhales": 1
     },
     "run": {
-      "frames": 426,
-      "duration": 7.08267,
+      "frames": 397,
+      "duration": 7.26933,
       "speed": [
         0.13333,
         3.05
       ],
       "effort": [
-        0.42801,
-        0.99983
+        0.42353,
+        0.99986
       ],
       "bpm": [
-        21.96819,
-        34.2622
+        21.87191,
+        34.2629
       ],
-      "peak": 0.10812,
+      "peak": 0.1274,
       "rms": [
-        0.00281,
-        0.03355
+        0.00297,
+        0.03687
       ],
       "inhales": 4,
-      "exhales": 3
+      "exhales": 4
     },
     "recover": {
       "frames": 186,
-      "duration": 3.08267,
+      "duration": 3.12,
       "speed": [
         0,
-        2.86667
+        3.05
       ],
       "effort": [
-        0.38312,
-        0.99971
+        0.38111,
+        0.99986
       ],
       "bpm": [
-        21.00299,
-        34.25981
+        20.95988,
+        34.26296
       ],
-      "peak": 0.08972,
+      "peak": 0.08386,
       "rms": [
-        0.00171,
-        0.02762
+        0.00172,
+        0.02804
       ],
       "inhales": 1,
-      "exhales": 2
+      "exhales": 1
     }
   },
   "speech": [
     {
-      "when": 2.7399999999999998,
+      "when": 3.001333333333333,
       "offset": 0,
       "duration": 3.04,
       "label": "hello"
     }
   ],
-  "maxClockDifferenceMs": 10.66667,
+  "maxClockDifferenceMs": 16,
   "passed": true
 }

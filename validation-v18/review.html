@@ -59,18 +59,26 @@ footer{font-size:13px;border-top:1px solid var(--thin);padding:18px 0}
 #proportions img{position:absolute;top:0;left:-36.95652%;width:157.39130%;max-width:none}
 #proportions figure:first-child img{width:472.17391%}
 @media(max-width:760px){#proportions figcaption{display:block;font-size:12px;letter-spacing:0;padding:6px 3px;text-align:center}#proportions span{display:block;font-size:10px;letter-spacing:0}}
+#mandible{background:#f4f1e7;padding:8px}
+#mandible figure+figure{margin-top:6px}
+#mandible .views{gap:3px}
+#mandible figcaption{padding:5px 10px}
+#mandible a{position:relative;aspect-ratio:400/308}
+#mandible img{position:absolute;top:-73.377%;left:var(--dx);width:181%;max-width:none}
+#mandible .design img{width:543%}
+@media(max-width:600px){#mandible{padding:2px}#mandible figcaption{font-size:12px;letter-spacing:0}#mandible .views{gap:1px}}
 </style>
 <main>
 <header><span class="brand">稻风 · 阳菜子的夏日</span><a href="https://wybaby168.github.io/ricewind/">去田野骑一圈 ↗</a></header>
-<small>RICEWIND　 /　 18.2</small>
+<small>RICEWIND　 /　 18.3</small>
 <h1>阳菜子的眉眼与侧影</h1>
-<p><a href="#compare">三视图对照</a>　<a href="#detail">眼周与灰模</a>　<a href="#film">有声短片</a>　<a href="#revision">前后对比</a></p>
+<p><a href="#compare">三视图对照</a>　<a href="#mandible">下颌对比</a>　<a href="#detail">眼周与灰模</a>　<a href="#film">有声短片</a>　<a href="#revision">前后对比</a></p>
 <section>
 <div><h2>正面、斜侧与侧面</h2><small>01　/　设定与模型</small></div>
 <p>以两耳外缘之间的宽度统一比例。下排使用游戏网格和材质，固定灯光、正交比例与表情。点击图像可看原图。</p>
 <div id="compare">
 <figure><figcaption>日常发型 · 设定图<span>DESIGN　/　V18</span></figcaption><a href="../art/hinako-v18-design.png"><img src="../art/hinako-v18-design.png" alt="日常发型 · 设定图的正面、斜侧与正侧面"></a></figure>
-<figure><figcaption>游戏角色 · 正交视图<span>WEBGL　/　V18.2</span></figcaption>
+<figure><figcaption>游戏角色 · 正交视图<span>WEBGL　/　V18.3</span></figcaption>
 <div class="views"><a href="portrait/front.png"><img src="portrait/front.png" alt="正面"></a><a href="portrait/turn.png"><img src="portrait/turn.png" alt="斜侧"></a><a href="portrait/profile.png"><img src="portrait/profile.png" alt="正侧面"></a></div></figure>
 </div>
 <div class="inspection">
@@ -87,13 +95,36 @@ footer{font-size:13px;border-top:1px solid var(--thin);padding:18px 0}
 </div>
 </section>
 
+<section>
+<div><h2>从下巴到耳下</h2><small>MESHY 7.5　/　BLENDER</small></div>
+<p>三排均按双耳外缘间距 357 像素取景。先看侧面下巴和颈部之间的转折，再看正面与斜侧的下颌弧线。点击任一视角可放大。</p>
+<div id="mandible">
+<figure class="design"><figcaption>圆脸设定<span>REFERENCE</span></figcaption><div class="views">
+<a href="../art/hinako-v18-design.png" style="--dx:-50%"><img src="../art/hinako-v18-design.png" alt="圆脸设定的正脸轮廓"></a>
+<a href="../art/hinako-v18-design.png" style="--dx:-223%"><img src="../art/hinako-v18-design.png" alt="圆脸设定的斜侧轮廓"></a>
+<a href="../art/hinako-v18-design.png" style="--dx:-384.25%"><img src="../art/hinako-v18-design.png" alt="圆脸设定的侧脸轮廓"></a>
+</div></figure>
+<figure class="capture"><figcaption>调整前<span>WEBGL　/　V18.2</span></figcaption><div class="views">
+<a href="portrait/front-18.2.png" style="--dx:-50%"><img src="portrait/front-18.2.png" alt="调整前的正脸轮廓"></a>
+<a href="portrait/turn-18.2.png" style="--dx:-42%"><img src="portrait/turn-18.2.png" alt="调整前的斜侧轮廓"></a>
+<a href="portrait/profile-18.2.png" style="--dx:-22.25%"><img src="portrait/profile-18.2.png" alt="调整前的侧脸轮廓"></a>
+</div></figure>
+<figure class="capture"><figcaption>分部建模与合成后<span>WEBGL　/　V18.3</span></figcaption><div class="views">
+<a href="portrait/front.png" style="--dx:-50%"><img src="portrait/front.png" alt="分部建模与合成后的正脸轮廓"></a>
+<a href="portrait/turn.png" style="--dx:-42%"><img src="portrait/turn.png" alt="分部建模与合成后的斜侧轮廓"></a>
+<a href="portrait/profile.png" style="--dx:-22.25%"><img src="portrait/profile.png" alt="分部建模与合成后的侧脸轮廓"></a>
+</div></figure>
+</div>
+<p>按侧脸截图逐行测量，下巴前缘的平均偏差从 19.22 像素减至 0.32 像素。逐列测量下巴底部，平均偏差从 8.55 像素减至 1.29 像素。靠颈部的弧线仍有差异。<a href="portrait/jaw.json">查看测量记录 ↗</a>　<a href="portrait/fitting.json">四组试模记录 ↗</a></p>
+</section>
+
 <section id="detail">
 <div><h2>视线与眨眼</h2><small>02　/　眼睑与曲面</small></div>
 <p>对照图采用同一头宽，保留了眼距与眼宽的真实差别。点开任一视图查看原尺寸。</p>
 <div class="views" id="proportions">
 <figure><figcaption>圆脸设定<span>REFERENCE</span></figcaption><a href="../art/hinako-v18-design.png"><img src="../art/hinako-v18-design.png" alt="正面设计图"></a></figure>
 <figure><figcaption>比例调整前<span>V18.1</span></figcaption><a href="portrait/front-18.1.png"><img src="portrait/front-18.1.png" alt="只改眼弧的旧版正脸"></a></figure>
-<figure><figcaption>比例调整后<span>V18.2</span></figcaption><a href="portrait/front.png"><img src="portrait/front.png" alt="眉眼、鼻翼和唇线重新定位后的正脸"></a></figure>
+<figure><figcaption>比例调整后<span>V18.3</span></figcaption><a href="portrait/front.png"><img src="portrait/front.png" alt="眉眼、鼻翼和唇线重新定位后的正脸"></a></figure>
 </div>
 <h3>眼睑弧度与眼宽</h3>
 <p>下方的游戏特写隐藏了发丝，方便比较上眼睑外侧的弧度和虹膜的露出范围。</p>
@@ -101,7 +132,7 @@ footer{font-size:13px;border-top:1px solid var(--thin);padding:18px 0}
 <figure><figcaption>圆脸设定 · 正面<span>REFERENCE</span></figcaption><a href="../art/hinako-v18-design.png" class="cropGuide"><img src="../art/hinako-v18-design.png" alt="设定图的眼周局部"></a></figure>
 <figure><figcaption>游戏模型 · 调整前<span>V18.0</span></figcaption><a href="portrait/open-18.0.png"><img src="portrait/open-18.0.png" alt="调整前上眼睑靠外侧接近直线"></a></figure>
 <figure><figcaption>游戏模型 · 眼睑弧度调整<span>V18.1</span></figcaption><a href="portrait/open-18.1.png"><img src="portrait/open-18.1.png" alt="上眼睑变圆，双眼横向仍偏窄"></a></figure>
-<figure><figcaption>游戏模型 · 比例校正<span>V18.2</span></figcaption><a href="portrait/open.png"><img src="portrait/open.png" alt="新版上眼睑在瞳孔附近形成圆弧"></a></figure>
+<figure><figcaption>游戏模型 · 比例校正<span>V18.3</span></figcaption><a href="portrait/open.png"><img src="portrait/open.png" alt="新版上眼睑在瞳孔附近形成圆弧"></a></figure>
 </div>
 <h3>转眼与闭合</h3>
 <p>对比眼白、泪阜与上下睑的衔接，以及合眼时睫毛的落点。</p>
@@ -140,7 +171,7 @@ footer{font-size:13px;border-top:1px solid var(--thin);padding:18px 0}
 <p>在同一机位进入微笑。可以比较下颌、眼周和颈部的肤色。</p>
 <div class="pair" id="revision">
 <figure class="tight"><a href="../validation-v17/smile.jpg"><img src="../validation-v17/smile.jpg" alt="上一版微笑"></a><figcaption>上一版<span>V17</span></figcaption></figure>
-<figure class="tight"><a href="smile.jpg"><img src="smile.jpg" alt="新版微笑"></a><figcaption>新版<span>V18.2</span></figcaption></figure>
+<figure class="tight"><a href="smile.jpg"><img src="smile.jpg" alt="新版微笑"></a><figcaption>新版<span>V18.3</span></figcaption></figure>
 </div></section>
 <section>
 <div><h2>檐下和田里的风</h2><small>06　/　场景测试</small></div>

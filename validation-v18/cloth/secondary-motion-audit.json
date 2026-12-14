@@ -52,18 +52,18 @@
   ],
   "faceMaxDelta": 0,
   "crownMaxDelta": 0,
-  "uvSeamMaxDelta": 0.000002895899886038848,
+  "uvSeamMaxDelta": 6.156570555544543e-7,
   "nonfinite": 0,
   "handVerticesMoved": 0,
   "maxWindMetres": 0.03,
   "protectedVertexCount": 36415,
   "windObservations": 972,
-  "cpuElapsedMs": 11893.332916,
+  "cpuElapsedMs": 12513.497583,
   "metrics": {
     "method": "bounded CPU garment and hair deformation with measured head clearance",
     "vertices": 88938,
-    "activeVertices": 34313,
-    "hairVertices": 25446,
+    "activeVertices": 34344,
+    "hairVertices": 25473,
     "skirtVertices": 6650,
     "collarVertices": 614,
     "protectedFaceVertices": 36415,
@@ -75,21 +75,21 @@
     "normalUpdates": 222,
     "updatedRecords": 5,
     "skippedHiddenRecords": 6,
-    "visibleActiveVertices": 29873,
+    "visibleActiveVertices": 29901,
     "reactivatedRecords": 0,
     "hairClearanceClamps": 0,
     "maxWindMetres": 0.03,
     "maxWindByRegionMetres": {
-      "hair": 0.007741540422394934,
+      "hair": 0.0077415406981548186,
       "skirt": 0.03,
-      "collar": 0.01635890171687731,
-      "tie": 0.024549510940394464
+      "collar": 0.016359237609360578,
+      "tie": 0.024553935166971082
     },
-    "maxGarmentCorrectionMetres": 0.34381490982380153,
+    "maxGarmentCorrectionMetres": 0.34380969019002106,
     "normalization": {
       "height": 1.585,
       "sourceHeight": 1.9013540148735046,
-      "rawHeight": 1.9139225436708727
+      "rawHeight": 1.913939709808568
     },
     "quality": "high",
     "flow": {
@@ -118,8 +118,8 @@
     "rideBlend": 1.170031145041686e-57,
     "currentClothWindMetres": {
       "skirt": 0.03,
-      "collar": 0.01514735199818388,
-      "tie": 0.01768686912082198
+      "collar": 0.01514745931019065,
+      "tie": 0.01768684579764945
     }
   },
   "sourceSHA256": {

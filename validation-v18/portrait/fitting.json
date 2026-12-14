@@ -1,0 +1,123 @@
+{
+  "sourceSHA256": {
+    "src/assets/hinako-head-v18.glb": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
+    "art/hinako-v18-fit.npz": "d9f959595e2e6b6e75e45309d8193ca4028477cd95242e6069b28cdb6da715ad",
+    "art/hinako-v18-design.png": "fcf98aa9658706fce6d1bbafe982008b7123b4b685f3928111a3fed9c383d5d6",
+    "scripts/profile_v18.py": "35a2fe080ca52e514f4f1f516b15ec7f4bdc60a97daa78db86b9965422788c46"
+  },
+  "scope": "Local stdio MCP session using Blender to evaluate an extra key after the three high-poly transfers. Projection uses the unskinned study. See jaw.json for measurements on the rendered game.",
+  "software": "5.2.1 LTS",
+  "units": {
+    "frontPx": "Mean absolute horizontal error, chin edge in pixels",
+    "underPx": "Mean absolute vertical error, under-chin edge in pixels",
+    "peak": "Maximum additional vertex movement, mm",
+    "seamDeltaMM": "Maximum movement in the protected neck band, mm"
+  },
+  "candidates": [
+    {
+      "rounding": 0.0,
+      "fullness": 0.0,
+      "lod": {
+        "high": {
+          "inverted": 0,
+          "seamDeltaMM": 0.0,
+          "frontPx": 0.959,
+          "underPx": 1.598,
+          "peak": 0.0,
+          "positionSHA256": "383d79c1e078cfd72626b4fba5ec90e0cf0bb45302a49a4a5f0545a9e239c846"
+        },
+        "low": {
+          "inverted": 0,
+          "seamDeltaMM": 0.0,
+          "frontPx": 0.959,
+          "underPx": 1.598,
+          "peak": 0.0,
+          "positionSHA256": "074215bc80dfe7959121e99e7ea5baea79b73ca1e4d3d2747fd8147fb7a21095"
+        }
+      }
+    },
+    {
+      "rounding": 0.7,
+      "fullness": 0.6,
+      "lod": {
+        "high": {
+          "inverted": 0,
+          "seamDeltaMM": 0.0,
+          "frontPx": 0.703,
+          "underPx": 1.005,
+          "peak": 1.3242,
+          "positionSHA256": "89fb53b09b00926e68f8b1dc945f7ca158ba699d0545518b87cefbabadff34aa"
+        },
+        "low": {
+          "inverted": 0,
+          "seamDeltaMM": 0.0,
+          "frontPx": 0.703,
+          "underPx": 1.005,
+          "peak": 1.3242,
+          "positionSHA256": "258dac16fe4b04f373d3cf41085dbe3573e231e77657d876fdde7161648f7d01"
+        }
+      }
+    },
+    {
+      "rounding": 1.0,
+      "fullness": 1.0,
+      "lod": {
+        "high": {
+          "inverted": 0,
+          "seamDeltaMM": 0.0,
+          "frontPx": 0.577,
+          "underPx": 0.894,
+          "peak": 1.9444,
+          "positionSHA256": "79c4bdaa53d0a5b55831e9e14ba322fc68f5002ad4f6a9c213315e6372e1aa66"
+        },
+        "low": {
+          "inverted": 0,
+          "seamDeltaMM": 0.0,
+          "frontPx": 0.577,
+          "underPx": 0.894,
+          "peak": 1.9444,
+          "positionSHA256": "124afeadbc241b8d536ca24a657e8e321aeeb4f13bed70a809d27e2bf97561e5"
+        }
+      }
+    },
+    {
+      "rounding": 1.25,
+      "fullness": 1.15,
+      "lod": {
+        "high": {
+          "inverted": 0,
+          "seamDeltaMM": 0.0,
+          "frontPx": 0.466,
+          "underPx": 0.926,
+          "peak": 2.3646,
+          "positionSHA256": "36a8949763c542108cae4cc9ec1cb1c891b8d93de02234916d474a7c0d15f916"
+        },
+        "low": {
+          "inverted": 0,
+          "seamDeltaMM": 0.0,
+          "frontPx": 0.466,
+          "underPx": 0.926,
+          "peak": 2.3646,
+          "positionSHA256": "e6f42255e1d2e0e2ddca6795b794755babf10cb53ed832dda3f3e0859f241f5d"
+        }
+      }
+    }
+  ],
+  "selected": {
+    "rounding": 1.25,
+    "fullness": 1.15
+  },
+  "baked": {
+    "high": {
+      "vertices": 20422,
+      "maxPositionDifferenceMM": 0.0,
+      "positionSHA256": "36a8949763c542108cae4cc9ec1cb1c891b8d93de02234916d474a7c0d15f916"
+    },
+    "low": {
+      "vertices": 10877,
+      "maxPositionDifferenceMM": 0.0,
+      "positionSHA256": "e6f42255e1d2e0e2ddca6795b794755babf10cb53ed832dda3f3e0859f241f5d"
+    }
+  },
+  "passed": true
+}

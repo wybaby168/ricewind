@@ -4,21 +4,21 @@
     {
       "lod": "high",
       "tests": 55,
-      "hairGapMm": 0.2851,
+      "hairGapMm": 1.6095,
       "skinGapMm": 20,
       "clipGapMm": 6.356,
-      "loadedFrames": 31,
-      "rebound": -0.1039,
+      "loadedFrames": 29,
+      "rebound": -0.0899,
       "maxLockShiftMeshUnits": 0.006
     },
     {
       "lod": "low",
       "tests": 55,
-      "hairGapMm": 1.6848,
+      "hairGapMm": 2.7006,
       "skinGapMm": 20,
       "clipGapMm": 5.4631,
       "loadedFrames": 32,
-      "rebound": -0.1323,
+      "rebound": -0.1316,
       "maxLockShiftMeshUnits": 0.0058
     }
   ],

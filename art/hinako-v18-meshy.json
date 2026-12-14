@@ -1,0 +1,56 @@
+{
+  "model": "meshy-7.5",
+  "units": "mm",
+  "texture": false,
+  "remesh": false,
+  "parts": {
+    "anatomy": {
+      "input": "multi-image",
+      "vertices": 3809889,
+      "triangles": 7621858,
+      "sha256": "0b087eab6ab06fd370c8cc5750c166dd6a8ec1c518247a09a6ba766b402708c4",
+      "field": "jaw",
+      "dimensions": [
+        14214,
+        6
+      ],
+      "fieldSHA256": "451d115d7a909dc8017f4a16a9134e6165e7e0f5e05820868e73e96b6761263a"
+    },
+    "design": {
+      "input": "multi-image",
+      "vertices": 3942709,
+      "triangles": 7889594,
+      "sha256": "0b6253e60ed015ba4ac8a2cdf9859e50bb879d6b305c953d4719394e95a983ab",
+      "field": "bob",
+      "dimensions": [
+        56,
+        72
+      ],
+      "fieldSHA256": "fc9abf4c020a5c6846d6ca711dd7c29462209588c21e5083dd91754c5a2e562e"
+    },
+    "face": {
+      "input": "image-4k",
+      "vertices": 3916210,
+      "triangles": 7842088,
+      "sha256": "418f0be2ec7cd93b4886c97722e9ce9dd69434f6e5890e821b65731e94dfdeab",
+      "field": "face",
+      "dimensions": [
+        14015,
+        6
+      ],
+      "fieldSHA256": "deda789efd331421732ae97bad51850181257dbb864025c7974c98c7af6a3127"
+    },
+    "ear": {
+      "input": "image-4k",
+      "vertices": 3262046,
+      "triangles": 6516719,
+      "sha256": "06ad026517d76e584e93dc182abbb2a3a0c03cb90e58c54ed8139ad3b72d6927",
+      "field": "pinna",
+      "dimensions": [
+        10653,
+        6
+      ],
+      "fieldSHA256": "026f2cc2d38484414f760a7c3338a360d8bc054ce86b394e1eec024f4ffefc40"
+    }
+  }
+}

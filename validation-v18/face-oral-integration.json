@@ -102,7 +102,7 @@
       ],
       "tested": 450,
       "visible": 0,
-      "minimumCover": 0.012176941764360683
+      "minimumCover": 0.012408324714974217
     },
     {
       "mouthOpen": 0,
@@ -135,7 +135,7 @@
       ],
       "tested": 4261,
       "visible": 0,
-      "minimumCover": 0.0010030305619741497
+      "minimumCover": 0.0010030421723821181
     },
     {
       "mouthOpen": 0,
@@ -190,7 +190,7 @@
       ],
       "tested": 450,
       "visible": 0,
-      "minimumCover": 0.0069758048899526415
+      "minimumCover": 0.006975841054363219
     },
     {
       "mouthOpen": 1,
@@ -264,7 +264,7 @@
           ],
           "tested": 450,
           "visible": 0,
-          "minimumCover": 0.012176941764360683
+          "minimumCover": 0.012408324714974217
         },
         {
           "mouthOpen": 0,
@@ -297,7 +297,7 @@
           ],
           "tested": 4261,
           "visible": 0,
-          "minimumCover": 0.0010030305619741497
+          "minimumCover": 0.0010030421723821181
         },
         {
           "mouthOpen": 0,
@@ -336,7 +336,7 @@
           ],
           "tested": 450,
           "visible": 0,
-          "minimumCover": 0.012176941764360683
+          "minimumCover": 0.012408324714974217
         },
         {
           "mouthOpen": 1,
@@ -347,7 +347,7 @@
           ],
           "tested": 450,
           "visible": 0,
-          "minimumCover": 0.0069758048899526415
+          "minimumCover": 0.006975841054363219
         }
       ]
     }

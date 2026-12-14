@@ -374,6 +374,13 @@ def portrait_normals(p,authored,tri,neck_distance,fit):
     u = abs(x)
     mask = ramp(.021,.055,z)*(1-ramp(.061,.071,u))
     mask *= ramp(.687,.696,y)*(1-ramp(.823,.834,y))
+    # Preserve the scalp normals. Include the edited pinna and the rear
+    # of the mandibular arch in the local reconstruction.
+    pinna = ramp(.075,.081,u)*(1-ramp(.094,.099,u))
+    pinna *= ramp(-.037,-.028,z)*(1-ramp(-.002,.007,z))
+    pinna *= ramp(.750,.764,y)*(1-ramp(.801,.814,y))
+    arch = ramp(.006,.034,z)*(1-ramp(.066,.075,u))*ramp(.680,.696,y)*(1-ramp(.735,.758,y))
+    mask = np.maximum.reduce((mask,pinna,arch))
     mask *= ramp(fit['skinHeight']+.0005,fit['skinHeight']+.006,neck_distance[unique])
     old = authored[unique].astype(float)
     # Suppress reversed slivers only while estimating the local tissue field.
@@ -387,6 +394,7 @@ def portrait_normals(p,authored,tri,neck_distance,fit):
     eye = ramp(.008,.016,u)*(1-ramp(.048,.057,u))*ramp(.786,.795,y)*(1-ramp(.808,.818,y))
     high = np.maximum.reduce((lip,nose,eye))
     radius = .0043-.0031*high+.00085*corner+.00062*nose+.00025*lip
+    radius *= 1-.52*pinna
     blend = .76-.26*high+.09*corner-.46*eye+.16*nose+.09*lip
     normal = unit(normal+(reference-normal)*eye[:,None])
     field = normal.copy()
@@ -402,6 +410,12 @@ def portrait_normals(p,authored,tri,neck_distance,fit):
     # Keep reconstructed normals in the hemisphere of the evaluated
     # angle-weighted surface, even on slivers inside the lip corners. Bound
     # the normal rotation, not any individual world-space component.
+    # Retain the measured plane changes across cheek, lid and chin. Avoid
+    # accentuating slivers on the inner lip or in tight nostril folds.
+    tissue = (1.-.71*lip)*(1.-.65*corner)*(1.-.7*nose)
+    reliability = ramp(.3,.86,dot(old,reference))
+    restore = mask*tissue*reliability*(.27+.09*eye)
+    field = unit(field+(reference-field)*restore[:,None])
     cosine = np.clip(dot(field,reference),-1,1)
     folded = 1-ramp(.15,.60,dot(reference,old))
     limit = np.radians(12+15*corner+5*lip+16*folded+5*nose)
@@ -626,6 +640,36 @@ for m in doc['meshes']:
         inverted = int(np.count_nonzero(np.sum(areas(final)*areas(points),axis=1)<0))
         assert not inverted, (m['name'],inverted)
         layers[label] = final-start
+        sys.path.insert(0,str(root/'scripts'))
+        from profile_v18 import layers_for, finish
+        source = final.copy()
+        radius = max(fit['skinHeight'],fit['blendHeight'])
+        protected = (distance<=radius)|(points[:,1]>=.828)
+        study_stats = {}
+        def study_layers():
+            yield from layers_for(art/'hinako-v18-fit.npz',source,normals_in,tri,distance)
+            # Use the actual Blender-evaluated coordinates after the first
+            # three layers, including their float32 interpolation.
+            yield '21  Submental arc and buccal volume',finish(final,tri,distance,1.25,1.15)
+        for label,displacement in study_layers():
+            start = final.copy()
+            key = obj.shape_key_add(name=label,from_mix=False)
+            key.data.foreach_set('co',blender_coord(points+displacement).ravel())
+            key.value=1.
+            bpy.context.view_layer.update()
+            obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices.foreach_get('co',coords.ravel())
+            final = coords[:,[0,2,1]]*[1,1,-1]
+            assert np.max(abs(final-start-displacement))<5.e-7
+            assert np.array_equal(final,final[first][index.ravel()])
+            assert np.array_equal(start[protected],final[protected])
+            inverted = int(np.count_nonzero(np.sum(areas(final)*areas(points),axis=1)<0))
+            assert not inverted, (m['name'],label,inverted)
+            layers[label] = final-start
+            length = np.linalg.norm(layers[label],axis=1)
+            assert .0001<length.max()<.012
+            study_stats[label] = dict(vertices=int((length>1e-7).sum()),peakMM=float(length.max()*1000))
+        movement = np.linalg.norm(final-source,axis=1)
+        assert np.all((distance-movement)[movement>0]>radius)
         delta = np.linalg.norm(final-points,axis=1)
         normals_in[:],normal_stats = portrait_normals(final,normals_in,tri,distance,fit)
     me.normals_split_custom_set_from_vertices(blender_coord(normals_in).tolist())
@@ -636,7 +680,7 @@ for m in doc['meshes']:
                        moved=int((delta>1e-7).sum()),maxDelta=float(delta.max()),inverted=inverted,
                        protectedNeckAndCrown=int(protected.sum()),protectedMaxDelta=float(delta[protected].max())))
     if contour_stats: report[-1].update(jawContour=contour_stats)
-    if edition>=18: report[-1]['portraitNormals']=normal_stats
+    if edition>=18: report[-1].update(portraitNormals=normal_stats,meshy=study_stats)
     print(report[-1])
     obj.hide_render = 'Low' in m['name']
     obj.hide_set(obj.hide_render)

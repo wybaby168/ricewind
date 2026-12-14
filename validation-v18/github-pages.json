@@ -1,6 +1,6 @@
 {
   "url": "https://wybaby168.github.io/ricewind/",
-  "commit": "47c1dd7feb00a6cad18bbe6c3ac1b3d1946c3acc",
+  "commit": "59a7e6cd93f07dd44f12f99d6edc8036bb1650f5",
   "runs": [
     {
       "profile": "mobile",
@@ -12,15 +12,21 @@
           "match": true
         },
         {
-          "name": "assets/ricewind-4c9769757a50.js",
+          "name": "assets/ricewind-534bcf3eb586.js",
           "status": 200,
-          "bytes": 2012929,
+          "bytes": 2013795,
           "match": true
         },
         {
-          "name": "assets/hair-ce7e1dd25bda.webp",
+          "name": "assets/fabric-2f25d1470809.webp",
           "status": 200,
-          "bytes": 37178,
+          "bytes": 102380,
+          "match": true
+        },
+        {
+          "name": "assets/bark-0fbc49b723d8.webp",
+          "status": 200,
+          "bytes": 131574,
           "match": true
         },
         {
@@ -30,15 +36,15 @@
           "match": true
         },
         {
-          "name": "assets/mountainPanorama-ecb0c8407143.webp",
+          "name": "assets/hair-6e4e3df5c474.bin",
           "status": 200,
-          "bytes": 488586,
+          "bytes": 177385,
           "match": true
         },
         {
-          "name": "assets/roof-fcbaa0c579a7.webp",
+          "name": "assets/wood-38c38818716f.webp",
           "status": 200,
-          "bytes": 83746,
+          "bytes": 78582,
           "match": true
         },
         {
@@ -54,27 +60,21 @@
           "match": true
         },
         {
-          "name": "assets/bark-0fbc49b723d8.webp",
+          "name": "assets/roof-fcbaa0c579a7.webp",
           "status": 200,
-          "bytes": 131574,
+          "bytes": 83746,
           "match": true
         },
         {
-          "name": "assets/hair-29e84b33e938.bin",
+          "name": "assets/mountainPanorama-ecb0c8407143.webp",
           "status": 200,
-          "bytes": 177123,
+          "bytes": 488586,
           "match": true
         },
         {
-          "name": "assets/wood-38c38818716f.webp",
+          "name": "assets/hair-ce7e1dd25bda.webp",
           "status": 200,
-          "bytes": 78582,
-          "match": true
-        },
-        {
-          "name": "assets/fabric-2f25d1470809.webp",
-          "status": 200,
-          "bytes": 102380,
+          "bytes": 37178,
           "match": true
         },
         {
@@ -84,24 +84,24 @@
           "match": true
         },
         {
-          "name": "assets/head-6b63ee3c274a.bin",
+          "name": "assets/head-dcfe60f5ec55.bin",
           "status": 200,
-          "bytes": 1959561,
+          "bytes": 1983115,
           "match": true
         }
       ],
       "errors": [],
-      "version": "18.2.0",
+      "version": "18.3.0",
       "moving": true,
       "quality": "medium",
       "ride": {
         "mode": "ride",
-        "x": 8.092035816035093,
+        "x": 8.09203362860888,
         "breaths": 2,
-        "bpm": 25.411760745807648,
+        "bpm": 25.411845453015932,
         "quality": "medium",
         "triangles": 775430,
-        "speed": 2.984501123809146
+        "speed": 2.9845007121825984
       },
       "wave": {
         "audible": true,
@@ -118,14 +118,14 @@
       "hair": {
         "audible": true,
         "voice": false,
-        "seconds": 3.3720000000000008,
-        "elapsed": 1.8498999999999661,
+        "seconds": 3.372,
+        "elapsed": 1.8499999999999712,
         "gesture": "hair",
         "shot": "hair",
         "mouth": 0.14,
         "tongue": 0.34,
         "wave": 0,
-        "contact": 0.7130897667249595
+        "contact": 0.7151973693406465
       }
     },
     {
@@ -138,9 +138,21 @@
           "match": true
         },
         {
-          "name": "assets/ricewind-4c9769757a50.js",
+          "name": "assets/ricewind-534bcf3eb586.js",
           "status": 200,
-          "bytes": 2012929,
+          "bytes": 2013795,
+          "match": true
+        },
+        {
+          "name": "assets/hair-6e4e3df5c474.bin",
+          "status": 200,
+          "bytes": 177385,
+          "match": true
+        },
+        {
+          "name": "assets/fabric-2f25d1470809.webp",
+          "status": 200,
+          "bytes": 102380,
           "match": true
         },
         {
@@ -150,21 +162,9 @@
           "match": true
         },
         {
-          "name": "assets/roof-fcbaa0c579a7.webp",
-          "status": 200,
-          "bytes": 83746,
-          "match": true
-        },
-        {
           "name": "assets/bark-0fbc49b723d8.webp",
           "status": 200,
           "bytes": 131574,
-          "match": true
-        },
-        {
-          "name": "assets/hair-ce7e1dd25bda.webp",
-          "status": 200,
-          "bytes": 37178,
           "match": true
         },
         {
@@ -174,9 +174,9 @@
           "match": true
         },
         {
-          "name": "assets/hair-29e84b33e938.bin",
+          "name": "assets/roof-fcbaa0c579a7.webp",
           "status": 200,
-          "bytes": 177123,
+          "bytes": 83746,
           "match": true
         },
         {
@@ -186,15 +186,15 @@
           "match": true
         },
         {
-          "name": "assets/oral-2423e8b4df55.bin",
+          "name": "assets/hair-ce7e1dd25bda.webp",
           "status": 200,
-          "bytes": 359022,
+          "bytes": 37178,
           "match": true
         },
         {
-          "name": "assets/fabric-2f25d1470809.webp",
+          "name": "assets/oral-2423e8b4df55.bin",
           "status": 200,
-          "bytes": 102380,
+          "bytes": 359022,
           "match": true
         },
         {
@@ -210,53 +210,53 @@
           "match": true
         },
         {
-          "name": "assets/head-9277fec6271a.bin",
+          "name": "assets/head-35dde13793ea.bin",
           "status": 200,
-          "bytes": 4480800,
+          "bytes": 4510949,
           "match": true
         }
       ],
       "errors": [],
-      "version": "18.2.0",
+      "version": "18.3.0",
       "moving": true,
       "quality": "high",
       "ride": {
         "mode": "ride",
-        "x": 8.443914753969114,
+        "x": 8.963266394101678,
         "breaths": 2,
-        "bpm": 25.539919579327147,
+        "bpm": 25.6957846074866,
         "quality": "high",
-        "triangles": 3057142,
-        "speed": 3.0601355615711494
+        "triangles": 3051152,
+        "speed": 3.1643514402829798
       },
       "wave": {
         "audible": true,
         "voice": true,
-        "seconds": 0.2466666666666661,
-        "elapsed": 0.6666666666666661,
+        "seconds": 0.2520000000000006,
+        "elapsed": 0.6720000000000006,
         "gesture": "greet",
         "shot": "greet",
-        "mouth": 0.6950214061600608,
-        "tongue": 0.3332290661581372,
-        "wave": 0.7220346793552803,
+        "mouth": 0.7351440329218155,
+        "tongue": 0.3609327846364916,
+        "wave": 0.7295613425925934,
         "contact": 0
       },
       "hair": {
         "audible": true,
         "voice": false,
         "seconds": 3.372,
-        "elapsed": 1.8498999999999821,
+        "elapsed": 1.849999999999989,
         "gesture": "hair",
         "shot": "hair",
         "mouth": 0.14,
         "tongue": 0.34,
         "wave": 0,
-        "contact": 0.7063562671594389
+        "contact": 0.7587737149530978
       },
       "download": {
         "filename": "ricewind.html",
-        "bytes": 14878989,
-        "sha256": "3e87839d18f0af6d74ca7d3ae644dbe5f136e4b3ef4e6306686dca5e695f73bf",
+        "bytes": 14920407,
+        "sha256": "8d00bd9f736d6f0fcf16d02b899e4f891170ce8ada78c73b2ee99c8c1c24b691",
         "match": true
       }
     }

@@ -18,13 +18,19 @@
 
 <br clear="right">
 
-## 阳菜子 · V18.2
+## 阳菜子 · V18.3
+
+[![圆脸设定、V18.2 和 V18.3 的下颌与侧脸](art/hinako-v18-jaw.jpg)](art/hinako-v18-jaw.jpg)
+
+V18.2 的侧脸下巴向后缩，颏下曲线几乎直接连到脖子。对照圆脸设定，用 Meshy 7.5 生成头颈、面部、耳廓和短发四组参考曲面，再在 Blender 里调整下巴前突、下颌转折和面颊起伏。侧脸截图中下巴前缘的平均位置偏差从 19.22 像素降到 0.32 像素，底部从 8.55 像素降到 1.29 像素。测量范围见[轮廓记录](validation-v18/portrait/jaw.json)。
+
+[分部模型预览](art/hinako-v18-parts.png)　·　[可编辑形态键说明](START_HERE_中文.md)　·　[上版对照](https://github.com/wybaby168/ricewind/tree/v18.2.0)
 
 [![上排是圆脸三视图，下排是游戏角色的三维正交视图](art/hinako-v18-comparison.jpg)](art/hinako-v18-comparison.jpg)
 
 [![设定、调整前、调整后，三张正脸使用相同头宽](art/hinako-v18-proportions.jpg)](art/hinako-v18-proportions.jpg)
 
-把两耳外缘对齐后，原来的双眼间距和眼宽都偏小。这次重画了上下眼睑轮廓，略微拉开两眼，扩大眼角之间的开口。眉毛、鼻翼与唇色跟着新的五官位置重新投射。可查看[眼周放大图](art/hinako-v18-round-eyes.jpg)及[尺寸记录](validation-v18/portrait/proportions.json)。
+保留上版按两耳外缘校正的双眼间距、眼睑开口和唇线，随新曲面重烘焙皮肤和局部遮蔽。可查看[眼周放大图](art/hinako-v18-round-eyes.jpg)及[尺寸记录](validation-v18/portrait/proportions.json)。
 
 对照[日常发型](art/hinako-v18-design.png)和[收起刘海的转面图](art/hinako-v18-anatomy.png)，重梳了刘海、鬓角和发尾。正面能看到下眼睑贴着眼球移动，转到侧面能看到发夹下方的头发绕向耳后。
 
@@ -65,10 +71,10 @@
 
 [![V14 与 V15 日落对照](art/hinako-v15-light.jpg)](art/hinako-v15-light.jpg)
 
-| 文件合计 | V17 | V18.2 |
+| 文件合计 | V17 | V18.3 |
 | --- | ---: | ---: |
-| 手机网页首载 | 8.03 MB | 8.17 MB |
-| 完整离线 HTML | 14.21 MB | 14.88 MB |
+| 手机网页首载 | 8.03 MB | 8.19 MB |
+| 完整离线 HTML | 14.21 MB | 14.92 MB |
 
 网页加载发根、发束范围和 Blender 引导曲线，再按距离生成 503 束或 146 束头发。压缩前后两档共十个模块的渲染数据完全一致。桌面和移动版分别使用不同尺寸的纹理。首载为浏览器选择的文件总大小，实际网络流量受缓存和传输压缩影响。
 

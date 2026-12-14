@@ -1,11 +1,11 @@
 {
-  "version": "18.2.0",
+  "version": "18.3.0",
   "passed": true,
   "hostBytes": 43724,
-  "indexSHA256": "7eddb46d2a5c9cd49966eeefa9194ca3bb41dc753734cdffae64feb7758bc13a",
+  "indexSHA256": "c43c0116690bcd6484c9a86fc9bac23dbdd80bf3287cfc541e3d18c44db60770",
   "profiles": {
     "desktop": {
-      "bytes": 11673942,
+      "bytes": 11705219,
       "models": {
         "rig": {
           "sourceSHA256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
@@ -22,7 +22,7 @@
           "preservedViews": 635
         },
         "head": {
-          "sourceSHA256": "02bf2d5affadb3d219c2f0a9d31c781918d2477652d7ad7867e7a8015af5905d",
+          "sourceSHA256": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
           "imageSizes": [
             [
               2048,
@@ -40,7 +40,7 @@
           "preservedViews": 8
         },
         "hair": {
-          "sourceSHA256": "91b2527bca5aca8274d10752cbe6bdb914443e6bba4ee0111e0b356932cab183",
+          "sourceSHA256": "d20f6ac2aafb18125a76d059d2a698b37f315cb634afec1f6ef7e03757fcc4a1",
           "preservedViews": 20,
           "guideBounds": 8,
           "guideCount": 73
@@ -58,7 +58,7 @@
       }
     },
     "mobile": {
-      "bytes": 8169789,
+      "bytes": 8194471,
       "models": {
         "rig": {
           "sourceSHA256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
@@ -75,7 +75,7 @@
           "preservedViews": 635
         },
         "head": {
-          "sourceSHA256": "02bf2d5affadb3d219c2f0a9d31c781918d2477652d7ad7867e7a8015af5905d",
+          "sourceSHA256": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
           "imageSizes": [
             [
               1536,
@@ -93,7 +93,7 @@
           "preservedViews": 8
         },
         "hair": {
-          "sourceSHA256": "91b2527bca5aca8274d10752cbe6bdb914443e6bba4ee0111e0b356932cab183",
+          "sourceSHA256": "d20f6ac2aafb18125a76d059d2a698b37f315cb634afec1f6ef7e03757fcc4a1",
           "preservedViews": 20,
           "guideBounds": 8,
           "guideCount": 73
@@ -112,8 +112,8 @@
     }
   },
   "offline": {
-    "bytes": 14878989,
-    "sha256": "3e87839d18f0af6d74ca7d3ae644dbe5f136e4b3ef4e6306686dca5e695f73bf"
+    "bytes": 14920407,
+    "sha256": "8d00bd9f736d6f0fcf16d02b899e4f891170ce8ada78c73b2ee99c8c1c24b691"
   },
   "sourceModules": 21,
   "audio": {
@@ -127,9 +127,9 @@
     }
   },
   "artifacts": {
-    "./assets/ricewind-4c9769757a50.js": {
-      "bytes": 2012929,
-      "sha256": "4c9769757a5096635733d6bc11ba487a6cd73603d0836927615a522c178e90ee"
+    "./assets/ricewind-534bcf3eb586.js": {
+      "bytes": 2013795,
+      "sha256": "534bcf3eb58617fd22901e95b35e496502abaf753915c3c7df817917c361a42b"
     },
     "./assets/bark-0fbc49b723d8.webp": {
       "bytes": 131574,
@@ -167,13 +167,13 @@
       "bytes": 3424486,
       "sha256": "70b43f9f0dc7ef3e0279e9c902719e1ab7a2a75ac2957c26200c1678843576bd"
     },
-    "./assets/head-9277fec6271a.bin": {
-      "bytes": 4480800,
-      "sha256": "9277fec6271a58cc2b6eafa25b2cd04f55c570df5cc28b10da63784a0e564749"
+    "./assets/head-35dde13793ea.bin": {
+      "bytes": 4510949,
+      "sha256": "35dde13793eaeee30fbcc84b176dc18198a63b3209bb4ac278f363194a88f880"
     },
-    "./assets/hair-29e84b33e938.bin": {
-      "bytes": 177123,
-      "sha256": "29e84b33e938b000c1bc18e98773c68f90474e4cf45db37a5cc0541e9b08e12c"
+    "./assets/hair-6e4e3df5c474.bin": {
+      "bytes": 177385,
+      "sha256": "6e4e3df5c474dc5f575236ccab4c57cd0dbdbd3b280a0b7168bedf191ea2ad1e"
     },
     "./assets/oral-2423e8b4df55.bin": {
       "bytes": 359022,
@@ -183,9 +183,9 @@
       "bytes": 2441572,
       "sha256": "a1cea00d94b0f7abf04197ebfce97bf9487876d25ff8a2eb9e68abdab718c8d6"
     },
-    "./assets/head-6b63ee3c274a.bin": {
-      "bytes": 1959561,
-      "sha256": "6b63ee3c274a2970275b755b4c6a24232c1f882c33ff145bedeff1b98ea1fc30"
+    "./assets/head-dcfe60f5ec55.bin": {
+      "bytes": 1983115,
+      "sha256": "dcfe60f5ec55be11904486eeea44b47540b13333df7931c01a5e3819755df08b"
     }
   }
 }

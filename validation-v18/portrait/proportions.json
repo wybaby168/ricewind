@@ -75,8 +75,53 @@
         "src/assets/hinako-head-v18.glb": "02bf2d5affadb3d219c2f0a9d31c781918d2477652d7ad7867e7a8015af5905d"
       },
       "captures": {
-        "front.png": "6be8ccec8fa769b97ac2a91fe53ff47b817bca400c3e032072d0ae05bbfdb611",
-        "open.png": "a844767d6115cd7a6632832d29054e4875539d8161bb81ecf2c1d2f35a5447b7"
+        "front-18.2.png": "6be8ccec8fa769b97ac2a91fe53ff47b817bca400c3e032072d0ae05bbfdb611",
+        "turn-18.2.png": "58b7ee8d34a606e54fbe0f3e91d80633c67bfd0f8610bac8bf3b67487f09ed3e",
+        "profile-18.2.png": "8edd9b63cdd4af02e5bfa40678754f2b49f1cbb61bc3b43671586034af7d2a58",
+        "open-18.2.png": "a844767d6115cd7a6632832d29054e4875539d8161bb81ecf2c1d2f35a5447b7"
+      }
+    },
+    "18.3": {
+      "ruler": "Full skin width across both ears, excluding hair",
+      "widthPx": 357,
+      "widthMm": 201.05,
+      "pxPerUnit": 1775.68,
+      "eyeWidthsPx": [
+        63.75,
+        63.21
+      ],
+      "outerCanthiPx": 190,
+      "irisDiametersPx": [
+        26.74,
+        26.74
+      ],
+      "lipWidthPx": 111.87,
+      "frontEyeSeparation": 120.93,
+      "sourceSHA256": {
+        "src/assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+        "src/assets/hinako-head-v18.glb": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
+        "src/assets/hinako-bob-v18.glb": "d20f6ac2aafb18125a76d059d2a698b37f315cb634afec1f6ef7e03757fcc4a1",
+        "src/assets/hinako-oral.glb": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31",
+        "art/hinako-v18-design.png": "fcf98aa9658706fce6d1bbafe982008b7123b4b685f3928111a3fed9c383d5d6",
+        "art/hinako-v18-anatomy.png": "ec496fe04190606dd632af2ad14cedef5b37ac40bc6584c838711beec1efcf36",
+        "src/main.js": "997cc34a3d224c153f4fd7129beb880f352a738c104760cb22d8d7ef0315cf15",
+        "src/meshy-appearance.js": "6ad98a195d8e59b64607e6f1f692ce7cc013d16204cc65ed1c24a7f0b1560f20",
+        "src/hair-material.js": "195ea29fa55f3baac8f54816fe4e7914920ffe236b3e642f112bcee0f48be651",
+        "src/hair-modules.js": "80d03ab285bd1b033808669c2d5dc09b38e1778413149ecf9d12431489733762",
+        "src/meshy-head.js": "d5718ac1445f52b6bbe4306feba0bada8c20154fca9f1fc391649aac04b7e307",
+        "src/facial-landmarks.js": "156c5b8129b083f0609bc987970c7e2e4de857445311c48b62d60f687c0c3248",
+        "src/meshy-mouth.js": "69ca0ec0e4faf0c957a388bda85728cfc69f8aa4da8fcfadb53e091126c3488e",
+        "src/eye-parts.js": "12f77afdc5525761773167c5e4b0840fa940a54fa257ca1846fa8aa535170797",
+        "src/facial-rig.js": "f4344deb0af9e9adec9f45d906d2c119429936acc3371e46f656509f6ae1895a",
+        "src/secondary-motion.js": "a8f2dad2dd04248d689d7e1267dcaf30fac3574a64793a78a660f260ac9db237",
+        "src/meshy-character.js": "79761cc75bdfc5638a82a0e14460003d01f40f5b481456925e0ab825667468c7",
+        "src/rider.js": "1643158eb01daf04384b9e03693d06cee0d38ad58f10ef5e1edc7510b9ba8ff0"
+      },
+      "captures": {
+        "front.png": "c55eba438dd13346d04dbe74260b163e9fee68ecf8b08c5d43a51b1d0b7b547b",
+        "turn.png": "e95473d300e7702fd48f04e483df123a9e602729989749d071ef720c6a37695a",
+        "profile.png": "003f34f909584828b07f4a640187aaf92ce79ff6977098142209d9d980a9a405",
+        "open.png": "28836b779eb5244fd647b45d8b2a7ada8b8777c25cbfb0c5cec04f828fddb925"
       }
     }
   }

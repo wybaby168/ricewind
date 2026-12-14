@@ -1,4 +1,4 @@
-# 稻风 V18.2 · 开发与模型制作
+# 稻风 V18.3 · 开发与模型制作
 
 游玩入口和按键见 [README](README.md)。构建后的文件已随项目提供。改动网页源码时需要重新构建，游戏本身无需安装 Blender、Python 或连接 Meshy。
 
@@ -56,7 +56,7 @@ ffmpeg -i work/audio-film/play.webm -vf 'fps=30,format=yuv420p' -c:v libx264 -cr
 打开 [art/hinako-v18.blend](art/hinako-v18.blend)。工程在 Blender 5.2.1 LTS 下制作，贴图已打包。可以按 F12 检查 Cycles 灯光下的中性头部。游戏自定义的眼睛、皮肤与发丝着色以 WebGL 实际画面为准。
 
 - 集合 01 是游戏中性姿态导出的 18 个独立部件。可以单独选中 `Hair_Clip`、`Hair_Fringe`、`Skin_And_Neck`、左右眼等。
-- 集合 02 默认隐藏。隐藏集合 01 和 04，再启用 02，单独查看高模或低模并聚焦所选对象。每档均含 Basis 和 17 个形态键。集合 02 使用角色原始坐标，集合 01 使用头骨局部坐标。
+- 集合 02 默认隐藏。隐藏集合 01 和 04，再启用 02，单独查看高模或低模并聚焦所选对象。每档均含 Basis 和 21 个形态键。集合 02 使用角色原始坐标，集合 01 使用头骨局部坐标。
 - 集合 03 是相机与人像灯光。静态模型不含骑行骨骼、眨眼或风动。角色运动由游戏代码与 `hinako-game.glb` 共同驱动。
 - 集合 04 的 2,019 条细发曲线供 Cycles 近景渲染。修改发束时先隐藏此集合，使用集合 01 中四组发片的 `Sweep` 和 `Lift` 形态键调整梳理方向和蓬松度。细发曲线根据中性姿态生成，修改发型后需要重新梳理。
 
@@ -65,6 +65,12 @@ ffmpeg -i work/audio-film/play.webm -vf 'fps=30,format=yuv420p' -c:v libx264 -cr
 - 集合 06 保留[V17 圆脸设定](art/hinako-v17-design.png)。07 和 08 是 V18 的[日常发型](art/hinako-v18-design.png)与[无遮挡参照](art/hinako-v18-anatomy.png)。按数字键盘 1，单独打开 07 或 08，开启叠加层即可查看正面。按数字键盘 3 并单独开启 09 查看正侧面。用正面两耳外缘的宽度统一比例，设定图与游戏模型都不按瞳距单独放缩。三个视角之间仍会有绘制偏差。
 
 第 10 至 13 键调整下巴、下脸颊、鼻翼、唇线与人中。第 14 键保护极窄的三角面，第 15 键处理下颌弧度。第 16 键调节脸颊、鼻翼和上唇过渡。第 17 键控制上睑褶与下睑的轻微隆起。把该键从 1 拖到 0，可以查看眼周起伏的变化。两档几何都保留颈部接合与发根位置。
+
+第 18 键调整颏部与下颌弧线，第 19 键控制颧部与鼻翼起伏，第 20 键控制耳轮和耳甲腔。第 21 键调节颏下弧线和脸颊饱满度。近景与远景都可将形态键从 1 调到 0，检查与原造型的差异。调整后的游戏资产通过现有眼球、眼睑、口腔与头颈绑定驱动。发束按 72 个方位、56 个高度的短发轮廓调整，保留根部和贴近眼睑的碎发。
+
+[Meshy 7.5 来源记录](art/hinako-v18-meshy.json)列出四份原始 GLB 的 SHA-256、面数与采样字段。项目已包含 [拟合数据](art/hinako-v18-fit.npz)。常规重建从这份数据开始，无需调用生成服务。使用原始高模核对时，把 `anatomy.glb`、`face.glb`、`ear.glb` 和 `design.glb` 放在同一个目录，用安装了 NumPy 的 Python 3.11 或更新版本执行 `python3 scripts/sample-v18-meshy.py 目录路径`，会重新写入采样数据和来源记录。使用 `blender -b --factory-startup --python-exit-code 1 -P scripts/parts-v18.py -- 目录路径` 可生成四个独立的展示曲面，分体展示仅供造型检查。
+
+[正交对比](validation-v18/review.html#mandible)采用同样的机位。安装 Pillow 后执行 `python3 tests/v18-jaw-profile.py` 可核对当前版本的[轮廓记录](validation-v18/portrait/jaw.json)。测试使用已保存的截图摘要，避免混入旧版。
 
 眼睛的开口边界取自 `src/facial-landmarks.js`。用 `node tests/v18-eye-contour.mjs` 检查眼裂高宽比、上睑顶点和眼尾弧度，再看[同头宽特写](art/hinako-v18-round-eyes.jpg)。用 `node tests/v17-portrait.mjs` 获取[比例记录](validation-v18/portrait/camera.json)。正面先把头宽定为 357 像素，再独立检查眼球中心距、睑裂宽度、两外眼角间距、虹膜直径与唇线宽度。改变开口或眼球后应重新执行 `npm run verify:character`，检查两档模型的眼眶遮挡和闭眼。
 
