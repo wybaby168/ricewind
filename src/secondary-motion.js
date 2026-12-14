@@ -225,13 +225,73 @@
           position:new Float64Array(4),velocity:new Float64Array(4),wave:0,sin:0,cos:1,ripple:0};
       });
       const guides=records.filter(r=>r.hairPhase);
+      // Distal bones stop before the fingertip surface. Sample their actual
+      // skinned pads, keeping vertex indices only, never a second hand mesh.
+      const pads=[],brushCentre=V(),candidate=V(),toHair=M(),bodyToHair=M();
+      const brush=stats.brush={weight:0,gapMetres:null};
+      let brushVelocity=0;
+      if(guides.length)for(const r of records){
+        const {skinIndex,skinWeight}=r.geometry.attributes;
+        if(!skinWeight||!r.mesh.skeleton||r.mesh.userData.hinakoMeshyHead)continue;
+        const byJoint=r.mesh.skeleton.bones.map(b=>/LeftHand(Index|Middle|Ring|Thumb)3$/.test(b.name)?{mesh:r.mesh,ids:[],point:V()}:null);
+        if(!byJoint.some(Boolean))continue;
+        for(let i=0;i<skinIndex.count;i++)for(let j=0;j<4;j++){
+          const pad=byJoint[skinIndex.getComponent(i,j)];
+          if(pad&&skinWeight.getComponent(i,j)>.42){pad.ids.push(i);break;}
+        }
+        for(const pad of byJoint)if(pad?.ids.length)pads.push(pad);
+      }
+      function brushContact(dt,frame,weight){
+        brush.gapMetres=null;
+        let pressure=0;
+        if(weight>.82&&pads.length){
+          // Both the fingertips and the strands are in head bind space.
+          // A gesture alone cannot bend the hair when the hand misses.
+          toHair.multiplyMatrices(frame,actorInverse);
+          for(const pad of pads){
+            bodyToHair.multiplyMatrices(toHair,pad.mesh.matrixWorld);
+            pad.point.x=Infinity;
+            for(const i of pad.ids){
+              pad.mesh.getVertexPosition(i,candidate).applyMatrix4(bodyToHair);
+              if(candidate.x<pad.point.x)pad.point.copy(candidate);
+            }
+          }
+          let gapSq=Infinity,closest=null;
+          for(const r of guides){
+            if(!r.visibleNow||!['fringe','side-right'].includes(r.mesh.userData.hinakoHairModule))continue;
+            const a=r.geometry.attributes.position.array;
+            for(const pad of pads){
+              const p=pad.point;
+              for(let k=0;k<r.active.length;k++){
+                const j=r.active[k]*3,dx=a[j]-p.x;
+                if(dx*dx>gapSq)continue;
+                const dy=a[j+1]-p.y,dz=a[j+2]-p.z,d=dx*dx+dy*dy+dz*dz;
+                if(d<gapSq){gapSq=d;closest=p;}
+              }
+            }
+          }
+          if(closest){
+            brush.gapMetres=Math.sqrt(gapSq)*scale;
+            // Pad samples lie just behind the skinned surface. Allow for
+            // the space between guide rows before the fingers disengage.
+            pressure=1-smooth(.0048,.0085,brush.gapMetres);
+            if(pressure>0)brushCentre.lerp(closest,brush.weight>.01?1-Math.exp(-dt*24):1);
+          }
+        }
+        const count=Math.ceil(dt*120),step=dt/count;
+        for(let i=0;i<count;i++){
+          brushVelocity+=step*(420*(pressure-brush.weight)-21*brushVelocity);
+          brush.weight+=step*brushVelocity;
+        }
+        if(!pressure&&Math.abs(brush.weight)+Math.abs(brushVelocity)<.001)brush.weight=brushVelocity=0;
+      }
       const air=V(),forward=V(),head=V(),drive=new Float64Array(4);
       let lastYaw=0,lastY=0,tracked=false,scale=1;
       function reset(){
-        tracked=false;
+        tracked=false;brush.weight=brushVelocity=0;brush.gapMetres=null;
         for(const m of modes){m.position.fill(0);m.velocity.fill(0);m.wave=m.sin=m.ripple=0;m.cos=1;}
       }
-      function update(step,flow){
+      function update(step,flow,state){
         let record;
         for(const candidate of guides)if(candidate.visibleNow){record=candidate;break;}
         if(!record||step<=0){if(!record)tracked=false;return;}
@@ -241,6 +301,7 @@
         // turning in world space, so the hair lags both glances and steering.
         forward.set(0,0,1).transformDirection(frame).transformDirection(actor.matrixWorld);
         air.set(flow.x,0,flow.z).transformDirection(frame.invert()).multiplyScalar(flow.speed);
+        brushContact(step,frame,state.hairGestureWeight);
         const yaw=Math.atan2(forward.x,forward.z);
         const y=head.setFromMatrixPosition(bones.head.matrixWorld).applyMatrix4(actorInverse).y;
         const turn=yaw-lastYaw;
@@ -277,9 +338,19 @@
           // Headwind sweeps the fringe outward and lifts the free ends.
           const inward=Math.max(0,-(p[0]*rx+p[1]*rz));
           const twist=p[2]+wave+.65*inward*rows[k+8];
-          const x=p[0]+twist*rz+inward*rx*.92;
-          const z=p[1]-twist*rx+inward*rz*.92;
-          const y=p[3]+.26*inward+.15*m.ripple+.83*lift;
+          let x=p[0]+twist*rz+inward*rx*.92;
+          let z=p[1]-twist*rx+inward*rz*.92;
+          let y=p[3]+.26*inward+.15*m.ripple+.83*lift;
+          if(brush.weight&&rx>0){
+            // Carry the stroke down the length of the lock below contact.
+            // Release follows the same spring, including its small rebound.
+            const j=3*((first+last)>>1);
+            const dx=(base[j]-brushCentre.x)*scale,dy=(base[j+1]-brushCentre.y)*scale,dz=(base[j+2]-brushCentre.z)*scale;
+            const radiusSq=dx*dx+dz*dz+dy*dy*(dy<0?.19:1);
+            const load=brush.weight*(1-smooth(.00035,.0072,radiusSq));
+            const free=1-clamp(load*1.5);
+            x=x*free-.72*load;y=y*free+2.8*load;z=z*free-3.7*load;
+          }
           // A smooth saturation leaves room to flutter even at riding speed.
           // The original measured mesh-space collision budget remains absolute.
           const magSq=x*x+y*y+z*z,gain=.995*flex/Math.sqrt(1+magSq*flex*flex);
@@ -345,13 +416,17 @@
       const t=flow.time+=step;
       const direction=finite(state.windDirection,.8)-finite(state.heading);
       const breeze=clamp(finite(state.windSpeed,2.4),0,30);
+      // The world supplies windSpeed after applying its gust and shelter.
+      // Standalone pose evaluators can still pass a steady ambient speed.
+      const shared=Number.isFinite(state.windGust);
       const pulse=.54*Math.sin(t*1.47)+.30*Math.sin(t*2.63+1.4)+.16*Math.sin(t*4.19-.8);
-      const gust=flow.gust=.58+.91*smooth(-.72,.78,pulse);
+      flow.gust=shared?state.windGust:.58+.91*smooth(-.72,.78,pulse);
+      const ambient=shared?breeze:breeze*flow.gust;
       // World wind points toward +Z at zero heading. A forward rider
       // subtracts her velocity from it, including in still air indoors.
       const alpha=1-Math.exp(-step*11);
-      flow.x=mix(flow.x,Math.sin(direction)*breeze*gust,alpha);
-      flow.z=mix(flow.z,Math.cos(direction)*breeze*gust-speed,alpha);
+      flow.x=mix(flow.x,Math.sin(direction)*ambient,alpha);
+      flow.z=mix(flow.z,Math.cos(direction)*ambient-speed,alpha);
       const air=flow.speed=Math.hypot(flow.x,flow.z),unit=1/Math.max(.001,air);
       flow.windX=flow.x*unit;flow.windZ=flow.z*unit;
       flow.strength=clamp(air/6,0,1.8);

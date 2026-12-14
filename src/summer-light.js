@@ -110,8 +110,7 @@ window.createSummerLight=function(T,{mobile,env,world,scene,renderer,sun,ambient
   env.cloudCover=cloud;env.fogLevel=fog;
   env.sunDirection.set(along*.93,h+.207*(1-Math.exp(-8*Math.abs(h)))*(1-h)*day,.23-1.06*h).normalize();
   u.night.value=night;u.time.value=time;u.cloud.value=cloud;u.warmth.value=peach;
-  u.skyMotion.value.x+=dt*env.wind*Math.sin(env.windDirection)*.003;
-  u.skyMotion.value.y+=dt*env.wind*Math.cos(env.windDirection)*.003;
+  u.skyMotion.value.copy(env.windTravel).multiplyScalar(.003);
   u.zenith.value.set('#429ed8').lerp(C.set('#a8bed0'),1-clear).lerp(C.set('#6878ad'),peach).lerp(C.set('#102344'),night);
   env.horizonColor.set('#bedff5').lerp(C.set('#d1dddf'),1-clear).lerp(C.set('#ffab62'),peach).multiplyScalar(1.26).lerp(C.set('#365582'),night);
   u.disk.value.set('#fff5cd').lerp(C.set('#ffad53'),peach);

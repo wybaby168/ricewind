@@ -16,7 +16,8 @@ src, art = root/'src/assets', root/'art'
 # its skin maps. Keep its snapshots separate from the original V13 master.
 # V15 uses the same baked face and groom. Its evaluated neutral assembly
 # includes the new mouth lining and must not overwrite the earlier study.
-edition = 15 if '--v15' in sys.argv else 14 if '--v14' in sys.argv else 13
+edition = 16 if '--v16' in sys.argv else 15 if '--v15' in sys.argv else 14 if '--v14' in sys.argv else 13
+face_version = 16 if edition >= 16 else 13
 groom_version = min(edition,14)
 evidence = root/f'validation-v{edition}'
 evidence.mkdir(exist_ok=True)
@@ -111,6 +112,21 @@ def sculpt(p):
         dy=-.00265*brush(.022,.704,.020,.014)+.00073*brush(.032,.746,.013,.009),
         dz=.00078*brush(.009,.726,.017,.0055)+.00080*brush(.010,.740,.010,.005)
           -.00023*brush(.030,.740,.006,.007)+.0013*brush(0,.704,.025,.012))
+    if edition >= 16:
+        # The scan was captured with compressed corners. Release the dimple
+        # and redistribute the outer cheek bulge over the resting jaw. Work
+        # in world units on both LODs. Keep lip contact, the alae and scalp.
+        mask = ramp(.073,.085,z)*ramp(.704,.723,y)*(1-ramp(.753,.766,y))
+        mask *= ramp(.012,.023,u)*(1-ramp(.047,.058,u))
+        mask *= np.maximum(ramp(.0006,.0048,lip),ramp(.021,.033,u))
+        corner = brush(.031,.737,.0076,.0072)
+        fold = brush(.031,.745,.009,.009)
+        slope = brush(.040,.738,.007,.011)
+        cushion = brush(.028,.728,.014,.012)
+        dz = .00246*corner+.0010*fold-.00061*slope+.00061*cushion
+        dy = -.00175*brush(.031,.741,.016,.012)
+        layers['09  Relaxed cheeks and lip corners'] = np.stack((
+            -.021*x*mask*corner,mask*dy,mask*dz),axis=1)
     return layers
 
 def blender_coord(xyz):
@@ -125,6 +141,36 @@ def normals(p,norm):
     n = np.linalg.solve(jac.transpose(0,2,1),norm[...,None])[:,:,0]
     n /= np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-15)
     return n
+
+def relaxed_normals(p,n):
+    # Smooth the scan's baked split normals in a 3D neighbourhood. A welded
+    # sample has one vote even at UV seams. Preserve lip roll, the closure
+    # line and the sharper contour of the nose; never reach across the mouth.
+    u,y,z = abs(p[:,0]-.0016),p[:,1],p[:,2]
+    path = np.array(land['mouth'])
+    edge = y-np.interp(p[:,0],path[:,0],path[:,1])
+    distance = abs(edge)
+    region = ramp(.065,.084,z)*ramp(.706,.723,y)*(1-ramp(.748,.757,y))
+    fade = ramp(.014,.027,u)*(1-ramp(.035,.046,u))
+    rim = ramp(.0012,.0052,distance)*(1-ramp(.009,.016,distance))
+    mask = region*np.maximum(.997*fade,.74*rim)
+    ids = np.flatnonzero(mask>.001)
+    samples = np.flatnonzero((z>.059)&(u<.06)&(y>.693)&(y<.771)&(n[:,2]>.07))
+    samples = samples[np.unique(p[samples],axis=0,return_index=True)[1]]
+    q,ns = p[samples],n[samples]
+    result = n.copy()
+    for i in ids:
+        sigma = .002+.00385*fade[i]
+        d = q-p[i]
+        r2 = (d[:,0]**2+d[:,1]**2+.28*d[:,2]**2)/sigma**2
+        active = r2<9.
+        # At the central vermilion retain its two independent surfaces.
+        if u[i]<.021: active &= edge[samples]*edge[i]>=0
+        if not np.any(active): continue
+        v = np.exp(-.5*r2[active]) @ ns[active]
+        normal = n[i]*(1-mask[i])+mask[i]*v/max(np.linalg.norm(v),1e-8)
+        result[i] = normal/max(np.linalg.norm(normal),1e-8)
+    return result
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -196,7 +242,7 @@ for m in doc['meshes']:
             for j,g in zip(ids,gradient):
                 corrected[(points==points[j]).all(axis=1)] += step*g
     if not np.array_equal(corrected,final):
-        key = obj.shape_key_add(name='09  Triangle guards',from_mix=False)
+        key = obj.shape_key_add(name=f'{len(layers)+1:02d}  Triangle guards',from_mix=False)
         key.data.foreach_set('co',blender_coord(points+corrected-final).ravel())
         key.value=1.
         bpy.context.view_layer.update()
@@ -210,26 +256,27 @@ for m in doc['meshes']:
     _,first,index = np.unique(points,axis=0,return_index=True,return_inverse=True)
     assert np.array_equal(final,final[first][index.ravel()])
     surface_normals = normals(points,normals_in.copy())
+    if edition>=16: surface_normals=relaxed_normals(final,surface_normals)
     normals_in[delta>0] = surface_normals[delta>0]
     me.normals_split_custom_set_from_vertices(blender_coord(normals_in).tolist())
     base[:] = final
     doc['accessors'][att['POSITION']].update(min=final.min(axis=0).tolist(),max=final.max(axis=0).tolist())
-    m.setdefault('extras',{})['hinakoRefinementVersion']=13
+    m.setdefault('extras',{})['hinakoRefinementVersion']=face_version
     report.append(dict(mesh=m['name'],vertices=len(points),triangles=len(tri),shapeKeys=[k.name for k in me.shape_keys.key_blocks][1:],
                        moved=int((delta>1e-7).sum()),maxDelta=float(delta.max()),inverted=inverted,
                        protectedNeckAndCrown=int(protected.sum()),protectedMaxDelta=float(delta[protected].max())))
     print(report[-1])
     obj.hide_render = 'Low' in m['name']
     obj.hide_set(obj.hide_render)
-doc['asset']['generator']='Ricewind 13 / Blender evaluated shape keys'
-doc['extras']['ricewindV13']={'baseSHA256':sha256(raw).hexdigest(),'layers':list(layers)}
+doc['asset']['generator']=f'Ricewind {face_version} / Blender evaluated shape keys'
+doc['extras'][f'ricewindV{face_version}']={'baseSHA256':sha256(raw).hexdigest(),'layers':list(layers)}
 import runpy
 transfer = runpy.run_path(str(root/'scripts/skin-v13.py'))['bake']
-binary, skin_stats = transfer(root,doc,binary,read,land,skin)
+binary, skin_stats = transfer(root,doc,binary,read,land,skin,face_version)
 encoded = json.dumps(doc,separators=(',',':'),ensure_ascii=False).encode()
 encoded += b' '*(-len(encoded)%4)
 payload = struct.pack('<4s4I',b'glTF',2,28+len(encoded)+len(binary),len(encoded),0x4e4f534a)+encoded+struct.pack('<II',len(binary),0x004e4942)+binary
-out = src/'hinako-head-v13.glb'
+out = src/f'hinako-head-v{face_version}.glb'
 if '--assemble' in sys.argv and out.exists():
     assert out.read_bytes()==payload, 'Rebuild hair and static GLB after sculpt changes'
 else:
@@ -320,7 +367,7 @@ scene.render.image_settings.file_format='PNG'
 scene.render.filepath='//portrait.png'
 scene.view_settings.view_transform='AgX'
 scene.view_settings.look='AgX - Medium High Contrast'
-scene['Study']='Hide collection 01, enable collection 02 and frame a single LOD to edit the eight design keys. The last key protects thin triangles.'
+scene['Study']='Hide collection 01, enable collection 02 and frame a single LOD to edit the design keys. The last key protects thin triangles.'
 for obj in scene.objects:obj.select_set(False)
 selected.select_set(True)
 bpy.context.view_layer.objects.active=selected
@@ -353,6 +400,6 @@ for im in bpy.data.images:
         im.filepath_raw='//textures/'+filename
         for packed in im.packed_files: packed.filepath=im.filepath
 bpy.context.preferences.filepaths.save_version=0
-target=art/(f'hinako-v{edition}.blend' if assembled else 'hinako-sculpt-v13.blend')
+target=art/(f'hinako-v{edition}.blend' if assembled else f'hinako-sculpt-v{face_version}.blend')
 if assembled or '--study' in sys.argv:
     bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True)

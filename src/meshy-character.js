@@ -165,12 +165,22 @@ window.createMeshyRider=function(T,asset,bicycle){
     if(transition){if(!transition.offsetReady){character.updateWorldMatrix(true,false);transitionPosition.copy(character.worldToLocal(transition.worldOrigin.clone()));transitionRotation.copy(character.getWorldQuaternion(Q()).invert().multiply(transition.worldRotation));transition.offsetReady=true;}for(const b of allBones){const p=transition.poses.get(b),targetQuaternion=b.quaternion.clone();b.position.lerpVectors(p.position,b.position,e);b.quaternion.slerpQuaternions(p.quaternion,targetQuaternion,e);}visualRoot.position.copy(transitionPosition).multiplyScalar(1-e);visualRoot.quaternion.slerpQuaternions(transitionRotation,identityRotation,e);if(t>=1){transition=null;visualRoot.position.set(0,0,0);visualRoot.quaternion.identity();}}
     character.updateWorldMatrix(true,true);for(const m of meshes)m.skeleton.update();
     headGraft?.setDetail?.(state.cameraDistance,state.quality||'high');
-    if(secondary)secondary.update(step,time,{...state,mode,rideBlend,height,walkWeight,runWeight,rideTargets:currentRideTargets});
-    character.updateWorldMatrix(true,true);if(face)face.update(step,time,{...state,mode,rideBlend,height,breath,attention,idleElapsed,idleAction:metrics.idleAction,idleGazeX:metrics.idleGazeX||0,idleGazeY:metrics.idleGazeY||0});metrics.mode=mode;metrics.transitioning=!!transition;metrics.rideBlend=rideBlend;initialized=true;
+    const gestureState={...state,mode,rideBlend,height,
+      hairGestureWeight:mode==='walk'?metrics.hairGestureWeight:0,
+      greetGestureWeight:mode==='walk'?metrics.greetGestureWeight:0};
+    if(secondary)secondary.update(step,time,{...gestureState,walkWeight,runWeight,rideTargets:currentRideTargets});
+    character.updateWorldMatrix(true,true);
+    if(face)face.update(step,time,{...gestureState,breath,attention,idleElapsed,idleAction:metrics.idleAction,idleGazeX:metrics.idleGazeX||0,idleGazeY:metrics.idleGazeY||0});
+    metrics.mode=mode;metrics.transitioning=!!transition;metrics.rideBlend=rideBlend;initialized=true;
   }
   let currentRideTargets=null;
   function startPose(){visualRoot.position.set(0,0,0);visualRoot.quaternion.identity();restoreBindPose();character.updateWorldMatrix(true,true);}
   function ridePose(state,dt,time){
+    if(handAction||previousRequest){
+      handAction=previousRequest='';handoff=null;
+      handTime=handWeight=releaseFrom=releaseElapsed=0;
+      metrics.hairGestureWeight=metrics.greetGestureWeight=0;
+    }
     setMode('ride');startPose();idleBodyBlend=0;metrics.idleBodyWeight=0;metrics.idleBreath=0;metrics.idleSwayMm=0;metrics.idleGazeX=metrics.idleGazeY=metrics.headTurnDegrees=0;metrics.footContacts=[];const angle=Number.isFinite(state.pedalAngle)?state.pedalAngle:0,steer=state.steer||0,bob=state.pedaling?Math.sin(angle*2)*.001:0;
     bicycle.updateBike(state);character.updateWorldMatrix(true,true);bike.updateWorldMatrix(true,true);
     rotateActorAxis(bones.hips,V(1,0,0),.035);
@@ -215,7 +225,60 @@ window.createMeshyRider=function(T,asset,bicycle){
     const swing=Q().setFromUnitVectors(fore,fingers),limited=fore.clone().applyQuaternion(Q().slerpQuaternions(Q(),swing,maximum/angle));
     return Q().setFromUnitVectors(fingers,limited).multiply(handQ);
   }
-  function poseNaturalArms(time,actorQ,still,hairWeight,hairTime,idleMotion){
+  // The same reach is used for the idle hair tuck and the player action.
+  // On cancellation hold the current stroke phase while lowering the arm.
+  let handAction='',handTime=0,handWeight=0,releaseFrom=0,releaseElapsed=0;
+  let previousRequest='',handoff=null;
+  function advanceGesture(state,idlePhase,step){
+    const requested=state.gesture==='greet'||state.gesture==='hair'?state.gesture:'';
+    const idle=!state.gesture&&idlePhase>=20.3&&idlePhase<24.2;
+    const action=(state.speed||0)>.14?'':requested||(idle?'hair':'');
+    // A button can be pressed in the middle of the automatic tuck. Move
+    // from that pose into the new one without dropping the arm for a frame.
+    if(requested&&action&&requested!==previousRequest&&handWeight>.01){
+      handoff={action:handAction,time:handTime,weight:handWeight,blend:0};
+    }
+    previousRequest=requested;
+    if(action){
+      handTime=idle?idlePhase-20.3:Number.isFinite(state.gestureTime)?state.gestureTime:handAction===action?handTime+step:0;
+      handAction=action;
+      handWeight=action==='greet'?gestureEnvelope(handTime,.04,3.70,.96):gestureEnvelope(handTime,.02,3.85,1.16);
+      if(handoff){
+        handoff.blend=smoothUnit(handTime/.86);
+        handWeight=T.MathUtils.lerp(handoff.weight,handWeight,handoff.blend);
+        if(handoff.blend>=1)handoff=null;
+      }
+      releaseFrom=handWeight;releaseElapsed=0;
+    }else{
+      releaseElapsed+=step;
+      handWeight=releaseFrom*(1-smoothUnit(releaseElapsed/.54));
+      if(handWeight===0){handAction='';handoff=null;}
+    }
+    const previous=handoff?1-handoff.blend:0;
+    metrics.hairGestureWeight=handWeight*((handAction==='hair'?1-previous:0)+(handoff?.action==='hair'?previous:0));
+    metrics.greetGestureWeight=handWeight-metrics.hairGestureWeight;
+  }
+  function gestureTarget(l,actorQ,kind=handAction,t=handTime){
+    const head=localPoint(bones.head),wave=kind==='greet';
+    const brush=smoothUnit((t-1.14)/1.55);
+    const sweep=Math.sin((t-.90)*7.35)*gestureEnvelope(t,.61,2.52,.39);
+    // Fit the fingertip arc over the temple and then back towards the ear.
+    // The distant groom omits its outer two layers, about 4 mm of loft.
+    const outer=headGraft?.metrics.activeLod==='low'?(.0015+.0034*smoothUnit((brush-.42)/.27)-.0007*smoothUnit((brush-.25)/.12)):0;
+    const wrist=wave?V(.195+.017*sweep,.057+.006*Math.sin(t*5),.178)
+      :V(.1392+.020*brush+.0034*smoothUnit(brush/.41)+.00535*smoothUnit((brush-.34)/.34)-outer,
+        -.013+.022*Math.sin(brush*Math.PI),.162-.066*brush);
+    const forward=(wave?V(.31*sweep+.04,.99,-.033):V(-.30,.83,-.47)).normalize();
+    const width=wave?V(-1,0,-.06):V(0,-.47,-.83);
+    width.addScaledVector(forward,-width.dot(forward)).normalize();
+    const basis=new T.Matrix4().makeBasis(width,forward,width.clone().cross(forward));
+    const orientation=actorQ.clone().multiply(Q().setFromRotationMatrix(basis)).multiply(l.handBasis.clone().invert());
+    return {wrist:wrist.add(head),orientation};
+  }
+  // Angles are relative to the curled bind pose, about the posed knuckle
+  // line. The thumb opens from its base before the fingertips fan apart.
+  const openFingers={Index:[.26,.43,.38,-.25],Middle:[.26,.36,.47,-.12],Ring:[.20,.43,.43,-.02],Pinky:[.34,.36,.41,.18],Thumb:[.14,.12,.10,-.57]};
+  function poseNaturalArms(time,actorQ,idleMotion){
     for(const l of limbInfo){
       const shoulder=localPoint(l.arm);
       // The forward knee peaks just before foot strike. The opposite arm
@@ -229,7 +292,8 @@ window.createMeshyRider=function(T,asset,bicycle){
       const wrist=shoulder.clone().add(reach.lerp(fore.clone().add(elbow),runWeight));
       // Passive arms follow the slow breath and weight transfer, with less than
       // 2 mm of independent wrist settling. They remain beside the thighs.
-      const relax=idleMotion.weight*(1-hairWeight);
+      const gesture=l.side>0?handWeight:0;
+      const relax=idleMotion.weight*(1-gesture);
       wrist.add(V(l.side*Math.sin(time*.61+l.side*.5)*.0008,Math.sin(time*.73+l.side*.4)*.0007,Math.sin(time*.57+l.side*.7)*.0014).multiplyScalar(relax));
       const pole=shoulder.clone().add(V(l.side*.018,-l.armLength*.54,-.085).applyAxisAngle(V(1,0,0),walkSwing).lerp(elbow,runWeight));
       const handForward=V(l.side*.04,-.994,.065).applyAxisAngle(V(1,0,0),walkSwing*.75);
@@ -242,31 +306,43 @@ window.createMeshyRider=function(T,asset,bicycle){
         const basis=new T.Matrix4().makeBasis(width,forward,width.clone().cross(forward).normalize());
         handQ.slerp(actorQ.clone().multiply(Q().setFromRotationMatrix(basis)).multiply(l.handBasis.clone().invert()),runWeight);
       }
-      if(l.side>0&&hairWeight>1e-5){
-        const head=localPoint(bones.head),brush=smoothUnit((hairTime-1.1)/1.1),palm=head.clone().add(V(.096-brush*.006,.068+.006*Math.sin(brush*Math.PI),.054-brush*.028));
-        const hairForward=V(-.10,.97,-.22).normalize(),hairWidth=V(0,0,-1).addScaledVector(hairForward,hairForward.z).normalize();
-        const hairQ=actorQ.clone().multiply(Q().setFromRotationMatrix(new T.Matrix4().makeBasis(hairWidth,hairForward,hairWidth.clone().cross(hairForward).normalize()))).multiply(l.handBasis.clone().invert());
-        const hairWrist=worldToActor(actorToWorld(palm).sub(rotateOffset(l.hand,l.palmLocal,hairQ)));
-        // The hand travels in front of the chest instead of through the shoulder
-        // singularity. Keep the elbow below the hand throughout the gesture.
-        wrist.lerp(hairWrist,hairWeight).add(V(.012,0,.18).multiplyScalar(Math.sin(hairWeight*Math.PI)));
-        pole.lerp(shoulder.clone().add(V(.085,-.32,-.04)),hairWeight);
+      const action=gesture>0?gestureTarget(l,actorQ):null;
+      if(action){
+        if(handoff){
+          const old=gestureTarget(l,actorQ,handoff.action,handoff.time);
+          action.wrist.lerp(old.wrist,1-handoff.blend);
+          action.orientation.slerp(old.orientation,1-handoff.blend);
+        }
+        const arc=Math.sin(gesture*Math.PI);
+        wrist.lerp(action.wrist,gesture).add(V(.038,0,.155).multiplyScalar(arc));
+        pole.lerp(shoulder.clone().add(V(.094,-.32,-.052)),gesture);
       }
       solveTwoBone(l.arm,l.forearm,l.hand,actorToWorld(wrist),actorToWorld(pole));
-      if(l.side>0&&hairWeight>0){
-        handQ.slerp(l.forearm.getWorldQuaternion(Q()).multiply(l.handFromForearm),smoothUnit(hairWeight/.35));
-        const touch=smoothUnit((hairWeight-.65)/.35),from=l.handForwardLocal.clone().applyQuaternion(handQ).normalize(),toward=V(-.22,.83,-.51).normalize().applyQuaternion(actorQ),turn=Q().setFromUnitVectors(from,toward);
-        handQ.premultiply(Q().slerpQuaternions(Q(),turn,touch));
+      if(action){
+        handQ.slerp(l.forearm.getWorldQuaternion(Q()).multiply(l.handFromForearm),smoothUnit(gesture/.45));
+        handQ.slerp(action.orientation,smoothUnit((gesture-.28)/.72));
       }
-      setWorldQuaternion(l.hand,limitWristBend(l,handQ,T.MathUtils.degToRad(32)));
+      setWorldQuaternion(l.hand,limitWristBend(l,handQ,T.MathUtils.degToRad(32+5*gesture)));
       const curlAxis=V(0,0,-l.side).applyAxisAngle(V(1,0,0),-foreAngle*runWeight).applyQuaternion(actorQ);
       const thumbAxis=V(1,0,0).applyQuaternion(actorQ);
+      const palmFrame=action?l.hand.getWorldQuaternion(Q()).multiply(l.handBasis):null;
+      const knuckles=action?V(1,0,0).applyQuaternion(palmFrame):null;
+      const dorsum=action?V(0,0,1).applyQuaternion(palmFrame):null;
       for(const f of l.fingers){
-        const hairCurl=l.side>0?hairWeight:0,i=f.joint-1;
-        const loose=f.finger==='Thumb'?.06+.08*hairCurl:T.MathUtils.lerp([.10,.12,.08][i],[.22,.20,.12][i],hairCurl);
+        const i=f.joint-1;
+        const loose=f.finger==='Thumb'?.06:[.10,.12,.08][i];
         const curl=T.MathUtils.lerp(loose,f.finger==='Thumb'?[.22,.32,.14][i]:[.53,.69,.43][i],runWeight);
         const rotation=Q().setFromAxisAngle(curlAxis,curl).multiply(f.bone.getWorldQuaternion(Q()));
         if(f.finger==='Thumb'&&runWeight>.001)rotation.premultiply(Q().setFromAxisAngle(thumbAxis,[.31,.14,.06][i]*runWeight));
+        if(action){
+          const angles=openFingers[f.finger],greet=metrics.greetGestureWeight/gesture;
+          // Keep a shallow natural bend at full extension. Overextending
+          // the joints folds the webbing between the first two fingers.
+          const straight=angles[i]*(.61+.17*greet);
+          const finger=Q().setFromAxisAngle(knuckles,straight).multiply(f.bone.getWorldQuaternion(Q()));
+          if(i===0)finger.premultiply(Q().setFromAxisAngle(dorsum,angles[3]*(.45+.34*greet)));
+          rotation.slerp(finger,smoothUnit(gesture/.94));
+        }
         setWorldQuaternion(f.bone,rotation);
       }
     }
@@ -366,7 +442,10 @@ window.createMeshyRider=function(T,asset,bicycle){
     metrics.idleBodyWeight=idleBodyBlend;metrics.idleBreath=breath.expansion*idleBodyBlend;metrics.idleSwayMm=idleMotion.x*1000;
     // A quiet pause, a held left glance, a held right glance, then one hair
     // tuck. Eyes can lead the head by 220 ms; limits remain in the facial rig.
-    const idlePhase=idleElapsed%31,hairTime=idlePhase-20.3,hairWeight=gestureEnvelope(idlePhase,20.3,3.9,1.2)*still*(state.gesture?0:1);
+    const idlePhase=idleElapsed%31;
+    advanceGesture(state,idlePhase,step);
+    const hairWeight=metrics.hairGestureWeight,greetWeight=metrics.greetGestureWeight;
+    const nod=greetWeight*(.12*gestureEnvelope(handTime,.40,.95,.45)+.065*gestureEnvelope(handTime,1.88,.86,.40));
     const glanceAt=t=>gestureEnvelope(t,5.6,5,1.25)*T.MathUtils.degToRad(28)-gestureEnvelope(t,12.6,4.8,1.2)*T.MathUtils.degToRad(25);
     const glance=glanceAt(idlePhase)*still;
     const eyeLead=(glanceAt(idlePhase+.22)-glanceAt(idlePhase))*.35;
@@ -399,7 +478,8 @@ window.createMeshyRider=function(T,asset,bicycle){
     rotateActorAxis(bones.neck,V(0,1,0),-yaw*.76);
     rotateActorAxis(bones.head,V(1,0,0),-lean*.42-T.MathUtils.degToRad(attention.liftDegrees));
     rotateActorAxis(bones.neck,V(0,1,0),glance*.35+hairWeight*.022);rotateActorAxis(bones.head,V(0,1,0),glance*.65+hairWeight*.045);
-    rotateActorAxis(bones.head,V(0,0,1),-.026*hairWeight);rotateActorAxis(bones.head,V(1,0,0),Math.sin(idleElapsed*.42)*.009*still);
+    rotateActorAxis(bones.head,V(0,0,1),-.026*hairWeight+.038*greetWeight);
+    rotateActorAxis(bones.head,V(1,0,0),Math.sin(idleElapsed*.42)*.009*still+nod);
     character.updateWorldMatrix(true,true);
     const stanceDuration=T.MathUtils.lerp(.56,.37,runWeight);
     const targets=limbInfo.map(l=>footTarget(l,state,step,origin,actorQ,stanceDuration,speed));
@@ -429,8 +509,9 @@ window.createMeshyRider=function(T,asset,bicycle){
       setWorldQuaternion(l.foot,footQ);
       if(l.toe)l.toe.quaternion.copy(rest.get(l.toe).quaternion);
     }
-    poseNaturalArms(time,actorQ,still,hairWeight,hairTime,idleMotion);
-    metrics.idleAction=walkWeight>.05?'walking':hairWeight>.02?'hair-tuck':Math.abs(glance)>.015?'looking':'standing';metrics.idleElapsed=idleElapsed;metrics.hairGestureWeight=hairWeight;metrics.headTurnDegrees=T.MathUtils.radToDeg(glance+hairWeight*.067);
+    poseNaturalArms(time,actorQ,idleMotion);
+    metrics.idleAction=walkWeight>.05?'walking':hairWeight>.02?'hair-tuck':greetWeight>.02?'greet':Math.abs(glance)>.015?'looking':'standing';
+    metrics.idleElapsed=idleElapsed;metrics.headTurnDegrees=T.MathUtils.radToDeg(glance+hairWeight*.067);
     metrics.footContacts=targets.map(({limb:l,phase,stance,ground,soleMin})=>{
       const height=localPoint(l.foot).y+soleMin-ground;
       const grounded=height<.015&&(stance||walkWeight<.05);

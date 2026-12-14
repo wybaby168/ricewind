@@ -30,13 +30,15 @@ async function exercise(quality){
    const sample=await page.evaluate(async ms=>{
     const first=await new Promise(requestAnimationFrame),initial=Ricewind.getState();
     let last=first,frames=initial.render.frame,changed=0,worst=0,hidden=false;
-    const times=[],triangles=[],speeds=[],lips=[],smiles=[];
+    const times=[],triangles=[],speeds=[],lips=[],smiles=[],brush=[],wave=[];
     while(last-first<ms){
      const t=await new Promise(requestAnimationFrame),s=Ricewind.getState();
      if(frames!==s.render.frame)changed++;
      frames=s.render.frame;
      hidden||=document.hidden||s.render.contextLost||s.render.paused;
      times.push(t-last);worst=Math.max(worst,t-last);last=t;
+     brush.push(s.characterDiagnostics.secondary.brush?.weight||0);
+     wave.push(s.characterDiagnostics.greetGestureWeight||0);
      triangles.push(s.triangles);speeds.push(s.speed);lips.push(s.face.mouthOpen);smiles.push(s.face.smile);
     }
     times.sort((a,b)=>a-b);
@@ -45,7 +47,7 @@ async function exercise(quality){
      buffer:[r.width,r.height],scale:r.resolutionScale,seconds:f(seconds),callbacks:times.length,changed,hidden,
      renderedFPS:f(changed/seconds),p95IntervalMs:f(times[Math.ceil(times.length*.95)-1]),worstIntervalMs:f(worst),
      intervalsOver50ms:times.filter(x=>x>50.1).length,meanTriangles:Math.round(triangles.reduce((a,b)=>a+b,0)/triangles.length),
-     speed:range(speeds),lips:range(lips),smiles:range(smiles),distance:f(Math.hypot(s.x-initial.x,s.z-initial.z))};
+     wave:range(wave),brush:range(brush),speed:range(speeds),lips:range(lips),smiles:range(smiles),distance:f(Math.hypot(s.x-initial.x,s.z-initial.z))};
    },ms);
    result.samples[label]=sample;
    console.log(quality,label,sample.renderedFPS,sample.p95IntervalMs,sample.intervalsOver50ms,sample.speed,sample.lips,sample.smiles);
@@ -75,6 +77,13 @@ async function exercise(quality){
   assert(await page.evaluate(()=>Ricewind.getState().render.zoom<.84));
   await test('close',4700);
   assert(result.samples.close.smiles[1]>.6||result.samples.portrait.smiles[1]>.6);
+  if(await page.locator('#hairBtn').count()){
+   await page.tap('#greetBtn');await test('wave',3200);
+   assert(result.samples.wave.wave[1]>.93&&result.samples.wave.lips[1]>.7);
+   await page.waitForFunction(()=>!document.getElementById('hairBtn').disabled);
+   await page.tap('#hairBtn');await test('hair',3300);
+   assert(result.samples.hair.brush[1]>.45);
+  }
   await cdp.detach();
  }finally{await page.close()}
 }

@@ -80,30 +80,73 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
     }
     return b.finish('Japanese cedar / '+['closed fifteen-tier needle crown and fine sprays','closed eleven-tier drooping crown','closed six-tier evergreen silhouette'][tier]);
   }
-  // Project the world breeze into each randomly oriented instance. The shadow
-  // shader uses the identical function so moving leaves keep their penumbra.
-  function windShader(s,amp){
-    s.uniforms.vegTime=wind.time;s.uniforms.vegWind=wind.strength;s.uniforms.flowDir=wind.direction;
-    s.vertexShader='uniform float vegTime,vegWind;uniform vec2 flowDir;attribute float windWeight;\n'+s.vertexShader;
+  // Advect spatial variations by integrated wind travel. Changing direction
+  // rotates the force without rotating the entire wave pattern around (0,0).
+  // All three render passes use the same source and the same uniform objects.
+  const shadowPairs=new WeakMap();
+  if(!wind.direction)wind.direction={value:new T.Vector2(0,1)};
+  if(!wind.travel)wind.travel={value:new T.Vector2()};
+  function windShader(s,kind,amp){
+    const merged=kind==='branches'||kind==='lines';
+    const grove=kind==='forest'||kind==='cedar',leaves=kind==='leaves';
+    const crop=kind==='rice'||kind==='flower'||kind==='daisy',cluster=kind==='hydrangea';
+    const attributes=crop||cluster?'':('attribute float windWeight;'+(leaves?'attribute float treeFlex;':''));
+    const weight=merged?'windWeight':grove?
+      'smoothstep(.18,'+(kind==='cedar'?'10.3':'7.2')+',position.y)*(.86+.21*windWeight)':
+      cluster?'1.0':crop?'stalk*stalk':leaves?'max(0.,(windWeight-.16)*1.19)':
+      kind==='ferns'?'(.76+.24*windWeight)*smoothstep(.03,.72,length(position))':'windWeight';
+    const scale=cluster||merged?'1.0':'sqrt(basisSq.y)';
+    Object.assign(s.uniforms,{vegWind:wind.strength,flowDir:wind.direction,windTravel:wind.travel});
+    s.vertexShader='uniform float vegWind;uniform vec2 flowDir,windTravel;'+attributes+'\n'+s.vertexShader;
     s.vertexShader=s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-      float vegPhase=0.;
-      vec2 localDir=flowDir;
       #ifdef USE_INSTANCING
-       vegPhase=dot(instanceMatrix[3].xz,flowDir)*.47;
-       localDir=flowDir*mat2(instanceMatrix[0].xz,instanceMatrix[2].xz);
+        mat4 sprout=instanceMatrix;
+      #else
+        mat4 sprout=modelMatrix;
       #endif
-      float smallWave=sin(vegTime*2.73-vegPhase*1.91);
-      float pressure=.71+.45*sin(vegPhase-vegTime*1.45)+.22*smallWave;
-      float amount=clamp(vegWind,0.,7.)*windWeight*${amp.toFixed(5)};
-      transformed.xz+=(localDir*pressure+vec2(-localDir.y,localDir.x)*.16*smallWave)*amount;
+      vec2 field=${merged?'position.xz':'sprout[3].xz'};
+      float vegPhase=dot(field,vec2(.43,.27));
+      float slowWave=sin(vegPhase-dot(windTravel,vec2(.43,.27)));
+      float smallWave=sin(dot(field-windTravel,vec2(-.84,1.36)));
+      float bend=.90+.25*slowWave+.14*smallWave;
+      float pressure=min(6.4,bend*vegWind*10./(8.+vegWind));
+      float stalk=clamp(position.y,0.,1.35);
+      mat3 basis=mat3(sprout);
+      vec3 basisSq=max(vec3(dot(basis[0],basis[0]),dot(basis[1],basis[1]),dot(basis[2],basis[2])),vec3(.00001));
+      float scaleY=${scale};
+      float flex=${weight};
+      float amount=pressure*flex*${amp.toFixed(5)}*scaleY;
+      float flutter=smallWave*amount*${leaves?'.48':grove||merged?'.08':'.16'};
+      ${leaves?'amount+=pressure*.049*treeFlex;':''}
+      vec2 shift=flowDir*amount+vec2(-flowDir.y,flowDir.x)*flutter;
+      float drop=${merged||grove?'-amount*.048':leaves?'.33*flutter':'-.38*amount*amount/max(.15,scaleY)'};
+      // Undo the full instance orientation and scale. A rotated spray must
+      // follow its branch even if it points sideways or upside down.
+      transformed+=(vec3(shift.x,drop,shift.y)*basis)/basisSq;
     `);
+  }
+  function bindWind(m,kind,amp,light){
+    m.userData.windKind=kind;
+    m.onBeforeCompile=s=>{windShader(s,kind,amp);if(light)light(s);};
+    m.customProgramCacheKey=()=>'ricewind-16-'+kind+'-'+amp;
+    const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide});
+    const distance=new T.MeshDistanceMaterial({side:T.DoubleSide});
+    for(const d of [depth,distance]){
+      d.onBeforeCompile=s=>windShader(s,kind,amp);
+      d.customProgramCacheKey=()=>'ricewind-16-shadow-'+kind+'-'+amp+'-'+d.type;
+    }
+    const pair={m,depth,distance};shadowPairs.set(m,pair);return pair;
+  }
+  function matchShadows(mesh){
+    const pair=shadowPairs.get(mesh.material);
+    if(pair){mesh.customDepthMaterial=pair.depth;mesh.customDistanceMaterial=pair.distance;}
+    return mesh;
   }
   function makeMaterial(name,amp){const m=new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,side:T.DoubleSide,roughness:.88,metalness:0});m.name=name;
     if(forestTexture&&(/forest|cedar/.test(name))){
       m.map=forestTexture;m.userData.forestLuminanceDetail=true;
     }
-    m.onBeforeCompile=s=>{
-      windShader(s,amp);
+    const light=s=>{
       if(!m.map){
         s.uniforms.foliageSun=wind.sun;s.uniforms.leafDay=wind.day;
         s.vertexShader='varying vec2 vLeaf;uniform vec3 foliageSun;\n'+s.vertexShader;
@@ -136,13 +179,15 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
         diffuseColor.rgb*=mix(vec3(.18,.39,.43),vec3(.82,1.09,1.12),smoothstep(1.,6.7,vCrown.y));
         #endif`);
     };
-    m.customProgramCacheKey=()=>`ricewind-v8-${name}-${amp}`;materials.push(m);const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide}),distance=new T.MeshDistanceMaterial({side:T.DoubleSide});for(const d of [depth,distance]){d.onBeforeCompile=s=>windShader(s,amp);d.customProgramCacheKey=()=>`ricewind-v8-shadow-${name}-${amp}-${d.type}`;}return{m,depth,distance};}
-  const config={grass:{build:grassGeometry,amp:.055,capacity:[2400,6500,10000],radii:[19,43,92],density:[1,.83,.56],shadow:true},leaves:{build:leafGeometry,amp:.022,capacity:[2600,10500,22000],radii:[16,50,175],density:[1,.9,.7],shadow:true},ferns:{build:fernGeometry,amp:.028,capacity:[100,220,320],radii:[17,38,75],density:[1,.85,.65],shadow:true},forest:{build:forestGeometry,amp:.015,capacity:[60,320,2200],radii:[44,105,510],density:[1,.84,.63],shadow:false},cedar:{build:cedarGeometry,amp:.011,capacity:[60,320,2400],radii:[44,105,620],density:[1,.86,.65],shadow:false}};
+    materials.push(m);return bindWind(m,name.slice(3),amp,light);
+  }
+  const config={grass:{build:grassGeometry,amp:.078,capacity:[2400,6500,10000],radii:[19,43,92],density:[1,.83,.56],shadow:true},leaves:{build:leafGeometry,amp:.028,capacity:[2600,10500,22000],radii:[16,50,175],density:[1,.9,.7],shadow:true},ferns:{build:fernGeometry,amp:.043,capacity:[100,220,320],radii:[17,38,75],density:[1,.85,.65],shadow:true},forest:{build:forestGeometry,amp:.066,capacity:[60,320,2200],radii:[44,105,510],density:[1,.84,.63],shadow:false},cedar:{build:cedarGeometry,amp:.051,capacity:[60,320,2400],radii:[44,105,620],density:[1,.86,.65],shadow:false}};
   function makePool(kind,entries){const conf=config[kind],n=entries.length,mat=makeMaterial('V8 '+kind,conf.amp),matrix=new Float32Array(n*16),colors=new Float32Array(n*3),positions=new Float32Array(n*2),rank=new Float32Array(n),prior=new Int8Array(n).fill(-1),cellMap=new Map();
     for(let i=0;i<n;i++){const p=entries[i];tmp.position.set(p.x,p.y,p.z);tmp.rotation.set(p.rx||0,p.ry||0,p.rz||0);tmp.scale.set(p.sx??1,p.sy??1,p.sz??1);tmp.updateMatrix();for(let a=0;a<16;a++)matrix[i*16+a]=tmp.matrix.elements[a];colour.set(p.color??0xffffff);colors[i*3]=colour.r;colors[i*3+1]=colour.g;colors[i*3+2]=colour.b;positions[i*2]=p.x;positions[i*2+1]=p.z;rank[i]=hash(i);const cx=Math.floor(p.x/14),cz=Math.floor(p.z/14),key=cx+','+cz;if(!cellMap.has(key))cellMap.set(key,{x:cx*14+7,z:cz*14+7,indices:[],d:0});cellMap.get(key).indices.push(i);}
     const cells=[...cellMap.values()];for(const c of cells)c.indices=Uint32Array.from(c.indices);
-    const levels=conf.capacity.map((capacity,tier)=>{const geo=conf.build(tier),mesh=new T.InstancedMesh(geo,mat.m,Math.min(n,capacity));mesh.name=`V8 ${kind} / LOD ${tier}`;mesh.count=0;mesh.frustumCulled=false;mesh.castShadow=conf.shadow&&tier===0;mesh.receiveShadow=true;mesh.customDepthMaterial=mat.depth;mesh.customDistanceMaterial=mat.distance;mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(mesh.instanceMatrix.count*3),3).setUsage(T.DynamicDrawUsage);group.add(mesh);return{mesh,triangles:geo.attributes.position.count/3,capacity:mesh.instanceMatrix.count,active:0};});
-    pools.push({kind,n,conf,matrix,colors,positions,rank,prior,cells,levels,culled:0,downgraded:0});
+    const flex=kind==='leaves'?Uint8Array.from(entries,p=>Math.round(255*(p.treeFlex??0))):null;
+    const levels=conf.capacity.map((capacity,tier)=>{const geo=conf.build(tier),mesh=new T.InstancedMesh(geo,mat.m,Math.min(n,capacity));if(flex)geo.setAttribute('treeFlex',new T.InstancedBufferAttribute(new Uint8Array(mesh.instanceMatrix.count),1,true).setUsage(T.DynamicDrawUsage));mesh.name=`V8 ${kind} / LOD ${tier}`;mesh.count=0;mesh.frustumCulled=false;mesh.castShadow=conf.shadow&&tier===0;mesh.receiveShadow=true;mesh.customDepthMaterial=mat.depth;mesh.customDistanceMaterial=mat.distance;mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(mesh.instanceMatrix.count*3),3).setUsage(T.DynamicDrawUsage);group.add(mesh);return{mesh,triangles:geo.attributes.position.count/3,capacity:mesh.instanceMatrix.count,active:0};});
+    pools.push({kind,n,conf,matrix,colors,positions,flex,rank,prior,cells,levels,culled:0,downgraded:0});
   }
   function seal(){if(sealed)return;for(const kind of kinds)makePool(kind,pending[kind]);for(const k of kinds)pending[k].length=0;sealed=true;}
   // Keep the original 15 pools. Compact visible instances in place; changing
@@ -195,6 +240,7 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
           if(tier===3){pool.culled++;continue;}
           if(tier!==preferred)pool.downgraded++;
           const level=levels[tier],j=level.active++,ma=level.mesh.instanceMatrix.array,ca=level.mesh.instanceColor.array;
+          if(pool.flex)level.mesh.geometry.attributes.treeFlex.array[j]=pool.flex[i];
           for(let a=0;a<16;a++)ma[j*16+a]=matrix[i*16+a];
           ca[j*3]=colors[i*3];ca[j*3+1]=colors[i*3+1];ca[j*3+2]=colors[i*3+2];
         }
@@ -202,6 +248,7 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
       for(const level of levels){
         const mesh=level.mesh;mesh.count=level.active;mesh.visible=level.active>0;mesh.castShadow=shadow&&mesh===levels[0].mesh;
         if(!mesh.visible)continue;
+        if(pool.flex){const f=mesh.geometry.attributes.treeFlex;f.clearUpdateRanges();f.addUpdateRange(0,level.active);f.needsUpdate=true;}
         mesh.instanceMatrix.clearUpdateRanges();mesh.instanceMatrix.addUpdateRange(0,level.active*16);mesh.instanceMatrix.needsUpdate=true;
         mesh.instanceColor.clearUpdateRanges();mesh.instanceColor.addUpdateRange(0,level.active*3);mesh.instanceColor.needsUpdate=true;
       }
@@ -209,5 +256,5 @@ window.createCountrysideVegetation = function(T,{group,wind,mobile=false}) {
     force=false;revision++;stats.rebuilds++;
   }
   function diagnostics(){let triangles=0,drawCalls=0,capacity=0,active=0,shadowTriangles=0;const detail={};for(const p of pools){detail[p.kind]={sourceInstances:p.n,culled:p.culled,budgetDowngrades:p.downgraded,levels:p.levels.map((l,tier)=>{const tris=l.active*l.triangles;triangles+=tris;capacity+=l.capacity;active+=l.active;if(l.active)drawCalls++;if(l.mesh.castShadow)shadowTriangles+=tris;return{tier,instances:l.active,capacity:l.capacity,trianglesPerInstance:l.triangles,triangles:tris,castsShadow:l.mesh.castShadow};})};}return{...stats,quality,revision,geometryTemplates:geometries.length,sharedMaterials:materials.length,fixedInstanceCapacity:capacity,visibleInstances:active,visibleTriangles:triangles,shadowTriangles,drawCalls,kinds:detail};}
-  return{addGrass:entries=>pending.grass.push(...entries),addLeaves:entries=>pending.leaves.push(...entries),addFerns:entries=>pending.ferns.push(...entries),addForest:entries=>pending.forest.push(...entries),addCedars:entries=>pending.cedar.push(...entries),setForestTexture:t=>{forestTexture=t;},seal,update,setQuality(q){quality=q==='low'?'low':q==='medium'?'medium':'high';force=true;},getDiagnostics:diagnostics,dispose(){for(const p of pools)for(const l of p.levels){l.mesh.removeFromParent();l.mesh.dispose();}for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const p of pools){p.levels[0].mesh.customDepthMaterial.dispose();p.levels[0].mesh.customDistanceMaterial.dispose();}}};
+  return{bindWind,matchShadows,addGrass:entries=>pending.grass.push(...entries),addLeaves:entries=>pending.leaves.push(...entries),addFerns:entries=>pending.ferns.push(...entries),addForest:entries=>pending.forest.push(...entries),addCedars:entries=>pending.cedar.push(...entries),setForestTexture:t=>{forestTexture=t;},seal,update,setQuality(q){quality=q==='low'?'low':q==='medium'?'medium':'high';force=true;},getDiagnostics:diagnostics,dispose(){for(const p of pools)for(const l of p.levels){l.mesh.removeFromParent();l.mesh.dispose();}for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const p of pools){p.levels[0].mesh.customDepthMaterial.dispose();p.levels[0].mesh.customDistanceMaterial.dispose();}}};
 };

@@ -1,0 +1,38 @@
+{
+  "version": 16,
+  "passed": true,
+  "checks": [
+    {
+      "name": "neutral eyelid fitting does not extrude inner orbital layers",
+      "passed": true,
+      "maximumNeutralFit": 0.0028500000000000053,
+      "limit": 0.003
+    },
+    {
+      "name": "test includes hidden orbital surfaces at both head levels",
+      "passed": true,
+      "vertices": 1504
+    },
+    {
+      "name": "blinking leaves inner orbital surfaces in their original position",
+      "passed": true,
+      "maximumHiddenMotion": 0,
+      "poses": 5
+    },
+    {
+      "name": "corneal reflection is non-emissive and leaves depth untouched",
+      "passed": true
+    }
+  ],
+  "headAsset": "hinako-head-v16.glb",
+  "hairAsset": "hinako-bob-v16.glb",
+  "hairSHA256": "e42092c79f87c475079e3980ee51dc937b8f9ef79898d5a6df5d19b210ed508b",
+  "headSHA256": "f858fece99f650c0b1b47225018a8e3376a69ece6d27f9ac97cc2bf6e1583e94",
+  "sourceHashes": {
+    "eye-parts.js": "2ec4dc11b5b682b3cd03ffcf903ba08cb3ad9a027bdbbc0cb51a613d2f444a23",
+    "facial-rig.js": "058240f75840a645d75086b751802201cb0c1906e9d6441ee608b15faf46ff78"
+  },
+  "limits": [
+    "Finite geometry regression for the previously observed inner-layer extrusion; separate ray occlusion and rendered review remain required."
+  ]
+}

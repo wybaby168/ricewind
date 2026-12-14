@@ -158,7 +158,7 @@ window.graftHinakoMeshyHead=function(T,options){
   const previousCompile=material.onBeforeCompile,previousKey=material.customProgramCacheKey.bind(material);
   const neckTint=new T.Vector3(...(bodyMaterial.userData.hinakoNeckTint||[1,1,1]));
   material.userData.hinakoNeckVertexColour=!!bodyMaterial.map;
-  material.userData.hinakoComplexion={version:14,neckTint:neckTint.toArray(),restSpace:true};
+  material.userData.hinakoComplexion={version:16,neckTint:neckTint.toArray(),restSpace:true};
   material.onBeforeCompile=function(shader,renderer){
    previousCompile.call(this,shader,renderer);
    shader.uniforms.hinakoNeckTint={value:neckTint};
@@ -188,8 +188,8 @@ window.graftHinakoMeshyHead=function(T,options){
     float inset=1.0-smoothstep(.108,.114,hinakoCanonical.z);
     float nostril=hinakoRegion(face-vec2(.0084,.7587),vec2(.00375,.0043))*inset;
     float smile=.73365+4.38*face.x*face.x;
-    float crease=(1.0-smoothstep(.00015,.0019,abs(face.y-smile)))*(1.0-smoothstep(.025,.032,face.x));
-    vHinakoComplexion=front*vec4(trough,cheek,lips,.83*nostril+.33*crease);
+    float crease=(1.0-smoothstep(.00015,.0019,abs(face.y-smile)))*(1.0-smoothstep(.016,.025,face.x));
+    vHinakoComplexion=front*vec4(trough,cheek,lips,.83*nostril+.16*crease);
     float nasal=hinakoRegion(face-vec2(.002,.770),vec2(.012,.021));
     float orbit=hinakoRegion(face-vec2(.032,.801),vec2(.022,.007));
     // Lower-lid roll follows the measured asymmetry of the original eyes.
@@ -228,7 +228,7 @@ window.graftHinakoMeshyHead=function(T,options){
    shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',
     'vec3 hinakoNeckGeometricNormal=normal;\n#include <normal_fragment_maps>\nnormal=normalize(mix(normal,hinakoNeckGeometricNormal,seam));');
   };
-  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v14';material.needsUpdate=true;
+  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v16';material.needsUpdate=true;
  }
 
  // Local diffusion approximation for skin under a directional sun. The

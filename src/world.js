@@ -3,7 +3,7 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
   const group=new THREE.Group();group.name='A living countryside';
   const colliders=[],landmarks=[],footbridges=[],houses=[],walkColliders=[],interactionSpots=[],interiorLights=[],windowMaterials=[],walkSurfaces=[],batches=new Map(),lod=[];let batchDestination=batches,activeIndoorId=null,lastEnvIndoor=undefined;const interactiveProps=new Map();let seed=820171,quality=mobile?'medium':'high';
   const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;},clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=(a,b,v)=>{let t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
-  const V=(x,y,z)=>new THREE.Vector3(x,y,z),obj=new THREE.Object3D(),col=new THREE.Color(),wind={time:{value:0},strength:{value:1},direction:{value:new THREE.Vector2(.717,.697)},horizon:{value:new THREE.Color()},day:{value:1},sun:{value:V(.3,.7,.5)},night:{value:0}};
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z),obj=new THREE.Object3D(),col=new THREE.Color(),wind={time:{value:0},strength:{value:1},travel:{value:new THREE.Vector2()},direction:{value:new THREE.Vector2(.717,.697)},horizon:{value:new THREE.Color()},day:{value:1},sun:{value:V(.3,.7,.5)},night:{value:0}};
   const makeCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')];};
   function texture(canvas,repeat=1){const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(repeat,repeat);t.anisotropy=8;return t;}
   function noiseTexture(base,scale=1){const [c,ctx]=makeCanvas(512,512);ctx.fillStyle=base;ctx.fillRect(0,0,512,512);for(let i=0;i<46000;i++){let v=rand()>.5?255:0;ctx.fillStyle=`rgba(${v},${v},${v},${.015+rand()*.07})`;let r=.3+rand()*scale;ctx.fillRect(rand()*512,rand()*512,r,r);}return texture(c);}
@@ -63,17 +63,25 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
   water.forceSinglePass=true; // Canal, pond and field water are planar.
   // World-space normals keep the reflection fixed when the camera turns.
   water.color.setHex(0x386c65);water.opacity=.83;water.clearcoat=.48;
+  water.userData.windKind='water';
   water.onBeforeCompile=s=>{
-    Object.assign(s.uniforms,{waterTime:wind.time,waterSun:wind.sun,waterSky:wind.horizon,waterDay:wind.day,breeze:wind.strength});
+    Object.assign(s.uniforms,{waterTime:wind.time,waterTravel:wind.travel,waterDir:wind.direction,waterSun:wind.sun,waterSky:wind.horizon,waterDay:wind.day,breeze:wind.strength});
     s.vertexShader='varying vec3 vWaterWorld;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
       vWaterWorld=(modelMatrix*vec4(position,1.)).xyz;`);
-    s.fragmentShader=`uniform float waterTime,waterDay,breeze;uniform vec3 waterSun,waterSky;varying vec3 vWaterWorld;\n`+s.fragmentShader;
+    s.fragmentShader=`uniform float waterTime,waterDay,breeze;uniform vec2 waterTravel,waterDir;uniform vec3 waterSun,waterSky;varying vec3 vWaterWorld;\n`+s.fragmentShader;
     s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-      vec2 bank=vWaterWorld.xz;
-      float wobble=sin(dot(bank,vec2(3.1,-4.5))+waterTime*.91);
-      float r1=sin(dot(bank,vec2(11.3,16.7))-waterTime*1.9+wobble);
-      float r2=cos(dot(bank,vec2(-27.7,10.3))-waterTime*2.65+2.*wobble);
-      vec2 slope=(vec2(.59,.82)*r1+vec2(-.89,.47)*r2*.62)*(.027+.004*breeze);
+      // Small travelling capillary waves gain energy along the flow. Fixed
+      // spatial frequencies prevent a whole pond pivoting when wind turns.
+      vec2 bank=vWaterWorld.xz-waterTravel*.073;
+      float wobble=sin(dot(bank,vec2(2.1,-4.5))+waterTime*.19);
+      float swell=cos(dot(bank,vec2(-2.7,-1.3))+wobble*.72);
+      vec2 chop=bank+.08*vec2(swell,wobble);
+      vec2 w1=vec2(.93,.367),w2=vec2(-.33,.944),w3=vec2(.72,-.694);
+      float r1=sin(dot(chop,w1)*16.+wobble)*(.19+.81*abs(dot(w1,waterDir)));
+      float r2=cos(dot(chop,w2)*23.+swell)*(.19+.81*abs(dot(w2,waterDir)));
+      float r3=sin(dot(chop,w3)*31.-wobble)*(.19+.81*abs(dot(w3,waterDir)));
+      float detail=1.-smoothstep(.04,.40,length(fwidth(bank)));
+      vec2 slope=(w1*r1+w2*r2*.84+w3*r3*.68)*(.004+.058*breeze/(3.+breeze))*(.12+.88*detail);
       vec3 surface=normalize(vec3(slope.x,1.,slope.y));
       normal=mat3(viewMatrix)*surface;`)
     .replace('#include <opaque_fragment>',`
@@ -89,45 +97,55 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
   // Mossy irrigation channel accompanies the opening road.
   const canalP=[],canalUV=[],canalI=[];for(let i=0;i<=180;i++){const t=i/750,p=roadAt(t,-3.65);for(let off of [-.57,.57]){let q=roadAt(t,-3.65+off);canalP.push(q.x,farmHeight(q.x,q.z)-.23,q.z);canalUV.push((off+.57)/1.14,i*.3);}if(i<180){let k=i*2;canalI.push(k,k+1,k+2,k+1,k+3,k+2);}if(i%2===0)for(const off of [-.81,.81]){const q=roadAt(t,-3.65+off);for(let row=0;row<2;row++)rock(q.x+(rand()-.5)*.15,farmHeight(q.x,q.z)-.26+row*.28,q.z,.34+rand()*.1,.22,.39+rand()*.14,row?M.moss:M.stone);}}triangleMesh(canalP,canalI,water,canalUV);
   for(let i=0;i<88;i++){const a=i/88*Math.PI*2,x=pond.x+Math.cos(a)*pond.rx,z=pond.z+Math.sin(a)*pond.rz;rock(x,groundHeight(x,z)+.16,z,.45+rand()*.35,.32,.45+rand()*.4,M.moss);}
+  const vegetation=window.createCountrysideVegetation(THREE,{group,wind,mobile});
+  vegetation.bindWind(M.bark,'branches',.049);
+  vegetation.bindWind(M.flower,'hydrangea',.018);
   function windMaterial(m,amp,rice=false){
-    m.onBeforeCompile=s=>{
-      Object.assign(s.uniforms,{foliageTime:wind.time,foliageWind:wind.strength,foliageSun:wind.sun,foliageDay:wind.day,flowDir:wind.direction});
-      s.vertexShader=`uniform float foliageTime,foliageWind;uniform vec2 flowDir;uniform vec3 foliageSun;varying vec3 vLeafLight;
-      `+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-      #ifdef USE_INSTANCING
-       mat4 sprout=instanceMatrix;
-      #else
-       mat4 sprout=modelMatrix;
-      #endif
-      vec2 field=sprout[3].xz;
-      float phase=dot(field,flowDir)*.47;
-      float bend=.73+.37*sin(phase-foliageTime*1.45)+.21*sin(phase*2.1-foliageTime*3.2);
-      vec2 localWind=flowDir*mat2(sprout[0].xz,sprout[2].xz);
-      float stalk=clamp(position.y,0.,1.35);
-      transformed.xz+=localWind*bend*stalk*stalk*min(7.,foliageWind)*${amp.toFixed(4)};
+    vegetation.bindWind(m,rice?'rice':'flower',amp,s=>{
+      Object.assign(s.uniforms,{foliageSun:wind.sun,foliageDay:wind.day});
+      s.vertexShader='uniform vec3 foliageSun;varying vec3 vLeafLight;\n'+s.vertexShader.replace('#include <project_vertex>',`
       vec3 viewRay=normalize(sprout[3].xyz-cameraPosition);
       float light=max(0.,dot(viewRay,foliageSun));
-      vLeafLight=vec3(stalk,bend,light*light*light*light);`);
+      vLeafLight=vec3(stalk,bend,light*light*light*light);
+      #include <project_vertex>`);
       s.fragmentShader='uniform float foliageDay;varying vec3 vLeafLight;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
        float tip=smoothstep(.035,.82,vLeafLight.x);
        diffuseColor.rgb*=mix(vec3(.24,.31,.19),vec3(1.2,1.09,.82),tip)*(.87+.18*vLeafLight.y);`)
        .replace('#include <opaque_fragment>',`
        outgoingLight+=diffuseColor.rgb*vec3(1.23,.85,.32)*foliageDay*tip*(.12+vLeafLight.z*${rice?'1.15':'.47'});
        #include <opaque_fragment>`);
-    };
-    m.customProgramCacheKey=()=>'ricewind-waves-'+amp+'-'+rice;
+    });
   }
   // Curved blades with actual stems and drooping grain silhouettes, repeated in dense rows.
   const riceP=[],riceC=[];function tri(a,b,c,color){riceP.push(...a,...b,...c);for(let k=0;k<3;k++)riceC.push(...color);}
   for(let leaf=0;leaf<5;leaf++){const a=leaf*Math.PI*.4,dx=Math.cos(a),dz=Math.sin(a),height=.7+leaf*.055,lean=.26+leaf*.026,width=.025;let prev=[0,0,0];for(let s=1;s<=3;s++){const t=s/3,next=[dx*lean*t*t,height*t,dz*lean*t*t],w=width*(1-(s-1)/3*.8),wn=s===3?0:width*(1-s/3*.8);const A=[prev[0]-dz*w,prev[1],prev[2]+dx*w],B=[prev[0]+dz*w,prev[1],prev[2]-dx*w],C=[next[0]+dz*wn,next[1],next[2]-dx*wn],D=[next[0]-dz*wn,next[1],next[2]+dx*wn];tri(A,B,D,[.67,.82,.40]);if(s<3)tri(B,C,D,[.73,.84,.43]);prev=next;}}
-  for(let j=0;j<2;j++){const a=j*2.9+.5,dx=Math.cos(a),dz=Math.sin(a),h=.96-j*.12;let start=[dx*.07,.28,dz*.07],last=start;for(let k=1;k<=4;k++){const t=k/4,q=[dx*(.07+.23*t*t),.28+(h-.28)*t-.1*t*t,dz*(.07+.23*t*t)];tri([last[0]-.006,last[1],last[2]], [last[0]+.006,last[1],last[2]],q,[.76,.80,.35]);if(k>1){for(let side of [-1,1]){const mid=[q[0]+side*.018,q[1]-.016,q[2]+side*.015];tri([mid[0]-.011,mid[1],mid[2]],[mid[0]+.012,mid[1],mid[2]],[mid[0]+side*.018,mid[1]+.052,mid[2]+.012],[.84,.77,.43]);}}last=q;}}
-  const riceGeo=new THREE.BufferGeometry();riceGeo.setAttribute('position',new THREE.Float32BufferAttribute(riceP,3));riceGeo.setAttribute('color',new THREE.Float32BufferAttribute(riceC,3));riceGeo.computeVertexNormals();const riceMat=mat(0xffffff,{vertexColors:true,side:THREE.DoubleSide,roughness:.93});windMaterial(riceMat,.068,true);
+  // Contiguous stalks meet the grain at the same vertex under wind. Keep
+  // the previous ten triangles per panicle and the seedling prefix intact.
+  for(let j=0;j<2;j++){
+    const a=j*2.9+.5,dx=Math.cos(a),dz=Math.sin(a);
+    const straw=[.76,.80,.35],grain=[.84,.77,.43];
+    let l=[-.005,0,0],r=[.005,0,0];
+    for(const t of [.45,.77,1]){
+      const reach=.09*t+.21*t*t*t,x=dx*reach,y=(1.14-j*.12)*t-.28*t*t*t,z=dz*reach;
+      const left=[x-.005,y,z],right=[x+.005,y,z];
+      tri(l,r,left,straw);tri(r,right,left,straw);l=left;r=right;
+      if(t>.45)for(const side of [-1,1]){
+        const drop=t===1?-.055:.037;
+        tri(side>0?r:l,[x+side*.035,y+drop*.55,z+side*.022],[x+side*.038,y+drop,z+side*.035],grain);
+      }
+    }
+  }
+  const riceGeo=new THREE.BufferGeometry();riceGeo.setAttribute('position',new THREE.Float32BufferAttribute(riceP,3));riceGeo.setAttribute('color',new THREE.Float32BufferAttribute(riceC,3));riceGeo.computeVertexNormals();const riceMat=mat(0xffffff,{vertexColors:true,side:THREE.DoubleSide,roughness:.93});windMaterial(riceMat,.083,true);
   function instances(geo,material,transforms,center,range=170,shadow=false){const m=new THREE.InstancedMesh(geo,material,transforms.length);for(let i=0;i<transforms.length;i++){const p=transforms[i];obj.position.set(p.x,p.y,p.z);obj.rotation.set(p.rx||0,p.ry||0,p.rz||0);obj.scale.set(p.sx??1,p.sy??1,p.sz??1);obj.updateMatrix();m.setMatrixAt(i,obj.matrix);if(p.color!==undefined)m.setColorAt(i,col.set(p.color));}m.count=transforms.length;m.castShadow=shadow;m.receiveShadow=true;// Compute with the complete field. Prefix LOD changes must never shrink this bound.
-    m.computeBoundingSphere();m.boundingSphere.radius+=1.5;
-    group.add(m);lod.push({mesh:m,full:transforms.length,center:center||V(0,0,0),range,kind:material===riceMat?'rice':'plant'});return m;}
+    vegetation.matchShadows(m);m.computeBoundingSphere();m.boundingSphere.radius+=1.5;
+    group.add(m);
+    lod.push({mesh:m,full:transforms.length,center:center||V(0,0,0),range,shadow,
+      crop:material===riceMat||material===cropMat});
+    return m;
+  }
   // Paddies are individually level; dry plots share the same validated field bed.
   const seedGeo=new THREE.BufferGeometry();seedGeo.setAttribute('position',new THREE.Float32BufferAttribute(riceP.slice(0,225),3));seedGeo.setAttribute('color',new THREE.Float32BufferAttribute(riceC.slice(0,225),3));seedGeo.computeVertexNormals();
-  const cropMat=mat(0xffffff,{vertexColors:true,side:THREE.DoubleSide,roughness:.92});windMaterial(cropMat,.034);
+  const cropMat=mat(0xffffff,{vertexColors:true,side:THREE.DoubleSide,roughness:.92});windMaterial(cropMat,.055);
   function cropGeometry(kind,tint){const p=[],colors=[];function add(geo,matrix,color){let g=geo.clone();if(matrix)g.applyMatrix4(matrix);if(g.index)g=g.toNonIndexed();const a=g.attributes.position.array;for(let i=0;i<a.length;i++)p.push(a[i]);const c=new THREE.Color(color);for(let i=0;i<a.length/3;i++)colors.push(c.r,c.g,c.b);}
     function tr(a,b,c,color){p.push(...a,...b,...c);const cc=new THREE.Color(color);for(let j=0;j<3;j++)colors.push(cc.r,cc.g,cc.b);}const temp=new THREE.Object3D();
     const height=kind==='sunflower'?1.45:kind==='cabbage'?.2:.83;
@@ -145,17 +163,25 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
       instances(cosmosGeos[i],cropMat,p,V(f.x,0,f.z),145);
     });else instances(f.crop==='seedling'?seedGeo:f.crop==='sunflower'?sunflowerGeo:f.crop==='vegetable'?cabbageGeo:riceGeo,['sunflower','vegetable'].includes(f.crop)?cropMat:riceMat,plants,V(f.x,0,f.z),170);if(f.crop==='vegetable'){for(let x=-f.w/2+1;x<f.w/2;x+=1.72)box(M.earth,f.x+x,f.h-.08,f.z,.44,.08,f.d-1.0);}}
   // Roadside foliage uses curved opaque leaves; no alpha cards are used for grass or trees.
-  const vegetation=window.createCountrysideVegetation(THREE,{group,wind,mobile});
   const leafData=[],treeCenters=[],homeClearance=roadAt(.075,-10.5);
   function tree(x,z,scale=1,hero=false){if(Math.abs(x-homeClearance.x)<8.9&&Math.abs(z-homeClearance.z)<8.3)return;const ri=roadInfo(x,z);if(!hero&&(ri.distance<2.8||fields.some(f=>Math.abs(x-f.x)<f.w/2+1&&Math.abs(z-f.z)<f.d/2+1)))return;const y=groundHeight(x,z),height=(hero?6.2:4.7+rand()*2.3)*scale,radius=(hero?.34:.18+rand()*.08)*scale,lean=hero?V(.3,0,1.3):V((rand()-.5)*.8,0,(rand()-.5)*.8);colliders.push({x,z,radius:radius+.1});treeCenters.push(V(x,y,z));
+    // One byte per vertex on the existing merged trunk mesh. The root and
+    // trunk are stiff while the fine outer branches travel with their leaves.
+    const first=batches.get(M.bark)?.length||0;
+    const treeFlex=(px,py,pz)=>{
+      const h=clamp((py-y-.5)/height,0,1);
+      return clamp(h*h*(.76+.06*Math.hypot(px-x,pz-z)),0,1);
+    };
     const base=V(x,y,z),top=V(x+lean.x,y+height,z+lean.z);taperedBranch([base,base.clone().lerp(top,.4).add(V(-.1,0,.1)),top],radius,radius*.35,M.bark,hero?12:8,hero?14:9);
     for(let b=0;b<(hero?8:6);b++){const angle=b*2.399+rand()*.3,level=.5+rand()*.32,origin=base.clone().lerp(top,level),spread=(hero?3.8:2.2+rand()*1.4)*scale,end=origin.clone().add(V(Math.cos(angle)*spread,height*(.19+rand()*.14),Math.sin(angle)*spread));taperedBranch([origin,origin.clone().lerp(end,.55).add(V(0,.45*scale,0)),end],radius*(.42-level*.16),.025*scale,M.bark,7,7);
       for(let j=0;j<4;j++){const ta=angle+(j-1.5)*.58,anchor=origin.clone().lerp(end,.54+j*.10),twig=anchor.clone().add(V(Math.cos(ta)*(1.1+rand()*.7)*scale,(.4+rand()*.65)*scale,Math.sin(ta)*(1.1+rand()*.7)*scale));taperedBranch([anchor,anchor.clone().lerp(twig,.5).add(V(0,.15,0)),twig],.033*scale,.008*scale,M.bark,5,3);
-        const count=hero?42:25;for(let k=0;k<count;k++){const t=rand(),c=anchor.clone().lerp(twig,t),r=Math.sqrt(rand())*.9*scale,a=rand()*6.28;c.x+=Math.cos(a)*r;c.z+=Math.sin(a)*r;c.y+=(rand()-.5)*.9*scale;const sc=(.48+rand()*.43)*scale;leafData.push({x:c.x,y:c.y,z:c.z,rx:(rand()-.5)*2.7,ry:rand()*6.28,rz:(rand()-.5)*1.4,sx:sc,sy:sc,sz:sc,color:new THREE.Color().setRGB(.85+rand()*.15,.88+rand()*.12,.81+rand()*.19)});}
+        const count=hero?42:25;for(let k=0;k<count;k++){const t=rand(),c=anchor.clone().lerp(twig,t),r=Math.sqrt(rand())*.9*scale,a=rand()*6.28;c.x+=Math.cos(a)*r;c.z+=Math.sin(a)*r;c.y+=(rand()-.5)*.9*scale;const sc=(.48+rand()*.43)*scale;leafData.push({x:c.x,y:c.y,z:c.z,treeFlex:treeFlex(c.x,c.y,c.z),rx:(rand()-.5)*2.7,ry:rand()*6.28,rz:(rand()-.5)*1.4,sx:sc,sy:sc,sz:sc,color:new THREE.Color().setRGB(.85+rand()*.15,.88+rand()*.12,.81+rand()*.19)});}
       }
     }
     // Root flare and lichen-covered stones at the base of mature trees.
     if(hero)for(let i=0;i<6;i++){const a=i*1.05;const end=V(x+Math.cos(a)*1.35,y+.03,z+Math.sin(a)*1.35);taperedBranch([base.clone().add(V(0,.35,0)),end.clone().lerp(base,.5).add(V(0,.1,0)),end],radius*.35,.025,M.bark,6,5);}
+    const branches=batches.get(M.bark);
+    for(let j=first;j<branches.length;j++)branches[j].userData.treeFlex=treeFlex;
   }
   tree(7,-113.4,1.1,true);tree(19,-112.8,.95,true);tree(37,-88.5,.95,false);
   for(let t of [.12,.17,.23,.29,.34,.42,.47,.53,.59,.63,.69,.74,.81,.86,.91,.97]){const p=roadAt(t,(t% .2<.1?1:-1)*(6+rand()*5));tree(p.x,p.z,.8+rand()*.35);}
@@ -200,7 +226,7 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
   }
   function flushLocal(bucket,parent){bucket.forEach((geos,material)=>{let n=geos.reduce((s,g)=>s+g.attributes.position.array.length,0),p=new Float32Array(n),norm=new Float32Array(n),uv=new Float32Array(n/3*2),off=0,uo=0;for(const g of geos){p.set(g.attributes.position.array,off);norm.set(g.attributes.normal.array,off);if(g.attributes.uv)uv.set(g.attributes.uv.array,uo);off+=g.attributes.position.array.length;uo+=g.attributes.position.count*2;g.dispose();}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(norm,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));const o=new THREE.Mesh(g,material);o.castShadow=true;o.receiveShadow=true;parent.add(o);});}
   function into(parent,fn){const previous=batchDestination;batchDestination=new Map();fn();const created=batchDestination;batchDestination=previous;flushLocal(created,parent);}
-  function direct(parent,geo,material,pos,scale,rotation){const o=new THREE.Mesh(geo,material);if(pos)o.position.set(...pos);if(scale)o.scale.set(...scale);if(rotation)o.rotation.set(...rotation);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
+  function direct(parent,geo,material,pos,scale,rotation){const o=new THREE.Mesh(geo,material);if(pos)o.position.set(...pos);if(scale)o.scale.set(...scale);if(rotation)o.rotation.set(...rotation);o.castShadow=true;o.receiveShadow=true;parent.add(o);return vegetation.matchShadows(o);}
   function localSphere(parent,material,pos,scale){return direct(parent,new THREE.SphereGeometry(1,16,10),material,pos,scale);}
   function walkBox(id,minX,maxX,minZ,maxZ,extra={}){const c={type:'box',id,minX,maxX,minZ,maxZ,...extra};walkColliders.push(c);return c;}
   function spot(id,kind,title,prompt,x,y,z,radius=1.5,extra={}){const s={id,kind,title,prompt,x,y,z,radius,...extra};interactionSpots.push(s);return s;}
@@ -233,6 +259,8 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
     });
     direct(walls,new THREE.PlaneGeometry(3.65,1.26),glass,[x,fy+1.51,back-.015]).castShadow=false;direct(walls,new THREE.PlaneGeometry(3.45,1.26),glass,[x+w/2-.015,fy+1.51,z],null,[0,-Math.PI/2,0]).castShadow=false;windowMaterials.push(glass);
     into(frontGroup,()=>{
+      // Timber hanger fixed to the front wall at the pendulum pivot.
+      box(M.woodDark,x+1.15,fy+2.655,front-.265,.052,.062,.39);
       const sideW=w/2-.83;box(M.plaster,x-(w/2+.83)/2,fy+h/2,front,sideW,h,.18);box(M.plaster,x+(w/2+.83)/2,fy+h/2,front,sideW,h,.18);box(M.plaster,x,entryY+2.57,front,1.66,.74,.18);
       for(let xx of [-w/2,-.85,.85,w/2])box(M.woodDark,x+xx,entryY+1.48,front-.04,.13,2.96,.22);box(M.woodDark,x,entryY+2.2,front-.07,1.8,.14,.24);
       box(M.wood,x-2.45,fy+.42,front-.115,2.9,.78,.04);box(M.wood,x+2.45,fy+.42,front-.115,2.9,.78,.04);
@@ -255,7 +283,7 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
     localSphere(interior,radioWood,[x-.61,entryY+.035,front+.66],[.080,.033,.15]);localSphere(interior,radioWood,[x-.40,entryY+.035,front+.66],[.080,.033,.15]);
     walkBox(id+'-tea-table',tableX-.78,tableX+.78,tableZ-.49,tableZ+.49,{houseId:id});walkBox(id+'-radio-cabinet',x+2.24,x+3.4,z+1.63,z+2.17,{houseId:id});
     const cupX=tableX+.03,cupZ=tableZ-.03;direct(interior,new THREE.CylinderGeometry(.075,.057,.07,20,1,true),ceramic,[cupX,fy+.52,cupZ]);direct(interior,new THREE.CircleGeometry(.067,24),tea,[cupX,fy+.552,cupZ],null,[-Math.PI/2,0,0]);localSphere(interior,ceramic,[tableX+.27,fy+.54,tableZ+.04],[.10,.072,.09]);direct(interior,new THREE.TorusGeometry(.065,.012,6,20),ceramic,[tableX+.32,fy+.55,tableZ+.04],null,[0,Math.PI/2,0]);direct(interior,new THREE.CylinderGeometry(.013,.024,.13,10),ceramic,[tableX+.19,fy+.59,tableZ+.04],null,[0,0,.75]);localSphere(interior,ceramic,[tableX+.27,fy+.62,tableZ+.04],[.061,.012,.055]);
-    const steamMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{opacity:{value:0}},vertexShader:'varying vec2 vSteam;void main(){vSteam=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec2 vSteam;uniform float opacity;void main(){float a=exp(-pow((vSteam.x-.5)*5.,2.))*smoothstep(0.,.2,vSteam.y)*(1.-smoothstep(.55,1.,vSteam.y));gl_FragColor=vec4(.93,.89,.79,a*opacity);}'}),steam=[];for(let j=0;j<3;j++)steam.push(direct(interior,new THREE.PlaneGeometry(.035,.22),steamMat,[cupX+(j-1)*.025,fy+.71,cupZ]));steam.forEach(o=>o.castShadow=false);interactiveProps.set(id+'-tea',{kind:'tea',steam,material:steamMat,last:-100});
+    const steamMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{opacity:{value:0}},vertexShader:'varying vec2 vSteam;void main(){vSteam=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec2 vSteam;uniform float opacity;void main(){float a=exp(-pow((vSteam.x-.5)*5.,2.))*smoothstep(0.,.2,vSteam.y)*(1.-smoothstep(.55,1.,vSteam.y));gl_FragColor=vec4(.93,.89,.79,a*opacity);}'}),steam=[];for(let j=0;j<3;j++)steam.push(direct(interior,new THREE.PlaneGeometry(.035,.22),steamMat,[cupX+(j-1)*.025,fy+.71,cupZ]));steam.forEach(o=>{o.name='Tea steam';o.castShadow=false;});interactiveProps.set(id+'-tea',{kind:'tea',steam,anchors:steam.map(o=>o.position.clone()),material:steamMat,last:-100});
     // An open photo album is modelled as paper leaves and a clothbound cover.
     const album=new THREE.Group();album.position.set(tableX-.44,fy+.465,tableZ+.12);interior.add(album);direct(album,new THREE.BoxGeometry(.43,.025,.29),mat(0x6c5044),[0,0,0]);const pageMat=mat(0xe9e0c6),pageLeft=direct(album,new THREE.BoxGeometry(.20,.008,.26),pageMat,[-.105,.018,0],null,[0,0,-.04]),pageRight=direct(album,new THREE.BoxGeometry(.20,.008,.26),pageMat,[.105,.018,0],null,[0,0,.04]);
     const photoMat=mat(0x7b9275);direct(album,new THREE.BoxGeometry(.145,.003,.17),photoMat,[-.105,.026,0]);direct(album,new THREE.BoxGeometry(.145,.003,.17),mat(0xb6a37b),[.105,.026,0]);for(let j=0;j<3;j++)direct(album,new THREE.BoxGeometry(.09,.004,.009),M.wood,[-.105,.030,.085+j*.012]);interactiveProps.set(id+'-album',{kind:'album',page:pageRight,open:true});
@@ -265,7 +293,40 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
     // Warm local light stays present when the camera removes the roof.
     const lampY=fy+2.42;direct(interior,new THREE.CylinderGeometry(.12,.24,.20,20,1,true),ceramic,[x, lampY,z],null);direct(interior,new THREE.CylinderGeometry(.007,.007,.42,6),M.woodDark,[x,lampY+.31,z]);const bulbMat=mat(0xffe4a8,{emissive:0xffcf87,emissiveIntensity:2});localSphere(interior,bulbMat,[x,lampY-.06,z],[.065,.065,.065]);const light=new THREE.PointLight(0xffd29b,14,12,2);light.position.set(x,lampY-.15,z);light.userData.houseId=id;group.add(light);interiorLights.push(light);
     // A transparent glass wind chime and paper strip above the entrance.
-    const chime=new THREE.Group();chime.position.set(x+1.15,fy+2.36,front-.24);group.add(chime);direct(chime,new THREE.CylinderGeometry(.003,.003,.25,5),M.woodDark,[0,.14,0]);direct(chime,new THREE.SphereGeometry(.062,16,10,0,Math.PI*2,0,Math.PI*.68),new THREE.MeshPhysicalMaterial({color:0xc3dad2,transparent:true,opacity:.37,roughness:.12,metalness:.1}),[0,-.02,0]);direct(chime,new THREE.PlaneGeometry(.034,.22),linen,[0,-.20,0]);interactiveProps.set(id+'-windchime',{kind:'windchime',object:chime,boost:0});
+    const chime=new THREE.Group();chime.name='Glass wind chime';
+    chime.position.set(x+1.15,fy+2.625,front-.38);group.add(chime);
+    direct(chime,new THREE.CylinderGeometry(.002,.002,.338,5),M.woodDark,[0,-.169,0]);
+    const bellGlass=new THREE.MeshPhysicalMaterial({color:0x98d8d9,transparent:true,
+      opacity:.43,roughness:.12,metalness:.1,depthWrite:false,side:THREE.DoubleSide});
+    // A glass rim and a small sky glint remain visible under the eaves.
+    bellGlass.onBeforeCompile=s=>{
+      s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`
+        float rim=1.-abs(dot(normal,normalize(vViewPosition)));
+        float glint=smoothstep(.979,.999,dot(normal,normalize(vec3(-.36,.48,.79))));
+        float lightLevel=clamp(dot(outgoingLight,vec3(.8)),.06,1.);
+        outgoingLight+=lightLevel*(vec3(.61,.92,.97)*rim*rim+vec3(2.3)*glint);
+        diffuseColor.a+=.37*rim+.19*glint;
+        #include <opaque_fragment>`);
+    };
+    direct(chime,new THREE.SphereGeometry(.062,24,14,0,Math.PI*2,0,Math.PI*.68),
+      bellGlass,[0,-.28,0]).castShadow=false;
+    direct(chime,new THREE.SphereGeometry(.012,8,6),mat(0xa63a28),[0,-.332,0]);
+    // A tiny painted paper strip, pinned under the glass. Just 18 vertices.
+    const [card,ink]=makeCanvas(64,256);
+    ink.fillStyle='#fff3d5';ink.fillRect(0,0,64,256);
+    ink.fillStyle='#c95c40';ink.beginPath();ink.arc(37,54,13,0,Math.PI*2);ink.fill();
+    ink.strokeStyle='#348987';ink.lineWidth=4;
+    for(let i=0;i<4;i++){
+      ink.beginPath();ink.moveTo(-5,170+18*i);ink.bezierCurveTo(33,145+18*i,25,187+18*i,70,150+18*i);ink.stroke();
+    }
+    const paper=direct(chime,new THREE.PlaneGeometry(.047,.228,1,8).translate(0,-.114,0),
+      mat(0xffffff,{map:texture(card),side:THREE.DoubleSide}),[0,-.344,0]);
+    paper.name='Wind chime strip';
+    paper.geometry.attributes.position.setUsage(THREE.DynamicDrawUsage);
+    paper.geometry.attributes.normal.setUsage(THREE.DynamicDrawUsage);
+    paper.geometry.boundingSphere=new THREE.Sphere(V(0,0,0),.255);
+    interactiveProps.set(id+'-windchime',{kind:'windchime',object:chime,paper,
+      lean:new THREE.Vector2(),velocity:new THREE.Vector2(),tail:new THREE.Vector2(),tailVelocity:new THREE.Vector2()});
     spot(id+'-door','door','外婆的老屋','打开木门',x,entryY+.7,front-1.0,1.8,{houseId:id,lookAt:{x,y:entryY+.9,z:front}});spot(id+'-tea','tea','一杯温热的麦茶','喝口麦茶，听听窗外的风',tableX,fy+.5,tableZ-.86,1.3,{houseId:id,colliderId:id+'-tea-table',lookAt:{x:tableX,y:fy+.5,z:tableZ}});spot(id+'-album','album','旧相册','翻开那年夏天的照片',tableX-.5,fy+.5,tableZ+.74,1.3,{houseId:id,colliderId:id+'-tea-table',lookAt:{x:tableX,y:fy+.5,z:tableZ}});spot(id+'-radio','radio','木壳收音机','转动旋钮，听听旧日声音',x+2.7,fy+1.2,z+1.1,1.25,{houseId:id,colliderId:id+'-radio-cabinet',lookAt:{x:x+2.82,y:fy+1.17,z:z+1.88}});spot(id+'-windchime','windchime','檐下风铃','轻轻碰一下风铃',x+1.15,entryY+1,front-.75,1.35,{houseId:id,lookAt:{x:x+1.15,y:fy+2.36,z:front-.24}});
     // Keep the verified canal crossing, now aligned with a short garden approach.
     const b=roadAt(t,-3.65),nx=Math.cos(p.yaw),nz=-Math.sin(p.yaw),dx=Math.sin(p.yaw),dz=Math.cos(p.yaw);for(let j=-5;j<=5;j++)box(M.wood,b.x+nx*j*.18,b.y-.03,b.z+nz*j*.18,.17,.08,1.8,p.yaw);footbridges.push({x:b.x,z:b.z,nx,nz,dx,dz,height:b.y+.01});
@@ -283,26 +344,68 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
   const farm=house(.075,-10.5,1),farm2=house(.16,12,.87),farm3=house(.20,16,.8);house(.63,12,.8);
   // Hydrangeas and tiny verge flowers have actual petals and leaves.
   const floretGeo=new THREE.SphereGeometry(1,6,4),florets=[];for(let b=0;b<7;b++){const bx=farm.x-5.1+b*1.5,bz=farm.z-4.9,by=groundHeight(bx,bz);if(Math.abs(bx-farm.x)<1.5)continue;for(let k=0;k<45;k++){const a=rand()*6.28,t=Math.acos(2*rand()-1),r=.35+rand()*.16;florets.push({x:bx+Math.sin(t)*Math.cos(a)*r,y:by+.8+Math.cos(t)*r,z:bz+Math.sin(t)*Math.sin(a)*r,sx:.07,sy:.045,sz:.07,color:k%2?0xaaaee0:0xcac3ed});}}instances(floretGeo,M.flower,florets,V(farm.x,0,farm.z),90);
-  const daisyGeo=new THREE.BufferGeometry(),dp=[],dc=[];for(let j=0;j<6;j++){let a=j*Math.PI/3,c=Math.cos(a),s=Math.sin(a);dp.push(c*.025,.42,s*.025,c*.085-s*.025,.425,s*.085+c*.025,c*.10+s*.025,.42,s*.10-c*.025);for(let k=0;k<3;k++)dc.push(.95,.94,.81);}dp.push(-.025,.428,-.022,.026,.428,-.022,0,.428,.028);for(let k=0;k<3;k++)dc.push(.83,.65,.18);daisyGeo.setAttribute('position',new THREE.Float32BufferAttribute(dp,3));daisyGeo.setAttribute('color',new THREE.Float32BufferAttribute(dc,3));daisyGeo.computeVertexNormals();const daisyMat=mat(0xffffff,{vertexColors:true,side:THREE.DoubleSide}),daisies=[];for(let i=0;i<1050;i++){const p=roadAt(rand()*.3,(rand()<.5?1:-1)*(1.8+rand()*1.1)),s=.5+rand()*.8;daisies.push({x:p.x,y:groundHeight(p.x,p.z),z:p.z,ry:rand()*6.28,sx:s,sy:s,sz:s});}instances(daisyGeo,daisyMat,daisies,V(45,0,-90),110);
+  const daisyGeo=new THREE.BufferGeometry(),dp=[],dc=[];for(let j=0;j<6;j++){let a=j*Math.PI/3,c=Math.cos(a),s=Math.sin(a);dp.push(c*.025,.42,s*.025,c*.085-s*.025,.425,s*.085+c*.025,c*.10+s*.025,.42,s*.10-c*.025);for(let k=0;k<3;k++)dc.push(.95,.94,.81);}dp.push(-.025,.428,-.022,.026,.428,-.022,0,.428,.028);for(let k=0;k<3;k++)dc.push(.83,.65,.18);// Two slender crossed stems keep the flower attached to the verge.
+  for(let j=0;j<2;j++){
+    const x=j?.005:0,z=j?0:.005;
+    dp.push(-x,0,-z,x,0,z,.45*x,.424,.45*z, -x,0,-z,.45*x,.424,.45*z,-.45*x,.424,-.45*z);
+    for(let k=0;k<6;k++)dc.push(.18,.31,.06);
+  }
+  daisyGeo.setAttribute('position',new THREE.Float32BufferAttribute(dp,3));daisyGeo.setAttribute('color',new THREE.Float32BufferAttribute(dc,3));daisyGeo.computeVertexNormals();const daisyMat=mat(0xffffff,{vertexColors:true,side:THREE.DoubleSide}),daisies=[];vegetation.bindWind(daisyMat,'daisy',.115);for(let i=0;i<1050;i++){const p=roadAt(rand()*.3,(rand()<.5?1:-1)*(1.8+rand()*1.1)),s=.5+rand()*.8;daisies.push({x:p.x,y:groundHeight(p.x,p.z),z:p.z,ry:rand()*6.28,sx:s,sy:s,sz:s});}instances(daisyGeo,daisyMat,daisies,V(45,0,-90),110);
   // Weathered poles, ceramic insulators, and slightly sagging black wires.
   const poles=[];for(let t=.022;t<.97;t+=.09){const p=roadAt(t,3.2),y=groundHeight(p.x,p.z);p.y=y;poles.push(p);taperedBranch([V(p.x,y,p.z),V(p.x,y+8.6,p.z)],.15,.105,M.stone,10,1);box(M.metal,p.x,y+7.65,p.z,2.3,.10,.12,p.yaw);for(let j of [-1,0,1]){const n=V(Math.cos(p.yaw),0,-Math.sin(p.yaw));for(let k=0;k<3;k++)rock(p.x+n.x*j*.85,y+7.9+k*.065,p.z+n.z*j*.85,.085,.034,.085,M.cream);}colliders.push({x:p.x,z:p.z,radius:.24});}
-  const wires=[];for(let i=0;i<poles.length-1;i++){const a=poles[i],b=poles[i+1];for(let j of [-1,0,1])for(let k=0;k<18;k++){for(let t of [k/18,(k+1)/18])wires.push(a.x+(b.x-a.x)*t+j*.8,a.y+8.08+(b.y-a.y)*t-Math.sin(t*Math.PI)*1.1,a.z+(b.z-a.z)*t);}}const wireG=new THREE.BufferGeometry();wireG.setAttribute('position',new THREE.Float32BufferAttribute(wires,3));group.add(new THREE.LineSegments(wireG,new THREE.LineBasicMaterial({color:0x323b36,transparent:true,opacity:.86})));
+  const wires=[],sag=[];
+  for(let i=0;i<poles.length-1;i++){
+    const a=poles[i],b=poles[i+1];
+    for(let j of [-1,0,1])for(let k=0;k<18;k++)for(let t of [k/18,(k+1)/18]){
+      const weight=Math.sin(t*Math.PI);
+      wires.push(a.x+(b.x-a.x)*t+j*.8,a.y+8.08+(b.y-a.y)*t-weight*1.1,a.z+(b.z-a.z)*t);
+      sag.push(weight);
+    }
+  }
+  const wireG=new THREE.BufferGeometry();
+  wireG.setAttribute('position',new THREE.Float32BufferAttribute(wires,3));
+  wireG.setAttribute('windWeight',new THREE.Float32BufferAttribute(sag,1));
+  const wireMat=new THREE.LineBasicMaterial({color:0x323b36,transparent:true,opacity:.86});
+  vegetation.bindWind(wireMat,'lines',.014);
+  group.add(new THREE.LineSegments(wireG,wireMat));
   // Roadside destinations use the same gently graded riding loop.
   const shrine=roadAt(.58,9),sy=groundHeight(shrine.x,shrine.z);box(M.stone,shrine.x,sy+.24,shrine.z,5.5,.48,4.6);for(let xx of [-2,2])for(let zz of [-1.6,1.6])box(M.woodDark,shrine.x+xx,sy+1.9,shrine.z+zz,.2,3.2,.2);roof(shrine.x,sy+3.6,shrine.z,6,5.4,1.8);box(M.wood,shrine.x,sy+1.8,shrine.z+1.6,4.1,2.6,.15);colliders.push({x:shrine.x,z:shrine.z,radius:3});
   const bridge=roadAt(.425);for(let j=-4;j<=4;j++){const p=roadAt(.425+j*.0006);box(M.wood,p.x,farmHeight(p.x,p.z)+.045,p.z,3.2,.04,.36,p.yaw);}for(let side of [-1,1]){const a=roadAt(.421,side*1.85),b=roadAt(.429,side*1.85);rod(M.wood,V(a.x,a.y+.9,a.z),V(b.x,b.y+.9,b.z),.045);for(let p of [a,b])rod(M.woodDark,V(p.x,p.y,p.z),V(p.x,p.y+1.0,p.z),.065);}
   // Small outdoor discoveries make a walk worthwhile after parking the bicycle.
   const pumpX=farm.x+6.0,pumpZ=farm.z-1.2,pumpY=groundHeight(pumpX,pumpZ),pumpColor=mat(0x587d6d,{metalness:.42,roughness:.64}),pumpGroup=new THREE.Group();group.add(pumpGroup);
   direct(pumpGroup,new THREE.CylinderGeometry(.055,.075,.66,14),pumpColor,[pumpX,pumpY+.37,pumpZ]);direct(pumpGroup,new THREE.CylinderGeometry(.10,.12,.07,14),pumpColor,[pumpX,pumpY+.08,pumpZ]);direct(pumpGroup,new THREE.CylinderGeometry(.029,.034,.31,12),pumpColor,[pumpX+.15,pumpY+.62,pumpZ],null,[0,0,Math.PI/2]);direct(pumpGroup,new THREE.CylinderGeometry(.029,.029,.13,12),pumpColor,[pumpX+.29,pumpY+.56,pumpZ]);const pumpHandle=new THREE.Group();pumpHandle.position.set(pumpX,pumpY+.76,pumpZ);pumpGroup.add(pumpHandle);direct(pumpHandle,new THREE.BoxGeometry(.42,.035,.045),M.woodDark,[-.18,.035,0],null,[0,0,-.28]);direct(pumpHandle,new THREE.CylinderGeometry(.022,.022,.18,10),M.wood,[-.38,.09,0],null,[Math.PI/2,0,0]);
-  direct(pumpGroup,new THREE.CylinderGeometry(.16,.13,.24,18,1,true),M.metal,[pumpX+.29,pumpY+.13,pumpZ]);direct(pumpGroup,new THREE.CircleGeometry(.14,20),water,[pumpX+.29,pumpY+.17,pumpZ],null,[-Math.PI/2,0,0]);const pumpStream=direct(pumpGroup,new THREE.CylinderGeometry(.012,.009,.34,8),water,[pumpX+.29,pumpY+.36,pumpZ]);pumpStream.visible=false;colliders.push({x:pumpX,z:pumpZ,radius:.25,id:'garden-pump-body'});interactiveProps.set('garden-pump',{kind:'pump',handle:pumpHandle,stream:pumpStream,last:-100});spot('garden-pump','pump','老式压水井','压一压手柄，汲一桶井水',pumpX-.55,pumpY+.6,pumpZ+.3,1.4,{colliderId:'garden-pump-body',lookAt:{x:pumpX,y:pumpY+.7,z:pumpZ}});
-  const gardenX=pumpX+2.7,gardenZ=pumpZ+1.6,gardenY=groundHeight(gardenX,gardenZ);box(M.wood,gardenX,gardenY+.16,gardenZ,1.95,.32,1.02);box(M.earth,gardenX,gardenY+.31,gardenZ,1.80,.05,.87);for(let j=0;j<5;j++){const f=direct(group,cosmosGeos[j%3],cropMat,[gardenX-.7+j*.35,gardenY+.33,gardenZ],[.6,.6,.6]);}walkBox('garden-planter',gardenX-1,gardenX+1,gardenZ-.53,gardenZ+.53);const wateringStream=direct(group,new THREE.CylinderGeometry(.012,.03,.65,8),water,[gardenX,gardenY+.8,gardenZ],null,[0,0,.55]);wateringStream.visible=false;interactiveProps.set('garden-watering',{kind:'waterflowers',stream:wateringStream,last:-100});spot('garden-watering','waterflowers','院角的小花圃','给门前的花浇一点水',gardenX,gardenY+.6,gardenZ-.96,1.5,{colliderId:'garden-planter',lookAt:{x:gardenX,y:gardenY+.6,z:gardenZ}});
+  direct(pumpGroup,new THREE.CylinderGeometry(.16,.13,.24,18,1,true),M.metal,[pumpX+.29,pumpY+.13,pumpZ]);direct(pumpGroup,new THREE.CircleGeometry(.14,20),water,[pumpX+.29,pumpY+.17,pumpZ],null,[-Math.PI/2,0,0]);const pumpStream=direct(pumpGroup,new THREE.CylinderGeometry(.012,.009,.34,8),water,[pumpX+.29,pumpY+.36,pumpZ]);pumpStream.name='Pump stream';pumpStream.geometry.translate(0,-.17,0);pumpStream.position.y+=.17;pumpStream.visible=false;colliders.push({x:pumpX,z:pumpZ,radius:.25,id:'garden-pump-body'});interactiveProps.set('garden-pump',{kind:'pump',handle:pumpHandle,stream:pumpStream,last:-100});spot('garden-pump','pump','老式压水井','压一压手柄，汲一桶井水',pumpX-.55,pumpY+.6,pumpZ+.3,1.4,{colliderId:'garden-pump-body',lookAt:{x:pumpX,y:pumpY+.7,z:pumpZ}});
+  const gardenX=pumpX+2.7,gardenZ=pumpZ+1.6,gardenY=groundHeight(gardenX,gardenZ);box(M.wood,gardenX,gardenY+.16,gardenZ,1.95,.32,1.02);box(M.earth,gardenX,gardenY+.31,gardenZ,1.80,.05,.87);for(let j=0;j<5;j++){const f=direct(group,cosmosGeos[j%3],cropMat,[gardenX-.7+j*.35,gardenY+.33,gardenZ],[.6,.6,.6]);}walkBox('garden-planter',gardenX-1,gardenX+1,gardenZ-.53,gardenZ+.53);const wateringStream=direct(group,new THREE.CylinderGeometry(.012,.03,.65,8),water,[gardenX,gardenY+.8,gardenZ],null,[0,0,.55]);wateringStream.name='Watering stream';wateringStream.geometry.translate(0,-.325,0);
+  wateringStream.position.add(V(0,.325,0).applyQuaternion(wateringStream.quaternion));wateringStream.visible=false;interactiveProps.set('garden-watering',{kind:'waterflowers',stream:wateringStream,last:-100});spot('garden-watering','waterflowers','院角的小花圃','给门前的花浇一点水',gardenX,gardenY+.6,gardenZ-.96,1.5,{colliderId:'garden-planter',lookAt:{x:gardenX,y:gardenY+.6,z:gardenZ}});
   const flowerPlot=fields.find(f=>f.crop==='cosmos'),pickX=flowerPlot.x+flowerPlot.w/2+.42,pickZ=flowerPlot.z-flowerPlot.d/2+2.7,pickY=groundHeight(pickX,pickZ);const pickFlower=direct(group,cosmosGeos[0],cropMat,[pickX-.12,pickY,pickZ],[1,1,1]);interactiveProps.set('cosmos-keepsake',{kind:'collect',object:pickFlower,picked:false});spot('cosmos-keepsake','collect','一朵波斯菊','摘一朵花，夹进夏日手账',pickX+.35,pickY+.6,pickZ,1.5,{crop:'cosmos',lookAt:{x:pickX-.12,y:pickY+.6,z:pickZ}});
   const benchP=roadAt(.035,4.7),benchY=groundHeight(benchP.x,benchP.z);box(M.wood,benchP.x,benchY+.46,benchP.z,1.85,.09,.47);for(let xx of [-.72,.72])box(M.woodDark,benchP.x+xx,benchY+.22,benchP.z,.09,.44,.34);box(M.wood,benchP.x,benchY+.80,benchP.z-.22,1.85,.12,.08);box(M.wood,benchP.x,benchY+1.0,benchP.z-.22,1.85,.12,.08);walkBox('shade-bench',benchP.x-.96,benchP.x+.96,benchP.z-.31,benchP.z+.28);spot('shade-bench-rest','rest','树荫下的长凳','歇一会儿，听听田间的风',benchP.x,benchY+.55,benchP.z+.84,1.55,{lookAt:{x:benchP.x,y:benchY+.55,z:benchP.z},sitPosition:{x:benchP.x,y:benchY+.51,z:benchP.z,heading:0}});
-  const skipX=pond.x+pond.rx+1.6,skipZ=pond.z+4,skipY=groundHeight(skipX,skipZ),ripples=[];for(let j=0;j<3;j++){const m=new THREE.MeshBasicMaterial({color:0xdde7d1,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}),ring=direct(group,new THREE.RingGeometry(.19,.21,40),m,[pond.x+pond.rx-4-j*3.2,pond.h+.047,pond.z+3-j*.4],null,[-Math.PI/2,0,0]);ripples.push(ring);}const skippingStone=localSphere(group,M.stone,[skipX,skipY+.6,skipZ],[.035,.025,.035]);skippingStone.visible=false;interactiveProps.set('pond-skipstone',{kind:'skipstone',ripples,stone:skippingStone,last:-100,start:V(skipX,skipY+.65,skipZ)});spot('pond-skipstone','skipstone','池塘边的扁石头','挑一块石头，打个水漂',skipX,skipY+.4,skipZ,1.8,{lookAt:{x:pond.x+pond.rx-4,y:pond.h,z:pond.z+3}});
+  const skipX=pond.x+pond.rx+1.6,skipZ=pond.z+4,skipY=groundHeight(skipX,skipZ),ripples=[];for(let j=0;j<3;j++){const m=new THREE.MeshBasicMaterial({color:0xdde7d1,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}),ring=direct(group,new THREE.RingGeometry(.19,.21,40),m,[pond.x+pond.rx-4-j*3.2,pond.h+.047,pond.z+3-j*.4],null,[-Math.PI/2,0,0]);ring.name='Pond ripple '+j;ripples.push(ring);}const skippingStone=localSphere(group,M.stone,[skipX,skipY+.6,skipZ],[.035,.025,.035]);skippingStone.visible=false;interactiveProps.set('pond-skipstone',{kind:'skipstone',ripples,anchors:ripples.map(o=>o.position.clone()),stone:skippingStone,last:-100,start:V(skipX,skipY+.65,skipZ)});spot('pond-skipstone','skipstone','池塘边的扁石头','挑一块石头，打个水漂',skipX,skipY+.4,skipZ,1.8,{lookAt:{x:pond.x+pond.rx-4,y:pond.h,z:pond.z+3}});
 
   // Low meadow cover fills the open ground between cultivated plots and the forest edge.
   const meadowBins=new Map();let meadowCount=0;for(let attempt=0;attempt<65000&&meadowCount<12000;attempt++){const x=(rand()-.5)*280,z=(rand()-.5)*280;if(Math.hypot(x,z)>137)continue;const ri=roadInfo(x,z);if(ri.distance<3.4)continue;if(fields.some(f=>Math.abs(x-f.x)<f.w/2+.7&&Math.abs(z-f.z)<f.d/2+.7))continue;if(colliders.some(c=>Math.hypot(x-c.x,z-c.z)<c.radius+1.1))continue;const sample=sampleGround(x,z);if(sample.surface!=='grass'||sample.height>5)continue;const gx=Math.floor((x+140)/70),gz=Math.floor((z+140)/70),key=gx+','+gz;if(!meadowBins.has(key))meadowBins.set(key,{x:gx*70-105,z:gz*70-105,p:[]});const scale=.3+rand()*.35;meadowBins.get(key).p.push({x,y:groundHeight(x,z),z,ry:rand()*6.28,sx:scale*(.85+rand()*.4),sy:scale,sz:scale,color:new THREE.Color().setRGB(.87+rand()*.13,.9+rand()*.1,.83+rand()*.17)});meadowCount++;}for(const cell of meadowBins.values())vegetation.addGrass(cell.p);
   // Final merged static geometry keeps detailed architecture and branches inexpensive to submit.
-  batches.forEach((geos,material)=>{let n=geos.reduce((s,g)=>s+g.attributes.position.array.length,0),p=new Float32Array(n),norm=new Float32Array(n),uv=new Float32Array(n/3*2),off=0,uo=0;for(const g of geos){p.set(g.attributes.position.array,off);norm.set(g.attributes.normal.array,off);if(g.attributes.uv)uv.set(g.attributes.uv.array,uo);off+=g.attributes.position.array.length;uo+=g.attributes.position.count*2;g.dispose();}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(norm,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));const m=mesh(g,material);m.castShadow=true;});
+  batches.forEach((geos,material)=>{
+    const n=geos.reduce((s,g)=>s+g.attributes.position.array.length,0);
+    const p=new Float32Array(n),norm=new Float32Array(n),uv=new Float32Array(n/3*2);
+    const weights=material===M.bark?new Uint8Array(n/3):null;
+    let off=0,uo=0;
+    for(const g of geos){
+      const a=g.attributes.position.array;
+      if(weights){
+        const flex=g.userData.treeFlex;
+        for(let j=0;j<a.length;j+=3)weights[(off+j)/3]=Math.round(255*flex(a[j],a[j+1],a[j+2]));
+      }
+      p.set(a,off);norm.set(g.attributes.normal.array,off);
+      if(g.attributes.uv)uv.set(g.attributes.uv.array,uo);
+      off+=a.length;uo+=g.attributes.position.count*2;g.dispose();
+    }
+    const g=new THREE.BufferGeometry();
+    if(weights)g.setAttribute('windWeight',new THREE.BufferAttribute(weights,1,true));
+    g.setAttribute('position',new THREE.BufferAttribute(p,3));
+    g.setAttribute('normal',new THREE.BufferAttribute(norm,3));
+    g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+    const m=mesh(g,material);m.castShadow=true;vegetation.matchShadows(m);
+  });
   batches.clear(); // The merged meshes own their buffers. Release temporary geometries.
   const landmarkDefs=[['青禾旧舍',.075,'穿过树荫与石渠，沿着旧木屋慢慢骑行'],['稻浪田埂',.23,'近处是成熟稻穗，远处是层层林山'],['溪水小桥',.425,'木桥下的水面映着天光'],['山间小社',.58,'停在树下，看山坡上的小社与风'],['暮色池塘',.83,'静水、老树，以及归途的光']];landmarkDefs.forEach(([name,t,description])=>{const p=roadAt(t);landmarks.push({name,x:p.x,z:p.z,description});});
   // Walking uses the actual entry ramp, lower genkan, and raised tatami floor.
@@ -321,7 +424,7 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
     if(s.kind==='waterflowers'){prop.last=now;return{...result,text:'水珠顺着叶子滑下，泥土的气味慢慢散开。门前的花看起来精神了一点。'};}
     if(s.kind==='collect'){if(!prop.picked){prop.picked=true;prop.object.visible=false;}return{...result,item:'cosmos',text:'阳菜子挑了一朵淡粉色的波斯菊，把它轻轻夹进夏日手账。'};}
     if(s.kind==='skipstone'){prop.last=now;return{...result,text:'一下、两下、三下——小石头在池塘上留下三圈涟漪。'};}
-    if(s.kind==='windchime'){prop.boost=1;return{...result,text:'叮——玻璃风铃轻轻响起。纸签跟着风晃了晃。'};}
+    if(s.kind==='windchime'){prop.velocity.x=1.9;prop.tailVelocity.x=-2.4;return{...result,text:'叮——玻璃风铃轻轻响起。纸签跟着风晃了晃。'};}
     if(s.kind==='rest')return{...result,text:'树荫很凉。阳菜子在长凳旁歇一会儿，看稻穗一层层地伏下又抬起。',sitPosition:s.sitPosition,duration:5};
     return{...result,text:'把这个小小的夏日片刻收进手账。'};
   }
@@ -338,15 +441,118 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
     return{waterDistance,waterPan:clamp(-Math.sin(Math.atan2(sx-x,sz-z)-heading)*.85,-1,1),waterKind,waterStrength,vegetation,surface:ground.surface};
   }
   windowMaterials.push(M.window);M.window.emissive.set(0xffc58b);
-  function updateProps(time,dt,env){if(Object.prototype.hasOwnProperty.call(env,'indoorId')&&env.indoorId!==lastEnvIndoor){lastEnvIndoor=env.indoorId;setIndoor(env.indoorId);}for(const h of houses){h.doorProgress+=(h.doorTarget-h.doorProgress)*(1-Math.exp(-dt*8));for(const p of h.panels)p.object.position.x=h.door.x+p.side*(.405+h.doorProgress*.79);}const night=env.night||0;for(const light of interiorLights)light.intensity=light.userData.houseId===activeIndoorId?16:4+night*10;for(const m of windowMaterials){m.emissive?.set(0xffc58b);if(m.emissive)m.emissiveIntensity=night*(m===M.window?.22:.035);}for(const [id,p]of interactiveProps){if(p.kind==='fan'){p.blades.rotation.z+=dt*16;p.head.rotation.y=Math.sin(time*.36)*.24;}else if(p.kind==='tea'){const age=time-p.last;p.material.uniforms.opacity.value=age<5?.12*Math.max(0,1-age/5):0;p.steam.forEach((o,i)=>{o.position.x+=Math.sin(time*1.8+i)*dt*.005;o.rotation.y=time*.15+i;});}else if(p.kind==='radio'){p.dial.material.emissiveIntensity=p.active?.65:.06;p.knob.rotation.z=p.active?.48:0;}else if(p.kind==='pump'){const age=time-p.last,active=age<2.5;p.handle.rotation.z=active?Math.sin(age*10)*.35:0;p.stream.visible=active&&age>.15;}else if(p.kind==='waterflowers')p.stream.visible=time-p.last<2.5;else if(p.kind==='windchime'){p.boost*=Math.exp(-dt*1.8);p.object.rotation.z=Math.sin(time*5.5)*(.025*(env.wind??1)+p.boost*.22);}else if(p.kind==='skipstone'){const age=time-p.last;for(let j=0;j<3;j++){const a=age-.38-j*.32;p.ripples[j].material.opacity=a>=0&&a<1.8?.65*(1-a/1.8):0;p.ripples[j].scale.setScalar(1+Math.max(0,a)*3.4);}p.stone.visible=age>=0&&age<1.25;if(p.stone.visible){const t=clamp(age/1.25,0,1),end=p.ripples[2].position;p.stone.position.copy(p.start).lerp(end,t);p.stone.position.y+=Math.abs(Math.sin(t*Math.PI*3))*(.55*(1-t));}}}}
+  function spring2(q,v,x,z,omega,drag,dt){
+    v.x+=((x-q.x)*omega*omega-drag*v.x)*dt;
+    v.y+=((z-q.y)*omega*omega-drag*v.y)*dt;
+    q.addScaledVector(v,dt);
+  }
+  function updateChime(p,t,dt,flow,force){
+    if(!(dt>0))return;
+    const h=Math.min(dt,.125),steps=Math.ceil(h*120),step=h/steps;
+    const flutter=force*(.09*Math.sin(t*15)+.06*Math.sin(t*22.3));
+    const lean=force*(.215+.035*Math.sin(t*5.3)),drag=force*(.85+.13*Math.sin(t*8.7));
+    for(let j=0;j<steps;j++){
+      spring2(p.lean,p.velocity,flow.x*lean,flow.y*lean,7.8,5.5,step);
+      spring2(p.tail,p.tailVelocity,flow.x*drag-flow.y*flutter-p.velocity.x*.12,
+              flow.y*drag+flow.x*flutter-p.velocity.y*.12,14.5,16,step);
+    }
+    p.object.rotation.set(-p.lean.y,0,p.lean.x);
+    // Integrate unit tangents so the paper can curl without stretching.
+    const g=p.paper.geometry,a=g.attributes.position;
+    let x=0,y=0,z=0,dx=0,dz=0;
+    for(let i=0;i<=8;i++){
+      const u=i/8;
+      if(i){
+        const ripple=force*u*Math.sin(t*18-5*u)*.19;
+        dx=p.tail.x*(.54+1.24*u)-flow.y*ripple;dz=p.tail.y*(.54+1.24*u)+flow.x*ripple;
+        const segment=.0285/Math.sqrt(1+dx*dx+dz*dz);
+        x+=dx*segment;y-=segment;z+=dz*segment;
+      }
+      const twist=force*u*(.72*flow.x+.5*Math.sin(t*10-3*u));
+      const wx=Math.cos(twist),wz=Math.sin(twist),wy=dx*wx+dz*wz;
+      const width=.0235/Math.sqrt(1+wy*wy);
+      a.setXYZ(i*2,x-width*wx,y-width*wy,z-width*wz);
+      a.setXYZ(i*2+1,x+width*wx,y+width*wy,z+width*wz);
+    }
+    a.needsUpdate=true;g.computeVertexNormals();
+  }
+  function updateProps(time,dt,env){
+    if(Object.prototype.hasOwnProperty.call(env,'indoorId')&&env.indoorId!==lastEnvIndoor){
+      lastEnvIndoor=env.indoorId;setIndoor(env.indoorId);
+    }
+    for(const h of houses){
+      h.doorProgress+=(h.doorTarget-h.doorProgress)*(1-Math.exp(-dt*8));
+      for(const p of h.panels)p.object.position.x=h.door.x+p.side*(.405+h.doorProgress*.79);
+    }
+    const night=env.night||0;
+    for(const light of interiorLights)light.intensity=light.userData.houseId===activeIndoorId?16:4+night*10;
+    for(const m of windowMaterials){
+      m.emissive?.set(0xffc58b);
+      if(m.emissive)m.emissiveIntensity=night*(m===M.window?.22:.035);
+    }
+    const flow=wind.direction.value,speed=wind.strength.value,force=speed/(speed+4);
+    for(const p of interactiveProps.values()){
+      if(p.kind==='fan'){
+        p.blades.rotation.z+=dt*16;p.head.rotation.y=Math.sin(time*.36)*.24;
+      }else if(p.kind==='tea'){
+        const age=time-p.last;
+        p.material.uniforms.opacity.value=age<5?.12*Math.max(0,1-age/5):0;
+        const draft=force*(.002+.022*houses[0].doorProgress);
+        p.steam.forEach((o,i)=>{
+          o.position.copy(p.anchors[i]);
+          o.position.x+=Math.sin(time*1.8+i)*.003+flow.x*draft;
+          o.position.z+=flow.y*draft;
+          o.rotation.set(flow.y*draft*8,time*.15+i,-flow.x*draft*8,'ZXY');
+        });
+      }else if(p.kind==='radio'){
+        p.dial.material.emissiveIntensity=p.active?.65:.06;p.knob.rotation.z=p.active?.48:0;
+      }else if(p.kind==='pump'||p.kind==='waterflowers'){
+        const age=time-p.last,pump=p.kind==='pump',active=age<2.5;
+        if(pump)p.handle.rotation.z=active?Math.sin(age*10)*.35:0;
+        p.stream.visible=active&&(!pump||age>.15);
+        const drift=(pump?.11:.21)*force;
+        if(p.stream.visible)p.stream.rotation.set(-flow.y*drift,0,(pump?0:.55)+flow.x*drift);
+      }else if(p.kind==='windchime'){
+        updateChime(p,time,dt,flow,force);
+      }else if(p.kind==='skipstone'){
+        const age=time-p.last;
+        for(let j=0;j<3;j++){
+          const a=age-.38-j*.32,ring=p.ripples[j];
+          ring.visible=a>=0&&a<1.8;
+          if(!ring.visible)continue;
+          ring.material.opacity=.65*(1-a/1.8);
+          ring.position.copy(p.anchors[j]);
+          ring.position.x+=flow.x*a*force*.22;ring.position.z+=flow.y*a*force*.22;
+          const radius=1+a*3.4;
+          ring.rotation.z=-Math.atan2(flow.y,flow.x);ring.scale.set(radius*(1+force*.12),radius,1);
+        }
+        p.stone.visible=age>=0&&age<1.25;
+        if(p.stone.visible){
+          const t=clamp(age/1.25,0,1);
+          p.stone.position.copy(p.start).lerp(p.anchors[2],t);
+          p.stone.position.y+=Math.abs(Math.sin(t*Math.PI*3))*(.55*(1-t));
+        }
+      }
+    }
+  }
 
   const start=roadAt(.005),spawn={x:start.x,z:start.z,heading:start.yaw};const lodFallback=V(spawn.x,1,spawn.z);vegetation.seal();let lastLod=-10;
   function setQuality(q){quality=q==='low'?'low':q==='medium'?'medium':'high';vegetation.setQuality(quality);landscape?.setQuality(quality);lastLod=-10;}
-  function update(time,dt,env={}){updateProps(time,dt,env);landscape?.update(time,dt,env);vegetation.update(time,env.cameraPosition||env.playerPosition?env:{cameraPosition:lodFallback});wind.time.value=time;const angle=env.windDirection??.8;
-    wind.direction.value.set(Math.sin(angle),Math.cos(angle));
-    // Low-frequency pressure is common to the character and the field.
-    const pulse=.54*Math.sin(time*1.47)+.30*Math.sin(time*2.63+1.4)+.16*Math.sin(time*4.19-.8);
-    wind.strength.value=(env.wind??1)*(.58+.91*smooth(-.72,.78,pulse));
+  function update(time,dt,env={}){
+    // The global clock has already applied gusts. Keep a local integrator
+    // only for previews that don't supply the accumulated displacement.
+    wind.time.value=time;
+    const v=env.windVector,travel=env.windTravel,angle=env.windDirection??.8;
+    const length=v?Math.hypot(v.x,v.y):0;
+    const speed=clamp(env.wind??(v?length:1),0,28);
+    wind.strength.value=speed;
+    if(length>.0001)wind.direction.value.copy(v).multiplyScalar(1/length);
+    else wind.direction.value.set(Math.sin(angle),Math.cos(angle));
+    if(travel)wind.travel.value.copy(travel);
+    else wind.travel.value.addScaledVector(wind.direction.value,speed*Math.max(0,dt));
+    updateProps(time,dt,env);
+    landscape?.update(time,dt,env);
+    vegetation.update(time,env.cameraPosition||env.playerPosition?env:{cameraPosition:lodFallback});
     wind.day.value=(env.daylight??1)*(1-.86*(env.cloudCover??.28));
     if(env.horizonColor)wind.horizon.value.copy(env.horizonColor);
     wind.night.value=env.night||0;if(env.sunDirection)wind.sun.value.copy(env.sunDirection);const wet=env.wetness||0;roadMat.roughness=.92-wet*.61;roadMat.color.setRGB(.5-wet*.28,.485-wet*.23,.413-wet*.19);if(time-lastLod>.35){
@@ -358,6 +564,8 @@ window.createWorld = function(THREE, assets={}, {mobile=false}={}) {
         const distance=Math.hypot(eye.x-e.center.x,eye.z-e.center.z);
         const fade=mobile?1-smooth(24,105,distance)*.80:distance<35?1:distance<75?.8:distance<120?.5:.25;
         e.mesh.visible=distance<e.range*reach;
+        // Only the high desktop preset pays for extra paddy shadow draws.
+        e.mesh.castShadow=e.shadow||(!mobile&&quality==='high'&&e.crop&&distance<22+e.mesh.boundingSphere.radius);
         e.mesh.count=Math.floor(e.full*q*fade);
       }
       // Over 80 tiny room details can be hidden as one group beyond the courtyard.

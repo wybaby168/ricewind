@@ -1,0 +1,5121 @@
+{
+  "version": 8,
+  "gpuMeasured": false,
+  "checks": [
+    {
+      "name": "all_15_vegetation_lod_pools_created",
+      "passed": true,
+      "data": 15
+    },
+    {
+      "name": "world_and_panorama_are_loaded",
+      "passed": true,
+      "data": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "low",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "six_fields_house_and_interactions_preserved",
+      "passed": true
+    },
+    {
+      "name": "finite_positions_and_normals",
+      "passed": true
+    },
+    {
+      "name": "all_near_and_mid_foliage_opaque_real_geometry",
+      "passed": true
+    },
+    {
+      "name": "far_crowns_cover_upper_trunks_instead_of_bare_poles",
+      "passed": true,
+      "data": [
+        {
+          "name": "V8 forest / LOD 2",
+          "lowestFoliage": 1.809999942779541,
+          "highestFoliage": 7.489999771118164,
+          "trunkExposureFraction": 0.2416555404659686
+        },
+        {
+          "name": "V8 cedar / LOD 2",
+          "lowestFoliage": 1.1799999475479126,
+          "highestFoliage": 10.579999923706055,
+          "trunkExposureFraction": 0.11153118677287967
+        }
+      ]
+    },
+    {
+      "name": "instance_buffers_reused_after_complete_route",
+      "passed": true
+    },
+    {
+      "name": "all_capacities_respected",
+      "passed": true
+    },
+    {
+      "name": "quality_reduces_triangles_at_each_view",
+      "passed": true
+    },
+    {
+      "name": "night_and_rain_affect_panorama",
+      "passed": true,
+      "data": {
+        "day": [
+          0.23501268878114207,
+          0.4053485187128829,
+          0.4936148812204279
+        ],
+        "night": [
+          0.008695623881598214,
+          0.030365023480140137,
+          0.09733412989135024
+        ],
+        "rainHaze": 0.94
+      }
+    },
+    {
+      "name": "continuous_mountain_row_boundaries",
+      "passed": true,
+      "data": 0
+    },
+    {
+      "name": "environment_budget_under_3_4m_submitted_triangles",
+      "passed": true,
+      "data": 2784942
+    },
+    {
+      "name": "environment_under_220_colour_draws",
+      "passed": true,
+      "data": 169
+    }
+  ],
+  "views": [
+    {
+      "name": "road 0.005",
+      "quality": "high",
+      "colourDraws": 169,
+      "submittedTriangles": 2784942,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 2,
+        "quality": "high",
+        "revision": 2,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 25447,
+        "visibleTriangles": 2203808,
+        "shadowTriangles": 597672,
+        "drawCalls": 13,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 22824,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 1193,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 200424,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 2137,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 85480,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 5275,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 94950,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 12345,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 1378,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 330720,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 2510,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 80320,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 8055,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 96660,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 106,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 33,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 66528,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 57,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 9120,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 102,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 9792,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 2113,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 62,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 21204,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 1004,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 45,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 24210,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2400,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 484800,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "high",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.075",
+      "quality": "high",
+      "colourDraws": 68,
+      "submittedTriangles": 2736326,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 3,
+        "quality": "high",
+        "revision": 3,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 26244,
+        "visibleTriangles": 2088908,
+        "shadowTriangles": 383208,
+        "drawCalls": 12,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 22797,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 1297,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 217896,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 2166,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 86640,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 5169,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 93042,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 11738,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 4113,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 131616,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 8437,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 101244,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 9,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 82,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 165312,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 103,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 16480,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 104,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 9984,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 2120,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 55,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 18810,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 931,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 118,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 63484,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2400,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 484800,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "high",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.23",
+      "quality": "high",
+      "colourDraws": 36,
+      "submittedTriangles": 2318232,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 4,
+        "quality": "high",
+        "revision": 4,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 29542,
+        "visibleTriangles": 2064220,
+        "shadowTriangles": 377352,
+        "drawCalls": 13,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 22312,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 1389,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 233352,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 2596,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 103840,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 5132,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 92376,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 8785,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 600,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 144000,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 1787,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 57184,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 13116,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 157392,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 204,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 18,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 2880,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 76,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 7296,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 1960,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 1,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 1318,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 214,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 73188,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 1036,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 13,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 6994,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2400,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 484800,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "high",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.425",
+      "quality": "high",
+      "colourDraws": 37,
+      "submittedTriangles": 2424019,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 5,
+        "quality": "high",
+        "revision": 5,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 25707,
+        "visibleTriangles": 2069276,
+        "shadowTriangles": 424152,
+        "drawCalls": 11,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 23333,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 1269,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 213192,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 2075,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 83000,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 4752,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 85536,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 11533,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 879,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 210960,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 2236,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 71552,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 9640,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 115680,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 298,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 0,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 0,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 1958,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 10,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 13180,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 207,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 70794,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 1010,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 39,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 20982,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2400,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 484800,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "high",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.58",
+      "quality": "high",
+      "colourDraws": 33,
+      "submittedTriangles": 2251613,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 6,
+        "quality": "high",
+        "revision": 6,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 26212,
+        "visibleTriangles": 1989892,
+        "shadowTriangles": 359784,
+        "drawCalls": 10,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 23255,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 1293,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 217224,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 2141,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 85640,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 4740,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 85320,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 11086,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 594,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 142560,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 1206,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 38592,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 11402,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 136824,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 298,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 0,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 0,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 2034,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 141,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 48222,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 954,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 95,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 51110,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2400,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 484800,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "high",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.83",
+      "quality": "high",
+      "colourDraws": 39,
+      "submittedTriangles": 2309983,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 7,
+        "quality": "high",
+        "revision": 7,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 27184,
+        "visibleTriangles": 2018246,
+        "shadowTriangles": 344352,
+        "drawCalls": 10,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 22746,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 1324,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 222432,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 2398,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 95920,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 4961,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 89298,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 10573,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 508,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 121920,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 2492,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 79744,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 10715,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 128580,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 298,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 0,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 0,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 2154,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 21,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 7182,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 884,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 165,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 88770,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2400,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 484800,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "high",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "cosmos field towards village",
+      "quality": "high",
+      "colourDraws": 95,
+      "submittedTriangles": 2330891,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 8,
+        "quality": "high",
+        "revision": 8,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 31866,
+        "visibleTriangles": 1752322,
+        "shadowTriangles": 27384,
+        "drawCalls": 11,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 21079,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 163,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 27384,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 2593,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 103720,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 7594,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 136692,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 7703,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 2432,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 77824,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 14153,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 169836,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 4,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 80,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 12800,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 214,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 20544,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 2171,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 4,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 1368,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 1016,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 33,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 17754,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2400,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 484800,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "high",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "western paddies towards mountains",
+      "quality": "high",
+      "colourDraws": 31,
+      "submittedTriangles": 1964727,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 9,
+        "quality": "high",
+        "revision": 9,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 34045,
+        "visibleTriangles": 1664468,
+        "shadowTriangles": 30576,
+        "drawCalls": 9,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 21236,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 182,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 30576,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 902,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 36080,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 9109,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 163962,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 5061,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 499,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 15968,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 18728,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 224736,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 298,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 0,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 0,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 2151,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 24,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 8208,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 1048,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 1,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 538,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2400,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 484800,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "high",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.005",
+      "quality": "medium",
+      "colourDraws": 169,
+      "submittedTriangles": 2382539,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 10,
+        "quality": "medium",
+        "revision": 10,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 17836,
+        "visibleTriangles": 1903562,
+        "shadowTriangles": 467688,
+        "drawCalls": 13,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 26096,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 743,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 124824,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 1358,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 54320,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 3232,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 58176,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 16498,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 1185,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 284400,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 2326,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 74432,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 4279,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 51348,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 164,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 29,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 58464,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 38,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 6080,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 67,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 6432,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 2147,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 28,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 9576,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 1098,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 3,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 1614,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2348,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 474296,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "medium",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.075",
+      "quality": "medium",
+      "colourDraws": 68,
+      "submittedTriangles": 2235317,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 11,
+        "quality": "medium",
+        "revision": 11,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 17776,
+        "visibleTriangles": 1714342,
+        "shadowTriangles": 246456,
+        "drawCalls": 12,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 26107,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 759,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 127512,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 1421,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 56840,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 3142,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 56556,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 16665,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 2043,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 65376,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 5580,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 66960,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 68,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 59,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 118944,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 80,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 12800,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 91,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 8736,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 2171,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 4,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 1368,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 1052,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 46,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 24748,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2351,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 474902,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "medium",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.23",
+      "quality": "medium",
+      "colourDraws": 34,
+      "submittedTriangles": 1922824,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 12,
+        "quality": "medium",
+        "revision": 12,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 19413,
+        "visibleTriangles": 1670660,
+        "shadowTriangles": 214944,
+        "drawCalls": 11,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 25537,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 808,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 135744,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 1690,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 67600,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 3394,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 61092,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 15475,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 330,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 79200,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 597,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 19104,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 7886,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 94632,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 244,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 54,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 5184,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 2086,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 89,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 30438,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 1084,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 1,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 538,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2364,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 477528,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "medium",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.425",
+      "quality": "medium",
+      "colourDraws": 36,
+      "submittedTriangles": 2039891,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 13,
+        "quality": "medium",
+        "revision": 13,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 18574,
+        "visibleTriangles": 1727328,
+        "shadowTriangles": 265008,
+        "drawCalls": 10,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 26508,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 786,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 132048,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 1346,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 53840,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2789,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 50202,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 15326,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 554,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 132960,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 1764,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 56448,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 6644,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 79728,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 298,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 0,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 0,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 2061,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 114,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 38988,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 1072,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 10,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 5380,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2367,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 478134,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "medium",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.58",
+      "quality": "medium",
+      "colourDraws": 33,
+      "submittedTriangles": 1866350,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 14,
+        "quality": "medium",
+        "revision": 14,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 16989,
+        "visibleTriangles": 1617004,
+        "shadowTriangles": 196584,
+        "drawCalls": 10,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 26217,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 783,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 131544,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 1425,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 57000,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 3004,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 54072,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 17137,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 271,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 65040,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 993,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 31776,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 5887,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 70644,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 298,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 0,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 0,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 2114,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 61,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 20862,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 1084,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 26,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 13988,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2339,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 472478,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "medium",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.83",
+      "quality": "medium",
+      "colourDraws": 38,
+      "submittedTriangles": 1934292,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 15,
+        "quality": "medium",
+        "revision": 15,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 19946,
+        "visibleTriangles": 1656280,
+        "shadowTriangles": 183768,
+        "drawCalls": 9,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 25936,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 801,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 134568,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 1489,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 59560,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 3203,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 57654,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 14442,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 205,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 49200,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 1480,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 47360,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 8161,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 97932,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 298,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 0,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 0,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 2175,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 1042,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 72,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 38736,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2335,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 471670,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "medium",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "cosmos field towards village",
+      "quality": "medium",
+      "colourDraws": 93,
+      "submittedTriangles": 1926350,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 16,
+        "quality": "medium",
+        "revision": 16,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 19116,
+        "visibleTriangles": 1450900,
+        "shadowTriangles": 12432,
+        "drawCalls": 9,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 25309,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 74,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 12432,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 753,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 30120,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 5293,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 95274,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 16116,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 504,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 16128,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 7668,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 92016,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 63,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 3,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 480,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 232,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 22272,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 2175,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 1060,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2389,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 482578,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "medium",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "western paddies towards mountains",
+      "quality": "medium",
+      "colourDraws": 28,
+      "submittedTriangles": 1703379,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 17,
+        "quality": "medium",
+        "revision": 17,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 20678,
+        "visibleTriangles": 1427870,
+        "shadowTriangles": 16128,
+        "drawCalls": 6,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 25675,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 96,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 16128,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 410,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 16400,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 5248,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 94464,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 13925,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 10363,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 124356,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 298,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": true
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 0,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 0,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 2175,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2200,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 699600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 1088,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2361,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 476922,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "medium",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.005",
+      "quality": "low",
+      "colourDraws": 168,
+      "submittedTriangles": 1315650,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 18,
+        "quality": "low",
+        "revision": 18,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 9349,
+        "visibleTriangles": 938944,
+        "shadowTriangles": 0,
+        "drawCalls": 12,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 29049,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 334,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 56112,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 617,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 24680,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1429,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 25722,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 19699,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 471,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 113040,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 1847,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 59104,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2271,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 27252,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 227,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 15,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 30240,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 15,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 2400,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 41,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 3936,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 3255,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 5,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 1710,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1115,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 354570,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 2260,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1189,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 240178,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "low",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.075",
+      "quality": "low",
+      "colourDraws": 63,
+      "submittedTriangles": 1140380,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 19,
+        "quality": "low",
+        "revision": 19,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 9505,
+        "visibleTriangles": 807426,
+        "shadowTriangles": 0,
+        "drawCalls": 11,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 29026,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 361,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 60648,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 599,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 23960,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1443,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 25974,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 19536,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 220,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 7040,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 4532,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 54384,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 162,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 26,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 52416,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 42,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 6720,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 68,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 6528,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 3339,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1036,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 329448,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 2271,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 7,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 3766,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1171,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 236542,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "low",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.23",
+      "quality": "low",
+      "colourDraws": 32,
+      "submittedTriangles": 994119,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 20,
+        "quality": "low",
+        "revision": 20,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 9654,
+        "visibleTriangles": 745882,
+        "shadowTriangles": 0,
+        "drawCalls": 10,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 28673,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 333,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 55944,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 768,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 30720,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1655,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 29790,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 19564,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 79,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 18960,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 336,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 10752,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 4309,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 51708,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 280,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 18,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 1728,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 3423,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 14,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 4788,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 938,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 298284,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 2245,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1204,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 243208,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "low",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.425",
+      "quality": "low",
+      "colourDraws": 35,
+      "submittedTriangles": 1026066,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 21,
+        "quality": "low",
+        "revision": 21,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 9812,
+        "visibleTriangles": 755658,
+        "shadowTriangles": 0,
+        "drawCalls": 9,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 29130,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 357,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 59976,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 634,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 25360,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1308,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 23544,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 18834,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 204,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 48960,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 646,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 20672,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 4604,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 55248,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 298,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 0,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 0,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 3468,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 32,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 10944,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 875,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 278250,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 2297,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1152,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 232704,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "low",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.58",
+      "quality": "low",
+      "colourDraws": 33,
+      "submittedTriangles": 928635,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 22,
+        "quality": "low",
+        "revision": 22,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 7915,
+        "visibleTriangles": 691664,
+        "shadowTriangles": 0,
+        "drawCalls": 10,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 28991,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 327,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 54936,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 682,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 27280,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1429,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 25722,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 20878,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 16,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 3840,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 457,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 14624,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2937,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 35244,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 298,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 0,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 0,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 3414,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 14,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 4788,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 947,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 301146,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 2343,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 2,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 1076,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1104,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 223008,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "low",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "road 0.83",
+      "quality": "low",
+      "colourDraws": 35,
+      "submittedTriangles": 983462,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 23,
+        "quality": "low",
+        "revision": 23,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 9679,
+        "visibleTriangles": 728826,
+        "shadowTriangles": 0,
+        "drawCalls": 8,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 28891,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 338,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 56784,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 638,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 25520,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1562,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 28116,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 19264,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 769,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 24608,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 4255,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 51060,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 298,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 0,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 0,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 3403,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 972,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 309096,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 2304,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 7,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 3766,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1138,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 229876,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "low",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "cosmos field towards village",
+      "quality": "low",
+      "colourDraws": 91,
+      "submittedTriangles": 1086093,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 24,
+        "quality": "low",
+        "revision": 24,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 9716,
+        "visibleTriangles": 713350,
+        "shadowTriangles": 0,
+        "drawCalls": 7,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 28983,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 27,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 4536,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 136,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 5440,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 2283,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 41094,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 19444,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 4844,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 58128,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 198,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 100,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 9600,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 3300,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1075,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 341850,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 2198,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1251,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 252702,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "low",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    },
+    {
+      "name": "western paddies towards mountains",
+      "quality": "low",
+      "colourDraws": 28,
+      "submittedTriangles": 925900,
+      "vegetation": {
+        "version": 8,
+        "technique": "Opaque curved leaves, layered broadleaf crowns and Japanese cedar branch whorls in fixed instance pools",
+        "billboards": 0,
+        "crossedCards": 0,
+        "alphaCutouts": 0,
+        "shadowWindMatched": true,
+        "runtimeGeometryAllocations": 0,
+        "rebuilds": 25,
+        "quality": "low",
+        "revision": 25,
+        "geometryTemplates": 15,
+        "sharedMaterials": 5,
+        "fixedInstanceCapacity": 59978,
+        "visibleInstances": 7001,
+        "visibleTriangles": 675096,
+        "shadowTriangles": 0,
+        "drawCalls": 6,
+        "kinds": {
+          "grass": {
+            "sourceInstances": 31429,
+            "culled": 29894,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 41,
+                "capacity": 2400,
+                "trianglesPerInstance": 168,
+                "triangles": 6888,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 127,
+                "capacity": 6500,
+                "trianglesPerInstance": 40,
+                "triangles": 5080,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1367,
+                "capacity": 10000,
+                "trianglesPerInstance": 18,
+                "triangles": 24606,
+                "castsShadow": false
+              }
+            ]
+          },
+          "leaves": {
+            "sourceInstances": 24288,
+            "culled": 21175,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 2600,
+                "trianglesPerInstance": 240,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 10500,
+                "trianglesPerInstance": 32,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 3113,
+                "capacity": 22000,
+                "trianglesPerInstance": 12,
+                "triangles": 37356,
+                "castsShadow": false
+              }
+            ]
+          },
+          "ferns": {
+            "sourceInstances": 298,
+            "culled": 298,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 100,
+                "trianglesPerInstance": 2016,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 220,
+                "trianglesPerInstance": 160,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 0,
+                "capacity": 298,
+                "trianglesPerInstance": 96,
+                "triangles": 0,
+                "castsShadow": false
+              }
+            ]
+          },
+          "forest": {
+            "sourceInstances": 4375,
+            "culled": 3290,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1318,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 320,
+                "trianglesPerInstance": 342,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1085,
+                "capacity": 2200,
+                "trianglesPerInstance": 318,
+                "triangles": 345030,
+                "castsShadow": false
+              }
+            ]
+          },
+          "cedar": {
+            "sourceInstances": 3449,
+            "culled": 2181,
+            "budgetDowngrades": 0,
+            "levels": [
+              {
+                "tier": 0,
+                "instances": 0,
+                "capacity": 60,
+                "trianglesPerInstance": 1424,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 1,
+                "instances": 0,
+                "capacity": 320,
+                "trianglesPerInstance": 538,
+                "triangles": 0,
+                "castsShadow": false
+              },
+              {
+                "tier": 2,
+                "instances": 1268,
+                "capacity": 2400,
+                "trianglesPerInstance": 202,
+                "triangles": 256136,
+                "castsShadow": false
+              }
+            ]
+          }
+        }
+      },
+      "landscape": {
+        "version": 8,
+        "farAssetType": "LDR RGBA panorama",
+        "layers": 3,
+        "panoramaLoaded": true,
+        "panoramaDimensions": {
+          "width": 2172,
+          "height": 724
+        },
+        "nearCards": 0,
+        "panoramaRepeats": 4,
+        "panoramaRadius": 1030,
+        "geometryTriangles": 17408,
+        "sourceForestTrees": 7824,
+        "terrainCollisionsChanged": false,
+        "quality": "low",
+        "drawCalls": 4,
+        "haze": 0.255,
+        "nightReactive": true,
+        "broadleafSource": 4375,
+        "cedarSource": 3449,
+        "forestBaseElevation": {
+          "min": 2.002579169482143,
+          "max": 115.69817770746698
+        }
+      }
+    }
+  ],
+  "peakTriangles": 2784942,
+  "peakDraws": 169,
+  "geometryBytes": 17760042,
+  "meshObjects": 218,
+  "geometryTemplates": 190,
+  "materials": 54,
+  "sourceSHA256": {
+    "vegetation.js": "5ed1cdda89ccf9d11bec8b8f8e984e9c88f4ad5b0cbddf5b3c261330da967269",
+    "landscape.js": "5e58d8644e03abec330eea36b7962f4572abfb2284fca3638439309b71000734",
+    "world.js": "fca649213fb74e97bfa5d60e3e38c24566f33d530286890462c523b4f3256dfd"
+  },
+  "passed": true
+}

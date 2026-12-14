@@ -1,3 +1,13 @@
+# 阳菜子 V16 · 脸颊与口腔
+
+[Blender 工程](hinako-v16.blend)　·　[18 部件静态装配](hinako-head-modules-v16.glb)　·　[装配清单](hinako-head-modules-v16.json)　·　[Cycles 预览](../validation-v16/blender-preview.png)　·　[游戏动作](../validation-v16/review.html)
+
+要调整嘴角松弛程度，隐藏集合 01 和 04，打开集合 02，选择一个精度的头模，修改第九个造型键 `Relaxed cheeks and lip corners`。两级头模都保留极窄三角面的修正键。法线和肤色由 Blender 脚本在原始 UV 上处理，重建顺序见[制作说明](../START_HERE_中文.md)。
+
+静态工程保存闭唇造型。要检查上下牙、活动舌面、眉眼、挥手以及指尖带动头发的效果，请[运行游戏](https://wybaby168.github.io/ricewind/)，下车站定后按 G 或 J。游戏里的头发随手势和风变化，棚拍细发用于静态造型检查。
+
+---
+
 # 阳菜子 V15 · 编辑入口
 
 [Blender 工程](hinako-v15.blend)　·　[静态装配](hinako-head-modules-v15.glb)　·　[装配清单](hinako-head-modules-v15.json)　·　[棚拍](../validation-v15/blender-preview.png)　·　[游戏动作](../validation-v15/review.html)

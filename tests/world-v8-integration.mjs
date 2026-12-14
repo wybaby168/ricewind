@@ -45,7 +45,7 @@ try{
   if(start<0||end<0)throw new Error('Could not locate the production syncAvatar function');
   const env={windDirection:.45,wind:1.3,wetness:0,night:0};
   const camera=new T.PerspectiveCamera(49,16/9,.06,1500);camera.position.set(0,2.25,-3.8);
-  const context=vm.createContext({rider,play,physics,world,started:true,cameraMode:0,env,camera,avatarHeadTarget:V(),quality:'high',gameTime:0,lastAvatarMode:undefined,walkingViewYaw:0,orbit:0,orbitHeight:0,gesture:'',gestureUntil:0});
+  const context=vm.createContext({rider,play,physics,world,started:true,cameraMode:0,env,camera,avatarHeadTarget:V(),quality:'high',gameTime:0,lastAvatarMode:undefined,walkingViewYaw:0,orbit:0,orbitHeight:0,gesture:'',gestureUntil:0,gestureStart:0,gestureView:null});
   vm.runInContext(main.slice(start,end),context,{filename:'main.js:syncAvatar'});
   const sync=dt=>{context.play=play;context.syncAvatar(dt);scene.updateMatrixWorld(true);};
   const events=[];

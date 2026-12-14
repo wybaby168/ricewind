@@ -1,0 +1,2873 @@
+{
+  "version": 16,
+  "artVersion": 16,
+  "passed": true,
+  "checks": [
+    {
+      "name": "Original dental meshes and tongue weighting retained",
+      "passed": true
+    },
+    {
+      "name": "LOD high",
+      "passed": true
+    },
+    {
+      "name": "high opens, smiles, lifts the brow and settles",
+      "passed": true
+    },
+    {
+      "name": "high reacts during hair tuck",
+      "passed": true
+    },
+    {
+      "name": "high tongue lifts and returns at fixed jaw angle",
+      "passed": true,
+      "excursionMm": 2.13999
+    },
+    {
+      "name": "LOD low",
+      "passed": true
+    },
+    {
+      "name": "low opens, smiles, lifts the brow and settles",
+      "passed": true
+    },
+    {
+      "name": "low reacts during hair tuck",
+      "passed": true
+    },
+    {
+      "name": "low tongue lifts and returns at fixed jaw angle",
+      "passed": true,
+      "excursionMm": 2.13999
+    },
+    {
+      "name": "Both closed lip poses cover all internal geometry",
+      "passed": true
+    },
+    {
+      "name": "No exposed background or rear skin within the face silhouette",
+      "passed": true
+    },
+    {
+      "name": "Visible upper and lower teeth at peak greeting on both LODs",
+      "passed": true
+    },
+    {
+      "name": "Tongue is visible between the arches at peak greeting",
+      "passed": true
+    }
+  ],
+  "hashes": {
+    "hinako-head-v16.glb": "f858fece99f650c0b1b47225018a8e3376a69ece6d27f9ac97cc2bf6e1583e94",
+    "facial-rig.js": "058240f75840a645d75086b751802201cb0c1906e9d6441ee608b15faf46ff78",
+    "meshy-mouth.js": "69ca0ec0e4faf0c957a388bda85728cfc69f8aa4da8fcfadb53e091126c3488e",
+    "meshy-character.js": "4a6edd59158bc2cc266f6df5db2c851d79c021788112737bd8f71da95aeeedef",
+    "hinako-oral.glb": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31"
+  },
+  "views": [
+    {
+      "label": "sealed",
+      "lod": "high",
+      "yaw": 0,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 35840,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "sealed",
+      "lod": "high",
+      "yaw": -25,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 33934,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 1906
+    },
+    {
+      "label": "sealed",
+      "lod": "high",
+      "yaw": 25,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 34341,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 1499
+    },
+    {
+      "label": "sealed",
+      "lod": "high",
+      "yaw": 0,
+      "pitch": -8,
+      "empty": 0,
+      "skin": 35840,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "sealed",
+      "lod": "high",
+      "yaw": 0,
+      "pitch": 8,
+      "empty": 0,
+      "skin": 35840,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "sealed",
+      "lod": "high",
+      "yaw": -52,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 24032,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 11808
+    },
+    {
+      "label": "sealed",
+      "lod": "high",
+      "yaw": 52,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 24406,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 11434
+    },
+    {
+      "label": "sealed smile",
+      "lod": "high",
+      "yaw": 0,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 35840,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "sealed smile",
+      "lod": "high",
+      "yaw": -25,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 33946,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 1894
+    },
+    {
+      "label": "sealed smile",
+      "lod": "high",
+      "yaw": 25,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 34350,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 1490
+    },
+    {
+      "label": "sealed smile",
+      "lod": "high",
+      "yaw": 0,
+      "pitch": -8,
+      "empty": 0,
+      "skin": 35840,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "sealed smile",
+      "lod": "high",
+      "yaw": 0,
+      "pitch": 8,
+      "empty": 0,
+      "skin": 35840,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "sealed smile",
+      "lod": "high",
+      "yaw": -52,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 23980,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 11860
+    },
+    {
+      "label": "sealed smile",
+      "lod": "high",
+      "yaw": 52,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 24347,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 11493
+    },
+    {
+      "label": "greet-17",
+      "lod": "high",
+      "yaw": 0,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 30563,
+      "upper": 1364,
+      "lower": 214,
+      "tongue": 1251,
+      "gum": 0,
+      "lining": 2448,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "greet-35",
+      "lod": "high",
+      "yaw": 0,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 27643,
+      "upper": 1848,
+      "lower": 781,
+      "tongue": 1766,
+      "gum": 0,
+      "lining": 3802,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "greet-35",
+      "lod": "high",
+      "yaw": -25,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 26610,
+      "upper": 1507,
+      "lower": 547,
+      "tongue": 1238,
+      "gum": 0,
+      "lining": 4220,
+      "rear": 0,
+      "exterior": 1718
+    },
+    {
+      "label": "greet-35",
+      "lod": "high",
+      "yaw": 25,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 27102,
+      "upper": 1641,
+      "lower": 561,
+      "tongue": 1083,
+      "gum": 0,
+      "lining": 4146,
+      "rear": 0,
+      "exterior": 1307
+    },
+    {
+      "label": "greet-35",
+      "lod": "high",
+      "yaw": 0,
+      "pitch": -8,
+      "empty": 0,
+      "skin": 27548,
+      "upper": 1995,
+      "lower": 351,
+      "tongue": 518,
+      "gum": 4,
+      "lining": 5424,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "greet-35",
+      "lod": "high",
+      "yaw": 0,
+      "pitch": 8,
+      "empty": 0,
+      "skin": 28003,
+      "upper": 1067,
+      "lower": 821,
+      "tongue": 2215,
+      "gum": 0,
+      "lining": 3734,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "greet-35",
+      "lod": "high",
+      "yaw": -52,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 19100,
+      "upper": 818,
+      "lower": 216,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 4037,
+      "rear": 0,
+      "exterior": 11669
+    },
+    {
+      "label": "greet-35",
+      "lod": "high",
+      "yaw": 52,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 19467,
+      "upper": 1034,
+      "lower": 251,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 3792,
+      "rear": 0,
+      "exterior": 11296
+    },
+    {
+      "label": "greet-58",
+      "lod": "high",
+      "yaw": 0,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 30472,
+      "upper": 1363,
+      "lower": 209,
+      "tongue": 1494,
+      "gum": 0,
+      "lining": 2302,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "greet-70",
+      "lod": "high",
+      "yaw": 0,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 28532,
+      "upper": 1792,
+      "lower": 533,
+      "tongue": 1420,
+      "gum": 0,
+      "lining": 3563,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "sealed",
+      "lod": "low",
+      "yaw": 0,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 35840,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "sealed",
+      "lod": "low",
+      "yaw": -25,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 33934,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 1906
+    },
+    {
+      "label": "sealed",
+      "lod": "low",
+      "yaw": 25,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 34341,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 1499
+    },
+    {
+      "label": "sealed",
+      "lod": "low",
+      "yaw": 0,
+      "pitch": -8,
+      "empty": 0,
+      "skin": 35840,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "sealed",
+      "lod": "low",
+      "yaw": 0,
+      "pitch": 8,
+      "empty": 0,
+      "skin": 35840,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "sealed",
+      "lod": "low",
+      "yaw": -52,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 24032,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 11808
+    },
+    {
+      "label": "sealed",
+      "lod": "low",
+      "yaw": 52,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 24406,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 11434
+    },
+    {
+      "label": "sealed smile",
+      "lod": "low",
+      "yaw": 0,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 35840,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "sealed smile",
+      "lod": "low",
+      "yaw": -25,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 33946,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 1894
+    },
+    {
+      "label": "sealed smile",
+      "lod": "low",
+      "yaw": 25,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 34350,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 1490
+    },
+    {
+      "label": "sealed smile",
+      "lod": "low",
+      "yaw": 0,
+      "pitch": -8,
+      "empty": 0,
+      "skin": 35840,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "sealed smile",
+      "lod": "low",
+      "yaw": 0,
+      "pitch": 8,
+      "empty": 0,
+      "skin": 35840,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "sealed smile",
+      "lod": "low",
+      "yaw": -52,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 23980,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 11860
+    },
+    {
+      "label": "sealed smile",
+      "lod": "low",
+      "yaw": 52,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 24347,
+      "upper": 0,
+      "lower": 0,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 0,
+      "rear": 0,
+      "exterior": 11493
+    },
+    {
+      "label": "greet-17",
+      "lod": "low",
+      "yaw": 0,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 30722,
+      "upper": 1333,
+      "lower": 174,
+      "tongue": 1256,
+      "gum": 0,
+      "lining": 2355,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "greet-35",
+      "lod": "low",
+      "yaw": 0,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 27889,
+      "upper": 1812,
+      "lower": 730,
+      "tongue": 1744,
+      "gum": 0,
+      "lining": 3665,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "greet-35",
+      "lod": "low",
+      "yaw": -25,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 26858,
+      "upper": 1469,
+      "lower": 501,
+      "tongue": 1220,
+      "gum": 0,
+      "lining": 4069,
+      "rear": 0,
+      "exterior": 1723
+    },
+    {
+      "label": "greet-35",
+      "lod": "low",
+      "yaw": 25,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 27349,
+      "upper": 1612,
+      "lower": 519,
+      "tongue": 1061,
+      "gum": 0,
+      "lining": 3988,
+      "rear": 0,
+      "exterior": 1311
+    },
+    {
+      "label": "greet-35",
+      "lod": "low",
+      "yaw": 0,
+      "pitch": -8,
+      "empty": 0,
+      "skin": 27794,
+      "upper": 1946,
+      "lower": 285,
+      "tongue": 512,
+      "gum": 3,
+      "lining": 5300,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "greet-35",
+      "lod": "low",
+      "yaw": 0,
+      "pitch": 8,
+      "empty": 0,
+      "skin": 28247,
+      "upper": 1031,
+      "lower": 767,
+      "tongue": 2132,
+      "gum": 0,
+      "lining": 3663,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "greet-35",
+      "lod": "low",
+      "yaw": -52,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 19273,
+      "upper": 796,
+      "lower": 189,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 3911,
+      "rear": 0,
+      "exterior": 11671
+    },
+    {
+      "label": "greet-35",
+      "lod": "low",
+      "yaw": 52,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 19614,
+      "upper": 1023,
+      "lower": 226,
+      "tongue": 0,
+      "gum": 0,
+      "lining": 3674,
+      "rear": 0,
+      "exterior": 11303
+    },
+    {
+      "label": "greet-58",
+      "lod": "low",
+      "yaw": 0,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 30472,
+      "upper": 1363,
+      "lower": 209,
+      "tongue": 1494,
+      "gum": 0,
+      "lining": 2302,
+      "rear": 0,
+      "exterior": 0
+    },
+    {
+      "label": "greet-70",
+      "lod": "low",
+      "yaw": 0,
+      "pitch": 0,
+      "empty": 0,
+      "skin": 28532,
+      "upper": 1792,
+      "lower": 533,
+      "tongue": 1420,
+      "gum": 0,
+      "lining": 3563,
+      "rear": 0,
+      "exterior": 0
+    }
+  ],
+  "actions": [
+    {
+      "quality": "high",
+      "poses": [
+        {
+          "t": 0,
+          "mouthOpen": 0.0069,
+          "smile": 0,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0.82093
+        },
+        {
+          "t": 0.03333,
+          "mouthOpen": 0.00963,
+          "smile": 0.01407,
+          "brow": 0.02741,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0.8805
+        },
+        {
+          "t": 0.06667,
+          "mouthOpen": 0.0337,
+          "smile": 0.04926,
+          "brow": 0.09593,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0.91992
+        },
+        {
+          "t": 0.1,
+          "mouthOpen": 0.065,
+          "smile": 0.095,
+          "brow": 0.185,
+          "blink": 0,
+          "tongueLift": 0.00005,
+          "focus": 0.94632
+        },
+        {
+          "t": 0.13333,
+          "mouthOpen": 0.0963,
+          "smile": 0.14074,
+          "brow": 0.27407,
+          "blink": 0,
+          "tongueLift": 0.00275,
+          "focus": 0.96402
+        },
+        {
+          "t": 0.16667,
+          "mouthOpen": 0.12037,
+          "smile": 0.17593,
+          "brow": 0.34259,
+          "blink": 0,
+          "tongueLift": 0.00801,
+          "focus": 0.97588
+        },
+        {
+          "t": 0.2,
+          "mouthOpen": 0.13,
+          "smile": 0.19,
+          "brow": 0.37,
+          "blink": 0,
+          "tongueLift": 0.01098,
+          "focus": 0.98383
+        },
+        {
+          "t": 0.23333,
+          "mouthOpen": 0.15607,
+          "smile": 0.21406,
+          "brow": 0.42314,
+          "blink": 0,
+          "tongueLift": 0.02311,
+          "focus": 0.98916
+        },
+        {
+          "t": 0.26667,
+          "mouthOpen": 0.21859,
+          "smile": 0.27178,
+          "brow": 0.55059,
+          "blink": 0,
+          "tongueLift": 0.07698,
+          "focus": 0.99273
+        },
+        {
+          "t": 0.3,
+          "mouthOpen": 0.29405,
+          "smile": 0.34143,
+          "brow": 0.70442,
+          "blink": 0,
+          "tongueLift": 0.19659,
+          "focus": 0.99513
+        },
+        {
+          "t": 0.33333,
+          "mouthOpen": 0.35893,
+          "smile": 0.40132,
+          "brow": 0.83667,
+          "blink": 0,
+          "tongueLift": 0.35004,
+          "focus": 0.99674
+        },
+        {
+          "t": 0.36667,
+          "mouthOpen": 0.3897,
+          "smile": 0.42973,
+          "brow": 0.8994,
+          "blink": 0,
+          "tongueLift": 0.43835,
+          "focus": 0.99781
+        },
+        {
+          "t": 0.4,
+          "mouthOpen": 0.41141,
+          "smile": 0.43468,
+          "brow": 0.89598,
+          "blink": 0,
+          "tongueLift": 0.47025,
+          "focus": 0.99853
+        },
+        {
+          "t": 0.43333,
+          "mouthOpen": 0.47296,
+          "smile": 0.44815,
+          "brow": 0.88444,
+          "blink": 0,
+          "tongueLift": 0.54493,
+          "focus": 0.99902
+        },
+        {
+          "t": 0.46667,
+          "mouthOpen": 0.55421,
+          "smile": 0.46592,
+          "brow": 0.86921,
+          "blink": 0,
+          "tongueLift": 0.6027,
+          "focus": 0.99934
+        },
+        {
+          "t": 0.5,
+          "mouthOpen": 0.63442,
+          "smile": 0.48347,
+          "brow": 0.85417,
+          "blink": 0,
+          "tongueLift": 0.60693,
+          "focus": 0.99956
+        },
+        {
+          "t": 0.53333,
+          "mouthOpen": 0.69286,
+          "smile": 0.49625,
+          "brow": 0.84321,
+          "blink": 0,
+          "tongueLift": 0.57601,
+          "focus": 0.9997
+        },
+        {
+          "t": 0.56667,
+          "mouthOpen": 0.70856,
+          "smile": 0.50016,
+          "brow": 0.83847,
+          "blink": 0,
+          "tongueLift": 0.56069,
+          "focus": 0.9998
+        },
+        {
+          "t": 0.6,
+          "mouthOpen": 0.66457,
+          "smile": 0.50505,
+          "brow": 0.79204,
+          "blink": 0,
+          "tongueLift": 0.52323,
+          "focus": 0.99987
+        },
+        {
+          "t": 0.63333,
+          "mouthOpen": 0.57943,
+          "smile": 0.51451,
+          "brow": 0.70217,
+          "blink": 0,
+          "tongueLift": 0.42657,
+          "focus": 0.99991
+        },
+        {
+          "t": 0.66667,
+          "mouthOpen": 0.48057,
+          "smile": 0.52549,
+          "brow": 0.59783,
+          "blink": 0,
+          "tongueLift": 0.29831,
+          "focus": 0.99994
+        },
+        {
+          "t": 0.7,
+          "mouthOpen": 0.39543,
+          "smile": 0.53495,
+          "brow": 0.50796,
+          "blink": 0,
+          "tongueLift": 0.19337,
+          "focus": 0.99996
+        },
+        {
+          "t": 0.73333,
+          "mouthOpen": 0.35144,
+          "smile": 0.53984,
+          "brow": 0.46153,
+          "blink": 0,
+          "tongueLift": 0.14558,
+          "focus": 0.99997
+        },
+        {
+          "t": 0.76667,
+          "mouthOpen": 0.36365,
+          "smile": 0.54119,
+          "brow": 0.4511,
+          "blink": 0,
+          "tongueLift": 0.1699,
+          "focus": 0.99998
+        },
+        {
+          "t": 0.8,
+          "mouthOpen": 0.40963,
+          "smile": 0.54519,
+          "brow": 0.42111,
+          "blink": 0,
+          "tongueLift": 0.27279,
+          "focus": 0.99999
+        },
+        {
+          "t": 0.83333,
+          "mouthOpen": 0.47139,
+          "smile": 0.55056,
+          "brow": 0.38084,
+          "blink": 0,
+          "tongueLift": 0.44702,
+          "focus": 0.99999
+        },
+        {
+          "t": 0.86667,
+          "mouthOpen": 0.53139,
+          "smile": 0.55577,
+          "brow": 0.3417,
+          "blink": 0,
+          "tongueLift": 0.64794,
+          "focus": 0.99999
+        },
+        {
+          "t": 0.9,
+          "mouthOpen": 0.57211,
+          "smile": 0.55931,
+          "brow": 0.31514,
+          "blink": 0,
+          "tongueLift": 0.7954,
+          "focus": 1
+        },
+        {
+          "t": 0.93333,
+          "mouthOpen": 0.58329,
+          "smile": 0.55926,
+          "brow": 0.31206,
+          "blink": 0,
+          "tongueLift": 0.82707,
+          "focus": 1
+        },
+        {
+          "t": 0.96667,
+          "mouthOpen": 0.61661,
+          "smile": 0.55176,
+          "brow": 0.33288,
+          "blink": 0,
+          "tongueLift": 0.84761,
+          "focus": 1
+        },
+        {
+          "t": 1,
+          "mouthOpen": 0.67667,
+          "smile": 0.53825,
+          "brow": 0.37042,
+          "blink": 0,
+          "tongueLift": 0.85619,
+          "focus": 1
+        },
+        {
+          "t": 1.03333,
+          "mouthOpen": 0.75208,
+          "smile": 0.52128,
+          "brow": 0.41755,
+          "blink": 0,
+          "tongueLift": 0.81453,
+          "focus": 1
+        },
+        {
+          "t": 1.06667,
+          "mouthOpen": 0.83148,
+          "smile": 0.50342,
+          "brow": 0.46717,
+          "blink": 0,
+          "tongueLift": 0.75415,
+          "focus": 1
+        },
+        {
+          "t": 1.1,
+          "mouthOpen": 0.90348,
+          "smile": 0.48722,
+          "brow": 0.51218,
+          "blink": 0,
+          "tongueLift": 0.69939,
+          "focus": 1
+        },
+        {
+          "t": 1.13333,
+          "mouthOpen": 0.95671,
+          "smile": 0.47524,
+          "brow": 0.54544,
+          "blink": 0,
+          "tongueLift": 0.65891,
+          "focus": 1
+        },
+        {
+          "t": 1.16667,
+          "mouthOpen": 0.97979,
+          "smile": 0.47005,
+          "brow": 0.55987,
+          "blink": 0,
+          "tongueLift": 0.64136,
+          "focus": 1
+        },
+        {
+          "t": 1.2,
+          "mouthOpen": 0.95493,
+          "smile": 0.47553,
+          "brow": 0.55299,
+          "blink": 0,
+          "tongueLift": 0.62883,
+          "focus": 1
+        },
+        {
+          "t": 1.23333,
+          "mouthOpen": 0.87861,
+          "smile": 0.49237,
+          "brow": 0.53167,
+          "blink": 0,
+          "tongueLift": 0.59119,
+          "focus": 1
+        },
+        {
+          "t": 1.26667,
+          "mouthOpen": 0.7679,
+          "smile": 0.51679,
+          "brow": 0.50074,
+          "blink": 0,
+          "tongueLift": 0.53659,
+          "focus": 1
+        },
+        {
+          "t": 1.3,
+          "mouthOpen": 0.64,
+          "smile": 0.545,
+          "brow": 0.465,
+          "blink": 0,
+          "tongueLift": 0.45016,
+          "focus": 1
+        },
+        {
+          "t": 1.33333,
+          "mouthOpen": 0.5121,
+          "smile": 0.57321,
+          "brow": 0.42926,
+          "blink": 0,
+          "tongueLift": 0.30842,
+          "focus": 1
+        },
+        {
+          "t": 1.36667,
+          "mouthOpen": 0.40139,
+          "smile": 0.59763,
+          "brow": 0.39833,
+          "blink": 0,
+          "tongueLift": 0.18299,
+          "focus": 1
+        },
+        {
+          "t": 1.4,
+          "mouthOpen": 0.32507,
+          "smile": 0.61447,
+          "brow": 0.37701,
+          "blink": 0,
+          "tongueLift": 0.10999,
+          "focus": 1
+        },
+        {
+          "t": 1.43333,
+          "mouthOpen": 0.29954,
+          "smile": 0.62004,
+          "brow": 0.36975,
+          "blink": 0,
+          "tongueLift": 0.08927,
+          "focus": 1
+        },
+        {
+          "t": 1.46667,
+          "mouthOpen": 0.25446,
+          "smile": 0.62388,
+          "brow": 0.34481,
+          "blink": 0,
+          "tongueLift": 0.05894,
+          "focus": 1
+        },
+        {
+          "t": 1.5,
+          "mouthOpen": 0.16897,
+          "smile": 0.63115,
+          "brow": 0.29751,
+          "blink": 0,
+          "tongueLift": 0.01825,
+          "focus": 1
+        },
+        {
+          "t": 1.53333,
+          "mouthOpen": 0.09061,
+          "smile": 0.63782,
+          "brow": 0.25417,
+          "blink": 0,
+          "tongueLift": 0.00139,
+          "focus": 1
+        },
+        {
+          "t": 1.56667,
+          "mouthOpen": 0.06639,
+          "smile": 0.63974,
+          "brow": 0.24055,
+          "blink": 0,
+          "tongueLift": 0.00006,
+          "focus": 1
+        },
+        {
+          "t": 1.6,
+          "mouthOpen": 0.1092,
+          "smile": 0.63168,
+          "brow": 0.25768,
+          "blink": 0,
+          "tongueLift": 0.00457,
+          "focus": 1
+        },
+        {
+          "t": 1.63333,
+          "mouthOpen": 0.19451,
+          "smile": 0.61562,
+          "brow": 0.29181,
+          "blink": 0,
+          "tongueLift": 0.04669,
+          "focus": 1
+        },
+        {
+          "t": 1.66667,
+          "mouthOpen": 0.29872,
+          "smile": 0.59601,
+          "brow": 0.33349,
+          "blink": 0,
+          "tongueLift": 0.18221,
+          "focus": 1
+        },
+        {
+          "t": 1.7,
+          "mouthOpen": 0.3982,
+          "smile": 0.57728,
+          "brow": 0.37328,
+          "blink": 0,
+          "tongueLift": 0.40621,
+          "focus": 1
+        },
+        {
+          "t": 1.73333,
+          "mouthOpen": 0.46935,
+          "smile": 0.56389,
+          "brow": 0.40174,
+          "blink": 0,
+          "tongueLift": 0.61393,
+          "focus": 1
+        },
+        {
+          "t": 1.76667,
+          "mouthOpen": 0.49092,
+          "smile": 0.55964,
+          "brow": 0.41064,
+          "blink": 0,
+          "tongueLift": 0.68059,
+          "focus": 1
+        },
+        {
+          "t": 1.8,
+          "mouthOpen": 0.51903,
+          "smile": 0.54864,
+          "brow": 0.43019,
+          "blink": 0,
+          "tongueLift": 0.71331,
+          "focus": 1
+        },
+        {
+          "t": 1.83333,
+          "mouthOpen": 0.57342,
+          "smile": 0.52736,
+          "brow": 0.46803,
+          "blink": 0,
+          "tongueLift": 0.75738,
+          "focus": 1
+        },
+        {
+          "t": 1.86667,
+          "mouthOpen": 0.63658,
+          "smile": 0.50264,
+          "brow": 0.51197,
+          "blink": 0,
+          "tongueLift": 0.77363,
+          "focus": 1
+        },
+        {
+          "t": 1.9,
+          "mouthOpen": 0.69097,
+          "smile": 0.48136,
+          "brow": 0.54981,
+          "blink": 0,
+          "tongueLift": 0.75588,
+          "focus": 1
+        },
+        {
+          "t": 1.93333,
+          "mouthOpen": 0.71908,
+          "smile": 0.47036,
+          "brow": 0.56936,
+          "blink": 0,
+          "tongueLift": 0.73513,
+          "focus": 1
+        },
+        {
+          "t": 1.96667,
+          "mouthOpen": 0.70279,
+          "smile": 0.47297,
+          "brow": 0.56822,
+          "blink": 0,
+          "tongueLift": 0.74232,
+          "focus": 1
+        },
+        {
+          "t": 2,
+          "mouthOpen": 0.64481,
+          "smile": 0.48296,
+          "brow": 0.56222,
+          "blink": 0,
+          "tongueLift": 0.74857,
+          "focus": 1
+        },
+        {
+          "t": 2.03333,
+          "mouthOpen": 0.56695,
+          "smile": 0.49639,
+          "brow": 0.55417,
+          "blink": 0,
+          "tongueLift": 0.70952,
+          "focus": 1
+        },
+        {
+          "t": 2.06667,
+          "mouthOpen": 0.49129,
+          "smile": 0.50943,
+          "brow": 0.54634,
+          "blink": 0,
+          "tongueLift": 0.62621,
+          "focus": 1
+        },
+        {
+          "t": 2.1,
+          "mouthOpen": 0.43995,
+          "smile": 0.51829,
+          "brow": 0.54103,
+          "blink": 0,
+          "tongueLift": 0.54937,
+          "focus": 1
+        },
+        {
+          "t": 2.13333,
+          "mouthOpen": 0.43486,
+          "smile": 0.52148,
+          "brow": 0.53704,
+          "blink": 0,
+          "tongueLift": 0.54008,
+          "focus": 1
+        },
+        {
+          "t": 2.16667,
+          "mouthOpen": 0.48331,
+          "smile": 0.53623,
+          "brow": 0.50755,
+          "blink": 0,
+          "tongueLift": 0.60273,
+          "focus": 1
+        },
+        {
+          "t": 2.2,
+          "mouthOpen": 0.56824,
+          "smile": 0.56207,
+          "brow": 0.45585,
+          "blink": 0,
+          "tongueLift": 0.67071,
+          "focus": 1
+        },
+        {
+          "t": 2.23333,
+          "mouthOpen": 0.67045,
+          "smile": 0.59318,
+          "brow": 0.39364,
+          "blink": 0,
+          "tongueLift": 0.67024,
+          "focus": 1
+        },
+        {
+          "t": 2.26667,
+          "mouthOpen": 0.77074,
+          "smile": 0.6237,
+          "brow": 0.33259,
+          "blink": 0,
+          "tongueLift": 0.58689,
+          "focus": 1
+        },
+        {
+          "t": 2.3,
+          "mouthOpen": 0.84991,
+          "smile": 0.6478,
+          "brow": 0.2844,
+          "blink": 0,
+          "tongueLift": 0.50903,
+          "focus": 1
+        },
+        {
+          "t": 2.33333,
+          "mouthOpen": 0.88876,
+          "smile": 0.65962,
+          "brow": 0.26076,
+          "blink": 0,
+          "tongueLift": 0.47082,
+          "focus": 1
+        },
+        {
+          "t": 2.36667,
+          "mouthOpen": 0.87224,
+          "smile": 0.66539,
+          "brow": 0.25429,
+          "blink": 0,
+          "tongueLift": 0.46441,
+          "focus": 1
+        },
+        {
+          "t": 2.4,
+          "mouthOpen": 0.80871,
+          "smile": 0.68468,
+          "brow": 0.23387,
+          "blink": 0,
+          "tongueLift": 0.44582,
+          "focus": 1
+        },
+        {
+          "t": 2.43333,
+          "mouthOpen": 0.71412,
+          "smile": 0.71339,
+          "brow": 0.20347,
+          "blink": 0,
+          "tongueLift": 0.41746,
+          "focus": 1
+        },
+        {
+          "t": 2.46667,
+          "mouthOpen": 0.6044,
+          "smile": 0.7467,
+          "brow": 0.1682,
+          "blink": 0,
+          "tongueLift": 0.35045,
+          "focus": 1
+        },
+        {
+          "t": 2.5,
+          "mouthOpen": 0.49547,
+          "smile": 0.77977,
+          "brow": 0.13319,
+          "blink": 0,
+          "tongueLift": 0.25439,
+          "focus": 1
+        },
+        {
+          "t": 2.53333,
+          "mouthOpen": 0.40327,
+          "smile": 0.80776,
+          "brow": 0.10355,
+          "blink": 0.08,
+          "tongueLift": 0.16967,
+          "focus": 1
+        },
+        {
+          "t": 2.56667,
+          "mouthOpen": 0.34372,
+          "smile": 0.82583,
+          "brow": 0.08441,
+          "blink": 0.34766,
+          "tongueLift": 0.11962,
+          "focus": 1
+        },
+        {
+          "t": 2.6,
+          "mouthOpen": 0.32849,
+          "smile": 0.83044,
+          "brow": 0.07972,
+          "blink": 0.56376,
+          "tongueLift": 0.10779,
+          "focus": 1
+        },
+        {
+          "t": 2.63333,
+          "mouthOpen": 0.30439,
+          "smile": 0.83745,
+          "brow": 0.07534,
+          "blink": 0.57183,
+          "tongueLift": 0.08997,
+          "focus": 1
+        },
+        {
+          "t": 2.66667,
+          "mouthOpen": 0.2587,
+          "smile": 0.85074,
+          "brow": 0.06704,
+          "blink": 0.49222,
+          "tongueLift": 0.06003,
+          "focus": 1
+        },
+        {
+          "t": 2.7,
+          "mouthOpen": 0.20146,
+          "smile": 0.86739,
+          "brow": 0.05663,
+          "blink": 0.35811,
+          "tongueLift": 0.03053,
+          "focus": 1
+        },
+        {
+          "t": 2.73333,
+          "mouthOpen": 0.14271,
+          "smile": 0.88448,
+          "brow": 0.04595,
+          "blink": 0.20709,
+          "tongueLift": 0.01038,
+          "focus": 1
+        },
+        {
+          "t": 2.76667,
+          "mouthOpen": 0.0925,
+          "smile": 0.89909,
+          "brow": 0.03682,
+          "blink": 0.07675,
+          "tongueLift": 0.00158,
+          "focus": 1
+        },
+        {
+          "t": 2.8,
+          "mouthOpen": 0.06088,
+          "smile": 0.90829,
+          "brow": 0.03107,
+          "blink": 0.00465,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 2.83333,
+          "mouthOpen": 0.05538,
+          "smile": 0.90954,
+          "brow": 0.03025,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 2.86667,
+          "mouthOpen": 0.05932,
+          "smile": 0.90482,
+          "brow": 0.03288,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 2.9,
+          "mouthOpen": 0.06672,
+          "smile": 0.89594,
+          "brow": 0.03781,
+          "blink": 0,
+          "tongueLift": 0.00007,
+          "focus": 1
+        },
+        {
+          "t": 2.93333,
+          "mouthOpen": 0.07656,
+          "smile": 0.88413,
+          "brow": 0.04437,
+          "blink": 0,
+          "tongueLift": 0.00045,
+          "focus": 1
+        },
+        {
+          "t": 2.96667,
+          "mouthOpen": 0.08782,
+          "smile": 0.87061,
+          "brow": 0.05188,
+          "blink": 0,
+          "tongueLift": 0.00133,
+          "focus": 1
+        },
+        {
+          "t": 3,
+          "mouthOpen": 0.09949,
+          "smile": 0.85661,
+          "brow": 0.05966,
+          "blink": 0,
+          "tongueLift": 0.00281,
+          "focus": 1
+        },
+        {
+          "t": 3.03333,
+          "mouthOpen": 0.11056,
+          "smile": 0.84333,
+          "brow": 0.06704,
+          "blink": 0,
+          "tongueLift": 0.00479,
+          "focus": 1
+        },
+        {
+          "t": 3.06667,
+          "mouthOpen": 0.11999,
+          "smile": 0.83201,
+          "brow": 0.07333,
+          "blink": 0,
+          "tongueLift": 0.00696,
+          "focus": 1
+        },
+        {
+          "t": 3.1,
+          "mouthOpen": 0.12678,
+          "smile": 0.82387,
+          "brow": 0.07785,
+          "blink": 0,
+          "tongueLift": 0.00882,
+          "focus": 1
+        },
+        {
+          "t": 3.13333,
+          "mouthOpen": 0.1299,
+          "smile": 0.82012,
+          "brow": 0.07994,
+          "blink": 0,
+          "tongueLift": 0.00976,
+          "focus": 1
+        },
+        {
+          "t": 3.16667,
+          "mouthOpen": 0.12826,
+          "smile": 0.81357,
+          "brow": 0.07893,
+          "blink": 0,
+          "tongueLift": 0.00929,
+          "focus": 1
+        },
+        {
+          "t": 3.2,
+          "mouthOpen": 0.12172,
+          "smile": 0.78941,
+          "brow": 0.0749,
+          "blink": 0,
+          "tongueLift": 0.00752,
+          "focus": 1
+        },
+        {
+          "t": 3.23333,
+          "mouthOpen": 0.11123,
+          "smile": 0.75069,
+          "brow": 0.06845,
+          "blink": 0,
+          "tongueLift": 0.00511,
+          "focus": 1
+        },
+        {
+          "t": 3.26667,
+          "mouthOpen": 0.09777,
+          "smile": 0.70099,
+          "brow": 0.06016,
+          "blink": 0.14621,
+          "tongueLift": 0.00272,
+          "focus": 1
+        },
+        {
+          "t": 3.3,
+          "mouthOpen": 0.08231,
+          "smile": 0.64392,
+          "brow": 0.05065,
+          "blink": 0.70806,
+          "tongueLift": 0.00092,
+          "focus": 1
+        },
+        {
+          "t": 3.33333,
+          "mouthOpen": 0.06583,
+          "smile": 0.58308,
+          "brow": 0.04051,
+          "blink": 1,
+          "tongueLift": 0.00006,
+          "focus": 1
+        },
+        {
+          "t": 3.36667,
+          "mouthOpen": 0.04931,
+          "smile": 0.52205,
+          "brow": 0.03034,
+          "blink": 1,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 3.4,
+          "mouthOpen": 0.0337,
+          "smile": 0.46444,
+          "brow": 0.02074,
+          "blink": 0.95305,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 3.43333,
+          "mouthOpen": 0.02,
+          "smile": 0.41385,
+          "brow": 0.01231,
+          "blink": 0.69194,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 3.46667,
+          "mouthOpen": 0.00917,
+          "smile": 0.37386,
+          "brow": 0.00564,
+          "blink": 0.34175,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 3.5,
+          "mouthOpen": 0.00219,
+          "smile": 0.34808,
+          "brow": 0.00135,
+          "blink": 0.06444,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 3.53333,
+          "mouthOpen": 0,
+          "smile": 0.33985,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 3.56667,
+          "mouthOpen": 0,
+          "smile": 0.32289,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 3.6,
+          "mouthOpen": 0,
+          "smile": 0.28329,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 3.63333,
+          "mouthOpen": 0,
+          "smile": 0.22872,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 3.66667,
+          "mouthOpen": 0,
+          "smile": 0.16685,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 3.7,
+          "mouthOpen": 0,
+          "smile": 0.10537,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 3.73333,
+          "mouthOpen": 0,
+          "smile": 0.05195,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 3.76667,
+          "mouthOpen": 0,
+          "smile": 0.01427,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 1
+        },
+        {
+          "t": 3.8,
+          "mouthOpen": 0,
+          "smile": 0,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 1
+        }
+      ]
+    },
+    {
+      "quality": "low",
+      "poses": [
+        {
+          "t": 0,
+          "mouthOpen": 0.0069,
+          "smile": 0,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 0.03333,
+          "mouthOpen": 0.0069,
+          "smile": 0,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 0.06667,
+          "mouthOpen": 0.0337,
+          "smile": 0.04926,
+          "brow": 0.09593,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 0.1,
+          "mouthOpen": 0.0337,
+          "smile": 0.04926,
+          "brow": 0.09593,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 0.13333,
+          "mouthOpen": 0.0963,
+          "smile": 0.14074,
+          "brow": 0.27407,
+          "blink": 0,
+          "tongueLift": 0.00275,
+          "focus": 0
+        },
+        {
+          "t": 0.16667,
+          "mouthOpen": 0.0963,
+          "smile": 0.14074,
+          "brow": 0.27407,
+          "blink": 0,
+          "tongueLift": 0.00275,
+          "focus": 0
+        },
+        {
+          "t": 0.2,
+          "mouthOpen": 0.13,
+          "smile": 0.19,
+          "brow": 0.37,
+          "blink": 0,
+          "tongueLift": 0.01098,
+          "focus": 0
+        },
+        {
+          "t": 0.23333,
+          "mouthOpen": 0.13,
+          "smile": 0.19,
+          "brow": 0.37,
+          "blink": 0,
+          "tongueLift": 0.01098,
+          "focus": 0
+        },
+        {
+          "t": 0.26667,
+          "mouthOpen": 0.21859,
+          "smile": 0.27178,
+          "brow": 0.55059,
+          "blink": 0,
+          "tongueLift": 0.07698,
+          "focus": 0
+        },
+        {
+          "t": 0.3,
+          "mouthOpen": 0.21859,
+          "smile": 0.27178,
+          "brow": 0.55059,
+          "blink": 0,
+          "tongueLift": 0.07698,
+          "focus": 0
+        },
+        {
+          "t": 0.33333,
+          "mouthOpen": 0.35893,
+          "smile": 0.40132,
+          "brow": 0.83667,
+          "blink": 0,
+          "tongueLift": 0.35004,
+          "focus": 0
+        },
+        {
+          "t": 0.36667,
+          "mouthOpen": 0.35893,
+          "smile": 0.40132,
+          "brow": 0.83667,
+          "blink": 0,
+          "tongueLift": 0.35004,
+          "focus": 0
+        },
+        {
+          "t": 0.4,
+          "mouthOpen": 0.41141,
+          "smile": 0.43468,
+          "brow": 0.89598,
+          "blink": 0,
+          "tongueLift": 0.47025,
+          "focus": 0
+        },
+        {
+          "t": 0.43333,
+          "mouthOpen": 0.41141,
+          "smile": 0.43468,
+          "brow": 0.89598,
+          "blink": 0,
+          "tongueLift": 0.47025,
+          "focus": 0
+        },
+        {
+          "t": 0.46667,
+          "mouthOpen": 0.55421,
+          "smile": 0.46592,
+          "brow": 0.86921,
+          "blink": 0,
+          "tongueLift": 0.6027,
+          "focus": 0
+        },
+        {
+          "t": 0.5,
+          "mouthOpen": 0.55421,
+          "smile": 0.46592,
+          "brow": 0.86921,
+          "blink": 0,
+          "tongueLift": 0.6027,
+          "focus": 0
+        },
+        {
+          "t": 0.53333,
+          "mouthOpen": 0.69286,
+          "smile": 0.49625,
+          "brow": 0.84321,
+          "blink": 0,
+          "tongueLift": 0.57601,
+          "focus": 0
+        },
+        {
+          "t": 0.56667,
+          "mouthOpen": 0.69286,
+          "smile": 0.49625,
+          "brow": 0.84321,
+          "blink": 0,
+          "tongueLift": 0.57601,
+          "focus": 0
+        },
+        {
+          "t": 0.6,
+          "mouthOpen": 0.66457,
+          "smile": 0.50505,
+          "brow": 0.79204,
+          "blink": 0,
+          "tongueLift": 0.52323,
+          "focus": 0
+        },
+        {
+          "t": 0.63333,
+          "mouthOpen": 0.66457,
+          "smile": 0.50505,
+          "brow": 0.79204,
+          "blink": 0,
+          "tongueLift": 0.52323,
+          "focus": 0
+        },
+        {
+          "t": 0.66667,
+          "mouthOpen": 0.48057,
+          "smile": 0.52549,
+          "brow": 0.59783,
+          "blink": 0,
+          "tongueLift": 0.29831,
+          "focus": 0
+        },
+        {
+          "t": 0.7,
+          "mouthOpen": 0.48057,
+          "smile": 0.52549,
+          "brow": 0.59783,
+          "blink": 0,
+          "tongueLift": 0.29831,
+          "focus": 0
+        },
+        {
+          "t": 0.73333,
+          "mouthOpen": 0.35144,
+          "smile": 0.53984,
+          "brow": 0.46153,
+          "blink": 0,
+          "tongueLift": 0.14558,
+          "focus": 0
+        },
+        {
+          "t": 0.76667,
+          "mouthOpen": 0.35144,
+          "smile": 0.53984,
+          "brow": 0.46153,
+          "blink": 0,
+          "tongueLift": 0.14558,
+          "focus": 0
+        },
+        {
+          "t": 0.8,
+          "mouthOpen": 0.40963,
+          "smile": 0.54519,
+          "brow": 0.42111,
+          "blink": 0,
+          "tongueLift": 0.27279,
+          "focus": 0
+        },
+        {
+          "t": 0.83333,
+          "mouthOpen": 0.40963,
+          "smile": 0.54519,
+          "brow": 0.42111,
+          "blink": 0,
+          "tongueLift": 0.27279,
+          "focus": 0
+        },
+        {
+          "t": 0.86667,
+          "mouthOpen": 0.53139,
+          "smile": 0.55577,
+          "brow": 0.3417,
+          "blink": 0,
+          "tongueLift": 0.64794,
+          "focus": 0
+        },
+        {
+          "t": 0.9,
+          "mouthOpen": 0.53139,
+          "smile": 0.55577,
+          "brow": 0.3417,
+          "blink": 0,
+          "tongueLift": 0.64794,
+          "focus": 0
+        },
+        {
+          "t": 0.93333,
+          "mouthOpen": 0.58329,
+          "smile": 0.55926,
+          "brow": 0.31206,
+          "blink": 0,
+          "tongueLift": 0.82707,
+          "focus": 0
+        },
+        {
+          "t": 0.96667,
+          "mouthOpen": 0.58329,
+          "smile": 0.55926,
+          "brow": 0.31206,
+          "blink": 0,
+          "tongueLift": 0.82707,
+          "focus": 0
+        },
+        {
+          "t": 1,
+          "mouthOpen": 0.67667,
+          "smile": 0.53825,
+          "brow": 0.37042,
+          "blink": 0,
+          "tongueLift": 0.85619,
+          "focus": 0
+        },
+        {
+          "t": 1.03333,
+          "mouthOpen": 0.67667,
+          "smile": 0.53825,
+          "brow": 0.37042,
+          "blink": 0,
+          "tongueLift": 0.85619,
+          "focus": 0
+        },
+        {
+          "t": 1.06667,
+          "mouthOpen": 0.83148,
+          "smile": 0.50342,
+          "brow": 0.46717,
+          "blink": 0,
+          "tongueLift": 0.75415,
+          "focus": 0
+        },
+        {
+          "t": 1.1,
+          "mouthOpen": 0.83148,
+          "smile": 0.50342,
+          "brow": 0.46717,
+          "blink": 0,
+          "tongueLift": 0.75415,
+          "focus": 0
+        },
+        {
+          "t": 1.13333,
+          "mouthOpen": 0.95671,
+          "smile": 0.47524,
+          "brow": 0.54544,
+          "blink": 0,
+          "tongueLift": 0.65891,
+          "focus": 0
+        },
+        {
+          "t": 1.16667,
+          "mouthOpen": 0.95671,
+          "smile": 0.47524,
+          "brow": 0.54544,
+          "blink": 0,
+          "tongueLift": 0.65891,
+          "focus": 0
+        },
+        {
+          "t": 1.2,
+          "mouthOpen": 0.95493,
+          "smile": 0.47553,
+          "brow": 0.55299,
+          "blink": 0,
+          "tongueLift": 0.62883,
+          "focus": 0
+        },
+        {
+          "t": 1.23333,
+          "mouthOpen": 0.95493,
+          "smile": 0.47553,
+          "brow": 0.55299,
+          "blink": 0,
+          "tongueLift": 0.62883,
+          "focus": 0
+        },
+        {
+          "t": 1.26667,
+          "mouthOpen": 0.7679,
+          "smile": 0.51679,
+          "brow": 0.50074,
+          "blink": 0,
+          "tongueLift": 0.53659,
+          "focus": 0
+        },
+        {
+          "t": 1.3,
+          "mouthOpen": 0.7679,
+          "smile": 0.51679,
+          "brow": 0.50074,
+          "blink": 0,
+          "tongueLift": 0.53659,
+          "focus": 0
+        },
+        {
+          "t": 1.33333,
+          "mouthOpen": 0.5121,
+          "smile": 0.57321,
+          "brow": 0.42926,
+          "blink": 0,
+          "tongueLift": 0.30842,
+          "focus": 0
+        },
+        {
+          "t": 1.36667,
+          "mouthOpen": 0.5121,
+          "smile": 0.57321,
+          "brow": 0.42926,
+          "blink": 0,
+          "tongueLift": 0.30842,
+          "focus": 0
+        },
+        {
+          "t": 1.4,
+          "mouthOpen": 0.32507,
+          "smile": 0.61447,
+          "brow": 0.37701,
+          "blink": 0,
+          "tongueLift": 0.10999,
+          "focus": 0
+        },
+        {
+          "t": 1.43333,
+          "mouthOpen": 0.32507,
+          "smile": 0.61447,
+          "brow": 0.37701,
+          "blink": 0,
+          "tongueLift": 0.10999,
+          "focus": 0
+        },
+        {
+          "t": 1.46667,
+          "mouthOpen": 0.25446,
+          "smile": 0.62388,
+          "brow": 0.34481,
+          "blink": 0,
+          "tongueLift": 0.05894,
+          "focus": 0
+        },
+        {
+          "t": 1.5,
+          "mouthOpen": 0.25446,
+          "smile": 0.62388,
+          "brow": 0.34481,
+          "blink": 0,
+          "tongueLift": 0.05894,
+          "focus": 0
+        },
+        {
+          "t": 1.53333,
+          "mouthOpen": 0.09061,
+          "smile": 0.63782,
+          "brow": 0.25417,
+          "blink": 0,
+          "tongueLift": 0.00139,
+          "focus": 0
+        },
+        {
+          "t": 1.56667,
+          "mouthOpen": 0.09061,
+          "smile": 0.63782,
+          "brow": 0.25417,
+          "blink": 0,
+          "tongueLift": 0.00139,
+          "focus": 0
+        },
+        {
+          "t": 1.6,
+          "mouthOpen": 0.1092,
+          "smile": 0.63168,
+          "brow": 0.25768,
+          "blink": 0,
+          "tongueLift": 0.00457,
+          "focus": 0
+        },
+        {
+          "t": 1.63333,
+          "mouthOpen": 0.1092,
+          "smile": 0.63168,
+          "brow": 0.25768,
+          "blink": 0,
+          "tongueLift": 0.00457,
+          "focus": 0
+        },
+        {
+          "t": 1.66667,
+          "mouthOpen": 0.29872,
+          "smile": 0.59601,
+          "brow": 0.33349,
+          "blink": 0,
+          "tongueLift": 0.18221,
+          "focus": 0
+        },
+        {
+          "t": 1.7,
+          "mouthOpen": 0.29872,
+          "smile": 0.59601,
+          "brow": 0.33349,
+          "blink": 0,
+          "tongueLift": 0.18221,
+          "focus": 0
+        },
+        {
+          "t": 1.73333,
+          "mouthOpen": 0.46935,
+          "smile": 0.56389,
+          "brow": 0.40174,
+          "blink": 0,
+          "tongueLift": 0.61393,
+          "focus": 0
+        },
+        {
+          "t": 1.76667,
+          "mouthOpen": 0.46935,
+          "smile": 0.56389,
+          "brow": 0.40174,
+          "blink": 0,
+          "tongueLift": 0.61393,
+          "focus": 0
+        },
+        {
+          "t": 1.8,
+          "mouthOpen": 0.51903,
+          "smile": 0.54864,
+          "brow": 0.43019,
+          "blink": 0,
+          "tongueLift": 0.71331,
+          "focus": 0
+        },
+        {
+          "t": 1.83333,
+          "mouthOpen": 0.51903,
+          "smile": 0.54864,
+          "brow": 0.43019,
+          "blink": 0,
+          "tongueLift": 0.71331,
+          "focus": 0
+        },
+        {
+          "t": 1.86667,
+          "mouthOpen": 0.63658,
+          "smile": 0.50264,
+          "brow": 0.51197,
+          "blink": 0,
+          "tongueLift": 0.77363,
+          "focus": 0
+        },
+        {
+          "t": 1.9,
+          "mouthOpen": 0.63658,
+          "smile": 0.50264,
+          "brow": 0.51197,
+          "blink": 0,
+          "tongueLift": 0.77363,
+          "focus": 0
+        },
+        {
+          "t": 1.93333,
+          "mouthOpen": 0.71908,
+          "smile": 0.47036,
+          "brow": 0.56936,
+          "blink": 0,
+          "tongueLift": 0.73513,
+          "focus": 0
+        },
+        {
+          "t": 1.96667,
+          "mouthOpen": 0.71908,
+          "smile": 0.47036,
+          "brow": 0.56936,
+          "blink": 0,
+          "tongueLift": 0.73513,
+          "focus": 0
+        },
+        {
+          "t": 2,
+          "mouthOpen": 0.64481,
+          "smile": 0.48296,
+          "brow": 0.56222,
+          "blink": 0,
+          "tongueLift": 0.74857,
+          "focus": 0
+        },
+        {
+          "t": 2.03333,
+          "mouthOpen": 0.64481,
+          "smile": 0.48296,
+          "brow": 0.56222,
+          "blink": 0,
+          "tongueLift": 0.74857,
+          "focus": 0
+        },
+        {
+          "t": 2.06667,
+          "mouthOpen": 0.49129,
+          "smile": 0.50943,
+          "brow": 0.54634,
+          "blink": 0,
+          "tongueLift": 0.62621,
+          "focus": 0
+        },
+        {
+          "t": 2.1,
+          "mouthOpen": 0.49129,
+          "smile": 0.50943,
+          "brow": 0.54634,
+          "blink": 0,
+          "tongueLift": 0.62621,
+          "focus": 0
+        },
+        {
+          "t": 2.13333,
+          "mouthOpen": 0.43486,
+          "smile": 0.52148,
+          "brow": 0.53704,
+          "blink": 0,
+          "tongueLift": 0.54008,
+          "focus": 0
+        },
+        {
+          "t": 2.16667,
+          "mouthOpen": 0.43486,
+          "smile": 0.52148,
+          "brow": 0.53704,
+          "blink": 0,
+          "tongueLift": 0.54008,
+          "focus": 0
+        },
+        {
+          "t": 2.2,
+          "mouthOpen": 0.56824,
+          "smile": 0.56207,
+          "brow": 0.45585,
+          "blink": 0,
+          "tongueLift": 0.67071,
+          "focus": 0
+        },
+        {
+          "t": 2.23333,
+          "mouthOpen": 0.56824,
+          "smile": 0.56207,
+          "brow": 0.45585,
+          "blink": 0,
+          "tongueLift": 0.67071,
+          "focus": 0
+        },
+        {
+          "t": 2.26667,
+          "mouthOpen": 0.77074,
+          "smile": 0.6237,
+          "brow": 0.33259,
+          "blink": 0,
+          "tongueLift": 0.58689,
+          "focus": 0
+        },
+        {
+          "t": 2.3,
+          "mouthOpen": 0.77074,
+          "smile": 0.6237,
+          "brow": 0.33259,
+          "blink": 0,
+          "tongueLift": 0.58689,
+          "focus": 0
+        },
+        {
+          "t": 2.33333,
+          "mouthOpen": 0.88876,
+          "smile": 0.65962,
+          "brow": 0.26076,
+          "blink": 0,
+          "tongueLift": 0.47082,
+          "focus": 0
+        },
+        {
+          "t": 2.36667,
+          "mouthOpen": 0.88876,
+          "smile": 0.65962,
+          "brow": 0.26076,
+          "blink": 0,
+          "tongueLift": 0.47082,
+          "focus": 0
+        },
+        {
+          "t": 2.4,
+          "mouthOpen": 0.80871,
+          "smile": 0.68468,
+          "brow": 0.23387,
+          "blink": 0,
+          "tongueLift": 0.44582,
+          "focus": 0
+        },
+        {
+          "t": 2.43333,
+          "mouthOpen": 0.80871,
+          "smile": 0.68468,
+          "brow": 0.23387,
+          "blink": 0,
+          "tongueLift": 0.44582,
+          "focus": 0
+        },
+        {
+          "t": 2.46667,
+          "mouthOpen": 0.6044,
+          "smile": 0.7467,
+          "brow": 0.1682,
+          "blink": 0,
+          "tongueLift": 0.35045,
+          "focus": 0
+        },
+        {
+          "t": 2.5,
+          "mouthOpen": 0.6044,
+          "smile": 0.7467,
+          "brow": 0.1682,
+          "blink": 0,
+          "tongueLift": 0.35045,
+          "focus": 0
+        },
+        {
+          "t": 2.53333,
+          "mouthOpen": 0.40327,
+          "smile": 0.80776,
+          "brow": 0.10355,
+          "blink": 0.08,
+          "tongueLift": 0.16967,
+          "focus": 0
+        },
+        {
+          "t": 2.56667,
+          "mouthOpen": 0.40327,
+          "smile": 0.80776,
+          "brow": 0.10355,
+          "blink": 0.08,
+          "tongueLift": 0.16967,
+          "focus": 0
+        },
+        {
+          "t": 2.6,
+          "mouthOpen": 0.32849,
+          "smile": 0.83044,
+          "brow": 0.07972,
+          "blink": 0.56376,
+          "tongueLift": 0.10779,
+          "focus": 0
+        },
+        {
+          "t": 2.63333,
+          "mouthOpen": 0.32849,
+          "smile": 0.83044,
+          "brow": 0.07972,
+          "blink": 0.56376,
+          "tongueLift": 0.10779,
+          "focus": 0
+        },
+        {
+          "t": 2.66667,
+          "mouthOpen": 0.2587,
+          "smile": 0.85074,
+          "brow": 0.06704,
+          "blink": 0.49222,
+          "tongueLift": 0.06003,
+          "focus": 0
+        },
+        {
+          "t": 2.7,
+          "mouthOpen": 0.2587,
+          "smile": 0.85074,
+          "brow": 0.06704,
+          "blink": 0.49222,
+          "tongueLift": 0.06003,
+          "focus": 0
+        },
+        {
+          "t": 2.73333,
+          "mouthOpen": 0.14271,
+          "smile": 0.88448,
+          "brow": 0.04595,
+          "blink": 0.20709,
+          "tongueLift": 0.01038,
+          "focus": 0
+        },
+        {
+          "t": 2.76667,
+          "mouthOpen": 0.14271,
+          "smile": 0.88448,
+          "brow": 0.04595,
+          "blink": 0.20709,
+          "tongueLift": 0.01038,
+          "focus": 0
+        },
+        {
+          "t": 2.8,
+          "mouthOpen": 0.06088,
+          "smile": 0.90829,
+          "brow": 0.03107,
+          "blink": 0.00465,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 2.83333,
+          "mouthOpen": 0.06088,
+          "smile": 0.90829,
+          "brow": 0.03107,
+          "blink": 0.00465,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 2.86667,
+          "mouthOpen": 0.05932,
+          "smile": 0.90482,
+          "brow": 0.03288,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 2.9,
+          "mouthOpen": 0.05932,
+          "smile": 0.90482,
+          "brow": 0.03288,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 2.93333,
+          "mouthOpen": 0.07656,
+          "smile": 0.88413,
+          "brow": 0.04437,
+          "blink": 0,
+          "tongueLift": 0.00045,
+          "focus": 0
+        },
+        {
+          "t": 2.96667,
+          "mouthOpen": 0.07656,
+          "smile": 0.88413,
+          "brow": 0.04437,
+          "blink": 0,
+          "tongueLift": 0.00045,
+          "focus": 0
+        },
+        {
+          "t": 3,
+          "mouthOpen": 0.09949,
+          "smile": 0.85661,
+          "brow": 0.05966,
+          "blink": 0.82763,
+          "tongueLift": 0.00281,
+          "focus": 0
+        },
+        {
+          "t": 3.03333,
+          "mouthOpen": 0.09949,
+          "smile": 0.85661,
+          "brow": 0.05966,
+          "blink": 0.82763,
+          "tongueLift": 0.00281,
+          "focus": 0
+        },
+        {
+          "t": 3.06667,
+          "mouthOpen": 0.11999,
+          "smile": 0.83201,
+          "brow": 0.07333,
+          "blink": 1,
+          "tongueLift": 0.00696,
+          "focus": 0
+        },
+        {
+          "t": 3.1,
+          "mouthOpen": 0.11999,
+          "smile": 0.83201,
+          "brow": 0.07333,
+          "blink": 1,
+          "tongueLift": 0.00696,
+          "focus": 0
+        },
+        {
+          "t": 3.13333,
+          "mouthOpen": 0.1299,
+          "smile": 0.82012,
+          "brow": 0.07994,
+          "blink": 0.56098,
+          "tongueLift": 0.00976,
+          "focus": 0
+        },
+        {
+          "t": 3.16667,
+          "mouthOpen": 0.1299,
+          "smile": 0.82012,
+          "brow": 0.07994,
+          "blink": 0.56098,
+          "tongueLift": 0.00976,
+          "focus": 0
+        },
+        {
+          "t": 3.2,
+          "mouthOpen": 0.12172,
+          "smile": 0.78941,
+          "brow": 0.0749,
+          "blink": 0.0064,
+          "tongueLift": 0.00752,
+          "focus": 0
+        },
+        {
+          "t": 3.23333,
+          "mouthOpen": 0.12172,
+          "smile": 0.78941,
+          "brow": 0.0749,
+          "blink": 0.0064,
+          "tongueLift": 0.00752,
+          "focus": 0
+        },
+        {
+          "t": 3.26667,
+          "mouthOpen": 0.09777,
+          "smile": 0.70099,
+          "brow": 0.06016,
+          "blink": 0,
+          "tongueLift": 0.00272,
+          "focus": 0
+        },
+        {
+          "t": 3.3,
+          "mouthOpen": 0.09777,
+          "smile": 0.70099,
+          "brow": 0.06016,
+          "blink": 0,
+          "tongueLift": 0.00272,
+          "focus": 0
+        },
+        {
+          "t": 3.33333,
+          "mouthOpen": 0.06583,
+          "smile": 0.58308,
+          "brow": 0.04051,
+          "blink": 0,
+          "tongueLift": 0.00006,
+          "focus": 0
+        },
+        {
+          "t": 3.36667,
+          "mouthOpen": 0.06583,
+          "smile": 0.58308,
+          "brow": 0.04051,
+          "blink": 0,
+          "tongueLift": 0.00006,
+          "focus": 0
+        },
+        {
+          "t": 3.4,
+          "mouthOpen": 0.0337,
+          "smile": 0.46444,
+          "brow": 0.02074,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 3.43333,
+          "mouthOpen": 0.0337,
+          "smile": 0.46444,
+          "brow": 0.02074,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 3.46667,
+          "mouthOpen": 0.00917,
+          "smile": 0.37386,
+          "brow": 0.00564,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 3.5,
+          "mouthOpen": 0.00917,
+          "smile": 0.37386,
+          "brow": 0.00564,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 3.53333,
+          "mouthOpen": 0,
+          "smile": 0.33985,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 3.56667,
+          "mouthOpen": 0,
+          "smile": 0.33985,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 3.6,
+          "mouthOpen": 0,
+          "smile": 0.28329,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 3.63333,
+          "mouthOpen": 0,
+          "smile": 0.28329,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 3.66667,
+          "mouthOpen": 0,
+          "smile": 0.16685,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 3.7,
+          "mouthOpen": 0,
+          "smile": 0.16685,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 3.73333,
+          "mouthOpen": 0,
+          "smile": 0.05195,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 3.76667,
+          "mouthOpen": 0,
+          "smile": 0.05195,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        },
+        {
+          "t": 3.8,
+          "mouthOpen": 0,
+          "smile": 0,
+          "brow": 0,
+          "blink": 0,
+          "tongueLift": 0,
+          "focus": 0
+        }
+      ]
+    }
+  ],
+  "method": "Perspective first hits on the evaluated lip surface and native oral assembly. Samples use a 0.2 mm grid at the canonical lip plane. Peripheral windows can include exterior background. Appearance and lighting require WebGL review."
+}

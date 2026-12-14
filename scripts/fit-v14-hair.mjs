@@ -10,16 +10,32 @@ import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {THREE as T,loadGLTF,root} from '../tests/character-runtime.mjs';
 
-const headPath=path.resolve(process.argv[2]||path.join(root,'src/assets/hinako-head-v13.glb'));
-const output=path.resolve(process.argv[3]||path.join(root,'src/assets/hinako-bob-v14.glb'));
-const reportPath=path.resolve(process.argv[4]||path.join(root,'validation-v14/hair/hair-bake.json'));
+const headPath=path.resolve(process.argv[2]||path.join(root,'src/assets/hinako-head-v16.glb'));
+const output=path.resolve(process.argv[3]||path.join(root,'src/assets/hinako-bob-v16.glb'));
+const reportPath=path.resolve(process.argv[4]||path.join(root,'validation-v16/hair/hair-bake.json'));
 const rawPath=path.join(root,'src/assets/hinako-bob-v13.glb');
 const script=path.join(root,'scripts/groom-v14.py');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const [head,hair]=await Promise.all([loadGLTF(headPath),loadGLTF(rawPath)]);
 const original=hair.userData.hinakoPreparedWig;
 const headSHA256=sha(fs.readFileSync(headPath));
-assert.equal(original.headSHA256,headSHA256,'The fitted scalp must belong to the selected head');
+// Reuse the registered root cap only if every vertex outside the lower
+// face is bit-identical. Recompute the clearance of all ten modules below.
+const referencePath=path.join(root,'src/assets/hinako-head-v13.glb');
+assert.equal(original.headSHA256,sha(fs.readFileSync(referencePath)));
+const reference=await loadGLTF(referencePath);
+for (const lod of ['high','low']) {
+ const surface=file=>{let out;file.scene.traverse(m=>{if(m.isMesh&&m.name.toLowerCase().endsWith('head_'+lod))out=m;});return out;};
+ const prev=surface(reference),next=surface(head);
+ assert.deepEqual(next.matrix.toArray(),prev.matrix.toArray());
+ assert.deepEqual(next.geometry.index.array,prev.geometry.index.array);
+ const a=prev.geometry.attributes.position,b=next.geometry.attributes.position;
+ assert.equal(a.count,b.count);
+ for(let i=0;i<a.count;i++){
+  if(a.getY(i)<.770&&a.getZ(i)>.062&&Math.abs(a.getX(i))<.059)continue;
+  for(const axis of ['getX','getY','getZ'])assert.equal(a[axis](i),b[axis](i),'Scalp registration changed');
+ }
+}
 const blender=process.env.BLENDER_BIN||process.env.BLENDER||
  (process.platform==='darwin'?'/Applications/Blender.app/Contents/MacOS/Blender':'blender');
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'ricewind-groom-'));

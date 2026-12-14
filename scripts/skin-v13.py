@@ -72,7 +72,7 @@ def sample(source,x,y):
     tx,ty=(x-u)[:,None],(y-v)[:,None]
     return (source[v,u]*(1-tx)+source[v,u+1]*tx)*(1-ty)+(source[v+1,u]*(1-tx)+source[v+1,u+1]*tx)*ty
 
-def complexion(world,original,ref,land):
+def complexion(world,original,ref,land,version=13):
     # Rigid landmarks in sculpt space in millimetres. Reference units are
     # pixels in the supplied 1086 x 1448 design, at the centre of each feature.
     x,y,z=world.T*1000
@@ -190,9 +190,30 @@ def complexion(world,original,ref,land):
     # contains isolated bright islands at the upper corners of the lips.
     lip=gauss(20,738,9,4)*ramp(71,91,z)
     colour-=np.maximum(0,colour-[.85,.60,.55])*lip[:,None]*.86
+    if version >= 16:
+        # A shadow painted on a compressed corner would move with the cheek
+        # even when she opens her mouth. Recover local colour from uncreased
+        # skin above and below on the same side, fading before the vermilion.
+        dy=abs(y-smile)
+        beyond=ramp(20,31,u)
+        cheek=ramp(15,26,u)*ramp(68,84,z)*(1-ramp(40,49,u))
+        cheek*=ramp(717,730,y)*(1-ramp(747,758,y))
+        keep_lip=ramp(.25,3.4,dy)*(1-ramp(16,26,u))+ramp(18,28,u)
+        blend=cheek*np.clip(keep_lip,0,1)*(.54+.42*beyond)
+        blend=np.maximum(blend,.96*cheek*beyond)
+        for side in [-1,1]:
+            sel=(sign==side)&(blend>0)
+            # Gentle vertical gradient follows the local base tone. Use
+            # medians so nostril UV islands and lip glints cannot leak in.
+            base=(sign==side)&(u>26)&(u<40)&(z>78)
+            high=np.median(colour[base&(y>750)&(y<757)],axis=0)
+            low=np.median(colour[base&(y>721)&(y<727)],axis=0)
+            assert np.isfinite(high+low).all()
+            skin=low+(high-low)*ramp(724,754,y[sel,None])
+            colour[sel]+=(skin-colour[sel])*blend[sel,None]
     return np.clip(colour,0,1),int(np.sum(weight>.01))
 
-def bake(root,doc,binary,read,land,skin):
+def bake(root,doc,binary,read,land,skin,version=13):
     ref_path=root/'src/references/hinako-head-reference-v7.png'
     prim=doc['meshes'][0]['primitives'][0]
     attrs=prim['attributes']
@@ -212,7 +233,7 @@ def bake(root,doc,binary,read,land,skin):
         ref=rgb(concept)
         height,width=target.shape[:2]
         i,j,xyz=surface_samples(verts,uv,tris,width,height)
-        target[i,j],count=complexion(xyz,target[i,j],ref,land)
+        target[i,j],count=complexion(xyz,target[i,j],ref,land,version)
         pixels=np.ones((height,width,4),np.float32)
         pixels[:,:,:3]=target[::-1]
         img.pixels.foreach_set(pixels.ravel())
@@ -225,7 +246,7 @@ def bake(root,doc,binary,read,land,skin):
         bpy.data.images.remove(img)
         node=next(n for n in skin.node_tree.nodes if n.type=='TEX_IMAGE' and n.image.colorspace_settings.name=='sRGB')
         diffuse=bpy.data.images.load(str(Path(tmp)/'skin.png'),check_existing=False)
-        diffuse.name='Hinako_Skin_V13'
+        diffuse.name=f'Hinako_Skin_V{version}'
         diffuse.pack()
         node.image=diffuse
     out=bytearray()
@@ -238,7 +259,7 @@ def bake(root,doc,binary,read,land,skin):
         method='UV projection onto evaluated high-LOD triangles. Common scalp, neck, PBR maps and facial UVs across LODs.',
         albedoSHA256=sha256(payload[tex]).hexdigest(),referenceSHA256=sha256(ref_path.read_bytes()).hexdigest())
     mat=doc['materials'][0]
-    mat['name']='Hinako_V13_Skin'
-    mat['extras']['hinakoSurface'].update(version=13,albedo='Blender facial surface projection on the native UV layout')
+    mat['name']=f'Hinako_V{version}_Skin'
+    mat['extras']['hinakoSurface'].update(version=version,albedo='Blender facial surface projection on the native UV layout')
     print('Baked',stats)
     return out,stats

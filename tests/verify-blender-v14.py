@@ -4,7 +4,7 @@ blender -b art/hinako-v14.blend --python-exit-code 1 -P tests/verify-blender-v14
 from pathlib import Path
 from hashlib import sha256
 import json,struct,bpy,sys
-edition=15 if '--v15' in sys.argv else 14
+edition=16 if '--v16' in sys.argv else 15 if '--v15' in sys.argv else 14
 p=Path(__file__).resolve().parents[1]
 def hashes(file):
  blob=(p/file).read_bytes()
@@ -25,11 +25,11 @@ assert len(flyaways)==4 and min(flyaways.values())>0
 assert len(panels)==4 and all(set(o.data.shape_keys.key_blocks.keys())=={'Basis | Game','Sweep','Lift'} for o in panels)
 assert all(not k.value for o in panels for k in o.data.shape_keys.key_blocks[1:])
 assert len(ms)==20 and len(studies)==2
-assert all(len(o.data.shape_keys.key_blocks)==10 for o in studies)
+assert all(len(o.data.shape_keys.key_blocks)==(11 if edition==16 else 10) for o in studies)
 assert sc['Assembly SHA256']==sha256((p/f'art/hinako-head-modules-v{edition}.glb').read_bytes()).hexdigest()
 images=[im for im in bpy.data.images if im.source=='FILE']
 actual=[sha256(im.packed_file.data).hexdigest() for im in images]
-expected=hashes('src/assets/hinako-head-v13.glb')+hashes(f'art/hinako-head-modules-v{edition}.glb')
+expected=hashes(f'src/assets/hinako-head-v{16 if edition==16 else 13}.glb')+hashes(f'art/hinako-head-modules-v{edition}.glb')
 ref=sc.objects['Front • Eyeline overlay']
 assert ref.hide_render and ref.type=='EMPTY' and ref.data.packed_file
 assert sc['Reference m per pixel']>0
