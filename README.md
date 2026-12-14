@@ -18,15 +18,17 @@
 
 <br clear="right">
 
-## 阳菜子 · V18.4
+## 阳菜子 · V18.5
 
-[![同机位对照，依次为圆脸设定、V18.3 与 V18.4](art/hinako-v18-sculta.jpg)](art/hinako-v18-sculta.jpg)
+[![左侧 V18.4，右侧 V18.5，分别是平视、斜侧与接近侧面的游戏特写](art/hinako-v18-lid-contact.jpg)](validation-v18/review.html#contact)
 
-这一版用 [Sculta](art/sculta/README.md) 做了鼻梁和鼻尖、脸颊、下眼睑、眼球组件、发夹和后颈发束内层。在 Blender 里可以独立调整三组面部形态键。新眼球保留了原来的转动中心和眼睑开口，近景双眼合计从 16,384 个三角形降到 9,184 个，远景从 2,496 个降到 2,208 个。
+旧版用眼眶最深的采样点定位整颗眼球，斜看时，眼角会露出一片偏红的内衬。这一版用上下眼睑中段共同定位，在 [Sculta](art/sculta/README.md) 里重新画了虹膜和瞳孔的剖面。角膜顶点按画面从左到右向前移动 2.25 和 3.90 毫米。两眼间距、眼裂轮廓与虹膜直径保持不变。
 
-将设定图与角色侧脸按同一头宽对齐，鼻部轮廓的平均横向偏差从 8.83 像素降至 0.51 像素。下巴前缘和底部的平均偏差仍为 0.32 和 1.29 像素。这个测试只比较[局部侧影](validation-v18/portrait/jaw.json)。眼角的明暗、嘴角的弧度与发梢的聚散仍能看出差别。
+眼睑沿眼球表面滑动。内侧组织与皮肤切口共用顶点，外眼角的支撑曲面可在 Blender 中用第 25 个形态键调整。按模型坐标，平视时四段睑缘中段到眼球表面的平均距离从 1.64–4.14 毫米降至 0.23–0.32 毫米。[查看测量方法和结果](validation-v18/README.md#眼睑与表情)。
 
-[可编辑头部](art/hinako-v18.blend)　·　[Sculta 源文件](art/sculta/)　·　[上版对照](https://github.com/wybaby168/ricewind/tree/v18.3.0)
+[![同机位对照，依次为圆脸设定、V18.4 与 V18.5](art/hinako-v18-sculta.jpg)](art/hinako-v18-sculta.jpg)
+
+[可编辑头部](art/hinako-v18.blend)　·　[Sculta 源文件](art/sculta/)　·　[上版对照](https://github.com/wybaby168/ricewind/tree/v18.4.0)
 
 [![上排是圆脸三视图，下排是游戏角色的三维正交视图](art/hinako-v18-comparison.jpg)](art/hinako-v18-comparison.jpg)
 
@@ -73,10 +75,10 @@
 
 [![V14 与 V15 日落对照](art/hinako-v15-light.jpg)](art/hinako-v15-light.jpg)
 
-| 文件合计 | V18.3 | V18.4 |
+| 文件合计 | V18.4 | V18.5 |
 | --- | ---: | ---: |
-| 手机网页首载 | 8.19 MB | 8.21 MB |
-| 完整离线 HTML | 14.92 MB | 14.94 MB |
+| 手机网页首载 | 8.21 MB | 8.14 MB |
+| 完整离线 HTML | 14.94 MB | 14.84 MB |
 
 网页加载发根、发束范围和 Blender 引导曲线，再按距离生成 503 束或 146 束头发。压缩前后两档共十个模块的渲染数据完全一致。桌面和移动版分别使用不同尺寸的纹理。首载为浏览器选择的文件总大小，实际网络流量受缓存和传输压缩影响。
 

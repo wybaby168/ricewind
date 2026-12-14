@@ -1,8 +1,8 @@
 {
   "sourceSHA256": {
     "src/assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
-    "src/assets/hinako-head-v18.glb": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
-    "src/assets/hinako-bob-v18.glb": "08e814e6c080ebda2880dfc79e2e566f650e94e13b2eae41475a450a0d4eb638",
+    "src/assets/hinako-head-v18.glb": "b21f11435c6d3e1584c28f28bd37b7a1d0b6262345cca145ab301193d7c29fa8",
+    "src/assets/hinako-bob-v18.glb": "319b484bf06ded44b8d3ab4762478100db73cd1c1fecda9d8a79876ff0d339bc",
     "src/assets/hinako-oral.glb": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31",
     "art/hinako-v18-design.png": "fcf98aa9658706fce6d1bbafe982008b7123b4b685f3928111a3fed9c383d5d6",
     "art/hinako-v18-anatomy.png": "ec496fe04190606dd632af2ad14cedef5b37ac40bc6584c838711beec1efcf36",
@@ -13,8 +13,8 @@
     "src/meshy-head.js": "d5718ac1445f52b6bbe4306feba0bada8c20154fca9f1fc391649aac04b7e307",
     "src/facial-landmarks.js": "156c5b8129b083f0609bc987970c7e2e4de857445311c48b62d60f687c0c3248",
     "src/meshy-mouth.js": "69ca0ec0e4faf0c957a388bda85728cfc69f8aa4da8fcfadb53e091126c3488e",
-    "src/eye-parts.js": "6215c7593b7d9d604ca5c295d6ef3f69a730c0e323e1d6965b5247c926763bb9",
-    "src/facial-rig.js": "44f3d906ea0aad0beede69c4415f7681c6f752ab57a885b30f11d635defc04b8",
+    "src/eye-parts.js": "95c148862d2c4fabd007ca3b055bd93d6d810e8a62d84b19ee6e0727780a22a3",
+    "src/facial-rig.js": "953440b7838179af994c59920946497b43ff3e8c3fd924e63f0127566287ee5d",
     "src/secondary-motion.js": "a8f2dad2dd04248d689d7e1267dcaf30fac3574a64793a78a660f260ac9db237",
     "src/meshy-character.js": "45ffa87fdaa894fd4eeb5159408ed9743685ca50b9f7f34e4883b466552bceaa",
     "src/rider.js": "1643158eb01daf04384b9e03693d06cee0d38ad58f10ef5e1edc7510b9ba8ff0"
@@ -27,11 +27,11 @@
       "eyes": [
         [
           340.3,
-          283.3
+          283.06
         ],
         [
           461.23,
-          281.31
+          280.95
         ]
       ]
     },
@@ -41,12 +41,12 @@
       "shift": 126,
       "eyes": [
         [
-          251.48,
-          283.3
+          248.08,
+          283.06
         ],
         [
-          347.94,
-          281.31
+          342.87,
+          280.95
         ]
       ]
     },
@@ -56,12 +56,12 @@
       "shift": 212,
       "eyes": [
         [
-          226.97,
-          283.3
+          221.53,
+          283.06
         ],
         [
-          230.14,
-          281.31
+          222.02,
+          280.95
         ]
       ]
     }
@@ -70,42 +70,67 @@
     {
       "name": "open",
       "mode": "eye",
-      "sha256": "8365741a07d42a6a0365d7f18dae7655607cdca75c68821b0b771eadef644084"
+      "sha256": "a53db915e1aba10b1fdf0ece90403ded0b76ce33f7b30bb7be460c1d1d73c8a5"
     },
     {
       "name": "glance",
       "mode": "eye",
       "gazeX": 0.105,
-      "sha256": "b736922fc5edfffa260fda197b3a6a15deea3cb866ee5dad093512945dce7080"
+      "sha256": "4535243889ecb1f678080db0abb541a6c23f5db5d70b4bad5488cd61145edabf"
+    },
+    {
+      "name": "eye-turn",
+      "mode": "eye",
+      "angle": 0.87,
+      "sha256": "24bf0ad328360e5ba5c1f5a84e907672c038060d80982e71c5cc7a2b4f6ae365"
+    },
+    {
+      "name": "eye-side",
+      "mode": "eye",
+      "angle": 1.39,
+      "sha256": "a4128fdfb88375fe0f1eedcb766ab2f88b49b7df6bb51012fc73a61a970aa444"
+    },
+    {
+      "name": "eye-opposite",
+      "mode": "eye",
+      "angle": -1.13,
+      "sha256": "88f96c1af1816121bf8685b9a07b669f0c5dbd892b46d1c70636830407722321"
+    },
+    {
+      "name": "eye-half",
+      "mode": "eye",
+      "angle": 1.15,
+      "blink": 0.62,
+      "sha256": "5c2dfe20c4ed89012e4d338b09d14a584cc1ff678afcfd31bf8b1e19a9a6fd52"
     },
     {
       "name": "blink",
       "mode": "eye",
       "blink": 0.52,
-      "sha256": "b08de810c8769b731d71828cbdc5ac394d3e3d12d9deb4e635166ceaadd550af"
+      "sha256": "039ddc17718ea0e37a83f933e1808fa8d90b8b928c8a8f969f69bfd88e4a08bb"
     },
     {
       "name": "closed",
       "mode": "eye",
       "blink": 1,
-      "sha256": "01e7e681d76b900a52ea8779e6326293b9f6fe4f9d067f544634d366c7a71adf"
+      "sha256": "aefcb7a3472d2d5865299d98ab5b8a2a14f271d3c425ae6d83631a6a61ba8e2b"
     },
     {
       "name": "clay-left",
       "mode": "clay",
       "side": -1,
-      "sha256": "fa5811417156c11cfbc895bbb58f2ead14276bd2f3498ddd7f5e870f77b497c1"
+      "sha256": "285a8460ff093022dd35a01d89995381a5dfd409189eada4f85c41b6322ba52e"
     },
     {
       "name": "clay-right",
       "mode": "clay",
       "side": 1,
-      "sha256": "e972da58a98478156d06c0eadfb8c463e5b0fde1414bf199c2470aa138442a5e"
+      "sha256": "65a13fc2868cf2b8c4f5c33f153e1f6f15b21cfaa8de3dcffd285053cf095809"
     },
     {
       "name": "normals",
       "mode": "normal",
-      "sha256": "0ae8744a55744dcf5b8f2b3f54e52efea9da535b38d4914c463db23acfc2c4f7"
+      "sha256": "1f9af0c466cfba81b52bbb1680e0da12f9507bd0c00868eddcea636abfe20b9f"
     }
   ],
   "errors": [],

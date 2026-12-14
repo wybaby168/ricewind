@@ -5,7 +5,7 @@
     {
       "name": "neutral eyelid fitting does not extrude inner orbital layers",
       "passed": true,
-      "maximumNeutralFit": 0.0028500000000000053,
+      "maximumNeutralFit": 0.002868785671673854,
       "limit": 0.003
     },
     {
@@ -26,11 +26,11 @@
   ],
   "headAsset": "hinako-head-v18.glb",
   "hairAsset": "hinako-bob-v18.glb",
-  "hairSHA256": "08e814e6c080ebda2880dfc79e2e566f650e94e13b2eae41475a450a0d4eb638",
-  "headSHA256": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
+  "hairSHA256": "319b484bf06ded44b8d3ab4762478100db73cd1c1fecda9d8a79876ff0d339bc",
+  "headSHA256": "b21f11435c6d3e1584c28f28bd37b7a1d0b6262345cca145ab301193d7c29fa8",
   "sourceHashes": {
-    "eye-parts.js": "6215c7593b7d9d604ca5c295d6ef3f69a730c0e323e1d6965b5247c926763bb9",
-    "facial-rig.js": "44f3d906ea0aad0beede69c4415f7681c6f752ab57a885b30f11d635defc04b8"
+    "eye-parts.js": "95c148862d2c4fabd007ca3b055bd93d6d810e8a62d84b19ee6e0727780a22a3",
+    "facial-rig.js": "953440b7838179af994c59920946497b43ff3e8c3fd924e63f0127566287ee5d"
   },
   "limits": [
     "Finite geometry regression for the previously observed inner-layer extrusion; separate ray occlusion and rendered review remain required."

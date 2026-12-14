@@ -5,7 +5,7 @@
     {
       "name": "high neutral hair clears animated skin and eyes",
       "passed": true,
-      "minimumWorldSeparation": 0.001343815355139026
+      "minimumWorldSeparation": 0.0011436684684599852
     },
     {
       "name": "high blink hair clears animated skin and eyes",
@@ -20,12 +20,12 @@
     {
       "name": "high crosswind-left hair clears animated skin and eyes",
       "passed": true,
-      "minimumWorldSeparation": 0.0012984813043587483
+      "minimumWorldSeparation": 0.0010237573889264966
     },
     {
       "name": "high crosswind-right hair clears animated skin and eyes",
       "passed": true,
-      "minimumWorldSeparation": 0.0013438203228120734
+      "minimumWorldSeparation": 0.0010546027420528987
     },
     {
       "name": "low neutral hair clears animated skin and eyes",
@@ -63,7 +63,7 @@
       "parts": [
         {
           "module": "fringe",
-          "minimumWorldSeparation": 0.001938340704350375,
+          "minimumWorldSeparation": 0.0011436684684599852,
           "intersectingTriangles": 0
         },
         {
@@ -131,7 +131,7 @@
       "parts": [
         {
           "module": "fringe",
-          "minimumWorldSeparation": 0.0020736537882680406,
+          "minimumWorldSeparation": 0.0014027981570584342,
           "intersectingTriangles": 0
         },
         {
@@ -165,7 +165,7 @@
       "parts": [
         {
           "module": "fringe",
-          "minimumWorldSeparation": 0.0012984813043587483,
+          "minimumWorldSeparation": 0.0010237573889264966,
           "intersectingTriangles": 0
         },
         {
@@ -199,7 +199,7 @@
       "parts": [
         {
           "module": "fringe",
-          "minimumWorldSeparation": 0.0014728065159227432,
+          "minimumWorldSeparation": 0.0010546027420528987,
           "intersectingTriangles": 0
         },
         {

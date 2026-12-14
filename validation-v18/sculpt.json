@@ -1,7 +1,7 @@
 {
   "blender": "5.2.1 LTS",
   "base": "daf4cd4f72ba7a540e480f91939f0fac937c981634e6eb7456c91e6679f1e091",
-  "output": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
+  "output": "b21f11435c6d3e1584c28f28bd37b7a1d0b6262345cca145ab301193d7c29fa8",
   "lod": [
     {
       "mesh": "Hinako_Head_High_Geometry",
@@ -31,9 +31,10 @@
         "21  Submental arc and buccal volume",
         "22  Sculta nasal dorsum and tip",
         "23  Sculta malar plane",
-        "24  Sculta lower tarsal roll"
+        "24  Sculta lower tarsal roll",
+        "25  Sculta lateral orbital cushion"
       ],
-      "moved": 10929,
+      "moved": 11536,
       "maxDelta": 0.010838158935482674,
       "inverted": 0,
       "protectedNeckAndCrown": 2938,
@@ -80,6 +81,10 @@
         "24  Sculta lower tarsal roll": {
           "vertices": 208,
           "peakMM": 0.20463764667510986
+        },
+        "25  Sculta lateral orbital cushion": {
+          "vertices": 1820,
+          "peakMM": 4.180051386356354
         }
       }
     },
@@ -111,9 +116,10 @@
         "21  Submental arc and buccal volume",
         "22  Sculta nasal dorsum and tip",
         "23  Sculta malar plane",
-        "24  Sculta lower tarsal roll"
+        "24  Sculta lower tarsal roll",
+        "25  Sculta lateral orbital cushion"
       ],
-      "moved": 6854,
+      "moved": 7461,
       "maxDelta": 0.010838158935482674,
       "inverted": 0,
       "protectedNeckAndCrown": 1223,
@@ -160,6 +166,10 @@
         "24  Sculta lower tarsal roll": {
           "vertices": 208,
           "peakMM": 0.20463764667510986
+        },
+        "25  Sculta lateral orbital cushion": {
+          "vertices": 1820,
+          "peakMM": 4.180051386356354
         }
       }
     }
@@ -169,9 +179,9 @@
       2048,
       2048
     ],
-    "texels": 331631,
+    "texels": 331636,
     "method": "UV projection onto evaluated high-LOD triangles. Common scalp, neck, PBR maps and facial UVs across LODs.",
-    "albedoSHA256": "d8795c444608cfb8c018d2d5ff1d60f83f2f3a32f4adac2d9c1ad1b717807487",
+    "albedoSHA256": "7baa35b6508494bb12e670530357570beba9bf9f1c36d613728396da5ab070e5",
     "referenceSHA256": "51eec5e7095329de7f30bf1cd93030f26dfdec6d5df871a06be1866911b35dee",
     "designSHA256": "fcf98aa9658706fce6d1bbafe982008b7123b4b685f3928111a3fed9c383d5d6",
     "visibility": {
@@ -182,12 +192,12 @@
         2048
       ],
       "vertices": 12982,
-      "texels": 883424,
+      "texels": 883210,
       "range": [
         0.2199999988079071,
         1.0
       ],
-      "sha256": "8c8976589189e82dfad2ba5d3c91aba546c949a7c145d4bd5c542b991560e40a"
+      "sha256": "3c316c31d7a0fcfc03a16653eb984dd89fc59128e8e0689a1c7bef5ad52cc5b5"
     },
     "anatomySHA256": "ec496fe04190606dd632af2ad14cedef5b37ac40bc6584c838711beec1efcf36"
   }

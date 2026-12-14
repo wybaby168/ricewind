@@ -175,7 +175,7 @@ def layers_for(path,p,n,tri,distance):
         yield '20  Meshy 4K - helix and concha',protect_slivers(p,tri,relief(p,n,distance,study['pinna'],True))
 
 
-def protect_slivers(p,tri,offset):
+def protect_slivers(p,tri,offset,*,depth_only=False):
     # The concha and alar folds have nearly collinear triangles. Correct the smallest
     # set of offsets that preserves the winding on the original topology.
     def cross(v):
@@ -195,6 +195,7 @@ def protect_slivers(p,tri,offset):
             ids=tri[i]
             a,b,c=candidate[ids]
             gradient=np.cross(np.array([b-c,c-a,a-b]),direction[i])
+            if depth_only: gradient[:,:2]=0
             gradient[~active[ids]]=0
             step=(.36*length[i]-area[i])/max(np.sum(gradient**2),1.e-24)
             for j,g in zip(ids,gradient):

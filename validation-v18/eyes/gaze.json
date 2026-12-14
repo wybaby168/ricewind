@@ -6,24 +6,24 @@
       "name": "shared fixation point",
       "passed": true,
       "axisErrorsRadians": [
-        4.246177330248092e-7,
+        4.2409448238485497e-7,
         2.511188320272082e-7
       ]
     },
     {
       "name": "distance dependent convergence",
       "passed": true,
-      "limitAngle": 0.09451214388916584,
-      "nearAngle": 0.061277838025687564,
-      "farAngle": 0.040054142132386505
+      "limitAngle": 0.09451200956967443,
+      "nearAngle": 0.06112434765952161,
+      "farAngle": 0.0400541288571651
     },
     {
       "name": "smooth pursuit",
       "passed": true,
-      "largestStep": 0.03588938863409607,
+      "largestStep": 0.035889388634096055,
       "angles": [
-        -0.1439854174159557,
-        -0.059304852281437496
+        -0.14398541741595564,
+        -0.05930485228143771
       ]
     },
     {
@@ -31,35 +31,35 @@
       "passed": true,
       "weight": 3.059023205018258e-7,
       "inverseDepth": 2.780931074588032e-7,
-      "vergence": 5.674643551785557e-7
+      "vergence": 5.674643421386601e-7
     },
     {
       "name": "peripheral",
       "passed": true,
       "weight": 3.059010689238061e-7,
       "inverseDepth": 2.7809188083982386e-7,
-      "vergence": 5.674618521947839e-7
+      "vergence": 5.674618391549048e-7
     },
     {
       "name": "distant",
       "passed": true,
       "weight": 3.059010689238061e-7,
       "inverseDepth": 2.7809188083982386e-7,
-      "vergence": 5.674618521947839e-7
+      "vergence": 5.674618391549048e-7
     },
     {
       "name": "riding",
       "passed": true,
       "weight": 3.059010689238061e-7,
       "inverseDepth": 2.7809188083982386e-7,
-      "vergence": 5.674618521947841e-7
+      "vergence": 5.674618391549048e-7
     },
     {
       "name": "indoor",
       "passed": true,
       "weight": 3.059010689238061e-7,
       "inverseDepth": 2.7809188083982386e-7,
-      "vergence": 5.674618521947838e-7
+      "vergence": 5.674618391549041e-7
     },
     {
       "name": "manual pose stays conjugate",

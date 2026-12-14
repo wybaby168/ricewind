@@ -57,11 +57,17 @@ def layers(forms,p,tri,distance):
     roll=relief(forms['lid'],u,y,.76)
     roll*=free*smooth(79,93,z)*smooth(21,26,u)*(1-smooth(40,46,u))
     roll*=smooth(785,789,y)*(1-smooth(793,795,y))
+    # The scanned right orbit lies further behind the lid curve. Carry
+    # the extra volume into the temple while leaving the inner wall fixed.
+    orbit=relief(forms['orbit'],u,y,1.38)
+    orbit*=free*smooth(77.2,84,z)*smooth(26,38,u)*(1-smooth(53,67,u))
+    orbit*=smooth(779,788,y)*(1-smooth(814,824,y))*np.where(x<0,.66,1.)
     for name,amount in [('22  Sculta nasal dorsum and tip',bridge),
                         ('23  Sculta malar plane',cheek),
-                        ('24  Sculta lower tarsal roll',roll)]:
+                        ('24  Sculta lower tarsal roll',roll),
+                        ('25  Sculta lateral orbital cushion',orbit)]:
         delta=np.zeros_like(p)
         delta[:,2]=amount*.001
-        safe=protect_slivers(p,tri,delta)
+        safe=protect_slivers(p,tri,delta,depth_only=True)
         assert np.max(abs(safe[:,:2]))<1e-10, 'Tangential motion of a fixed landmark'
         yield name,safe

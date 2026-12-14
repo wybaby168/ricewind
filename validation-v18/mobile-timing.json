@@ -11,8 +11,8 @@
   "presets": {
     "medium": {
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
-      "version": "18.4.0",
-      "script": "ricewind-e70ded06bd96.js",
+      "version": "18.5.0",
+      "script": "ricewind-413bb1a18650.js",
       "samples": {
         "ride": {
           "audio": true,
@@ -37,7 +37,7 @@
           "p95IntervalMs": 16.8,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 793463,
+          "meanTriangles": 794897,
           "wave": [
             0,
             0
@@ -47,22 +47,22 @@
             0
           ],
           "speed": [
-            1.815,
+            1.813,
             4.268
           ],
           "lips": [
             0.057,
-            0.619
+            0.62
           ],
           "smiles": [
             0,
             0
           ],
-          "distance": 14.391
+          "distance": 14.39
         },
         "run": {
           "audio": true,
-          "breaths": 4,
+          "breaths": 5,
           "greetings": 0,
           "mode": "walk",
           "camera": 0,
@@ -75,15 +75,15 @@
             1099
           ],
           "scale": 1,
-          "seconds": 4.317,
+          "seconds": 4.316,
           "callbacks": 259,
           "changed": 259,
           "hidden": false,
-          "renderedFPS": 60.001,
+          "renderedFPS": 60.002,
           "p95IntervalMs": 16.8,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 678851,
+          "meanTriangles": 680446,
           "wave": [
             0,
             0
@@ -97,7 +97,7 @@
             3.05
           ],
           "lips": [
-            0.111,
+            0.085,
             0.868
           ],
           "smiles": [
@@ -121,15 +121,15 @@
             1099
           ],
           "scale": 1,
-          "seconds": 4.95,
-          "callbacks": 293,
-          "changed": 293,
+          "seconds": 4.917,
+          "callbacks": 295,
+          "changed": 295,
           "hidden": false,
-          "renderedFPS": 59.194,
+          "renderedFPS": 60.002,
           "p95IntervalMs": 16.7,
-          "worstIntervalMs": 50.1,
+          "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 697617,
+          "meanTriangles": 699105,
           "wave": [
             0,
             0
@@ -144,7 +144,7 @@
           ],
           "lips": [
             0.035,
-            0.484
+            0.519
           ],
           "smiles": [
             0,
@@ -171,11 +171,11 @@
           "callbacks": 283,
           "changed": 283,
           "hidden": false,
-          "renderedFPS": 60.002,
-          "p95IntervalMs": 16.8,
+          "renderedFPS": 60.003,
+          "p95IntervalMs": 16.7,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 697617,
+          "meanTriangles": 699105,
           "wave": [
             0,
             0
@@ -213,15 +213,298 @@
             1099
           ],
           "scale": 1,
+          "seconds": 3.2,
+          "callbacks": 192,
+          "changed": 192,
+          "hidden": false,
+          "renderedFPS": 60,
+          "p95IntervalMs": 16.8,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 697842,
+          "wave": [
+            0,
+            1
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "lips": [
+            0.007,
+            0.979
+          ],
+          "smiles": [
+            0.013,
+            0.758
+          ],
+          "distance": 0
+        },
+        "hair": {
+          "audio": true,
+          "breaths": 0,
+          "greetings": 1,
+          "mode": "walk",
+          "camera": 3,
+          "preset": "medium",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            563,
+            1099
+          ],
+          "scale": 1,
+          "seconds": 3.317,
+          "callbacks": 199,
+          "changed": 199,
+          "hidden": false,
+          "renderedFPS": 60.001,
+          "p95IntervalMs": 16.7,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 625201,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            -0.131,
+            1.134
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "lips": [
+            0,
+            0.14
+          ],
+          "smiles": [
+            0,
+            0.38
+          ],
+          "distance": 0
+        }
+      }
+    },
+    "low": {
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "version": "18.5.0",
+      "script": "ricewind-413bb1a18650.js",
+      "samples": {
+        "ride": {
+          "audio": true,
+          "breaths": 4,
+          "greetings": 0,
+          "mode": "ride",
+          "camera": 0,
+          "preset": "low",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            412,
+            804
+          ],
+          "scale": 1,
+          "seconds": 4.316,
+          "callbacks": 259,
+          "changed": 259,
+          "hidden": false,
+          "renderedFPS": 60.002,
+          "p95IntervalMs": 16.7,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 445679,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            1.816,
+            4.275
+          ],
+          "lips": [
+            0.07,
+            0.603
+          ],
+          "smiles": [
+            0,
+            0
+          ],
+          "distance": 14.395
+        },
+        "run": {
+          "audio": true,
+          "breaths": 5,
+          "greetings": 0,
+          "mode": "walk",
+          "camera": 0,
+          "preset": "low",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            412,
+            804
+          ],
+          "scale": 1,
+          "seconds": 4.316,
+          "callbacks": 259,
+          "changed": 259,
+          "hidden": false,
+          "renderedFPS": 60.004,
+          "p95IntervalMs": 16.7,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 355913,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            3.05,
+            3.05
+          ],
+          "lips": [
+            0.1,
+            0.865
+          ],
+          "smiles": [
+            0,
+            0
+          ],
+          "distance": 13.166
+        },
+        "portrait": {
+          "audio": true,
+          "breaths": 2,
+          "greetings": 0,
+          "mode": "walk",
+          "camera": 3,
+          "preset": "low",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            412,
+            804
+          ],
+          "scale": 1,
+          "seconds": 4.916,
+          "callbacks": 295,
+          "changed": 295,
+          "hidden": false,
+          "renderedFPS": 60.003,
+          "p95IntervalMs": 16.7,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 434935,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "lips": [
+            0.006,
+            0.399
+          ],
+          "smiles": [
+            0,
+            0
+          ],
+          "distance": 0
+        },
+        "close": {
+          "audio": true,
+          "breaths": 0,
+          "greetings": 0,
+          "mode": "walk",
+          "camera": 3,
+          "preset": "low",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            412,
+            804
+          ],
+          "scale": 1,
+          "seconds": 4.716,
+          "callbacks": 283,
+          "changed": 283,
+          "hidden": false,
+          "renderedFPS": 60.002,
+          "p95IntervalMs": 16.7,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 434935,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "lips": [
+            0,
+            0
+          ],
+          "smiles": [
+            0,
+            0.93
+          ],
+          "distance": 0
+        },
+        "wave": {
+          "audio": true,
+          "breaths": 0,
+          "greetings": 1,
+          "mode": "walk",
+          "camera": 3,
+          "preset": "low",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            412,
+            804
+          ],
+          "scale": 1,
           "seconds": 3.216,
           "callbacks": 193,
           "changed": 193,
           "hidden": false,
-          "renderedFPS": 60.005,
-          "p95IntervalMs": 16.8,
+          "renderedFPS": 60.003,
+          "p95IntervalMs": 16.7,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 696318,
+          "meanTriangles": 433998,
           "wave": [
             0,
             1
@@ -250,13 +533,13 @@
           "greetings": 1,
           "mode": "walk",
           "camera": 3,
-          "preset": "medium",
+          "preset": "low",
           "mobile": true,
           "post": false,
           "profile": "mobile",
           "buffer": [
-            563,
-            1099
+            412,
+            804
           ],
           "scale": 1,
           "seconds": 3.317,
@@ -264,300 +547,17 @@
           "changed": 199,
           "hidden": false,
           "renderedFPS": 60.003,
-          "p95IntervalMs": 16.8,
-          "worstIntervalMs": 16.8,
-          "intervalsOver50ms": 0,
-          "meanTriangles": 623682,
-          "wave": [
-            0,
-            0
-          ],
-          "brush": [
-            -0.128,
-            1.13
-          ],
-          "speed": [
-            0,
-            0
-          ],
-          "lips": [
-            0,
-            0.14
-          ],
-          "smiles": [
-            0,
-            0.38
-          ],
-          "distance": 0
-        }
-      }
-    },
-    "low": {
-      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
-      "version": "18.4.0",
-      "script": "ricewind-e70ded06bd96.js",
-      "samples": {
-        "ride": {
-          "audio": true,
-          "breaths": 4,
-          "greetings": 0,
-          "mode": "ride",
-          "camera": 0,
-          "preset": "low",
-          "mobile": true,
-          "post": false,
-          "profile": "mobile",
-          "buffer": [
-            412,
-            804
-          ],
-          "scale": 1,
-          "seconds": 4.316,
-          "callbacks": 259,
-          "changed": 259,
-          "hidden": false,
-          "renderedFPS": 60.002,
-          "p95IntervalMs": 16.8,
-          "worstIntervalMs": 16.8,
-          "intervalsOver50ms": 0,
-          "meanTriangles": 445116,
-          "wave": [
-            0,
-            0
-          ],
-          "brush": [
-            0,
-            0
-          ],
-          "speed": [
-            1.813,
-            4.275
-          ],
-          "lips": [
-            0.069,
-            0.6
-          ],
-          "smiles": [
-            0,
-            0
-          ],
-          "distance": 14.391
-        },
-        "run": {
-          "audio": true,
-          "breaths": 4,
-          "greetings": 0,
-          "mode": "walk",
-          "camera": 0,
-          "preset": "low",
-          "mobile": true,
-          "post": false,
-          "profile": "mobile",
-          "buffer": [
-            412,
-            804
-          ],
-          "scale": 1,
-          "seconds": 4.317,
-          "callbacks": 259,
-          "changed": 259,
-          "hidden": false,
-          "renderedFPS": 60.002,
           "p95IntervalMs": 16.7,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 354521,
+          "meanTriangles": 362047,
           "wave": [
             0,
             0
           ],
           "brush": [
-            0,
-            0
-          ],
-          "speed": [
-            3.05,
-            3.05
-          ],
-          "lips": [
-            0.096,
-            0.864
-          ],
-          "smiles": [
-            0,
-            0
-          ],
-          "distance": 13.166
-        },
-        "portrait": {
-          "audio": true,
-          "breaths": 3,
-          "greetings": 0,
-          "mode": "walk",
-          "camera": 3,
-          "preset": "low",
-          "mobile": true,
-          "post": false,
-          "profile": "mobile",
-          "buffer": [
-            412,
-            804
-          ],
-          "scale": 1,
-          "seconds": 4.917,
-          "callbacks": 295,
-          "changed": 295,
-          "hidden": false,
-          "renderedFPS": 60.002,
-          "p95IntervalMs": 16.7,
-          "worstIntervalMs": 16.8,
-          "intervalsOver50ms": 0,
-          "meanTriangles": 433931,
-          "wave": [
-            0,
-            0
-          ],
-          "brush": [
-            0,
-            0
-          ],
-          "speed": [
-            0,
-            0
-          ],
-          "lips": [
-            0.006,
-            0.416
-          ],
-          "smiles": [
-            0,
-            0
-          ],
-          "distance": 0
-        },
-        "close": {
-          "audio": true,
-          "breaths": 0,
-          "greetings": 0,
-          "mode": "walk",
-          "camera": 3,
-          "preset": "low",
-          "mobile": true,
-          "post": false,
-          "profile": "mobile",
-          "buffer": [
-            412,
-            804
-          ],
-          "scale": 1,
-          "seconds": 4.716,
-          "callbacks": 283,
-          "changed": 283,
-          "hidden": false,
-          "renderedFPS": 60.002,
-          "p95IntervalMs": 16.7,
-          "worstIntervalMs": 16.8,
-          "intervalsOver50ms": 0,
-          "meanTriangles": 433931,
-          "wave": [
-            0,
-            0
-          ],
-          "brush": [
-            0,
-            0
-          ],
-          "speed": [
-            0,
-            0
-          ],
-          "lips": [
-            0,
-            0
-          ],
-          "smiles": [
-            0,
-            0.93
-          ],
-          "distance": 0
-        },
-        "wave": {
-          "audio": true,
-          "breaths": 0,
-          "greetings": 1,
-          "mode": "walk",
-          "camera": 3,
-          "preset": "low",
-          "mobile": true,
-          "post": false,
-          "profile": "mobile",
-          "buffer": [
-            412,
-            804
-          ],
-          "scale": 1,
-          "seconds": 3.2,
-          "callbacks": 192,
-          "changed": 192,
-          "hidden": false,
-          "renderedFPS": 60,
-          "p95IntervalMs": 16.7,
-          "worstIntervalMs": 16.8,
-          "intervalsOver50ms": 0,
-          "meanTriangles": 433081,
-          "wave": [
-            0,
-            1
-          ],
-          "brush": [
-            0,
-            0
-          ],
-          "speed": [
-            0,
-            0
-          ],
-          "lips": [
-            0.005,
-            0.976
-          ],
-          "smiles": [
-            0.009,
-            0.747
-          ],
-          "distance": 0
-        },
-        "hair": {
-          "audio": true,
-          "breaths": 0,
-          "greetings": 1,
-          "mode": "walk",
-          "camera": 3,
-          "preset": "low",
-          "mobile": true,
-          "post": false,
-          "profile": "mobile",
-          "buffer": [
-            412,
-            804
-          ],
-          "scale": 1,
-          "seconds": 3.317,
-          "callbacks": 199,
-          "changed": 199,
-          "hidden": false,
-          "renderedFPS": 59.999,
-          "p95IntervalMs": 16.7,
-          "worstIntervalMs": 16.8,
-          "intervalsOver50ms": 0,
-          "meanTriangles": 360835,
-          "wave": [
-            0,
-            0
-          ],
-          "brush": [
-            -0.13,
-            1.133
+            -0.129,
+            1.131
           ],
           "speed": [
             0,

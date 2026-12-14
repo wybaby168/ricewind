@@ -3,7 +3,7 @@ import {spawnSync} from 'node:child_process';
 // Re-run the original numerical contracts with the V18 production character.
 const shared=['assembly','face-oral-integration','eyes','eye-depth-integrity','eye-occlusion','hair-collision','hair-motion'];
 const jobs=[
- ['v18-eye-contour'],
+ ['v18-eye-contour'],['v18-lid-contact'],
  ...shared.map(name=>['v11-'+name]),['v11-eye-occlusion','--near'],
  ['v12-hair-finish'],['v13-hair-groom'],['v13-groom-pack'],['v13-gaze'],['v13-eye-socket'],['v13-eye-socket','--far-detail'],
  ['v16-oral'],['v16-gesture'],

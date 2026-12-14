@@ -1,14 +1,14 @@
 {
   "version": 18,
   "passed": true,
-  "headSHA256": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
-  "hairSHA256": "08e814e6c080ebda2880dfc79e2e566f650e94e13b2eae41475a450a0d4eb638",
+  "headSHA256": "b21f11435c6d3e1584c28f28bd37b7a1d0b6262345cca145ab301193d7c29fa8",
+  "hairSHA256": "319b484bf06ded44b8d3ab4762478100db73cd1c1fecda9d8a79876ff0d339bc",
   "checks": [
     {
       "name": "baked clearance belongs to the delivered head",
       "passed": true,
-      "headSHA256": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
-      "bakedAgainst": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c"
+      "headSHA256": "b21f11435c6d3e1584c28f28bd37b7a1d0b6262345cca145ab301193d7c29fa8",
+      "bakedAgainst": "b21f11435c6d3e1584c28f28bd37b7a1d0b6262345cca145ab301193d7c29fa8"
     },
     {
       "name": "head vertex buffers are unchanged by hair attachment",

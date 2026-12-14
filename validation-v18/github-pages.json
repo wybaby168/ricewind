@@ -1,6 +1,6 @@
 {
   "url": "https://wybaby168.github.io/ricewind/",
-  "commit": "82a6ebb233c26150687e36d60a9505e71ca502f4",
+  "commit": "c34207d9fa0436ca7185eb07d8479558e3410e1d",
   "runs": [
     {
       "profile": "mobile",
@@ -24,21 +24,21 @@
           "match": true
         },
         {
+          "name": "assets/hair-13743a3fa866.bin",
+          "status": 200,
+          "bytes": 176351,
+          "match": true
+        },
+        {
           "name": "assets/hair-ce7e1dd25bda.webp",
           "status": 200,
           "bytes": 37178,
           "match": true
         },
         {
-          "name": "assets/hair-fccb7ec1c071.bin",
+          "name": "assets/head-04d151e5d3cc.bin",
           "status": 200,
-          "bytes": 177379,
-          "match": true
-        },
-        {
-          "name": "assets/head-bc11a62aa8ed.bin",
-          "status": 200,
-          "bytes": 1983512,
+          "bytes": 1938763,
           "match": true
         },
         {
@@ -48,21 +48,21 @@
           "match": true
         },
         {
-          "name": "assets/oral-2423e8b4df55.bin",
+          "name": "assets/oral-e2c5bf4f6341.bin",
           "status": 200,
-          "bytes": 359022,
+          "bytes": 358391,
           "match": true
         },
         {
-          "name": "assets/ricewind-e70ded06bd96.js",
+          "name": "assets/ricewind-413bb1a18650.js",
           "status": 200,
-          "bytes": 2029424,
+          "bytes": 2032389,
           "match": true
         },
         {
-          "name": "assets/rig-a1cea00d94b0.bin",
+          "name": "assets/rig-f62bc2a4e253.bin",
           "status": 200,
-          "bytes": 2441572,
+          "bytes": 2414688,
           "match": true
         },
         {
@@ -91,41 +91,41 @@
         }
       ],
       "errors": [],
-      "version": "18.4.0",
+      "version": "18.5.0",
       "ride": {
         "mode": "ride",
-        "x": 6.6607704252613145,
+        "x": 6.66074174080657,
         "breaths": 2,
-        "bpm": 24.77692293621537,
+        "bpm": 24.77689983020835,
         "quality": "medium",
-        "triangles": 768143,
-        "speed": 2.621226253469996
+        "triangles": 769645,
+        "speed": 2.6211830256593767
       },
       "moving": true,
       "quality": "medium",
       "wave": {
         "audible": true,
         "voice": true,
-        "seconds": 0.1773333333333333,
-        "elapsed": 0.5973333333333333,
+        "seconds": 0.17200000000000054,
+        "elapsed": 0.5920000000000005,
         "gesture": "greet",
         "shot": "greet",
-        "mouth": 0.7763065843621403,
-        "tongue": 0.34815329218107005,
-        "wave": 0.6197878515089162,
+        "mouth": 0.7952777777777765,
+        "tongue": 0.3576388888888883,
+        "wave": 0.6116562500000008,
         "contact": 0
       },
       "hair": {
         "audible": true,
         "voice": false,
-        "seconds": 3.3773333333333326,
-        "elapsed": 1.8332999999999604,
+        "seconds": 3.372,
+        "elapsed": 1.8331999999999695,
         "gesture": "hair",
         "shot": "hair",
         "mouth": 0.14,
         "tongue": 0.34,
         "wave": 0,
-        "contact": 0.7237536074727503
+        "contact": 0.7275301218113169
       }
     },
     {
@@ -150,21 +150,21 @@
           "match": true
         },
         {
+          "name": "assets/hair-13743a3fa866.bin",
+          "status": 200,
+          "bytes": 176351,
+          "match": true
+        },
+        {
           "name": "assets/hair-ce7e1dd25bda.webp",
           "status": 200,
           "bytes": 37178,
           "match": true
         },
         {
-          "name": "assets/hair-fccb7ec1c071.bin",
+          "name": "assets/head-a2f12e8577c5.bin",
           "status": 200,
-          "bytes": 177379,
-          "match": true
-        },
-        {
-          "name": "assets/head-0ccf18201d2a.bin",
-          "status": 200,
-          "bytes": 4511918,
+          "bytes": 4467017,
           "match": true
         },
         {
@@ -174,21 +174,21 @@
           "match": true
         },
         {
-          "name": "assets/oral-2423e8b4df55.bin",
+          "name": "assets/oral-e2c5bf4f6341.bin",
           "status": 200,
-          "bytes": 359022,
+          "bytes": 358391,
           "match": true
         },
         {
-          "name": "assets/ricewind-e70ded06bd96.js",
+          "name": "assets/ricewind-413bb1a18650.js",
           "status": 200,
-          "bytes": 2029424,
+          "bytes": 2032389,
           "match": true
         },
         {
-          "name": "assets/rig-70b43f9f0dc7.bin",
+          "name": "assets/rig-b16b28900ee9.bin",
           "status": 200,
-          "bytes": 3424486,
+          "bytes": 3397566,
           "match": true
         },
         {
@@ -217,46 +217,46 @@
         }
       ],
       "errors": [],
-      "version": "18.4.0",
+      "version": "18.5.0",
       "ride": {
         "mode": "ride",
-        "x": 6.926609980947813,
+        "x": 7.016911882524644,
         "breaths": 2,
-        "bpm": 24.91653635285622,
+        "bpm": 24.962537681370577,
         "quality": "high",
-        "triangles": 3050177,
-        "speed": 2.6982052697096464
+        "triangles": 3066647,
+        "speed": 2.7232791943114516
       },
       "moving": true,
       "quality": "high",
       "wave": {
         "audible": true,
         "voice": true,
-        "seconds": 0.17199999999999965,
-        "elapsed": 0.5919999999999996,
+        "seconds": 0.17200000000000054,
+        "elapsed": 0.5920000000000005,
         "gesture": "greet",
         "shot": "greet",
-        "mouth": 0.7952777777777787,
-        "tongue": 0.3576388888888893,
-        "wave": 0.6116562499999995,
+        "mouth": 0.7952777777777765,
+        "tongue": 0.3576388888888883,
+        "wave": 0.6116562500000008,
         "contact": 0
       },
       "hair": {
         "audible": true,
         "voice": false,
-        "seconds": 3.372,
-        "elapsed": 1.8165999999999691,
+        "seconds": 3.3720000000000008,
+        "elapsed": 1.8165999999999745,
         "gesture": "hair",
         "shot": "hair",
         "mouth": 0.14,
         "tongue": 0.34,
         "wave": 0,
-        "contact": 0.5608721369141593
+        "contact": 0.5640249306070056
       },
       "download": {
         "filename": "ricewind.html",
-        "bytes": 14937320,
-        "sha256": "908acffcfa262dc5e6873bc5e7e345c8f81ba6b11d955a91776b0db3b1c49e0a",
+        "bytes": 14842309,
+        "sha256": "1d8d1ca52586a37e7c9af7defbc542c381e73da00a416dbbce48fbbfc41576e9",
         "match": true
       }
     }

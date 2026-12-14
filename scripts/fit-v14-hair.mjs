@@ -82,8 +82,18 @@ for (const lod of ['high','low']) {
    assert.ok(Math.abs(a.getZ(i)-b.getZ(i))<.0062,'Dorsum outside the measured profile');
    continue;
   }
-  // Only the new orbital relief may change the surface above the cheek.
-  // Keep scalp, eye corners and the registration of the cap unchanged.
+  // The lateral Sculta loft reaches past the outer canthus. Only allow
+  // forward displacement inside the support domain, capped by its largest
+  // 4.35 mm station. The hairline and XY registration stay fixed.
+  if(version>=18&&a.getY(i)>.780&&a.getY(i)<.824&&a.getZ(i)>.0772&&
+     Math.abs(a.getX(i))>.026&&Math.abs(a.getX(i))<.067&&b.getZ(i)>a.getZ(i)&&
+     (a.getY(i)>=.785||Math.abs(a.getX(i))<.048)){
+   assert.equal(a.getX(i),b.getX(i));
+   assert.equal(a.getY(i),b.getY(i));
+   assert.ok(b.getZ(i)-a.getZ(i)<.00435,'Lateral orbital cushion exceeds the Sculta loft');
+   continue;
+  }
+  // The medial lid has only the original fine relief.
   if(version>=18&&a.getY(i)>.780&&a.getY(i)<.824&&a.getZ(i)>.073&&
      Math.abs(a.getX(i))>.019&&Math.abs(a.getX(i))<.048){
    assert.equal(a.getX(i),b.getX(i));

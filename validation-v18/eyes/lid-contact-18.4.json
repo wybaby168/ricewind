@@ -1,0 +1,77 @@
+{
+  "method": "Axial separation in canonical mm from the moving wet rim to the nearest surface of the evaluated cornea, sclera, iris or pupil. Central band extends one iris radius on both sides of the optical centre. The tear duct and temporal corners are evaluated separately by the socket tests.",
+  "sources": {
+    "head": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
+    "eye-parts.js": "6215c7593b7d9d604ca5c295d6ef3f69a730c0e323e1d6965b5247c926763bb9",
+    "facial-rig.js": "44f3d906ea0aad0beede69c4415f7681c6f752ab57a885b30f11d635defc04b8",
+    "facial-landmarks.js": "156c5b8129b083f0609bc987970c7e2e4de857445311c48b62d60f687c0c3248"
+  },
+  "rest": [
+    {
+      "eye": "negativeX",
+      "corneaZmm": 96.8642,
+      "pupilZmm": 94.3544
+    },
+    {
+      "eye": "positiveX",
+      "corneaZmm": 94.9906,
+      "pupilZmm": 92.4761
+    }
+  ],
+  "neutral": [
+    {
+      "lod": "high",
+      "eye": "negativeX",
+      "lid": "upper",
+      "blink": 0,
+      "gazeX": 0,
+      "gazeY": 0,
+      "count": 27,
+      "minMM": 2.1393,
+      "meanMM": 3.1122,
+      "maxMM": 4.9649
+    },
+    {
+      "lod": "high",
+      "eye": "negativeX",
+      "lid": "lower",
+      "blink": 0,
+      "gazeX": 0,
+      "gazeY": 0,
+      "count": 27,
+      "minMM": 0.5093,
+      "meanMM": 1.6362,
+      "maxMM": 4.0059
+    },
+    {
+      "lod": "high",
+      "eye": "positiveX",
+      "lid": "upper",
+      "blink": 0,
+      "gazeX": 0,
+      "gazeY": 0,
+      "count": 27,
+      "minMM": 2.791,
+      "meanMM": 4.1358,
+      "maxMM": 6.2301
+    },
+    {
+      "lod": "high",
+      "eye": "positiveX",
+      "lid": "lower",
+      "blink": 0,
+      "gazeX": 0,
+      "gazeY": 0,
+      "count": 27,
+      "minMM": 1.9581,
+      "meanMM": 3.459,
+      "maxMM": 6.0254
+    }
+  ],
+  "samples": 5400,
+  "minimumMM": 0.3593,
+  "maximumMM": 6.2663,
+  "largestMeanMM": 4.1925,
+  "passed": false,
+  "note": "V18.4. Measurements from the previous release for comparison. This version fails the new projection test."
+}

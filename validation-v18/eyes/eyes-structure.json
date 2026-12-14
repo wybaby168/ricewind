@@ -1,11 +1,11 @@
 {
   "version": 18,
   "passed": true,
-  "headAssetHash": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
-  "hairAssetHash": "08e814e6c080ebda2880dfc79e2e566f650e94e13b2eae41475a450a0d4eb638",
+  "headAssetHash": "b21f11435c6d3e1584c28f28bd37b7a1d0b6262345cca145ab301193d7c29fa8",
+  "hairAssetHash": "319b484bf06ded44b8d3ab4762478100db73cd1c1fecda9d8a79876ff0d339bc",
   "sourceHashes": {
-    "eye-parts.js": "6215c7593b7d9d604ca5c295d6ef3f69a730c0e323e1d6965b5247c926763bb9",
-    "facial-rig.js": "44f3d906ea0aad0beede69c4415f7681c6f752ab57a885b30f11d635defc04b8",
+    "eye-parts.js": "95c148862d2c4fabd007ca3b055bd93d6d810e8a62d84b19ee6e0727780a22a3",
+    "facial-rig.js": "953440b7838179af994c59920946497b43ff3e8c3fd924e63f0127566287ee5d",
     "facial-landmarks.js": "156c5b8129b083f0609bc987970c7e2e4de857445311c48b62d60f687c0c3248"
   },
   "checks": [
@@ -31,15 +31,15 @@
     {
       "name": "high negativeX includes full posterior globe",
       "passed": true,
-      "minZ": -0.02036532387137413,
-      "depthWidth": 0.9668807694314097
+      "minZ": -0.01954999938607216,
+      "depthWidth": 0.9637304200109582
     },
     {
       "name": "high negativeX parts stay within the eyelid clearance envelope",
       "passed": true,
       "invalid": 0,
-      "maximumRadius": 0.02055332437157631,
-      "envelope": 0.02058532406507751
+      "maximumRadius": 0.019737999886274338,
+      "envelope": 0.019770000000000003
     },
     {
       "name": "high positiveX globe is a closed mesh",
@@ -51,15 +51,15 @@
     {
       "name": "high positiveX includes full posterior globe",
       "passed": true,
-      "minZ": -0.020226268097758293,
-      "depthWidth": 0.9664724356324274
+      "minZ": -0.01954999938607216,
+      "depthWidth": 0.9637304200109582
     },
     {
       "name": "high positiveX parts stay within the eyelid clearance envelope",
       "passed": true,
       "invalid": 0,
-      "maximumRadius": 0.020414268597960472,
-      "envelope": 0.02044626832885484
+      "maximumRadius": 0.019737999886274338,
+      "envelope": 0.019770000000000003
     },
     {
       "name": "low negativeX globe is a closed mesh",
@@ -71,15 +71,15 @@
     {
       "name": "low negativeX includes full posterior globe",
       "passed": true,
-      "minZ": -0.02036532387137413,
-      "depthWidth": 0.9742065805121641
+      "minZ": -0.01954999938607216,
+      "depthWidth": 0.9710323340164893
     },
     {
       "name": "low negativeX parts stay within the eyelid clearance envelope",
       "passed": true,
       "invalid": 0,
-      "maximumRadius": 0.02055332437157631,
-      "envelope": 0.02058532406507751
+      "maximumRadius": 0.019737999886274338,
+      "envelope": 0.019770000000000003
     },
     {
       "name": "low positiveX globe is a closed mesh",
@@ -91,15 +91,15 @@
     {
       "name": "low positiveX includes full posterior globe",
       "passed": true,
-      "minZ": -0.020226268097758293,
-      "depthWidth": 0.9734611554201642
+      "minZ": -0.01954999938607216,
+      "depthWidth": 0.9710323340164893
     },
     {
       "name": "low positiveX parts stay within the eyelid clearance envelope",
       "passed": true,
       "invalid": 0,
-      "maximumRadius": 0.020414268597960472,
-      "envelope": 0.02044626832885484
+      "maximumRadius": 0.019737999886274338,
+      "envelope": 0.019770000000000003
     },
     {
       "name": "far geometry budget drops while retaining all ocular parts",
@@ -157,7 +157,7 @@
       0,
       0
     ],
-    "method": "Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots",
+    "method": "Closed independent globe, refracted iris profile, entrance pupil and corneal cap; rigid ocular pivots",
     "eyeCount": 2,
     "completeGlobes": 2,
     "sourceFaceTextureUsed": false,
@@ -169,9 +169,9 @@
         "centre": [
           -0.0339,
           0.80422,
-          0.07632273757939627
+          0.07939087361974678
         ],
-        "radius": 0.02036532406507751,
+        "radius": 0.01955,
         "irisRadius": 0.00753,
         "pupilRadius": 0.00295,
         "globeVertices": 1122,
@@ -206,9 +206,9 @@
         "centre": [
           0.0342,
           0.80542,
-          0.07458808663330577
+          0.0791650636334826
         ],
-        "radius": 0.020226268328854838,
+        "radius": 0.01955,
         "irisRadius": 0.00753,
         "pupilRadius": 0.00295,
         "globeVertices": 1122,
@@ -273,10 +273,11 @@
         "cutLipTriangles": 132,
         "lidVertices": 1504,
         "jawVertices": 2943,
-        "neutralLidFitMax": 0.0028500000000000053,
+        "neutralLidFitMax": 0.002868785671673854,
         "geometryUpdates": 4,
         "stitchedTriangles": 264,
         "innerLipTriangles": 448,
+        "lidReturnTriangles": 742,
         "expressionVertices": 845
       },
       {
@@ -285,10 +286,11 @@
         "cutLipTriangles": 132,
         "lidVertices": 1504,
         "jawVertices": 2943,
-        "neutralLidFitMax": 0.0028500000000000053,
+        "neutralLidFitMax": 0.002868785671673854,
         "geometryUpdates": 3,
         "stitchedTriangles": 264,
         "innerLipTriangles": 448,
+        "lidReturnTriangles": 742,
         "expressionVertices": 738
       }
     ],
@@ -298,7 +300,7 @@
         0,
         0
       ],
-      "method": "Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots",
+      "method": "Closed independent globe, refracted iris profile, entrance pupil and corneal cap; rigid ocular pivots",
       "eyeCount": 2,
       "completeGlobes": 2,
       "sourceFaceTextureUsed": false,
@@ -310,9 +312,9 @@
           "centre": [
             -0.0339,
             0.80422,
-            0.07632273757939627
+            0.07939087361974678
           ],
-          "radius": 0.02036532406507751,
+          "radius": 0.01955,
           "irisRadius": 0.00753,
           "pupilRadius": 0.00295,
           "globeVertices": 1122,
@@ -347,9 +349,9 @@
           "centre": [
             0.0342,
             0.80542,
-            0.07458808663330577
+            0.0791650636334826
           ],
-          "radius": 0.020226268328854838,
+          "radius": 0.01955,
           "irisRadius": 0.00753,
           "pupilRadius": 0.00295,
           "globeVertices": 1122,

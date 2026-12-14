@@ -161,10 +161,65 @@
         "src/rider.js": "1643158eb01daf04384b9e03693d06cee0d38ad58f10ef5e1edc7510b9ba8ff0"
       },
       "captures": {
-        "front.png": "fac562a153d829e0ae996a47879946d716a0f55a1c0abcf06bc4c660f222725c",
-        "turn.png": "b1c78fb7bf055203dabd7d9263b57c54869b1c3f1ade1ed4154374a736c15156",
-        "profile.png": "09a41d0e107312c2e2cd1e85b462c909f02840499b01eeae2bb57b84a1d7fffb",
-        "open.png": "8365741a07d42a6a0365d7f18dae7655607cdca75c68821b0b771eadef644084"
+        "front-18.4.png": "fac562a153d829e0ae996a47879946d716a0f55a1c0abcf06bc4c660f222725c",
+        "turn-18.4.png": "b1c78fb7bf055203dabd7d9263b57c54869b1c3f1ade1ed4154374a736c15156",
+        "profile-18.4.png": "09a41d0e107312c2e2cd1e85b462c909f02840499b01eeae2bb57b84a1d7fffb",
+        "open-18.4.png": "8365741a07d42a6a0365d7f18dae7655607cdca75c68821b0b771eadef644084",
+        "eye-turn-18.4.png": "c82a5fdb985518d96b6f82a10324850181cf3ba87c01a1faa5f9bb9057db5d92",
+        "eye-side-18.4.png": "d8e75813fb89083109eeb4522909c10598a19ee7dfb3e063c266040fc13aaf99"
+      }
+    },
+    "18.5": {
+      "ruler": "Full skin width across both ears, excluding hair",
+      "widthPx": 357,
+      "widthMm": 201.05,
+      "pxPerUnit": 1775.68,
+      "eyeWidthsPx": [
+        63.75,
+        63.21
+      ],
+      "outerCanthiPx": 190,
+      "irisDiametersPx": [
+        26.74,
+        26.74
+      ],
+      "lipWidthPx": 111.87,
+      "frontEyeSeparation": 120.93,
+      "sourceSHA256": {
+        "src/assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+        "src/assets/hinako-head-v18.glb": "b21f11435c6d3e1584c28f28bd37b7a1d0b6262345cca145ab301193d7c29fa8",
+        "src/assets/hinako-bob-v18.glb": "319b484bf06ded44b8d3ab4762478100db73cd1c1fecda9d8a79876ff0d339bc",
+        "src/assets/hinako-oral.glb": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31",
+        "art/hinako-v18-design.png": "fcf98aa9658706fce6d1bbafe982008b7123b4b685f3928111a3fed9c383d5d6",
+        "art/hinako-v18-anatomy.png": "ec496fe04190606dd632af2ad14cedef5b37ac40bc6584c838711beec1efcf36",
+        "src/main.js": "997cc34a3d224c153f4fd7129beb880f352a738c104760cb22d8d7ef0315cf15",
+        "src/meshy-appearance.js": "6ad98a195d8e59b64607e6f1f692ce7cc013d16204cc65ed1c24a7f0b1560f20",
+        "src/hair-material.js": "07f603fbf39f36fc4c6f538d04f4382ec2d49700a256948c70b65ff7b259943a",
+        "src/hair-modules.js": "faa6475a700a5ff4c758e02d28db21245557596afb96683d500053a7f1bd4d14",
+        "src/meshy-head.js": "d5718ac1445f52b6bbe4306feba0bada8c20154fca9f1fc391649aac04b7e307",
+        "src/facial-landmarks.js": "156c5b8129b083f0609bc987970c7e2e4de857445311c48b62d60f687c0c3248",
+        "src/meshy-mouth.js": "69ca0ec0e4faf0c957a388bda85728cfc69f8aa4da8fcfadb53e091126c3488e",
+        "src/eye-parts.js": "95c148862d2c4fabd007ca3b055bd93d6d810e8a62d84b19ee6e0727780a22a3",
+        "src/facial-rig.js": "953440b7838179af994c59920946497b43ff3e8c3fd924e63f0127566287ee5d",
+        "src/secondary-motion.js": "a8f2dad2dd04248d689d7e1267dcaf30fac3574a64793a78a660f260ac9db237",
+        "src/meshy-character.js": "45ffa87fdaa894fd4eeb5159408ed9743685ca50b9f7f34e4883b466552bceaa",
+        "src/rider.js": "1643158eb01daf04384b9e03693d06cee0d38ad58f10ef5e1edc7510b9ba8ff0"
+      },
+      "captures": {
+        "blink.png": "039ddc17718ea0e37a83f933e1808fa8d90b8b928c8a8f969f69bfd88e4a08bb",
+        "clay-left.png": "285a8460ff093022dd35a01d89995381a5dfd409189eada4f85c41b6322ba52e",
+        "clay-right.png": "65a13fc2868cf2b8c4f5c33f153e1f6f15b21cfaa8de3dcffd285053cf095809",
+        "closed.png": "aefcb7a3472d2d5865299d98ab5b8a2a14f271d3c425ae6d83631a6a61ba8e2b",
+        "eye-half.png": "5c2dfe20c4ed89012e4d338b09d14a584cc1ff678afcfd31bf8b1e19a9a6fd52",
+        "eye-opposite.png": "88f96c1af1816121bf8685b9a07b669f0c5dbd892b46d1c70636830407722321",
+        "eye-side.png": "a4128fdfb88375fe0f1eedcb766ab2f88b49b7df6bb51012fc73a61a970aa444",
+        "eye-turn.png": "24bf0ad328360e5ba5c1f5a84e907672c038060d80982e71c5cc7a2b4f6ae365",
+        "front.png": "01553ea5b312301bdb63f06e76794ee5b546115e07f31fefbd08b95e45f361e6",
+        "glance.png": "4535243889ecb1f678080db0abb541a6c23f5db5d70b4bad5488cd61145edabf",
+        "normals.png": "1f9af0c466cfba81b52bbb1680e0da12f9507bd0c00868eddcea636abfe20b9f",
+        "open.png": "a53db915e1aba10b1fdf0ece90403ded0b76ce33f7b30bb7be460c1d1d73c8a5",
+        "profile.png": "7d40cddf4c9c46f84e2f5c2cd989e45bfd7637cf498a30ec975215eaad2a523a",
+        "turn.png": "d5c545316fac4d2da2ee84e51f09f1129c3de59fd4d6063664f3f3f0d5648090"
       }
     }
   }

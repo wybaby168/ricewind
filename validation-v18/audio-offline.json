@@ -1,5 +1,5 @@
 {
-  "mobileEmulation": false,
+  "mobileEmulation": true,
   "physicalDevice": false,
   "film": false,
   "checks": [
@@ -57,14 +57,14 @@
     }
   ],
   "errors": [],
-  "version": "18.4.0",
+  "version": "18.5.0",
   "profile": "offline",
   "sampleRate": 48000,
   "clipSeconds": 3.04,
   "sections": {
     "intro": {
-      "frames": 111,
-      "duration": 1.92,
+      "frames": 115,
+      "duration": 1.952,
       "speed": [
         0,
         0
@@ -77,17 +77,17 @@
         12.76596,
         12.76596
       ],
-      "peak": 0.02074,
+      "peak": 0.02319,
       "rms": [
-        0.0037,
-        0.00668
+        0.0017,
+        0.00653
       ],
       "inhales": 0,
       "exhales": 0
     },
     "hello": {
-      "frames": 228,
-      "duration": 3.808,
+      "frames": 234,
+      "duration": 3.88267,
       "speed": [
         0,
         0
@@ -100,17 +100,17 @@
         12.76596,
         12.76596
       ],
-      "peak": 0.47325,
+      "peak": 0.47019,
       "rms": [
-        0.00189,
-        0.20003
+        0.00187,
+        0.19112
       ],
       "inhales": 0,
       "exhales": 0
     },
     "rest": {
       "frames": 41,
-      "duration": 0.66667,
+      "duration": 0.66133,
       "speed": [
         0,
         0
@@ -123,17 +123,17 @@
         12.76596,
         12.76596
       ],
-      "peak": 0.01694,
+      "peak": 0.01679,
       "rms": [
-        0.00223,
-        0.0048
+        0.00197,
+        0.00489
       ],
       "inhales": 0,
       "exhales": 0
     },
     "interrupt": {
-      "frames": 51,
-      "duration": 0.82133,
+      "frames": 56,
+      "duration": 0.91733,
       "speed": [
         0,
         0
@@ -146,17 +146,17 @@
         12.76596,
         12.76596
       ],
-      "peak": 0.37026,
+      "peak": 0.40405,
       "rms": [
         0,
-        0.14741
+        0.15612
       ],
       "inhales": 0,
       "exhales": 0
     },
     "paused": {
-      "frames": 15,
-      "duration": 0.23467,
+      "frames": 14,
+      "duration": 0.21867,
       "speed": [
         0,
         0
@@ -192,10 +192,10 @@
         12.76596,
         12.76596
       ],
-      "peak": 0.42981,
+      "peak": 0.40684,
       "rms": [
         0,
-        0.18597
+        0.16104
       ],
       "inhales": 0,
       "exhales": 0
@@ -224,8 +224,8 @@
       "exhales": 0
     },
     "unmute": {
-      "frames": 30,
-      "duration": 0.48533,
+      "frames": 31,
+      "duration": 0.50133,
       "speed": [
         0,
         0
@@ -238,125 +238,125 @@
         12.76596,
         12.76596
       ],
-      "peak": 0.39531,
+      "peak": 0.39498,
       "rms": [
         0,
-        0.17994
+        0.17342
       ],
       "inhales": 0,
       "exhales": 0
     },
     "cancel": {
-      "frames": 91,
-      "duration": 1.49867,
+      "frames": 90,
+      "duration": 1.48267,
       "speed": [
         0,
         1.55
       ],
       "effort": [
         0.00005,
-        0.03374
+        0.03226
       ],
       "bpm": [
-        12.76714,
-        13.49131
+        12.76713,
+        13.45958
       ],
-      "peak": 0.05411,
+      "peak": 0.471,
       "rms": [
-        0.00355,
-        0.01436
+        0.00358,
+        0.19159
       ],
       "inhales": 0,
       "exhales": 0
     },
     "ride": {
-      "frames": 419,
-      "duration": 7.47733,
+      "frames": 449,
+      "duration": 7.46667,
       "speed": [
         0.00038,
-        4.26012
+        4.25953
       ],
       "effort": [
-        0.02369,
-        0.67043
+        0.02266,
+        0.6704
       ],
       "bpm": [
-        13.2752,
-        27.18025
+        13.25305,
+        27.17954
       ],
-      "peak": 0.0635,
+      "peak": 0.08187,
       "rms": [
-        0.00377,
-        0.01962
+        0.00384,
+        0.02429
       ],
       "inhales": 3,
       "exhales": 4
     },
     "brake": {
-      "frames": 79,
-      "duration": 1.456,
+      "frames": 88,
+      "duration": 1.44533,
       "speed": [
         0,
-        4.02683
+        4.02574
       ],
       "effort": [
-        0.45068,
-        0.66853
+        0.45317,
+        0.66851
       ],
       "bpm": [
-        22.45568,
-        27.13928
+        22.50917,
+        27.13882
       ],
-      "peak": 0.07008,
+      "peak": 0.07606,
       "rms": [
-        0.00407,
-        0.02146
+        0.00405,
+        0.02409
       ],
       "inhales": 1,
       "exhales": 0
     },
     "run": {
-      "frames": 412,
-      "duration": 7.16267,
+      "frames": 426,
+      "duration": 7.08267,
       "speed": [
         0.13333,
         3.05
       ],
       "effort": [
-        0.42463,
-        0.99984
+        0.42627,
+        0.99982
       ],
       "bpm": [
-        21.89544,
-        34.26251
+        21.93075,
+        34.26216
       ],
-      "peak": 0.10609,
+      "peak": 0.12967,
       "rms": [
-        0.00316,
-        0.03407
+        0.00318,
+        0.037
       ],
       "inhales": 3,
       "exhales": 4
     },
     "recover": {
-      "frames": 187,
-      "duration": 3.09867,
+      "frames": 186,
+      "duration": 3.088,
       "speed": [
         0,
         2.86667
       ],
       "effort": [
-        0.38111,
-        0.99973
+        0.38313,
+        0.99971
       ],
       "bpm": [
-        20.95988,
-        34.26012
+        21.00331,
+        34.25977
       ],
-      "peak": 0.08371,
+      "peak": 0.07568,
       "rms": [
-        0.00146,
-        0.02631
+        0.0015,
+        0.02358
       ],
       "inhales": 2,
       "exhales": 1
@@ -364,30 +364,30 @@
   },
   "speech": [
     {
-      "when": 2.7773333333333334,
+      "when": 2.7026666666666666,
       "offset": 0,
       "duration": 3.04,
       "label": "hello"
     },
     {
-      "when": 7.284,
+      "when": 7.204,
       "offset": 0,
       "duration": 3.04,
       "label": "interrupt"
     },
     {
-      "when": 8,
-      "offset": 0.16970000002384283,
+      "when": 8.010666666666667,
+      "offset": 0.2559333333094926,
       "duration": 3.04,
       "label": "resume"
     },
     {
-      "when": 9.114666666666666,
-      "offset": 1.2870333333571669,
+      "when": 9.125333333333334,
+      "offset": 1.3725666666428182,
       "duration": 3.04,
       "label": "unmute"
     }
   ],
-  "maxClockDifferenceMs": 16,
+  "maxClockDifferenceMs": 10.66667,
   "passed": true
 }

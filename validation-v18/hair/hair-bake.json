@@ -1,12 +1,12 @@
 {
   "version": 14,
   "sourceHead": "src/assets/hinako-head-v18.glb",
-  "headSHA256": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
+  "headSHA256": "b21f11435c6d3e1584c28f28bd37b7a1d0b6262345cca145ab301193d7c29fa8",
   "sourceWig": "src/assets/hinako-bob-v13.glb",
   "sourceWigSHA256": "50be6c6c38b830af8316f0fae3d6112f8d520cfbfd091a645a21c1ebc93bc739",
   "file": "src/assets/hinako-bob-v18.glb",
   "bytes": 3240292,
-  "sha256": "08e814e6c080ebda2880dfc79e2e566f650e94e13b2eae41475a450a0d4eb638",
+  "sha256": "319b484bf06ded44b8d3ab4762478100db73cd1c1fecda9d8a79876ff0d339bc",
   "parts": [
     {
       "name": "Hair_high_fringe",

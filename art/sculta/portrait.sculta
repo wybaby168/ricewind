@@ -15,3 +15,8 @@ malar = loft([(733,ring(40,13,.001)), (740,ring(39,19,.16,.38)), (749,ring(37,23
 # Soft lower-lid roll, ending before the canthi and tear margin.
 lid = loft([(784.5,ring(32,9,.001)), (787.6,ring(32,11,.065)), (790,ring(32,12.6,.18,.13)), (792,ring(33,13.4,.228,.18)), (793.5,ring(34,12.8,.145,.25)), (795,ring(35,11,.001))],segs=48)
   | smooth(angle=52) | mat("lid",color=(.86,.60,.57),roughness=.41)
+
+# A shallow lateral tarsal cushion. Raise the outer orbital rim before
+# cutting the mobile lids, tapering into the cheek and under the brow.
+orbit = loft([(779,ring(44,15,.001)),(784,ring(44,18,.26,.53)),(790,ring(45,20,1.45,.45)),(796,ring(46,20,3.62,.48)),(801,ring(47,20,4.35,.53)),(806,ring(47,19,3.61,.46)),(812,ring(46,19,1.83,.43)),(817,ring(45,19,.69,.51)),(824,ring(43,17,.001))],segs=48)
+  | smooth(angle=52) | mat("orbital cushion",color=(.89,.64,.52),roughness=.5)

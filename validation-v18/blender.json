@@ -1,8 +1,8 @@
 {
   "passed": true,
   "version": "5.2.1 LTS",
-  "sha256": "7f1e31e098218eb0d7020a0228179ba03a6780b91b240a092325b604b2822b49",
-  "assemblySHA256": "f626b35fa5fb1ab319eea434455d6a0317c7f2671f3a7eb2febf8e0c465a91bd",
+  "sha256": "44f35ed1f2b37a2e978124ace74da91d412dd625bd853989b3518b3c2d0a8604",
+  "assemblySHA256": "e47ed2660e6b767cf3e039af43c361ce7a8399083414e8b8450e7d8167edb378",
   "parts": 18,
   "editableGroom": 4,
   "fineStrands": {
@@ -39,7 +39,8 @@
         "21  Submental arc and buccal volume",
         "22  Sculta nasal dorsum and tip",
         "23  Sculta malar plane",
-        "24  Sculta lower tarsal roll"
+        "24  Sculta lower tarsal roll",
+        "25  Sculta lateral orbital cushion"
       ]
     },
     {
@@ -69,7 +70,8 @@
         "21  Submental arc and buccal volume",
         "22  Sculta nasal dorsum and tip",
         "23  Sculta malar plane",
-        "24  Sculta lower tarsal roll"
+        "24  Sculta lower tarsal roll",
+        "25  Sculta lateral orbital cushion"
       ]
     }
   ],
@@ -120,7 +122,7 @@
         2048,
         2048
       ],
-      "sha256": "d8795c444608cfb8c018d2d5ff1d60f83f2f3a32f4adac2d9c1ad1b717807487"
+      "sha256": "7baa35b6508494bb12e670530357570beba9bf9f1c36d613728396da5ab070e5"
     },
     {
       "name": "Hinako_V11_Fine_Skin_Normal_Linear",
@@ -144,7 +146,7 @@
         2048,
         2048
       ],
-      "sha256": "8c8976589189e82dfad2ba5d3c91aba546c949a7c145d4bd5c542b991560e40a"
+      "sha256": "3c316c31d7a0fcfc03a16653eb984dd89fc59128e8e0689a1c7bef5ad52cc5b5"
     },
     {
       "name": "Hinako_V18_Visibility_Roughness_Linear.001",
@@ -152,7 +154,7 @@
         2048,
         2048
       ],
-      "sha256": "8c8976589189e82dfad2ba5d3c91aba546c949a7c145d4bd5c542b991560e40a"
+      "sha256": "3c316c31d7a0fcfc03a16653eb984dd89fc59128e8e0689a1c7bef5ad52cc5b5"
     },
     {
       "name": "Image_0.001",
@@ -160,7 +162,7 @@
         2048,
         2048
       ],
-      "sha256": "d8795c444608cfb8c018d2d5ff1d60f83f2f3a32f4adac2d9c1ad1b717807487"
+      "sha256": "7baa35b6508494bb12e670530357570beba9bf9f1c36d613728396da5ab070e5"
     },
     {
       "name": "Original Meshy N1 colour map",

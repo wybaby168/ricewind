@@ -1,11 +1,11 @@
 {
-  "version": "18.4.0",
+  "version": "18.5.0",
   "passed": true,
   "hostBytes": 43724,
-  "indexSHA256": "488e9509764ba4589f61d8fb56d95bae32bc331b66d7577456497204558da77d",
+  "indexSHA256": "aa0827272543097109e335bfebeba3d2b78e35a891b419c5b62a710197a5e7f0",
   "profiles": {
     "desktop": {
-      "bytes": 11721811,
+      "bytes": 11651296,
       "models": {
         "rig": {
           "sourceSHA256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
@@ -22,7 +22,7 @@
           "preservedViews": 635
         },
         "head": {
-          "sourceSHA256": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
+          "sourceSHA256": "b21f11435c6d3e1584c28f28bd37b7a1d0b6262345cca145ab301193d7c29fa8",
           "imageSizes": [
             [
               2048,
@@ -40,7 +40,7 @@
           "preservedViews": 8
         },
         "hair": {
-          "sourceSHA256": "08e814e6c080ebda2880dfc79e2e566f650e94e13b2eae41475a450a0d4eb638",
+          "sourceSHA256": "319b484bf06ded44b8d3ab4762478100db73cd1c1fecda9d8a79876ff0d339bc",
           "preservedViews": 20,
           "guideBounds": 8,
           "guideCount": 73
@@ -58,7 +58,7 @@
       }
     },
     "mobile": {
-      "bytes": 8210491,
+      "bytes": 8140164,
       "models": {
         "rig": {
           "sourceSHA256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
@@ -75,7 +75,7 @@
           "preservedViews": 635
         },
         "head": {
-          "sourceSHA256": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
+          "sourceSHA256": "b21f11435c6d3e1584c28f28bd37b7a1d0b6262345cca145ab301193d7c29fa8",
           "imageSizes": [
             [
               1536,
@@ -93,7 +93,7 @@
           "preservedViews": 8
         },
         "hair": {
-          "sourceSHA256": "08e814e6c080ebda2880dfc79e2e566f650e94e13b2eae41475a450a0d4eb638",
+          "sourceSHA256": "319b484bf06ded44b8d3ab4762478100db73cd1c1fecda9d8a79876ff0d339bc",
           "preservedViews": 20,
           "guideBounds": 8,
           "guideCount": 73
@@ -112,8 +112,8 @@
     }
   },
   "offline": {
-    "bytes": 14937320,
-    "sha256": "908acffcfa262dc5e6873bc5e7e345c8f81ba6b11d955a91776b0db3b1c49e0a"
+    "bytes": 14842309,
+    "sha256": "1d8d1ca52586a37e7c9af7defbc542c381e73da00a416dbbce48fbbfc41576e9"
   },
   "sourceModules": 21,
   "audio": {
@@ -127,9 +127,9 @@
     }
   },
   "artifacts": {
-    "./assets/ricewind-e70ded06bd96.js": {
-      "bytes": 2029424,
-      "sha256": "e70ded06bd960150f720a835dfaebe198949e5ebb04afea9a9b78bd9dfc506c2"
+    "./assets/ricewind-413bb1a18650.js": {
+      "bytes": 2032389,
+      "sha256": "413bb1a186504bb9367682aecef3a35ca51098d4755a6ce657fcadd9606c1f1f"
     },
     "./assets/bark-0fbc49b723d8.webp": {
       "bytes": 131574,
@@ -163,29 +163,29 @@
       "bytes": 488586,
       "sha256": "ecb0c8407143e7aac73015bc42c3bdacf6b5c085ed83333d52b69937a14de3ec"
     },
-    "./assets/rig-70b43f9f0dc7.bin": {
-      "bytes": 3424486,
-      "sha256": "70b43f9f0dc7ef3e0279e9c902719e1ab7a2a75ac2957c26200c1678843576bd"
+    "./assets/rig-b16b28900ee9.bin": {
+      "bytes": 3397566,
+      "sha256": "b16b28900ee9bfa6381623e9a67cde2f4546878ce89b1e11531a05c0197ecae5"
     },
-    "./assets/head-0ccf18201d2a.bin": {
-      "bytes": 4511918,
-      "sha256": "0ccf18201d2a322bf3714b7baf04989100dead4e5e81b072fa3c5740873e0fef"
+    "./assets/head-a2f12e8577c5.bin": {
+      "bytes": 4467017,
+      "sha256": "a2f12e8577c5d7014d21c109447233757f0aff5d2c1e1d01501d9e319b076ca5"
     },
-    "./assets/hair-fccb7ec1c071.bin": {
-      "bytes": 177379,
-      "sha256": "fccb7ec1c071903dfcf520c8bfa1338eadf60217b5947204b797a21d38848f5f"
+    "./assets/hair-13743a3fa866.bin": {
+      "bytes": 176351,
+      "sha256": "13743a3fa866a6c3f440fcbeaea55c971a6a17834d9f1877c822dfcc80853a71"
     },
-    "./assets/oral-2423e8b4df55.bin": {
-      "bytes": 359022,
-      "sha256": "2423e8b4df5515687a5afe6a368852970cab84636979d29876e3aa94322716b3"
+    "./assets/oral-e2c5bf4f6341.bin": {
+      "bytes": 358391,
+      "sha256": "e2c5bf4f63419e77ab20799ecec940e016a31feb812c81806ecd1bf90571b451"
     },
-    "./assets/rig-a1cea00d94b0.bin": {
-      "bytes": 2441572,
-      "sha256": "a1cea00d94b0f7abf04197ebfce97bf9487876d25ff8a2eb9e68abdab718c8d6"
+    "./assets/rig-f62bc2a4e253.bin": {
+      "bytes": 2414688,
+      "sha256": "f62bc2a4e25344a3250cb72d9d6e1a6cc5236398719ddda4579ded5f56213ad7"
     },
-    "./assets/head-bc11a62aa8ed.bin": {
-      "bytes": 1983512,
-      "sha256": "bc11a62aa8ed7f9d67fa32a51d36a2a6d0cd8e46ac8d664eac41676bace14bd2"
+    "./assets/head-04d151e5d3cc.bin": {
+      "bytes": 1938763,
+      "sha256": "04d151e5d3ccae24fa4a3b503774a449665da80bfacdd4ffd9f6a61e5346761d"
     }
   }
 }

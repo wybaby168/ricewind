@@ -2,8 +2,8 @@
   "version": "sculta 0.4.7",
   "sources": {
     "portrait": {
-      "sha256": "872762dabc5b8ababc2ca80710c18a7d430d64f0ebfe8ce3336ebcd30041a167",
-      "glbSHA256": "22f5373302e1b242b9fd6735047b205e5e6e558f62b6fc6b7076d8d7d975f720",
+      "sha256": "40c32aef0c964f7bd5a2467970054bf963244dfe4d8d1d909812ea1340dffdbb",
+      "glbSHA256": "703778d4d08bf87082250c2906918472a8543f5da156b7c4c583c344f1f9cc8d",
       "parts": {
         "bridge": {
           "vertices": 864,
@@ -25,12 +25,19 @@
           "closed": true,
           "nonManifoldEdges": 0,
           "genus": 0
+        },
+        "orbit": {
+          "vertices": 432,
+          "triangles": 860,
+          "closed": true,
+          "nonManifoldEdges": 0,
+          "genus": 0
         }
       }
     },
     "eye": {
-      "sha256": "d019dd43100a8171a4410f39976ba19e8ac966e8e496539bc30ab3e0cd8b42c2",
-      "glbSHA256": "66d608035bdfd84717bc8a3039c26a7d816f05a8025694214d60a37ff8c87d97",
+      "sha256": "8125a080328285bea3434f340b9f64f6d179126e1586fcb979a17fdf9322e1c1",
+      "glbSHA256": "0cb372d0836cad56b64765043a3057741bb448f024d682c5aab6f6d92ab24995",
       "parts": {
         "cornea": {
           "vertices": 562,

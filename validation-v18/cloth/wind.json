@@ -225,7 +225,7 @@
       "coverageFailures": 0,
       "maxPenetrationMm": 1.775,
       "peakWindMm": 30,
-      "medianCpuPoseMs": 4.975
+      "medianCpuPoseMs": 3.306
     },
     {
       "mode": "run",
@@ -235,7 +235,7 @@
       "coverageFailures": 0,
       "maxPenetrationMm": 0,
       "peakWindMm": 30,
-      "medianCpuPoseMs": 6.504
+      "medianCpuPoseMs": 3.645
     },
     {
       "mode": "ride",
@@ -245,7 +245,7 @@
       "coverageFailures": 0,
       "maxPenetrationMm": 0,
       "peakWindMm": 30,
-      "medianCpuPoseMs": 6.065
+      "medianCpuPoseMs": 3.559
     }
   ],
   "sampledTrajectory": [

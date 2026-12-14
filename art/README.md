@@ -1,10 +1,12 @@
-# 阳菜子 V18.4 · 鼻部侧影、眼周与短发
+# 阳菜子 V18.5 · 眼球与眼睑贴合
 
 [Blender 工程](hinako-v18.blend)　·　[发束引导线](hinako-v18-guides.blend)　·　[18 部件静态 GLB](hinako-head-modules-v18.glb)　·　[装配清单](hinako-head-modules-v18.json)　·　[设定与提示词](hinako-v18-design.md)
 
-[![设定、V18.3 和 V18.4](hinako-v18-sculta.jpg)](../validation-v18/review.html#sculta)
+[![相同角度下的眼睑与角膜](hinako-v18-lid-contact.jpg)](../validation-v18/review.html#contact)
 
-[Sculta 源文件和重建方法](sculta/README.md)包含九个实体。集合 02 中第 22 至 24 个形态键分别负责鼻部、颧部与下睑。眼睛在局部空间建模，再按左右眼眶分别装配。发夹固定在头骨，后颈内层和外发束共用材质。
+[![设定、V18.4 和 V18.5](hinako-v18-sculta.jpg)](../validation-v18/review.html#sculta)
+
+[Sculta 源文件和重建方法](sculta/README.md)包含十个实体。集合 02 中第 22 至 25 个形态键分别负责鼻部、颧部、下睑与外眼角支撑。眼睛在局部空间建模，再按左右眼眶分别装配。发夹固定在头骨，后颈内层和外发束共用材质。
 
 [![头颈、脸部、耳廓、短发四组参考曲面](hinako-v18-parts.png)](hinako-v18-meshy.json)
 
@@ -140,7 +142,7 @@ V12 从运行时装配导出 18 个可分别选择的网格。独立发夹名为
 node scripts/export-v11-modular-head.mjs
 ```
 
-导出器重新载入生产角色，求取高细节中性状态，烘焙至头部坐标系，处理变换的正反手性，然后用 GLTFLoader 再次打开生成文件。检查包括 17 个预期网格、相互独立的几何与缓冲范围、有限数值和有效索引、两眼棕色顶点颜色、角膜材质、五个发型模块的运动属性、原始贴图字节及无外部资源引用。
+导出器重新载入生产角色，求取高细节中性状态，烘焙至头部坐标系，处理变换的正反手性，然后用 GLTFLoader 再次打开生成文件。检查包括 18 个预期网格、相互独立的几何与缓冲范围、有限数值和有效索引、两眼棕色顶点颜色、角膜材质、五个发型模块的运动属性、原始贴图字节及无外部资源引用。
 
 光头源模型另有 `validation-v10/bald-head/winding-audit.json` 和 `frozen-review.json`：高低细节网格共享边绕序一致；源模型中未移动的面没有发生翻转。四个实际 FrontSide、启用背面剔除的 GLES 检查视角用于确认鼻周、下颌和后颈没有此前的剔除断口。这些是离线检查证据，不等同于浏览器中的完整游戏实录。
 

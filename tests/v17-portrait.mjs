@@ -106,10 +106,14 @@ try{
    }
    const camera=new T.OrthographicCamera((shift-400.5)*span,(shift+323.5)*span,282*span,-442*span,.01,8);
    if(detail||study){
-    const window=detail?[-128,128,48,-40]:[-172,172,88,-256];
+    // Use a fixed framing for the oblique eye cameras. Never recenter
+    // on the cornea, or its change of depth would disappear.
+    const close=detail&&angle!==0;
+    const cx=Math.sign(angle)*(60*Math.cos(angle)+4*Math.sin(Math.abs(angle)));
+    const window=close?[cx-45,cx+45,22,-18]:detail?[-128,128,48,-40]:[-172,172,88,-256];
     [camera.left,camera.right,camera.top,camera.bottom]=window.map(x=>x*span);
     camera.updateProjectionMatrix();
-    renderer.setSize(detail?1024:724,detail?352:724);
+    renderer.setSize(close?864:detail?1024:724,close?384:detail?352:724);
    }
    camera.position.copy(point).add(new T.Vector3(Math.sin(angle),0,Math.cos(angle)).applyQuaternion(orientation));
    camera.up.set(0,1,0).applyQuaternion(orientation);camera.lookAt(point);
@@ -127,6 +131,8 @@ try{
   report.poses.push({...pose,eyes});
  }
  for(const pose of [{name:'open',mode:'eye'},{name:'glance',mode:'eye',gazeX:.105},
+  {name:'eye-turn',mode:'eye',angle:.87},{name:'eye-side',mode:'eye',angle:1.39},
+  {name:'eye-opposite',mode:'eye',angle:-1.13},{name:'eye-half',mode:'eye',angle:1.15,blink:.62},
   {name:'blink',mode:'eye',blink:.52},{name:'closed',mode:'eye',blink:1},
   {name:'clay-left',mode:'clay',side:-1},{name:'clay-right',mode:'clay',side:1},
   {name:'normals',mode:'normal'}]){
