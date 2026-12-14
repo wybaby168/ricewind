@@ -1,6 +1,6 @@
 # 稻风 · 阳菜子的夏日
 
-**[直接游玩](https://wybaby168.github.io/ricewind/)**　·　[下载离线版](https://github.com/wybaby168/ricewind/raw/main/standalone/ricewind.html)　·　[头部建模工程](art/hinako-v20.blend)　·　[实测记录](validation-v20/README.md)
+**[直接游玩](https://wybaby168.github.io/ricewind/)**　·　[下载离线版](https://github.com/wybaby168/ricewind/raw/main/standalone/ricewind.html)　·　[头部建模工程](art/hinako-v21.blend)　·　[实测记录](validation-v21/README.md)
 
 在水田与山林之间骑行，在外婆的老屋门口停下车，翻翻相册，听一会儿风铃。沿途有五张明信片可以收集。天气和光线随时间改变，也可以在旅途设置里选择清晨、晴空或一场阵雨。
 
@@ -18,19 +18,19 @@
 
 <br clear="right">
 
-## 阳菜子 · V20
+## 阳菜子 · V21
 
-[![从上到下为圆脸设定、UE 5.9 关卡实拍、网页游戏近景](art/hinako-v20-angles.jpg)](art/hinako-v20-angles.jpg)
+[![圆脸三视图与网页游戏竖屏实景，左为设定，中为 V20，右为 V21](art/hinako-v21-game-front.jpg)](art/hinako-v21-game.jpg)
 
-[看 9.4 秒有声特写](https://github.com/wybaby168/ricewind/raw/main/validation-v20/portrait.mp4)　·　[游戏实录](https://github.com/wybaby168/ricewind/raw/main/validation-v20/play.mp4)　·　[对照网页正面](art/hinako-v20-front.jpg)　·　[与原生 V19 对比](art/hinako-v20-before-after.jpg)　·　[表情动画 GLB](art/hinako-poses-v20.glb)　·　[Blender 工程](art/hinako-v20.blend)
+[转头时的取景对照](art/hinako-v21-game.jpg)　·　[定标三视图](art/hinako-v21-angles.jpg)　·　[有声特写](https://github.com/wybaby168/ricewind/raw/main/validation-v21/portrait.mp4)　·　[游戏录像](https://github.com/wybaby168/ricewind/raw/main/validation-v21/play.mp4)　·　[动画 GLB](art/hinako-poses-v21.glb)　·　[Blender 工程](art/hinako-v21.blend)
 
-在 Unreal Editor 5.9 里，阳菜子的 MetaHuman 面部增加了两层可调形变。上眼睑的外侧弧线更圆，下颌从脸颊过渡到下巴的曲线更饱满。Blender 里加长了眉前的刘海，留出长短错落的细发。
+下车站定后切换到人物镜头，拖动屏幕绕到她身侧。眼睑遮住虹膜上缘，视线离开镜头时嘴角会先放松，随后抬头微笑。刘海在眉间形成长短不一的几束，耳前的细发向后弯，给眼角留出空间。近看时镜头会随竖屏宽度和转动角度稍微后移，让鼻尖和下巴留在画面内。
 
-[网页角色](authoring/metahuman/README.md)用两档游戏网格承接这张脸的曲面，沿用原来的身体、眼球、口腔和发丝系统。扬眉、笑和吸气时，眉弓、脸颊和鼻翼按照原生绑定计算出的位移运动。眼睑随视线滑动，眼角和唇缝单独处理。浏览器本地运行 OpenRigLogic，无需联网调用表情服务。
+这次在 [V20 的 MetaHuman 曲面](validation-v20/surface.json)上精修了两档网页头模。脸颊稍向外，下颌靠耳侧上提，下巴收圆。游戏仍使用原有身体、口腔和眼球，浏览器本地运行 OpenRigLogic。制作和复查步骤见[角色说明](authoring/metahuman/README.md)。
 
-[![平视、看远处、微笑、闭眼、吸气和问候](art/hinako-v20-expressions.jpg)](https://github.com/wybaby168/ricewind/raw/main/validation-v20/portrait.mp4)
+[![平视、看远处、微笑、闭眼、吸气和问候](art/hinako-v21-expressions.jpg)](https://github.com/wybaby168/ricewind/raw/main/validation-v21/portrait.mp4)
 
-下车站定后按 G，阳菜子会看向镜头，扬起眉毛，笑着打招呼。按 J，她会抬手把鬓发拨到耳后。下载工程后打开[表情手记](validation-v20/review.html)，拖动滑块可对比圆脸设定、V19 和 V20。原生与网页使用的头发、皮肤材质和相机有差异，三视图保留了各自的渲染效果。
+下载工程后打开[表情手记](validation-v21/review.html#scene)，切换竖屏和桌面查看同一时刻的游戏截图。竖屏图来自 Chrome 的移动视口。另有一组相同正交镜头和光线的三视图，方便用滑块对照设定、V20 和 V21。
 
 ### 眼球与眼睑 · V18.5
 
@@ -89,14 +89,14 @@
 
 [![V14 与 V15 日落对照](art/hinako-v15-light.jpg)](art/hinako-v15-light.jpg)
 
-| 文件合计 | V19 | V20 |
+| 文件合计 | V20 | V21 |
 | --- | ---: | ---: |
-| 手机网页首载 | 8.33 MB | 8.38 MB |
-| 完整离线 HTML | 15.03 MB | 15.08 MB |
+| 手机网页首载 | 8.376 MB | 8.379 MB |
+| 完整离线 HTML | 15.081 MB | 15.084 MB |
 
 网页加载发根、发束范围和 Blender 引导曲线，再按距离生成 503 束或 146 束头发。压缩前后两档共十个模块的渲染数据完全一致。桌面和移动版分别使用不同尺寸的纹理。首载为浏览器选择的文件总大小，实际网络流量受缓存和传输压缩影响。
 
-[角色与动作检查、手机测试范围和网页验证](validation-v20/README.md)　·　[手机浏览器模拟帧间隔](validation-v20/mobile-timing.json)
+[角色与动作检查、手机测试范围和网页验证](validation-v21/README.md)　·　[手机浏览器模拟帧间隔](validation-v21/mobile-timing.json)
 
 ## 开发与美术
 

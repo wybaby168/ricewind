@@ -135,7 +135,7 @@ window.createHinakoFibreMap=function(T){
    const u=(i+random())/count,base=6+(stripe-12)*u;
    // Vary length within each lock. Shorter neighbours break up the
    // silhouette below the temples, while narrow wisp tips extend farther.
-   const edge=4*u*(1-u),taper=[.141,.138,.118,.098][layer];
+   const edge=4*u*(1-u),taper=[.122,.103,.086,.074][layer];
    const stop=.998-taper*(.11+.75*random()+.54*(1-edge));
    const phase=random()*Math.PI*2,curl=(random()-.5)*.192,drift=random()-.5;
    const tone=124+random()*100+24*Math.sin(u*23+tile);
@@ -144,10 +144,10 @@ window.createHinakoFibreMap=function(T){
    for(let y=1;y<height;y++){
     const t=y/(height-1),v=t/stop;
     if(v>=1)break;
-    const p=base+Math.sin(t*4+phase)*1.83+stripe*curl*t*t
+    const p=base+Math.sin(t*4+phase)*2.11+stripe*curl*t*t
        +4.3*Math.sin(4.1*t+tile+u*9)+drift*3*Math.sin(6*t+phase);
-    const span=radius*(1-.93*smooth((v-.78)/.22));
-    const coverage=strength*smooth(t*58)*smooth((1-v)*14);
+    const span=radius*(1-.93*smooth((v-.838)/.162));
+    const coverage=strength*smooth(t*58)*smooth((1-v)*19);
     for(let x=Math.max(2,Math.floor(p-span));x<=Math.min(stripe-3,Math.ceil(p+span));x++){
      const dist=Math.abs(x-p),k=(y*width+tile*stripe+x)*4;
      const alpha=saturate(span+.50-dist)*coverage*smooth(Math.min(x,stripe-x-1)/8);
@@ -199,14 +199,14 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
     float layer=floor(vHinakoLock.x*4.);
     float tail=smoothstep(.79,1.,vHinakoLock.y);
     float body=1.-smoothstep(.66,.88,vHinakoLock.y);
-    float coverage=min(1.,fibres.a*(1.33-.084*layer-.32*tail));
+    float coverage=min(1.,fibres.a*(1.37-.074*layer-.17*tail));
     coverage=mix(coverage,smoothstep(.04,.87,fibres.a),body*.48);
     coverage*=vHinakoFlow.w*smoothstep(.012,.105,coverage);
     if(coverage<.025) discard;
     diffuseColor.a=coverage;
-    diffuseColor.rgb*=fibres.rgb*vec3(1.218,1.098,1.025);
+    diffuseColor.rgb*=fibres.rgb*vec3(1.097,1.034,1.017);
     float grain=(fibres.g-0.47)*(1.-.61*unresolved);
-    diffuseColor.rgb*=vec3(1.0)+grain*vec3(1.52,1.34,1.14);`:`float grain=0.;
+    diffuseColor.rgb*=vec3(1.0)+grain*vec3(1.40,1.33,1.21);`:`float grain=0.;
     diffuseColor.a=vHinakoLock.x;
     if(diffuseColor.a<.025)discard;
     diffuseColor.rgb*=vHinakoFlow.w;`}`)
@@ -237,10 +237,10 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
      // Diffuse skylight reaches the outward strands on the unlit side.
      vec3 sky=reflectedLight.indirectDiffuse;
      reflectedLight.directSpecular+=((reflectedLight.directDiffuse+sky*.40)*sheen+
-        (reflectedLight.directDiffuse+sky*.41)*rim)*(1.0+grain*1.70);
+        (reflectedLight.directDiffuse+sky*.41)*rim)*(.88+grain*1.45);
     #endif`);
  };
- m.customProgramCacheKey=()=>atlas?'hinako-chestnut-v20':'hinako-roots-v14';
+ m.customProgramCacheKey=()=>atlas?'hinako-chestnut-v21':'hinako-roots-v14';
  m.userData.hinakoHair={lod,anisotropy:m.anisotropy,roughness:m.roughness,attribute:'hinakoHairData',version:14,independentMesh:true,faceAtlasUsed:false,proceduralStrandUV:!!atlas,groomVolumeNormalTwoSided:true};return m;
 };
 })();

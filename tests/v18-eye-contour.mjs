@@ -45,7 +45,7 @@ const results = eyes.map(measure);
 assert(Math.abs(results[0].outerRatio - results[1].outerRatio) < 0.06);
 const report = {passed: true, method: 'Neutral lid landmarks in head space. Outer sample at 75% from tear duct to temple. Bow relative to apex-to-corner chord.',
   sha256: createHash('sha256').update(source).digest('hex'), results};
-const dir = join(process.env.RICEWIND_VALIDATION_DIR || 'validation-v20', 'eyes');
+const dir = join(process.env.RICEWIND_VALIDATION_DIR || 'validation-v21', 'eyes');
 mkdirSync(dir, {recursive: true});
 writeFileSync(join(dir, 'contour.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(results);

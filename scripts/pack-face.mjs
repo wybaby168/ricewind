@@ -19,7 +19,7 @@ export function packFace(source='src'){
   const {values,cols,rows,steps}=muscles[key];
   if(!Number.isInteger(steps)||steps<1||values.length!==cols*rows*3||!values.every(v=>Number.isInteger(v)&&Math.abs(v)<800))throw Error('Invalid muscle grid '+key);
  }
- const {doc,views}=inspect(readFileSync(path.join(source,'assets/hinako-head-v20.glb')));
+ const {doc,views}=inspect(readFileSync(path.join(source,'assets/hinako-head-v21.glb')));
  for(const n of doc.nodes){
   const a=doc.accessors[doc.meshes[n.mesh].primitives[0].attributes.POSITION];
   const meta=n.extras.hinakoSurface;

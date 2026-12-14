@@ -8,11 +8,11 @@ import {chromium} from 'playwright-core';
 import {buildSync} from 'esbuild';
 import assert from 'node:assert/strict';
 
-const out=process.argv[2]||'validation-v20/portrait';
+const out=process.argv[2]||'validation-v21/portrait';
 mkdirSync(out,{recursive:true});
 const scripts=['meshy-appearance','hair-material','hair-modules','meshy-head','facial-landmarks','meshy-mouth',
  'eye-parts','metahuman','facial-rig','secondary-motion','meshy-character','rider'];
-const assets=['hinako-game','hinako-head-v20','hinako-bob-v20','hinako-oral'].map(n=>n+'.glb');
+const assets=['hinako-game','hinako-head-v21','hinako-bob-v21','hinako-oral'].map(n=>n+'.glb');
 const read=f=>readFileSync(path.join('src',f),'utf8');
 const lib=buildSync({stdin:{contents:'import * as T from "three";import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";import {gunzipSync} from "three/addons/libs/fflate.module.js";window.RICEWIND_LOADERS={gunzipSync};window.THREE=T;window.GLTFLoader=GLTFLoader',
  resolveDir:process.cwd()},bundle:true,format:'iife',minify:true,write:false,target:['es2020']});

@@ -291,8 +291,8 @@ function updateEnvironment(dt){
   lens.shafts.value.set(x,y,rays);
  }
  const s=activeActor(),lightDir=env.night>.8?tempV.set(-.4,.7,-.2).normalize():tempV.copy(env.sunDirection);lightDir.y=Math.max(lightDir.y,.1);lightDir.normalize();
- const closePortrait=portrait,shadowExtent=mobileGPU?(closePortrait?1.65:9):closePortrait?2.85:22;if(sun.shadow.camera.right!==shadowExtent){Object.assign(sun.shadow.camera,{left:-shadowExtent,right:shadowExtent,top:shadowExtent,bottom:-shadowExtent});sun.shadow.camera.updateProjectionMatrix()}sun.shadow.normalBias=closePortrait?(mobileGPU?.0018:.0011):.006;
- sun.shadow.bias=closePortrait?(mobileGPU?-.000008:-.000003):-.000025;
+ const closePortrait=portrait,shadowExtent=mobileGPU?(closePortrait?1.10:9):closePortrait?2.85:22;if(sun.shadow.camera.right!==shadowExtent){Object.assign(sun.shadow.camera,{left:-shadowExtent,right:shadowExtent,top:shadowExtent,bottom:-shadowExtent});sun.shadow.camera.updateProjectionMatrix()}sun.shadow.normalBias=closePortrait?(mobileGPU?.00138:.0011):.006;
+ sun.shadow.bias=closePortrait?(mobileGPU?-.000005:-.000003):-.000025;
  sun.shadow.intensity=.96-portraitLight*.19;
  sun.intensity*=1-portraitLight*.19;
  const target=closePortrait?rider.getHeadPosition(new T.Vector3()):new T.Vector3(s.x,s.y,s.z),right=new T.Vector3().crossVectors(new T.Vector3(0,1,0),lightDir).normalize(),up=new T.Vector3().crossVectors(lightDir,right).normalize(),texel=2*shadowExtent/sun.shadow.mapSize.x;
@@ -348,7 +348,17 @@ function updateCamera(dt){
  }
  else if(cameraMode===1){dist=(walking?7.6:8.8)*zoom;height=2.35+orbitHeight;forward=1.5;targetHeight=1.81}
  else if(cameraMode===2){angle+=Math.PI*.46;dist=4.5*zoom;height=1.57+orbitHeight;forward=.45;targetHeight=1.12}
- else if(cameraMode===3){angle=s.heading+orbit+Math.PI*.958;dist=(portrait?1.1:.90)*zoom;height=1.65;forward=0}
+ else if(cameraMode===3){
+  // Longer portrait lens reduces the perspective exaggeration of the nose.
+  // Reserve space for the hair behind the ear when orbiting a narrow screen.
+  angle=s.heading+orbit+Math.PI*.958;
+  const side=Math.abs(Math.sin(angle-s.heading));
+  const narrow=1-smooth(.46,.84,camera.aspect);
+  const arc=smooth(.12,.94,side);
+  const fit=1+narrow*arc*.235*(1-smooth(.69,1.06,zoom));
+  dist=(portrait?1.1:.92)*zoom*1.30*fit;
+  height=1.65;forward=0;
+ }
  desiredCam.set(s.x-Math.sin(angle)*dist,s.y+height,s.z-Math.cos(angle)*dist);
  camTarget.set(s.x+Math.sin(walking?walkingViewYaw:s.heading)*forward,s.y+(cameraMode===3?1.3:targetHeight),s.z+Math.cos(walking?walkingViewYaw:s.heading)*forward);
  if(close&&rider.getHeadPosition){
@@ -359,7 +369,13 @@ function updateCamera(dt){
    camTarget.x+=Math.cos(s.heading)*offset+Math.sin(s.heading)*.045;
    camTarget.z+=Math.cos(s.heading)*.045-Math.sin(s.heading)*offset;
   }
-  camTarget.y-=.012;
+  if(!shot){
+   const yaw=angle-s.heading;
+   const shift=.037*smooth(.09,.91,Math.abs(Math.sin(yaw)))*(1-smooth(.50,1.24,camera.aspect));
+   camTarget.x+=Math.sin(s.heading)*shift;
+   camTarget.z+=Math.cos(s.heading)*shift;
+  }
+  camTarget.y-=shot?.012:.004;
   const elevation=clamp(.045+(shot?shot.height:orbitHeight)*.32,-.20,1.05),horizontal=dist*Math.cos(elevation);
   desiredCam.set(camTarget.x-Math.sin(angle)*horizontal,camTarget.y+dist*Math.sin(elevation),camTarget.z-Math.cos(angle)*horizontal);
  }
@@ -395,7 +411,7 @@ function updateCamera(dt){
  }
  trackingPortrait=close;
  camera.lookAt(lookAt);
- const targetFov=inside?48:!started?44:close?34:cameraMode===1?53:49;
+ const targetFov=inside?48:!started?44:close?(shot?34:26.48):cameraMode===1?53:49;
  camera.fov=lerp(camera.fov,targetFov+(!walking&&started&&cameraMode!==3?Math.min(s.speed*.5,4):0),1-Math.exp(-dt*3));camera.filmOffset=started||portrait?0:-5.2;camera.updateProjectionMatrix();sky.position.copy(camera.position);
  if(!drag&&started&&!walking)orbit*=Math.exp(-dt*.10);
 }
@@ -681,7 +697,7 @@ function onContextRestored(){
 }
 async function init(){try{
  renderer=new T.WebGLRenderer({antialias:!entryDevice,alpha:false,powerPreference:mobileGPU?'default':'high-performance'});applyRenderResolution();renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.AgXToneMapping;renderer.toneMappingExposure=1.02;renderer.info.autoReset=false;
- renderer.shadowMap.enabled=quality!=='low';renderer.shadowMap.type=mobileGPU?T.PCFShadowMap:T.PCFSoftShadowMap;renderer.domElement.setAttribute('aria-label','阳菜子的三维乡间世界，可拖动环顾');$('scene').append(renderer.domElement);
+ renderer.shadowMap.enabled=quality!=='low';renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.domElement.setAttribute('aria-label','阳菜子的三维乡间世界，可拖动环顾');$('scene').append(renderer.domElement);
  renderer.domElement.addEventListener('webglcontextlost',onContextLost);
  renderer.domElement.addEventListener('webglcontextrestored',onContextRestored);
  [modelAssets]=await Promise.all([loadModelAssets(),window.HinakoRig.ready]);
@@ -705,7 +721,7 @@ async function init(){try{
  summer=window.createSummerLight(T,{mobile:mobileGPU,env,world,scene,renderer,sun,ambient});sky=summer.sky;rain=buildRain();buildParticles();buildBirds();makeMarkers();buildStableReflections();setupPostProcessing();
  visited=visited.filter(i=>i>=0&&i<world.landmarks.length);finished=visited.length>=world.landmarks.length;const s=activeActor();camera.position.set(s.x-3,s.y+2.1,s.z+4);lookAt.set(s.x,s.y+1.05,s.z);
  bind();advanceWeather(0);syncAvatar(0);updateCamera(3);updateEnvironment(1);updateUI();lastFrame=performance.now();requestAnimationFrame(frame);
- window.Ricewind={version:modelAssets.ricewindPackage.version,heroine:'阳菜子',age:16,getState:()=>({...activeActor(),mode:play.mode,bikePark:{...play.bikePark},weather,clockHours,visited:[...visited],memories:play.memories,progress:play.progress,fps,quality,character:'hinako-metahuman-retopology-v20',characterDiagnostics:rider.getDiagnostics?.(),face:rider.parts.face?.metrics||null,voice:audioSys?.voice?.metrics||null,soundscape:audioSys?.soundscape?.metrics||null,vegetation:world.getVegetationDiagnostics?.(),landscape:world.getLandscapeDiagnostics?.(),embeddedTextures:modelAssets.ricewindPackage.textures,assetProfile:modelAssets.ricewindPackage.profile,atmosphere:{warmth:env.warmth,daylight:env.daylight,wind:env.wind,windBase:env.windBase,windGust:env.windGust,windDirection:env.windDirection,windVector:env.windVector.toArray(),windTravel:env.windTravel.toArray(),night:env.night,fogDensity:env.fogDensity,shafts:lens?.shafts.value.z||0,skyLight:ambient.intensity,sun:sun.intensity,exposure:renderer.toneMappingExposure,focus:env.portrait?camera.position.distanceTo(rider.getHeadPosition(avatarHeadTarget)):0},drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,render:{...renderer.info.render,mobile:mobileGPU,shadows:renderer.shadowMap.enabled,postProcessing:!!composer,paused,contextLost,cameraMode,gestureCamera:gestureView?.kind||'',zoom,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,pixelRatio:renderer.getPixelRatio(),width:renderer.domElement.width,height:renderer.domElement.height,resolutionScale:adaptive.scale,smoothedFrameMs:adaptive.frameMs,adaptiveAdjustments:adaptive.adjustments,adaptiveReason:adaptive.lastReason},gesture:gameTime<gestureUntil?gesture:'',gestureTime:gesture?gameTime-gestureStart:0,audioAudible:!!audioSys?.audible})};
+ window.Ricewind={version:modelAssets.ricewindPackage.version,heroine:'阳菜子',age:16,getState:()=>({...activeActor(),mode:play.mode,bikePark:{...play.bikePark},weather,clockHours,visited:[...visited],memories:play.memories,progress:play.progress,fps,quality,character:'hinako-metahuman-retopology-v21',characterDiagnostics:rider.getDiagnostics?.(),face:rider.parts.face?.metrics||null,voice:audioSys?.voice?.metrics||null,soundscape:audioSys?.soundscape?.metrics||null,vegetation:world.getVegetationDiagnostics?.(),landscape:world.getLandscapeDiagnostics?.(),embeddedTextures:modelAssets.ricewindPackage.textures,assetProfile:modelAssets.ricewindPackage.profile,atmosphere:{warmth:env.warmth,daylight:env.daylight,wind:env.wind,windBase:env.windBase,windGust:env.windGust,windDirection:env.windDirection,windVector:env.windVector.toArray(),windTravel:env.windTravel.toArray(),night:env.night,fogDensity:env.fogDensity,shafts:lens?.shafts.value.z||0,skyLight:ambient.intensity,sun:sun.intensity,exposure:renderer.toneMappingExposure,focus:env.portrait?camera.position.distanceTo(rider.getHeadPosition(avatarHeadTarget)):0},drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,render:{...renderer.info.render,mobile:mobileGPU,shadows:renderer.shadowMap.enabled,postProcessing:!!composer,paused,contextLost,cameraMode,gestureCamera:gestureView?.kind||'',zoom,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,pixelRatio:renderer.getPixelRatio(),width:renderer.domElement.width,height:renderer.domElement.height,resolutionScale:adaptive.scale,smoothedFrameMs:adaptive.frameMs,adaptiveAdjustments:adaptive.adjustments,adaptiveReason:adaptive.lastReason},gesture:gameTime<gestureUntil?gesture:'',gestureTime:gesture?gameTime-gestureStart:0,audioAudible:!!audioSys?.audible})};
  }catch(e){fatal(e)}
 }
 requestAnimationFrame(init);

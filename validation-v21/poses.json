@@ -1,0 +1,367 @@
+{
+  "frames": [
+    [
+      0,
+      "Neutral"
+    ],
+    [
+      0.45,
+      "Neutral"
+    ],
+    [
+      0.63,
+      "LookLeft"
+    ],
+    [
+      1,
+      "LookLeft"
+    ],
+    [
+      1.08,
+      "BlinkHalf"
+    ],
+    [
+      1.12,
+      "Blink"
+    ],
+    [
+      1.18,
+      "Blink"
+    ],
+    [
+      1.27,
+      "BlinkHalf"
+    ],
+    [
+      1.34,
+      "Neutral"
+    ],
+    [
+      1.92,
+      "Smile"
+    ],
+    [
+      2.35,
+      "Smile"
+    ],
+    [
+      2.69,
+      "Greeting"
+    ],
+    [
+      2.94,
+      "Smile"
+    ],
+    [
+      3.12,
+      "Rounded"
+    ],
+    [
+      3.38,
+      "Greeting"
+    ],
+    [
+      3.65,
+      "Smile"
+    ],
+    [
+      4.05,
+      "Smile"
+    ],
+    [
+      4.68,
+      "Neutral"
+    ],
+    [
+      5.1,
+      "Inhale"
+    ],
+    [
+      5.6,
+      "Neutral"
+    ],
+    [
+      5.87,
+      "LookDown"
+    ],
+    [
+      6.4,
+      "Neutral"
+    ]
+  ],
+  "poses": [
+    {
+      "name": "Neutral",
+      "pose": {},
+      "peakMm": {
+        "Eye_Left_Globe": 0,
+        "Eye_Left_Iris": 0,
+        "Eye_Left_Pupil": 0,
+        "Eye_Left_Cornea": 0,
+        "Eye_Right_Globe": 0,
+        "Eye_Right_Iris": 0,
+        "Eye_Right_Pupil": 0,
+        "Eye_Right_Cornea": 0,
+        "Eyelid_Inner_Margins": 0,
+        "Oral_UpperArch": 0,
+        "Oral_LowerArch_And_Tongue": 0,
+        "Skin_And_Neck": 0
+      }
+    },
+    {
+      "name": "BlinkHalf",
+      "pose": {
+        "blink": 0.5
+      },
+      "peakMm": {
+        "Eye_Left_Globe": 0,
+        "Eye_Left_Iris": 0,
+        "Eye_Left_Pupil": 0,
+        "Eye_Left_Cornea": 0,
+        "Eye_Right_Globe": 0,
+        "Eye_Right_Iris": 0,
+        "Eye_Right_Pupil": 0,
+        "Eye_Right_Cornea": 0,
+        "Eyelid_Inner_Margins": 6.978,
+        "Oral_UpperArch": 0,
+        "Oral_LowerArch_And_Tongue": 0,
+        "Skin_And_Neck": 4.892
+      }
+    },
+    {
+      "name": "Blink",
+      "pose": {
+        "blink": 1
+      },
+      "peakMm": {
+        "Eye_Left_Globe": 0,
+        "Eye_Left_Iris": 0,
+        "Eye_Left_Pupil": 0,
+        "Eye_Left_Cornea": 0,
+        "Eye_Right_Globe": 0,
+        "Eye_Right_Iris": 0,
+        "Eye_Right_Pupil": 0,
+        "Eye_Right_Cornea": 0,
+        "Eyelid_Inner_Margins": 13.941,
+        "Oral_UpperArch": 0,
+        "Oral_LowerArch_And_Tongue": 0,
+        "Skin_And_Neck": 9.652
+      }
+    },
+    {
+      "name": "Smile",
+      "pose": {
+        "smile": 0.95,
+        "brow": 0.14
+      },
+      "peakMm": {
+        "Eye_Left_Globe": 0,
+        "Eye_Left_Iris": 0,
+        "Eye_Left_Pupil": 0,
+        "Eye_Left_Cornea": 0,
+        "Eye_Right_Globe": 0,
+        "Eye_Right_Iris": 0,
+        "Eye_Right_Pupil": 0,
+        "Eye_Right_Cornea": 0,
+        "Eyelid_Inner_Margins": 1.465,
+        "Oral_UpperArch": 4.059,
+        "Oral_LowerArch_And_Tongue": 0,
+        "Skin_And_Neck": 3.167
+      }
+    },
+    {
+      "name": "BrowLift",
+      "pose": {
+        "brow": 0.95
+      },
+      "peakMm": {
+        "Eye_Left_Globe": 0,
+        "Eye_Left_Iris": 0,
+        "Eye_Left_Pupil": 0,
+        "Eye_Left_Cornea": 0,
+        "Eye_Right_Globe": 0,
+        "Eye_Right_Iris": 0,
+        "Eye_Right_Pupil": 0,
+        "Eye_Right_Cornea": 0,
+        "Eyelid_Inner_Margins": 0.614,
+        "Oral_UpperArch": 0,
+        "Oral_LowerArch_And_Tongue": 0,
+        "Skin_And_Neck": 3.106
+      }
+    },
+    {
+      "name": "JawOpen",
+      "pose": {
+        "mouthOpen": 0.88,
+        "tongue": 0.2
+      },
+      "peakMm": {
+        "Eye_Left_Globe": 0,
+        "Eye_Left_Iris": 0,
+        "Eye_Left_Pupil": 0,
+        "Eye_Left_Cornea": 0,
+        "Eye_Right_Globe": 0,
+        "Eye_Right_Iris": 0,
+        "Eye_Right_Pupil": 0,
+        "Eye_Right_Cornea": 0,
+        "Eyelid_Inner_Margins": 0,
+        "Oral_UpperArch": 7.225,
+        "Oral_LowerArch_And_Tongue": 3.969,
+        "Skin_And_Neck": 6.579
+      }
+    },
+    {
+      "name": "Greeting",
+      "pose": {
+        "mouthOpen": 0.74,
+        "tongue": 0.75,
+        "smile": 0.6,
+        "brow": 0.69
+      },
+      "peakMm": {
+        "Eye_Left_Globe": 0,
+        "Eye_Left_Iris": 0,
+        "Eye_Left_Pupil": 0,
+        "Eye_Left_Cornea": 0,
+        "Eye_Right_Globe": 0,
+        "Eye_Right_Iris": 0,
+        "Eye_Right_Pupil": 0,
+        "Eye_Right_Cornea": 0,
+        "Eyelid_Inner_Margins": 0.325,
+        "Oral_UpperArch": 6.086,
+        "Oral_LowerArch_And_Tongue": 5.222,
+        "Skin_And_Neck": 5.17
+      }
+    },
+    {
+      "name": "Rounded",
+      "pose": {
+        "mouthOpen": 0.4,
+        "purse": 1,
+        "smile": 0.12,
+        "tongue": 0.36
+      },
+      "peakMm": {
+        "Eye_Left_Globe": 0,
+        "Eye_Left_Iris": 0,
+        "Eye_Left_Pupil": 0,
+        "Eye_Left_Cornea": 0,
+        "Eye_Right_Globe": 0,
+        "Eye_Right_Iris": 0,
+        "Eye_Right_Pupil": 0,
+        "Eye_Right_Cornea": 0,
+        "Eyelid_Inner_Margins": 0.104,
+        "Oral_UpperArch": 5.446,
+        "Oral_LowerArch_And_Tongue": 1.579,
+        "Skin_And_Neck": 3.454
+      }
+    },
+    {
+      "name": "Inhale",
+      "pose": {
+        "mouthOpen": 0.48,
+        "breath": {
+          "effort": 1,
+          "expansion": 2.85
+        }
+      },
+      "peakMm": {
+        "Eye_Left_Globe": 0,
+        "Eye_Left_Iris": 0,
+        "Eye_Left_Pupil": 0,
+        "Eye_Left_Cornea": 0,
+        "Eye_Right_Globe": 0,
+        "Eye_Right_Iris": 0,
+        "Eye_Right_Pupil": 0,
+        "Eye_Right_Cornea": 0,
+        "Eyelid_Inner_Margins": 0,
+        "Oral_UpperArch": 4.799,
+        "Oral_LowerArch_And_Tongue": 2.367,
+        "Skin_And_Neck": 2.937
+      }
+    },
+    {
+      "name": "LookUp",
+      "pose": {
+        "gazeY": 0.065
+      },
+      "peakMm": {
+        "Eye_Left_Globe": 1.059,
+        "Eye_Left_Iris": 1.059,
+        "Eye_Left_Pupil": 1.035,
+        "Eye_Left_Cornea": 1.069,
+        "Eye_Right_Globe": 1.059,
+        "Eye_Right_Iris": 1.059,
+        "Eye_Right_Pupil": 1.035,
+        "Eye_Right_Cornea": 1.069,
+        "Eyelid_Inner_Margins": 0.389,
+        "Oral_UpperArch": 0,
+        "Oral_LowerArch_And_Tongue": 0,
+        "Skin_And_Neck": 0.281
+      }
+    },
+    {
+      "name": "LookDown",
+      "pose": {
+        "gazeY": -0.065
+      },
+      "peakMm": {
+        "Eye_Left_Globe": 1.059,
+        "Eye_Left_Iris": 1.059,
+        "Eye_Left_Pupil": 1.035,
+        "Eye_Left_Cornea": 1.069,
+        "Eye_Right_Globe": 1.059,
+        "Eye_Right_Iris": 1.059,
+        "Eye_Right_Pupil": 1.035,
+        "Eye_Right_Cornea": 1.069,
+        "Eyelid_Inner_Margins": 0.929,
+        "Oral_UpperArch": 0,
+        "Oral_LowerArch_And_Tongue": 0,
+        "Skin_And_Neck": 0.666
+      }
+    },
+    {
+      "name": "LookLeft",
+      "pose": {
+        "gazeX": 0.11
+      },
+      "peakMm": {
+        "Eye_Left_Globe": 1.792,
+        "Eye_Left_Iris": 1.792,
+        "Eye_Left_Pupil": 1.751,
+        "Eye_Left_Cornea": 1.809,
+        "Eye_Right_Globe": 1.792,
+        "Eye_Right_Iris": 1.792,
+        "Eye_Right_Pupil": 1.751,
+        "Eye_Right_Cornea": 1.809,
+        "Eyelid_Inner_Margins": 0,
+        "Oral_UpperArch": 0,
+        "Oral_LowerArch_And_Tongue": 0,
+        "Skin_And_Neck": 0
+      }
+    },
+    {
+      "name": "LookRight",
+      "pose": {
+        "gazeX": -0.11
+      },
+      "peakMm": {
+        "Eye_Left_Globe": 1.792,
+        "Eye_Left_Iris": 1.792,
+        "Eye_Left_Pupil": 1.751,
+        "Eye_Left_Cornea": 1.809,
+        "Eye_Right_Globe": 1.792,
+        "Eye_Right_Iris": 1.792,
+        "Eye_Right_Pupil": 1.751,
+        "Eye_Right_Cornea": 1.809,
+        "Eyelid_Inner_Margins": 0,
+        "Oral_UpperArch": 0,
+        "Oral_LowerArch_And_Tongue": 0,
+        "Skin_And_Neck": 0
+      }
+    }
+  ],
+  "channels": 12,
+  "bytes": 13398232,
+  "solver": "OpenRigLogic"
+}

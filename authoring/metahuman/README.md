@@ -9,6 +9,23 @@
 3. [metahuman.js](../../src/metahuman.js) 在模型解码时加载求解器。它只接受随游戏打包的固定格式。若浏览器禁止运行 WASM，保留基础的程序表情。[facial-rig.js](../../src/facial-rig.js) 将结果传递给眉、颊、眼睑、口腔和鼻翼。眼球绕实测球心旋转，上下睑缘按视线和眨眼比例重新贴合。
 4. 播放器内的 `hinako.dna` 只保存为网页设计的精简行为。它没有网格、完整人脸绑定或 Creator 身体模型，不能作为 Creator 的整套角色 DNA 导入。游戏不连接 Epic 服务，玩家无需安装 Unreal Editor。
 
+## V21 的网页头模
+
+[精修脚本](style21.py)读取 V20 的头部和短发 GLB，核对[来源摘要](../../validation-v20/surface.json)后，在头骨局部坐标中调整脸颊、颏下平面、下颌角与鼻梁。两档模型各自求解，合并同位置的 UV 副本后计算位移，再把法线修正传回原顶点。头颈接缝、眼睑和唇部活动边缘保留原有绑定。刘海的引导线、宽度和发梢分组存入短发资产。网页生成发束时处理鬓发弧度和透明度。UE 工程保留 V20 的制作状态。
+
+在仓库根目录运行下列命令可从已转移的文件重建。几何检查使用 NumPy 和 SciPy。表情、导出和网页检查需安装项目依赖。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P authoring/metahuman/style21.py
+python3 tests/verify-v18-normals.py --base src/assets/hinako-head-v18.glb --candidate src/assets/hinako-head-v21.glb --out validation-v21/normals.json
+node tests/v21-surface.mjs validation-v21/fields-check.json
+npm run export:head
+npm run build
+npm run verify:character
+```
+
+[曲面摘要](../../validation-v21/surface.json)中的 surfaceSHA256 标记原生来源。每档都有独立的 positionSHA256，网页回读这个值以核对实际加载的模型。[游戏截图](../../tests/v21-camera.mjs)使用打包后的网页，固定动画步长使两版的镜头操作可比。帧率另外使用真实时钟测量。
+
 ## V20 的曲面与表情
 
 在 UE 5.9 的装配头模上，`Hinako_Contour20` 调整面颊、下颌、颏部、鼻翼与唇角，`Hinako_Round20` 调整睑缘。眨眼时后者逐渐减弱，保留原有闭眼校正。角色的 LOD0 面部区域有 24,049 个顶点。原生关卡和网页烘焙以同一份[精修曲面](../../validation-v20/surface.json)为基准。创作端保留未改动的原始 DNA 和独立的雕刻层。
@@ -26,7 +43,8 @@ c++ -O2 -std=c++17 -Iwork/OpenRigLogic/include authoring/metahuman/sample-muscle
 mkdir -p "$project/Work/Muscles"
 work/sample-muscles "$project/Rig/MH_Hinako_Rig_Head.dna" "$project/Work/Muscles"
 python3 authoring/metahuman/muscles.py "$project"
-node tests/v20-surface.mjs
+blender -b --factory-startup --python-exit-code 1 -P authoring/metahuman/style21.py
+node tests/v21-surface.mjs validation-v21/fields-check.json
 npm run export:head
 npm run build
 npm run verify:character
@@ -77,5 +95,6 @@ blender -b --disable-autoexec work/studio/Hinako.blend --python-exit-code 1 --py
 ```sh
 node tests/v17-portrait.mjs work/portrait --motion
 ffmpeg -framerate 30 -i work/portrait/frames/%04d.jpg -i src/assets/hinako-greeting.wav -af 'adelay=920:all=1,apad' -shortest -c:v libx264 -pix_fmt yuv420p -crf 16 -c:a aac -b:a 128k -movflags +faststart work/portrait.mp4
-node tests/v19-review.mjs validation-v20
+node tests/v19-review.mjs validation-v21
+node tests/v21-review.mjs validation-v21
 ```

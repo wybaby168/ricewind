@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "method": "Neutral lid landmarks in head space. Outer sample at 75% from tear duct to temple. Bow relative to apex-to-corner chord.",
+  "sha256": "4bb22994d906d4d99e1fd578ed67fb20dafd84a87f5e5c052068b094d30ee703",
+  "results": [
+    {
+      "name": "negativeX",
+      "widthMm": 35.9,
+      "maxHeightMm": 15.6701,
+      "outerHeightMm": 12.6101,
+      "outerRatio": 0.8047,
+      "upperBowMm": 2.908
+    },
+    {
+      "name": "positiveX",
+      "widthMm": 35.6,
+      "maxHeightMm": 15.6249,
+      "outerHeightMm": 12.5994,
+      "outerRatio": 0.8064,
+      "upperBowMm": 2.8968
+    }
+  ]
+}

@@ -147,7 +147,7 @@ def neck_mask(p, t, fit):
             continue
         count += 1
         relative = p[near] - points[0]
-        alpha = np.clip((relative @ direction) / (direction @ direction), 0, 1)
+        alpha = np.clip(np.einsum('ij,j->i', relative, direction) / (direction @ direction), 0, 1)
         delta = relative - alpha[:, None]*direction
         distance2 = np.minimum(distance2, dot(delta, delta))
     if not count:

@@ -176,8 +176,8 @@ function addGuideLocks(T,part,near,guides,locks){
    const branch=(j+.5)/count*2-1;
    const spread=(count===1?0:branch+.084*Math.sin(seed*9.25));
    const width=path.half*(narrow?.66:(fringe?[1.25,.62,.28,.15]:[1.55,.92,.56,.21])[layer]);
-   const reach=tucked?1.015:narrow?1.019:(fringe?[.89,.974,1.005,1.007]:[1.021,1.016,1.015,1.017])[layer];
-   locks.push({layer,seed,width,spread,frames:path.frames,narrow,tucked,extent:reach+(fringe?.021:.014)*Math.sin(seed*2.67)});
+   const reach=tucked?1.015:narrow?1.019:(fringe?[.915,.98,1.002,1.01]:[1.021,1.016,1.015,1.017])[layer];
+   locks.push({layer,seed,width,spread,frames:path.frames,narrow,tucked,extent:reach+(fringe?.016:.014)*Math.sin(seed*2.67)});
   }
  }
  locks.sort((a,b)=>a.layer-b.layer||Number(b.tucked)-Number(a.tucked));
@@ -243,14 +243,26 @@ function guideSurface(T,part,lock){
    const wave=.0054*Math.sin(p.x*137+1.9*t)+.0032*side;
    // Separate the translucent ends into small arcs above the brows.
    const sweep=smooth(.61,1.,t)*centre;
-   p.x+=loose*centre*(wave-.0032+.0033*phase)+sweep*(.0021*side-.0024);
+   p.x+=loose*centre*(wave-.0007+.00245*phase)+sweep*(.0021*side-.0024);
    if(layer>0){
     const gap=1-smooth(.005,.019,Math.abs(p.x));
-    p.y+=sweep*(gap*(.0054+.002*phase)-.0018*(.74+.26*phase));
-    p.x-=sweep*gap*(.0023+.0016*side);
+    p.y+=sweep*(gap*(.00395+.0025*phase)-.0018*(.74+.26*phase));
+    p.x-=sweep*gap*(.0031+.0014*side);
+    p.y+=sweep*(.0049+.0024*phase)*gap;
    }
-   p.y+=loose*centre*(.0031*phase+.0016*side);
+   p.y+=loose*centre*(.00215*phase+.0016*side);
    p.z+=loose*centre*(.0034+.0023*phase);
+   // Give the left and right families their own fall along the brow.
+   const fan=smooth(.28,.94,t)*(1-smooth(.048,.072,Math.abs(p.x)));
+   p.x+=fan*(.0025*phase+.0018*Math.sin(91*p.x+1.9*t));
+   p.y-=fan*(1-smooth(.003,.013,Math.abs(p.x+.020)))*.0031;
+  }
+  if(fringe&&!tucked){
+   // Sweep the outer ends behind the eye on both sides of the head.
+   const temple=smooth(.038,.061,Math.abs(p.x))*smooth(.85,.801,p.y)*smooth(.034,.094,p.z);
+   p.x+=Math.sign(p.x)*.012*temple;
+   p.z-=temple*(.016+.004*phase);
+   p.y+=.004*temple;
   }
   if(fringe&&cheek){
    // Round the cheekbone and let the side locks turn behind it. The
@@ -497,21 +509,22 @@ function groomLocks(T,part,lod,profile){
     arrays.position.push(p.x,p.y,p.z);arrays.normal.push(normal.x,normal.y,normal.z);
     // Dense undercoat overlaps at the centre of the strand atlas.
     const inset=lock.frames&&layer===0?.086:.012;
-    arrays.uv.push((tile+inset+(1-2*inset)*col/cols)/8,.005+.99*(lock.frames&&part!=='fringe'?t**1.38:t));
+    arrays.uv.push((tile+inset+(1-2*inset)*col/cols)/8,.005+.99*(lock.frames?t**(part==='fringe'?1.06:1.38):t));
     // Coverage is authored on the strip. A broad, translucent lining
     // under the crisp filaments leaves the brows and ears discernible.
     const fringe=part==='fringe'&&!lock.tucked;
     const brow=fringe?(1-smooth(.044,.068,Math.abs(p.x)))*smooth(.891,.825,p.y):0;
     const temple=fringe?smooth(.836,.766,p.y):0;
     const feather=Math.max(brow,temple*.74);
-    const alpha=1-feather*[.82,.48,.115,.028][layer];
+    // Let the opaque centres of the forelocks survive the mobile mip levels.
+    const alpha=1-feather*[.68,.345,.094,.028][layer];
     arrays.hinakoHairData.push(alpha,flow.x,flow.y,flow.z);
     arrays.hinakoHairRootWeight.push(1-motion);arrays.hinakoHairTipWeight.push(motion);
     arrays.hinakoHairRestClearance.push(finishClearance);arrays.hinakoHairCollisionBudget.push(budget);
     const bounce=part==='fringe'?.26:.49;
     // Keep COLOR_0 in glTF's unit interval. The shared material restores
     // this scale in linear space, including the reflected light at the tips.
-    const variation=fringe?(.885+.10*ridge):1.;
+    const variation=fringe?(.76+.155*ridge):1.;
     const gain=variation*tint*(.64+.31*smooth(0,.25,t)+.075*t+bounce*smooth(.62,1,t))/3;
     arrays.color.push(gain,gain*(.99+.035*ridge),gain*(.98+.047*ridge));
    }

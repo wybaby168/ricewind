@@ -177,7 +177,8 @@ window.graftHinakoMeshyHead=function(T,options){
     varying float vHinakoNeckBlend;
     varying vec4 vHinakoComplexion;
     varying vec4 vHinakoSkinUV;
-    varying vec4 vHinakoSheen;\n    varying vec3 vHinakoTint;\n`;
+    varying vec4 vHinakoSheen;
+    varying vec3 vHinakoSocket;\n    varying vec3 vHinakoTint;\n`;
    shader.vertexShader=varyings+window.HinakoAppearanceMath.jawVisibility+`attribute vec3 hinakoNeckColor;
     attribute float hinakoNeckBlend;
     attribute vec3 hinakoCanonical;
@@ -200,7 +201,7 @@ window.graftHinakoMeshyHead=function(T,options){
     float nostril=hinakoRegion(face-vec2(.0071,.7598),vec2(.00302,.0027))*inset;
     float smile=.73575+5.14*face.x*face.x;
     float crease=(1.0-smoothstep(.00015,.0019,abs(face.y-smile)))*(1.0-smoothstep(.0168,.02625,face.x));
-    vHinakoComplexion=front*vec4(trough,cheek,lips,.42*nostril+.31*crease);
+    vHinakoComplexion=front*vec4(trough,cheek,lips,.42*nostril+.46*crease);
     // Vascular tint of the vermilion and a narrow contact shadow that
     // follows the moving corners, in the UV-independent facial rest frame.
     float border=face.y-smile;
@@ -214,12 +215,15 @@ window.graftHinakoMeshyHead=function(T,options){
     // Soften the bright rim and preserve the moving upper eyelid.
     float eyeX=face.x-.0344;
     float relativeY=face.y-.00085*step(0.0,hinakoCanonical.x);
+    // Keep the orbital transition continuous between the coarse mobile
+    // triangles. Rest coordinates bend with the skin during a blink.
+    vHinakoSocket=vec3(eyeX,relativeY-.804,front);
     float eyeY=relativeY-(.79649+12.1*eyeX*eyeX);
     float roll=hinakoRegion(vec2(eyeX,eyeY+.0034),vec2(.016,.00272));
     float hollow=hinakoRegion(vec2(eyeX,eyeY+.0058),vec2(.0148,.00171));
-    float upper=relativeY-.8141+21.9*eyeX*eyeX;
-    float fold=hinakoRegion(vec2(eyeX,upper),vec2(.0155,.00145));
-    vHinakoSheen=front*vec4(nasal,orbit,roll,.08*hollow+.88*fold);
+    float upper=relativeY-.8150+19.9*eyeX*eyeX;
+    float fold=hinakoRegion(vec2(eyeX,upper),vec2(.0167,.00153));
+    vHinakoSheen=front*vec4(nasal,orbit,roll,.15*hollow+1.36*fold);
     float ear=smoothstep(.062,.081,face.x)*(1.-smoothstep(.014,.042,hinakoCanonical.z))
       *hinakoRegion(face-vec2(.084,.777),vec2(.027,.043));
     float contour=smoothstep(.048,.082,face.x)*smoothstep(.704,.753,face.y);
@@ -236,7 +240,11 @@ window.graftHinakoMeshyHead=function(T,options){
     float hinge=smoothstep(.680,.695,face.y);
     float bounce=smoothstep(-.005,.005,recess)*(1.-smoothstep(.004,.036,recess));
     float occluded=hinge*max(.32*lateral*bounce,.265*underside*smoothstep(-.009,.005,recess));
-    contourLight*=1.-occluded;
+    // The chin turns into shade along the mandible. Anchor the transition
+    // to the underside and the masseter instead of a screen-space outline.
+    float taper=hinakoRegion(face-vec2(.060,.722),vec2(.018,.021));
+    float under=1.-smoothstep(.027,.074,hinakoCanonical.z);
+    contourLight*=1.-occluded-.12*taper*under;
     vHinakoSkinUV=vec4(uv*7.25,ear,contourLight);`);
    shader.fragmentShader=varyings+'uniform sampler2D hinakoSurface;\n'+shader.fragmentShader;
    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
@@ -245,21 +253,31 @@ window.graftHinakoMeshyHead=function(T,options){
     float lips=vHinakoComplexion.z;
     // Ease the yellow cast under the jaw, keep a pink cheek and a
     // slightly translucent-looking outer ear without changing the eye meshes.
-    vec3 warmth=vec3(1.049,.954,1.042)+vec3(.151,-.036,-.049)*cheek;
+    vec3 warmth=vec3(1.049,.954,1.042)+vec3(.17,-.052,-.065)*cheek;
     warmth+=vec3(.128,-.009,-.068)*vHinakoSheen.x;
     warmth+=vec3(.127,.092,.248)*vHinakoSkinUV.z;
-    warmth+=vec3(.075,.083,.099)*trough+vec3(.041,-.075,-.039)*lips;
+    warmth+=vec3(.027,.005,.023)*trough+vec3(-.019,-.118,-.066)*lips;
     warmth+=vec3(.153,-.184,-.115)*vHinakoTint.x;
-    warmth-=vec3(.414,.467,.462)*vHinakoTint.y+vec3(.074,.126,.117)*vHinakoTint.z;
+    warmth-=vec3(.63,.715,.721)*vHinakoTint.y+vec3(.074,.126,.117)*vHinakoTint.z;
     vec4 grain=texture2D(hinakoSurface,vHinakoSkinUV.xy)-.5;
     warmth+=grain.a*(.113+.044*vHinakoSheen.x+.067*cheek);
     warmth-=vec3(.038,.047,.041)*vHinakoSheen.y;
-    warmth+=vec3(.035,.015,.018)*vHinakoSheen.z-vec3(.118,.142,.132)*vHinakoSheen.w;
+    warmth+=vec3(.035,.015,.018)*vHinakoSheen.z-vec3(.091,.122,.115)*vHinakoSheen.w;
+    vec2 eye=vHinakoSocket.xy*1000.;
+    float radius=eye.x*eye.x;
+    float margin=eye.y-(11.0-.024*radius+.091*eye.x);
+    float lid=vHinakoSocket.z*exp2(-radius*.0040);
+    float crease=exp2(-.73*margin*margin)*lid;
+    float shelf=exp2(-.078*margin*margin)*lid;
+    float roll=eye.y+10.-.0102*radius-.037*eye.x;
+    float meniscus=exp2(-.43*roll*roll)*lid;
+    warmth-=vec3(.276,.343,.316)*crease+vec3(.070,.133,.128)*shelf;
+    warmth+=vec3(.104,.025,.015)*meniscus;
     warmth*=vec3(1.0)-vHinakoComplexion.w*vec3(.95,1.05,1.03);
     float seam=clamp(vHinakoNeckBlend,.0,1.0);
     diffuseColor.rgb=mix(diffuseColor.rgb*warmth,vHinakoNeckColor,seam);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-    float skinShine=.797-.141*lips-.094*vHinakoSheen.x-.077*cheek-.054*vHinakoSheen.y+.126*vHinakoSheen.z;
+    float skinShine=.797-.081*lips-.094*vHinakoSheen.x-.077*cheek-.054*vHinakoSheen.y+.126*vHinakoSheen.z;
     roughnessFactor=mix(clamp(roughnessFactor*skinShine-grain.b*.143,.309,.88),.73-.10*grain.b,seam);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',
      `vec3 hinakoNeckGeometricNormal=normal;
@@ -292,7 +310,7 @@ window.graftHinakoMeshyHead=function(T,options){
     outgoingLight*=vHinakoSkinUV.w;
     #include <opaque_fragment>`);
   };
-  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v20-surface';material.needsUpdate=true;
+  material.customProgramCacheKey=()=>previousKey()+'|hinako-complexion-v21-surface';material.needsUpdate=true;
  }
 
  // Same wrapped diffuse on both sides of the skinned seam.

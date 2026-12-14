@@ -1,3 +1,11 @@
+# 阳菜子 V21 · 网页实景
+
+[Blender 工程](hinako-v21.blend)　·　[动画 GLB](hinako-poses-v21.glb)　·　[静态部件](hinako-head-modules-v21.glb)　·　[装配摘要](hinako-head-modules-v21.json)　·　[制作说明](../authoring/metahuman/README.md)
+
+[![圆脸设定和网页竖屏实景](hinako-v21-game-front.jpg)](../validation-v21/review.html#scene)
+
+[游戏实景](hinako-v21-game.jpg)保留两版的透视与取景变化。[三视图](hinako-v21-angles.jpg)用相同正交相机分别呈现 V20 和 V21。集合 01 的时间线控制表情，集合 02 的 `V21 • MetaHuman face` 形态键显示从 V18 基础网格到当前版本的整体变化。发丝透明度、眼球反射、撩发与光影以[实际网页](https://wybaby168.github.io/ricewind/)为准。
+
 # 阳菜子 V20 · 从 MetaHuman 到网页
 
 [Blender 工程](hinako-v20.blend)　·　[动画 GLB](hinako-poses-v20.glb)　·　[静态部件](hinako-head-modules-v20.glb)　·　[装配摘要](hinako-head-modules-v20.json)　·　[制作说明](../authoring/metahuman/README.md)

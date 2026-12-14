@@ -1,0 +1,222 @@
+{
+  "mobileEmulation": false,
+  "physicalDevice": false,
+  "film": true,
+  "checks": [
+    {
+      "name": "single scheduled greeting with audible output",
+      "passed": true
+    },
+    {
+      "name": "face time follows the sample clock within one rendered frame",
+      "passed": true
+    },
+    {
+      "name": "open vowel, inhalation, consonant and rounded vowel align with playback",
+      "passed": true
+    },
+    {
+      "name": "recorded pause is quieter and no exertion sound doubles the voice",
+      "passed": true
+    },
+    {
+      "name": "output has headroom",
+      "passed": true
+    },
+    {
+      "name": "ride triggers alternating exercise samples",
+      "passed": true
+    },
+    {
+      "name": "run triggers alternating exercise samples",
+      "passed": true
+    },
+    {
+      "name": "breathing settles after stopping",
+      "passed": true
+    },
+    {
+      "name": "no playback error",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "version": "21.0.0",
+  "profile": "desktop",
+  "script": "ricewind-b90575e710e3.js",
+  "sampleRate": 48000,
+  "clipSeconds": 3.04,
+  "sections": {
+    "intro": {
+      "frames": 125,
+      "duration": 2.05333,
+      "speed": [
+        0,
+        0
+      ],
+      "effort": [
+        0,
+        0
+      ],
+      "bpm": [
+        12.76596,
+        12.76596
+      ],
+      "peak": 0.02243,
+      "rms": [
+        0.00376,
+        0.00655
+      ],
+      "inhales": 0,
+      "exhales": 0
+    },
+    "hello": {
+      "frames": 229,
+      "duration": 3.792,
+      "speed": [
+        0,
+        0
+      ],
+      "effort": [
+        0,
+        0
+      ],
+      "bpm": [
+        12.76596,
+        12.76596
+      ],
+      "peak": 0.47225,
+      "rms": [
+        0.0019,
+        0.19065
+      ],
+      "inhales": 0,
+      "exhales": 0
+    },
+    "rest": {
+      "frames": 73,
+      "duration": 1.2,
+      "speed": [
+        0,
+        0
+      ],
+      "effort": [
+        0,
+        0
+      ],
+      "bpm": [
+        12.76596,
+        12.76596
+      ],
+      "peak": 0.02559,
+      "rms": [
+        0.00219,
+        0.00793
+      ],
+      "inhales": 0,
+      "exhales": 0
+    },
+    "ride": {
+      "frames": 448,
+      "duration": 7.45067,
+      "speed": [
+        0.00025,
+        4.28587
+      ],
+      "effort": [
+        0,
+        0.67166
+      ],
+      "bpm": [
+        12.76596,
+        27.20659
+      ],
+      "peak": 0.09525,
+      "rms": [
+        0.00526,
+        0.02655
+      ],
+      "inhales": 3,
+      "exhales": 3
+    },
+    "brake": {
+      "frames": 89,
+      "duration": 1.46667,
+      "speed": [
+        0,
+        4.0618
+      ],
+      "effort": [
+        0.45204,
+        0.66975
+      ],
+      "bpm": [
+        22.48492,
+        27.16548
+      ],
+      "peak": 0.02476,
+      "rms": [
+        0.00466,
+        0.00802
+      ],
+      "inhales": 1,
+      "exhales": 1
+    },
+    "run": {
+      "frames": 425,
+      "duration": 7.06667,
+      "speed": [
+        0.13333,
+        3.05
+      ],
+      "effort": [
+        0.42523,
+        0.99982
+      ],
+      "bpm": [
+        21.9083,
+        34.26211
+      ],
+      "peak": 0.1008,
+      "rms": [
+        0.00269,
+        0.03214
+      ],
+      "inhales": 4,
+      "exhales": 3
+    },
+    "recover": {
+      "frames": 187,
+      "duration": 3.09867,
+      "speed": [
+        0,
+        2.86667
+      ],
+      "effort": [
+        0.3811,
+        0.99971
+      ],
+      "bpm": [
+        20.95958,
+        34.25972
+      ],
+      "peak": 0.09372,
+      "rms": [
+        0.00177,
+        0.03306
+      ],
+      "inhales": 1,
+      "exhales": 2
+    }
+  },
+  "speech": [
+    {
+      "when": 2.9266666666666667,
+      "offset": 0,
+      "duration": 3.04,
+      "label": "hello"
+    }
+  ],
+  "maxClockDifferenceMs": 16,
+  "passed": true
+}

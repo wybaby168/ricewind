@@ -1,0 +1,179 @@
+{
+  "version": 21,
+  "character": "MH_Hinako_Rig",
+  "sourceSHA256": "81cad6e4229c0e14839c422b727393a36429efc78d6a651c465ed474b5d14b53",
+  "surfaceSHA256": "74bb7592422c55bb3fa7cbcd1ec77ae0ef84793a9d50bd8f323e8e4fc17bf18f",
+  "parentHead": "e6954e0e8affb4e6803c222d242d4e815a73d289eda6a1a28aea16a1f3e91f84",
+  "method": "Post-transfer web sculpt in canonical head space over the V20 MetaHuman surface",
+  "levels": [
+    {
+      "lod": "high",
+      "triangles": 31568,
+      "positionSHA256": "b3afd46bcbab3f7ba588df3e834642a024ae94e18e2fc74d5fbfa770d0085dd5",
+      "basePositions": "d8110e2b9b8d79f6d6391ea320a7fc899a529521ebec3de711291062eb193aaa",
+      "verticesOver1mm": 898,
+      "maximumMm": 5.189,
+      "minNormalDot": 0.8217,
+      "reversals": 0
+    },
+    {
+      "lod": "low",
+      "triangles": 15784,
+      "positionSHA256": "a93406befd1171083191af3028ea52d3dc68cb451f40681aa7fd1ed7b71f1ddd",
+      "basePositions": "3b4ee63ec0232f06357cdab7bac45b6308eac12bf1a080a9afd3b657e43eebc1",
+      "verticesOver1mm": 857,
+      "maximumMm": 5.189,
+      "minNormalDot": 0.8217,
+      "reversals": 0
+    }
+  ],
+  "headSHA256": "41c67482e522990fe93a2deb67acfef864228aed46e5790e1a1e24fc0ec7c69d",
+  "guideOffsetsMm": [
+    [
+      -0.68,
+      -3.87,
+      3.62
+    ],
+    [
+      -0.68,
+      -6.63,
+      4.61
+    ],
+    [
+      -0.68,
+      -7.02,
+      3.2
+    ],
+    [
+      2.04,
+      6.48,
+      0.88
+    ],
+    [
+      -1.16,
+      5.06,
+      2.4
+    ],
+    [
+      -2.11,
+      4.64,
+      2.41
+    ],
+    [
+      1.97,
+      7.49,
+      2.31
+    ],
+    [
+      0.59,
+      8.02,
+      2.56
+    ],
+    [
+      1.27,
+      6.76,
+      0.82
+    ],
+    [
+      3.82,
+      6.24,
+      2.3
+    ],
+    [
+      5.2,
+      6.82,
+      2.99
+    ],
+    [
+      -2.22,
+      6.41,
+      2.99
+    ],
+    [
+      0.68,
+      -4.71,
+      2.66
+    ],
+    [
+      0.68,
+      -5.35,
+      4.68
+    ],
+    [
+      0.68,
+      -6.94,
+      4.28
+    ],
+    [
+      -1.41,
+      -7.82,
+      6.79
+    ],
+    [
+      1.41,
+      -7.44,
+      8.62
+    ],
+    [
+      1.41,
+      -14.4,
+      9.19
+    ],
+    [
+      1.41,
+      -11.16,
+      5.06
+    ],
+    [
+      1.72,
+      6.5,
+      1.06
+    ],
+    [
+      0.25,
+      5.58,
+      1.48
+    ],
+    [
+      -0.92,
+      5.74,
+      2.54
+    ],
+    [
+      -1.98,
+      4.78,
+      2.89
+    ],
+    [
+      4.76,
+      6.52,
+      2.85
+    ],
+    [
+      -0.41,
+      5.15,
+      1.12
+    ],
+    [
+      0.6,
+      7.55,
+      1.23
+    ],
+    [
+      -0.58,
+      5.6,
+      2.34
+    ],
+    [
+      -1.41,
+      -12.22,
+      4.39
+    ],
+    [
+      1.41,
+      -7.48,
+      8.06
+    ]
+  ],
+  "hairSHA256": "1e8e8decbd70554ff85d6d50ba7f4e50720376578ffd73c517b65271ceb99e9f"
+}

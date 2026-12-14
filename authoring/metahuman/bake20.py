@@ -9,8 +9,6 @@ from mathutils import Vector
 here=Path(__file__).resolve().parent
 game=here.parents[1]
 art=game/'src/assets'
-project=Path(sys.argv[sys.argv.index('--')+1])
-work=project/'Work'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 def soft(a,b,p):
     t=np.clip((p-a)/(b-a),0.,1.)
@@ -36,7 +34,7 @@ def emit(name,doc,bin):
     out=struct.pack('<4sIII4s',b'glTF',2,len(b)+len(bin)+28,len(b),b'JSON')+b+struct.pack('<I4s',len(bin),b'BIN\0')+bin
     (art/name).write_bytes(out)
     return sha(out)
-def data(index):
+def data(index,doc,binary):
     a=doc['accessors'][index];v=doc['bufferViews'][a['bufferView']]
     offset=v.get('byteOffset',0)+a.get('byteOffset',0)
     dtype={5126:'<f4',5125:'<u4',5123:'<u2'}[a['componentType']]
@@ -183,68 +181,71 @@ mat=np.array(json.loads((here/'head-space.json').read_text())).reshape(4,4)
 M=mat[:3,:3];move=mat[3,:3]*1000
 R=np.linalg.inv(M)
 def transform(x,m):return np.einsum('ij,jk->ik',x,m)
-sculpt=json.loads((project/'Review/Sculpt.json').read_text())
-assert sha((work/'studio20.xyz').read_bytes())==sculpt['surfaceSHA256']
-assert sha((project/'Rig'/sculpt['source']).read_bytes())==sculpt['sourceSHA256']
-ref=np.loadtxt(work/'studio20-rest.xyz');final=np.loadtxt(work/'studio20.xyz')
-faces=np.loadtxt(work/'rigRead/0.tri',dtype=np.int32)
-assert final.shape==ref.shape==(24049,3) and faces.shape==(48004,3)
-doc,binary=view(art/'hinako-head-v18.glb')
-proof=dict(character='MH_Hinako_Rig',version=20,method='MetaHuman LOD0 sculpt, barycentric retopology to two UV and skinning layouts',**sculpt,levels=[])
-for i,n in enumerate(doc['nodes']):
-    prim=doc['meshes'][n['mesh']]['primitives'][0]
-    a=prim['attributes'];pos=data(a['POSITION']);normal=data(a['NORMAL']);idx=data(prim['indices']).astype(int)
-    point=transform(pos.astype(float)*1000,M)+move
-    fit=doc['scenes'][0]['extras']['hinakoFit']
-    radius=max(fit['skinHeight'],fit['blendHeight'])
-    fade=soft(radius+.001,radius+.014,seam_distance(pos.astype(float),idx,fit['cutY']))
-    d,orig,endN,w,info=register(point,idx,ref,final,faces,n['extras']['hinakoSourceLOD'],fade)
-    new=pos+transform(d,R)*.001
-    # Preserve reflections across the seam and the untouched scalp.
-    light=norm(transform(normal,M))
-    adjusted=norm(light+(endN-orig))
-    amount=w[:,None]
-    adj=norm(adjusted+amount*.82*(endN-adjusted))
-    # Bound the tangent rotation through the return of the helix and nostrils.
-    facing=dots(light,adj)
-    use=soft(.25,.75,facing)
-    adj=norm(light+(adj-light)*use[:,None])
-    # Check the final quantized mesh, including tiny triangles turning back
-    # into the lip commissure. Both UV copies share the angle-weighted normal.
-    q,rev=np.unique(new.astype('<f4').astype(float),axis=0,return_inverse=True)
-    rev=rev.ravel()
-    geometric=angular(q,rev[idx])[rev]
-    authored=norm(transform(adj,R))
-    aligned=dots(geometric,authored)
-    blend=soft(.37,.03,aligned)*fade
-    normal[w>0]=norm(authored+(geometric-authored)*blend[:,None])[w>0]
-    pos[:]=new
-    assert np.all(np.isfinite(pos)) and np.all(np.isfinite(normal))
-    doc['accessors'][a['POSITION']].update(min=pos.min(axis=0).tolist(),max=pos.max(axis=0).tolist())
-    info['positionSHA256']=sha(pos.tobytes())
-    proof['levels'].append(info)
-    n['extras']['hinakoSurface']=dict(character=proof['character'],revision=20,sha256=proof['surfaceSHA256'],samples=info['exactSurfaceSamples'],positions=info['positionSHA256'])
-    n['name']='Hinako_MetaHuman_Head_'+info['lod'].title()
-doc['extras']['portrait20']=proof
-proof['headSHA256']=emit('hinako-head-v20.glb',doc,binary)
-hair,payload=view(art/'hinako-bob-v18.glb')
-wig=hair['extras']['hinakoPreparedWig']
-wig['headSHA256']=proof['headSHA256']
-guides=wig['guides']
-ends=[]
-for i,f in enumerate(guides['fringe'][:guides['undercoat']]):
-    points=np.array(f[1:]).reshape(-1,3)*1000./guides['scale']
-    x,y,z=points[-1]
-    if abs(x)>65 or y<790 or z<88:continue
-    t=np.linspace(0,1,len(points))
-    tip=soft(.34,1.,t)
-    depth=(3.+1.7*np.cos(x*.18))*(.79 if abs(x)>38 else 1.)
-    points[:,1]-=depth*tip
-    points[:,0]-=(2.05*np.sin(t*np.pi)+1.3*tip)*soft(51,9,abs(x))
-    points[:,2]+=(.9+np.sin(t*3.5))*tip
-    f[1:]=np.rint(points.ravel()*guides['scale']/1000.).astype(int).tolist()
-    ends.append(round(float(depth),2))
-wig['portrait20']=dict(guides=len(ends),tipExtensionCanonicalMm=ends)
-proof['hairSHA256']=emit('hinako-bob-v20.glb',hair,payload)
-proof['fringe']=wig['portrait20']
-(game/'validation-v20/surface.json').write_text(json.dumps(proof,indent=2)+'\n')
+if __name__=='__main__':
+    project=Path(sys.argv[sys.argv.index('--')+1])
+    work=project/'Work'
+    sculpt=json.loads((project/'Review/Sculpt.json').read_text())
+    assert sha((work/'studio20.xyz').read_bytes())==sculpt['surfaceSHA256']
+    assert sha((project/'Rig'/sculpt['source']).read_bytes())==sculpt['sourceSHA256']
+    ref=np.loadtxt(work/'studio20-rest.xyz');final=np.loadtxt(work/'studio20.xyz')
+    faces=np.loadtxt(work/'rigRead/0.tri',dtype=np.int32)
+    assert final.shape==ref.shape==(24049,3) and faces.shape==(48004,3)
+    doc,binary=view(art/'hinako-head-v18.glb')
+    proof=dict(character='MH_Hinako_Rig',version=20,method='MetaHuman LOD0 sculpt, barycentric retopology to two UV and skinning layouts',**sculpt,levels=[])
+    for i,n in enumerate(doc['nodes']):
+        prim=doc['meshes'][n['mesh']]['primitives'][0]
+        a=prim['attributes'];pos=data(a['POSITION'],doc,binary);normal=data(a['NORMAL'],doc,binary);idx=data(prim['indices'],doc,binary).astype(int)
+        point=transform(pos.astype(float)*1000,M)+move
+        fit=doc['scenes'][0]['extras']['hinakoFit']
+        radius=max(fit['skinHeight'],fit['blendHeight'])
+        fade=soft(radius+.001,radius+.014,seam_distance(pos.astype(float),idx,fit['cutY']))
+        d,orig,endN,w,info=register(point,idx,ref,final,faces,n['extras']['hinakoSourceLOD'],fade)
+        new=pos+transform(d,R)*.001
+        # Preserve reflections across the seam and the untouched scalp.
+        light=norm(transform(normal,M))
+        adjusted=norm(light+(endN-orig))
+        amount=w[:,None]
+        adj=norm(adjusted+amount*.82*(endN-adjusted))
+        # Bound the tangent rotation through the return of the helix and nostrils.
+        facing=dots(light,adj)
+        use=soft(.25,.75,facing)
+        adj=norm(light+(adj-light)*use[:,None])
+        # Check the final quantized mesh, including tiny triangles turning back
+        # into the lip commissure. Both UV copies share the angle-weighted normal.
+        q,rev=np.unique(new.astype('<f4').astype(float),axis=0,return_inverse=True)
+        rev=rev.ravel()
+        geometric=angular(q,rev[idx])[rev]
+        authored=norm(transform(adj,R))
+        aligned=dots(geometric,authored)
+        blend=soft(.37,.03,aligned)*fade
+        normal[w>0]=norm(authored+(geometric-authored)*blend[:,None])[w>0]
+        pos[:]=new
+        assert np.all(np.isfinite(pos)) and np.all(np.isfinite(normal))
+        doc['accessors'][a['POSITION']].update(min=pos.min(axis=0).tolist(),max=pos.max(axis=0).tolist())
+        info['positionSHA256']=sha(pos.tobytes())
+        proof['levels'].append(info)
+        n['extras']['hinakoSurface']=dict(character=proof['character'],revision=20,sha256=proof['surfaceSHA256'],samples=info['exactSurfaceSamples'],positions=info['positionSHA256'])
+        n['name']='Hinako_MetaHuman_Head_'+info['lod'].title()
+    doc['extras']['portrait20']=proof
+    proof['headSHA256']=emit('hinako-head-v20.glb',doc,binary)
+    hair,payload=view(art/'hinako-bob-v18.glb')
+    wig=hair['extras']['hinakoPreparedWig']
+    wig['headSHA256']=proof['headSHA256']
+    guides=wig['guides']
+    ends=[]
+    for i,f in enumerate(guides['fringe'][:guides['undercoat']]):
+        points=np.array(f[1:]).reshape(-1,3)*1000./guides['scale']
+        x,y,z=points[-1]
+        if abs(x)>65 or y<790 or z<88:continue
+        t=np.linspace(0,1,len(points))
+        tip=soft(.34,1.,t)
+        depth=(3.+1.7*np.cos(x*.18))*(.79 if abs(x)>38 else 1.)
+        points[:,1]-=depth*tip
+        points[:,0]-=(2.05*np.sin(t*np.pi)+1.3*tip)*soft(51,9,abs(x))
+        points[:,2]+=(.9+np.sin(t*3.5))*tip
+        f[1:]=np.rint(points.ravel()*guides['scale']/1000.).astype(int).tolist()
+        ends.append(round(float(depth),2))
+    wig['portrait20']=dict(guides=len(ends),tipExtensionCanonicalMm=ends)
+    proof['hairSHA256']=emit('hinako-bob-v20.glb',hair,payload)
+    proof['fringe']=wig['portrait20']
+    (game/'validation-v20/surface.json').write_text(json.dumps(proof,indent=2)+'\n')

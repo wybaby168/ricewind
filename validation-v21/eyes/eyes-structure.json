@@ -1,0 +1,513 @@
+{
+  "version": 21,
+  "passed": true,
+  "headAssetHash": "41c67482e522990fe93a2deb67acfef864228aed46e5790e1a1e24fc0ec7c69d",
+  "hairAssetHash": "1e8e8decbd70554ff85d6d50ba7f4e50720376578ffd73c517b65271ceb99e9f",
+  "sourceHashes": {
+    "eye-parts.js": "c26c6bf30fe490ea827a2cac418c53999d3cca8f6443d19267a80e0605d771cf",
+    "facial-rig.js": "e60d7cefc91d842cb3e5f95da59532d6b09145366d2b9669cfb932d2a5ab5012",
+    "facial-landmarks.js": "4bb22994d906d4d99e1fd578ed67fb20dafd84a87f5e5c052068b094d30ee703"
+  },
+  "checks": [
+    {
+      "name": "two independent ocular pivots with four real parts each",
+      "passed": true
+    },
+    {
+      "name": "each eye owns distinct geometry buffers",
+      "passed": true
+    },
+    {
+      "name": "eye materials never read the skin atlas",
+      "passed": true
+    },
+    {
+      "name": "high negativeX globe is a closed mesh",
+      "passed": true,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "collapsed": 0
+    },
+    {
+      "name": "high negativeX includes full posterior globe",
+      "passed": true,
+      "minZ": -0.01954999938607216,
+      "depthWidth": 0.9637304200109582
+    },
+    {
+      "name": "high negativeX parts stay within the eyelid clearance envelope",
+      "passed": true,
+      "invalid": 0,
+      "maximumRadius": 0.019737999886274338,
+      "envelope": 0.019770000000000003
+    },
+    {
+      "name": "high positiveX globe is a closed mesh",
+      "passed": true,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "collapsed": 0
+    },
+    {
+      "name": "high positiveX includes full posterior globe",
+      "passed": true,
+      "minZ": -0.01954999938607216,
+      "depthWidth": 0.9637304200109582
+    },
+    {
+      "name": "high positiveX parts stay within the eyelid clearance envelope",
+      "passed": true,
+      "invalid": 0,
+      "maximumRadius": 0.019737999886274338,
+      "envelope": 0.019770000000000003
+    },
+    {
+      "name": "low negativeX globe is a closed mesh",
+      "passed": true,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "collapsed": 0
+    },
+    {
+      "name": "low negativeX includes full posterior globe",
+      "passed": true,
+      "minZ": -0.01954999938607216,
+      "depthWidth": 0.9710323340164893
+    },
+    {
+      "name": "low negativeX parts stay within the eyelid clearance envelope",
+      "passed": true,
+      "invalid": 0,
+      "maximumRadius": 0.019737999886274338,
+      "envelope": 0.019770000000000003
+    },
+    {
+      "name": "low positiveX globe is a closed mesh",
+      "passed": true,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "collapsed": 0
+    },
+    {
+      "name": "low positiveX includes full posterior globe",
+      "passed": true,
+      "minZ": -0.01954999938607216,
+      "depthWidth": 0.9710323340164893
+    },
+    {
+      "name": "low positiveX parts stay within the eyelid clearance envelope",
+      "passed": true,
+      "invalid": 0,
+      "maximumRadius": 0.019737999886274338,
+      "envelope": 0.019770000000000003
+    },
+    {
+      "name": "far geometry budget drops while retaining all ocular parts",
+      "passed": true,
+      "highTriangles": 9184,
+      "lowTriangles": 2208
+    },
+    {
+      "name": "gaze rotates both whole assemblies conjugately",
+      "passed": true
+    },
+    {
+      "name": "gaze does not deform or shear eyeball vertex buffers",
+      "passed": true
+    },
+    {
+      "name": "neutral cheeks and jaw retain authored smooth normals",
+      "passed": true,
+      "neutralJawNormalChange": 1.862645149230957e-9
+    },
+    {
+      "name": "articulated jaw preserves normal continuity across UV seams",
+      "passed": true,
+      "groupsTested": 1842,
+      "maximumUVSeamNormalDegrees": 0.0000017075472925031877
+    },
+    {
+      "name": "near/far switching keeps independent eyes and articulated lids",
+      "passed": true,
+      "levels": [
+        {
+          "lod": "high",
+          "visible": true,
+          "eyeLod": "high",
+          "skinLids": 1491
+        },
+        {
+          "lod": "low",
+          "visible": true,
+          "eyeLod": "low",
+          "skinLids": 1491
+        },
+        {
+          "lod": "high",
+          "visible": true,
+          "eyeLod": "high",
+          "skinLids": 1491
+        }
+      ]
+    }
+  ],
+  "eyes": {
+    "version": 18,
+    "gaze": [
+      0,
+      0
+    ],
+    "method": "Closed independent globe, refracted iris profile, entrance pupil and corneal cap; rigid ocular pivots",
+    "eyeCount": 2,
+    "completeGlobes": 2,
+    "sourceFaceTextureUsed": false,
+    "triangles": 9184,
+    "drawCalls": 8,
+    "eyes": [
+      {
+        "name": "negativeX",
+        "centre": [
+          -0.0339,
+          0.80422,
+          0.079390874
+        ],
+        "radius": 0.01955,
+        "irisRadius": 0.00753,
+        "pupilRadius": 0.00295,
+        "globeVertices": 1122,
+        "globeTriangles": 2240,
+        "parts": [
+          {
+            "name": "完整眼球",
+            "vertices": 1122,
+            "triangles": 2240
+          },
+          {
+            "name": "虹膜",
+            "vertices": 627,
+            "triangles": 1120
+          },
+          {
+            "name": "瞳孔",
+            "vertices": 169,
+            "triangles": 280
+          },
+          {
+            "name": "角膜",
+            "vertices": 505,
+            "triangles": 952
+          }
+        ],
+        "closedGlobe": true,
+        "faceAtlasUsed": false
+      },
+      {
+        "name": "positiveX",
+        "centre": [
+          0.0342,
+          0.80542,
+          0.079165064
+        ],
+        "radius": 0.01955,
+        "irisRadius": 0.00753,
+        "pupilRadius": 0.00295,
+        "globeVertices": 1122,
+        "globeTriangles": 2240,
+        "parts": [
+          {
+            "name": "完整眼球",
+            "vertices": 1122,
+            "triangles": 2240
+          },
+          {
+            "name": "虹膜",
+            "vertices": 627,
+            "triangles": 1120
+          },
+          {
+            "name": "瞳孔",
+            "vertices": 169,
+            "triangles": 280
+          },
+          {
+            "name": "角膜",
+            "vertices": 505,
+            "triangles": 952
+          }
+        ],
+        "closedGlobe": true,
+        "faceAtlasUsed": false
+      }
+    ],
+    "vergence": 0,
+    "activeLod": "high"
+  },
+  "face": {
+    "version": 21,
+    "method": "Independent eyes, upper and lower lips, cheeks, brows and articulated tongue",
+    "eyeCount": 2,
+    "completeIndependentEyes": true,
+    "articulatedLids": 4,
+    "teethSource": "Meshy mouth-interior asset",
+    "sourceFaceTextureUsedByEyes": false,
+    "overlaidSkinPatches": 0,
+    "skullPreserved": true,
+    "blink": 1,
+    "mouthOpen": 0,
+    "gaze": [
+      0,
+      0
+    ],
+    "quality": "high",
+    "poseUpdates": 12,
+    "geometryUpdates": 12,
+    "cutEyeTriangles": 6968,
+    "cutLipTriangles": 264,
+    "triangles": 28467,
+    "drawCalls": 11,
+    "visible": true,
+    "levels": [
+      {
+        "lod": "high",
+        "cutEyeTriangles": 3484,
+        "cutLipTriangles": 132,
+        "lidVertices": 1491,
+        "jawVertices": 2957,
+        "neutralLidFitMax": 0.0028631959565835613,
+        "geometryUpdates": 7,
+        "stitchedTriangles": 264,
+        "innerLipTriangles": 448,
+        "lidReturnTriangles": 742,
+        "expressionVertices": 779,
+        "breathVertices": 674
+      },
+      {
+        "lod": "low",
+        "cutEyeTriangles": 3484,
+        "cutLipTriangles": 132,
+        "lidVertices": 1491,
+        "jawVertices": 2957,
+        "neutralLidFitMax": 0.0028631959565835613,
+        "geometryUpdates": 5,
+        "stitchedTriangles": 264,
+        "innerLipTriangles": 448,
+        "lidReturnTriangles": 742,
+        "expressionVertices": 672,
+        "breathVertices": 674
+      }
+    ],
+    "eyes": {
+      "version": 18,
+      "gaze": [
+        0,
+        0
+      ],
+      "method": "Closed independent globe, refracted iris profile, entrance pupil and corneal cap; rigid ocular pivots",
+      "eyeCount": 2,
+      "completeGlobes": 2,
+      "sourceFaceTextureUsed": false,
+      "triangles": 9184,
+      "drawCalls": 8,
+      "eyes": [
+        {
+          "name": "negativeX",
+          "centre": [
+            -0.0339,
+            0.80422,
+            0.079390874
+          ],
+          "radius": 0.01955,
+          "irisRadius": 0.00753,
+          "pupilRadius": 0.00295,
+          "globeVertices": 1122,
+          "globeTriangles": 2240,
+          "parts": [
+            {
+              "name": "完整眼球",
+              "vertices": 1122,
+              "triangles": 2240
+            },
+            {
+              "name": "虹膜",
+              "vertices": 627,
+              "triangles": 1120
+            },
+            {
+              "name": "瞳孔",
+              "vertices": 169,
+              "triangles": 280
+            },
+            {
+              "name": "角膜",
+              "vertices": 505,
+              "triangles": 952
+            }
+          ],
+          "closedGlobe": true,
+          "faceAtlasUsed": false
+        },
+        {
+          "name": "positiveX",
+          "centre": [
+            0.0342,
+            0.80542,
+            0.079165064
+          ],
+          "radius": 0.01955,
+          "irisRadius": 0.00753,
+          "pupilRadius": 0.00295,
+          "globeVertices": 1122,
+          "globeTriangles": 2240,
+          "parts": [
+            {
+              "name": "完整眼球",
+              "vertices": 1122,
+              "triangles": 2240
+            },
+            {
+              "name": "虹膜",
+              "vertices": 627,
+              "triangles": 1120
+            },
+            {
+              "name": "瞳孔",
+              "vertices": 169,
+              "triangles": 280
+            },
+            {
+              "name": "角膜",
+              "vertices": 505,
+              "triangles": 952
+            }
+          ],
+          "closedGlobe": true,
+          "faceAtlasUsed": false
+        }
+      ],
+      "vergence": 0,
+      "activeLod": "high"
+    },
+    "dna": {
+      "backend": "OpenRigLogic",
+      "version": "13.2.9",
+      "solves": 12,
+      "lod": 0,
+      "creator": true,
+      "cheekL": 0,
+      "cheekR": 0,
+      "nostril": 0,
+      "round": 0,
+      "nativeMuscles": [
+        "brow",
+        "cheek",
+        "breath"
+      ]
+    },
+    "surface": {
+      "character": "MH_Hinako_Rig",
+      "revision": 21,
+      "sha256": "74bb7592422c55bb3fa7cbcd1ec77ae0ef84793a9d50bd8f323e8e4fc17bf18f",
+      "high": 1116,
+      "low": 1060,
+      "positions": [
+        "b3afd46bcbab3f7ba588df3e834642a024ae94e18e2fc74d5fbfa770d0085dd5",
+        "a93406befd1171083191af3028ea52d3dc68cb451f40681aa7fd1ed7b71f1ddd"
+      ]
+    },
+    "jawPivot": [
+      0,
+      0.74605,
+      0.025
+    ],
+    "upperLashes": 100,
+    "lowerLashes": 29,
+    "lidMarginTriangles": 6603,
+    "teeth": true,
+    "tongue": true,
+    "oral": {
+      "version": 16,
+      "source": "Meshy dental arches, articulated tongue and fitted inner lip margins",
+      "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+      "fit": {
+        "sourceAnchor": [
+          0,
+          0.733,
+          0.10106283
+        ],
+        "targetAnchor": [
+          0.0005199999999999996,
+          0.7362926,
+          0.10476118000000001
+        ],
+        "scale": [
+          0.8941935483870967,
+          0.8,
+          0.9
+        ],
+        "legacyChinDeformationApplied": false
+      },
+      "upperTriangles": 5601,
+      "lowerTriangles": 7079,
+      "triangles": 12680,
+      "liningTriangles": 684,
+      "nativeUV": true,
+      "nativeCurvedArches": true,
+      "tongue": true,
+      "tongueInLowerMesh": true,
+      "drawCalls": 2,
+      "upperDrawCalls": 1,
+      "lowerDrawCalls": 1,
+      "jawPivot": [
+        0,
+        0.74605,
+        0.025
+      ],
+      "maximumJawAngle": 0.078,
+      "open": 0,
+      "updates": 6,
+      "tongueLift": 0,
+      "tongueVertices": 662,
+      "neutralUpperBounds": {
+        "min": [
+          -0.03448000177741051,
+          0.7212926149368286,
+          0.03856118023395538
+        ],
+        "max": [
+          0.03551999852061272,
+          0.7533279061317444,
+          0.10556118190288544
+        ]
+      },
+      "neutralLowerBounds": {
+        "min": [
+          -0.02585870772600174,
+          0.7156479358673096,
+          0.04926063120365143
+        ],
+        "max": [
+          0.026898708194494247,
+          0.7359532117843628,
+          0.0970546305179596
+        ]
+      },
+      "visualAcceptance": false
+    },
+    "nativeLidVertices": 1491,
+    "nativeJawVertices": 2957,
+    "gazeFocus": {
+      "weight": 0,
+      "inverseDepth": 0,
+      "vergence": 0
+    },
+    "activeLod": "high",
+    "tongueDrive": 0.41999998688697815,
+    "tongueLift": 0,
+    "purse": 0,
+    "smile": 0,
+    "brow": 0
+  },
+  "limits": [
+    "Geometry and rig structure checks do not establish attractive appearance or complete eyelid occlusion. Those require the separately exported final head, eye and blink review."
+  ]
+}
