@@ -58,12 +58,12 @@
   "maxWindMetres": 0.03,
   "protectedVertexCount": 36415,
   "windObservations": 972,
-  "cpuElapsedMs": 12513.497583,
+  "cpuElapsedMs": 9606.456708,
   "metrics": {
     "method": "bounded CPU garment and hair deformation with measured head clearance",
-    "vertices": 88938,
-    "activeVertices": 34344,
-    "hairVertices": 25473,
+    "vertices": 89158,
+    "activeVertices": 34369,
+    "hairVertices": 25496,
     "skirtVertices": 6650,
     "collarVertices": 614,
     "protectedFaceVertices": 36415,
@@ -75,7 +75,7 @@
     "normalUpdates": 222,
     "updatedRecords": 5,
     "skippedHiddenRecords": 6,
-    "visibleActiveVertices": 29901,
+    "visibleActiveVertices": 29894,
     "reactivatedRecords": 0,
     "hairClearanceClamps": 0,
     "maxWindMetres": 0.03,
@@ -124,7 +124,7 @@
   },
   "sourceSHA256": {
     "src/secondary-motion.js": "a8f2dad2dd04248d689d7e1267dcaf30fac3574a64793a78a660f260ac9db237",
-    "src/meshy-character.js": "79761cc75bdfc5638a82a0e14460003d01f40f5b481456925e0ab825667468c7",
+    "src/meshy-character.js": "45ffa87fdaa894fd4eeb5159408ed9743685ca50b9f7f34e4883b466552bceaa",
     "src/assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd"
   },
   "pass": true

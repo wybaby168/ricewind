@@ -1,12 +1,12 @@
 {
   "version": 14,
   "sourceHead": "src/assets/hinako-head-v18.glb",
-  "headSHA256": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
+  "headSHA256": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
   "sourceWig": "src/assets/hinako-bob-v13.glb",
   "sourceWigSHA256": "50be6c6c38b830af8316f0fae3d6112f8d520cfbfd091a645a21c1ebc93bc739",
   "file": "src/assets/hinako-bob-v18.glb",
-  "bytes": 3218912,
-  "sha256": "d20f6ac2aafb18125a76d059d2a698b37f315cb634afec1f6ef7e03757fcc4a1",
+  "bytes": 3240292,
+  "sha256": "08e814e6c080ebda2880dfc79e2e566f650e94e13b2eae41475a450a0d4eb638",
   "parts": [
     {
       "name": "Hair_high_fringe",
@@ -33,8 +33,8 @@
       "name": "Hair_high_rear",
       "lod": "high",
       "part": "rear",
-      "vertices": 5460,
-      "triangles": 6422
+      "vertices": 5605,
+      "triangles": 6646
     },
     {
       "name": "Hair_high_roots",
@@ -68,8 +68,8 @@
       "name": "Hair_low_rear",
       "lod": "low",
       "part": "rear",
-      "vertices": 1092,
-      "triangles": 1430
+      "vertices": 1167,
+      "triangles": 1542
     },
     {
       "name": "Hair_low_roots",
@@ -84,26 +84,26 @@
     {
       "lod": "high",
       "module": "fringe",
-      "rest": 0.0013576274594941963,
-      "wind": 0.000997282719164886
+      "rest": 0.002729796314799065,
+      "wind": 0.0024983375529533496
     },
     {
       "lod": "high",
       "module": "side-left",
       "rest": 0.007013665984160058,
-      "wind": 0.0020757276930390006
+      "wind": 0.0035485235134165728
     },
     {
       "lod": "high",
       "module": "side-right",
-      "rest": 0.004479257484875073,
+      "rest": 0.005242692982154772,
       "wind": 0.0012322582540389747
     },
     {
       "lod": "high",
       "module": "rear",
-      "rest": 0.014384175835743149,
-      "wind": 0.008628101063076266
+      "rest": 0.01083873353354147,
+      "wind": 0.004638733355472593
     },
     {
       "lod": "high",
@@ -114,26 +114,26 @@
     {
       "lod": "low",
       "module": "fringe",
-      "rest": 0.0012919913713936905,
-      "wind": 0.000813760081504027
+      "rest": 0.002875009152889841,
+      "wind": 0.002405996384882026
     },
     {
       "lod": "low",
       "module": "side-left",
       "rest": 0.006930817131544744,
-      "wind": 0.0019155801153282748
+      "wind": 0.0036793435090964853
     },
     {
       "lod": "low",
       "module": "side-right",
-      "rest": 0.004282046035101383,
-      "wind": 0.0014629034979098728
+      "rest": 0.005723764351113021,
+      "wind": 0.0014769850992693298
     },
     {
       "lod": "low",
       "module": "rear",
-      "rest": 0.014394433970454729,
-      "wind": 0.008783092032103484
+      "rest": 0.011317638217924543,
+      "wind": 0.005117638039855666
     },
     {
       "lod": "low",
@@ -151,12 +151,12 @@
     "levels": [
       {
         "lod": "high",
-        "hairTriangles": 32858,
-        "totalWithClasp": 33498
+        "hairTriangles": 33082,
+        "totalWithClasp": 33610
       },
       {
         "lod": "low",
-        "hairTriangles": 7403,
+        "hairTriangles": 7515,
         "totalWithClasp": 8043
       }
     ],
@@ -169,7 +169,7 @@
       "roots"
     ],
     "colliderTriangles": 31568,
-    "clearanceCanonical": 0.0012919913713936905,
+    "clearanceCanonical": 0.0015644117588492715,
     "fit": {
       "matrix": [
         1,
@@ -207,18 +207,18 @@
     "runtimeCollisionQueries": 0,
     "clasp": {
       "material": "阳菜子 · 象牙白珐琅",
-      "triangles": 640,
+      "triangles": 528,
       "sharedBetweenLevels": true
     },
     "finishedLevels": [
       {
         "lod": "high",
-        "hairTriangles": 32858,
-        "totalWithClasp": 33498
+        "hairTriangles": 33082,
+        "totalWithClasp": 33610
       },
       {
         "lod": "low",
-        "hairTriangles": 7403,
+        "hairTriangles": 7515,
         "totalWithClasp": 8043
       }
     ],
@@ -241,7 +241,7 @@
       ],
       "blenderGuides": 73
     },
-    "minimumWindClearance": 0.000813760081504027
+    "minimumWindClearance": 0.0012322582540389747
   },
   "preprocessed": true,
   "runtimeCollisionQueries": 0,

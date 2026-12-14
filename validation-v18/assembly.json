@@ -124,8 +124,8 @@
     {
       "name": "wind moves independent strand tips within a bounded range",
       "passed": true,
-      "tipChange": 0.005884570026959919,
-      "maximumHairChange": 0.005884570026959919,
+      "tipChange": 0.005886715807030906,
+      "maximumHairChange": 0.005886715807030906,
       "worldMotion": {
         "hair": 0.007627218622847414,
         "skirt": 0.03,

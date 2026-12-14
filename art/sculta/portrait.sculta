@@ -1,0 +1,17 @@
+# Hinako. Vertical stations in mm in the skinned head's reference frame.
+# Local X across the face, Y signed projection, Z height. The anterior
+# halves are additive sculpt forms. Posterior halves close the solids.
+units("mm")
+def ring(x,r,h,k=0) = [(x+r*cos(2*pi*i/48),h*sin(2*pi*i/48)*(1-k*pow(cos(2*pi*i/48),2))) for i in range(48)]
+
+# Broad radix flowing into the bridge, lobule, then the columella.
+bridge = loft([(744,ring(0,9,.001)), (748,ring(0,12,.27)), (752,ring(0,15,2.88,.39)), (756,ring(0,17,6.48,.63)), (759,ring(0,18,7.08,.57)), (762,ring(0,17,5.37,.43)), (766,ring(0,16.8,3.90,.42)), (770,ring(0,16.5,3.18,.41)), (774,ring(0,16,4.02,.40)), (779,ring(0,16,5.63,.42)), (784,ring(0,15.8,5.98,.37)), (789,ring(0,16,5.37,.38)), (794,ring(0,16.5,4.80,.32)), (799,ring(0,16,3.43,.32)), (804,ring(0,15,2.84,.31)), (810,ring(0,15.5,1.35,.36)), (816,ring(0,17,.44,.41)), (823,ring(0,18,.001))],segs=48)
+  | smooth(angle=52) | mat("warm porcelain",color=(.91,.73,.66),roughness=.52)
+
+# Move the high point of the cheek towards the outer corner of the eye.
+malar = loft([(733,ring(40,13,.001)), (740,ring(39,19,.16,.38)), (749,ring(37,23,.50,.50)), (758,ring(36,26,.98,.51)), (766,ring(36,25,1.36,.45)), (772,ring(35,24,1.03,.54)), (777,ring(34,21,.39,.41)), (781,ring(33,19,.001))],segs=48)
+  | smooth(angle=54) | mat("peach",color=(.91,.68,.61),roughness=.55)
+
+# Soft lower-lid roll, ending before the canthi and tear margin.
+lid = loft([(784.5,ring(32,9,.001)), (787.6,ring(32,11,.065)), (790,ring(32,12.6,.18,.13)), (792,ring(33,13.4,.228,.18)), (793.5,ring(34,12.8,.145,.25)), (795,ring(35,11,.001))],segs=48)
+  | smooth(angle=52) | mat("lid",color=(.86,.60,.57),roughness=.41)

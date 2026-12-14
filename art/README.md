@@ -1,6 +1,10 @@
-# 阳菜子 V18.3 · 下颌、脸颊与耳廓
+# 阳菜子 V18.4 · 鼻部侧影、眼周与短发
 
 [Blender 工程](hinako-v18.blend)　·　[发束引导线](hinako-v18-guides.blend)　·　[18 部件静态 GLB](hinako-head-modules-v18.glb)　·　[装配清单](hinako-head-modules-v18.json)　·　[设定与提示词](hinako-v18-design.md)
+
+[![设定、V18.3 和 V18.4](hinako-v18-sculta.jpg)](../validation-v18/review.html#sculta)
+
+[Sculta 源文件和重建方法](sculta/README.md)包含九个实体。集合 02 中第 22 至 24 个形态键分别负责鼻部、颧部与下睑。眼睛在局部空间建模，再按左右眼眶分别装配。发夹固定在头骨，后颈内层和外发束共用材质。
 
 [![头颈、脸部、耳廓、短发四组参考曲面](hinako-v18-parts.png)](hinako-v18-meshy.json)
 

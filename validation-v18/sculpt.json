@@ -1,7 +1,7 @@
 {
   "blender": "5.2.1 LTS",
   "base": "daf4cd4f72ba7a540e480f91939f0fac937c981634e6eb7456c91e6679f1e091",
-  "output": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
+  "output": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
   "lod": [
     {
       "mesh": "Hinako_Head_High_Geometry",
@@ -28,7 +28,10 @@
         "18  Meshy - chin and mandibular arch",
         "19  Meshy 4K - malar and nasal planes",
         "20  Meshy 4K - helix and concha",
-        "21  Submental arc and buccal volume"
+        "21  Submental arc and buccal volume",
+        "22  Sculta nasal dorsum and tip",
+        "23  Sculta malar plane",
+        "24  Sculta lower tarsal roll"
       ],
       "moved": 10929,
       "maxDelta": 0.010838158935482674,
@@ -46,8 +49,8 @@
       "portraitNormals": {
         "welded": 15830,
         "rebuilt": 9633,
-        "oldP95": 53.37275898889417,
-        "newP95": 22.209172221777038
+        "oldP95": 52.74651591769652,
+        "newP95": 22.527480231565868
       },
       "meshy": {
         "18  Meshy - chin and mandibular arch": {
@@ -65,6 +68,18 @@
         "21  Submental arc and buccal volume": {
           "vertices": 1020,
           "peakMM": 2.364635467529297
+        },
+        "22  Sculta nasal dorsum and tip": {
+          "vertices": 1260,
+          "peakMM": 6.597504019737244
+        },
+        "23  Sculta malar plane": {
+          "vertices": 1005,
+          "peakMM": 1.2419596314430237
+        },
+        "24  Sculta lower tarsal roll": {
+          "vertices": 208,
+          "peakMM": 0.20463764667510986
         }
       }
     },
@@ -93,7 +108,10 @@
         "18  Meshy - chin and mandibular arch",
         "19  Meshy 4K - malar and nasal planes",
         "20  Meshy 4K - helix and concha",
-        "21  Submental arc and buccal volume"
+        "21  Submental arc and buccal volume",
+        "22  Sculta nasal dorsum and tip",
+        "23  Sculta malar plane",
+        "24  Sculta lower tarsal roll"
       ],
       "moved": 6854,
       "maxDelta": 0.010838158935482674,
@@ -111,8 +129,8 @@
       "portraitNormals": {
         "welded": 7938,
         "rebuilt": 5651,
-        "oldP95": 56.69121760835173,
-        "newP95": 25.408282625442194
+        "oldP95": 55.76901455588711,
+        "newP95": 25.659696234488774
       },
       "meshy": {
         "18  Meshy - chin and mandibular arch": {
@@ -130,6 +148,18 @@
         "21  Submental arc and buccal volume": {
           "vertices": 1020,
           "peakMM": 2.364635467529297
+        },
+        "22  Sculta nasal dorsum and tip": {
+          "vertices": 1260,
+          "peakMM": 6.597504019737244
+        },
+        "23  Sculta malar plane": {
+          "vertices": 1005,
+          "peakMM": 1.2419596314430237
+        },
+        "24  Sculta lower tarsal roll": {
+          "vertices": 208,
+          "peakMM": 0.20463764667510986
         }
       }
     }
@@ -141,7 +171,7 @@
     ],
     "texels": 331631,
     "method": "UV projection onto evaluated high-LOD triangles. Common scalp, neck, PBR maps and facial UVs across LODs.",
-    "albedoSHA256": "b8744cdebc128f3d69d6b29f2d9eaae027d2b16edf361000dfc10604cbef7a3f",
+    "albedoSHA256": "d8795c444608cfb8c018d2d5ff1d60f83f2f3a32f4adac2d9c1ad1b717807487",
     "referenceSHA256": "51eec5e7095329de7f30bf1cd93030f26dfdec6d5df871a06be1866911b35dee",
     "designSHA256": "fcf98aa9658706fce6d1bbafe982008b7123b4b685f3928111a3fed9c383d5d6",
     "visibility": {
@@ -152,12 +182,12 @@
         2048
       ],
       "vertices": 12982,
-      "texels": 880640,
+      "texels": 883424,
       "range": [
         0.2199999988079071,
         1.0
       ],
-      "sha256": "1d97cc4faa4f44195dc5ed6f61d64e5b3aa12d292e49c080a27326484c49930c"
+      "sha256": "8c8976589189e82dfad2ba5d3c91aba546c949a7c145d4bd5c542b991560e40a"
     },
     "anatomySHA256": "ec496fe04190606dd632af2ad14cedef5b37ac40bc6584c838711beec1efcf36"
   }

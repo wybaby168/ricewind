@@ -1,0 +1,9 @@
+# Cut the ivory clasp in a tangent plane in millimetres. A continuous
+# through-slot, a broad heel and a narrow rounded nose. Bend after binding.
+units("mm")
+def point(t,x,r,h,k) = (x+r*cos(t),h*sin(t)*(1-k*cos(t))*(1+0.20*pow(cos(t),2)))
+outer = [point(2*pi*i/32,0,20.6,5.66,.39) for i in range(32)]
+inner = [point(-2*pi*i/24,2.6,12.1,2.22,.36) for i in range(24)]
+clasp = extrude2d(outer,-.78,.82,holes=[inner])
+  | bevel(top_rim,.48,segs=3) | bevel(bottom_rim,.036)
+  | smooth(angle=48) | mat("porcelain",color=(1,.955,.92),roughness=.23,metallic=.036)

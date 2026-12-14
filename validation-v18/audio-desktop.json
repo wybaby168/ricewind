@@ -41,15 +41,15 @@
     }
   ],
   "errors": [],
-  "version": "18.3.0",
+  "version": "18.4.0",
   "profile": "desktop",
-  "script": "ricewind-534bcf3eb586.js",
+  "script": "ricewind-e70ded06bd96.js",
   "sampleRate": 48000,
   "clipSeconds": 3.04,
   "sections": {
     "intro": {
-      "frames": 107,
-      "duration": 2.016,
+      "frames": 119,
+      "duration": 2.048,
       "speed": [
         0,
         0
@@ -62,17 +62,17 @@
         12.76596,
         12.76596
       ],
-      "peak": 0.02226,
+      "peak": 0.02112,
       "rms": [
-        0.0046,
-        0.00659
+        0.00201,
+        0.00664
       ],
       "inhales": 0,
       "exhales": 0
     },
     "hello": {
-      "frames": 183,
-      "duration": 3.808,
+      "frames": 229,
+      "duration": 3.79733,
       "speed": [
         0,
         0
@@ -85,17 +85,17 @@
         12.76596,
         12.76596
       ],
-      "peak": 0.47467,
+      "peak": 0.47285,
       "rms": [
-        0.00193,
-        0.19729
+        0.0019,
+        0.18996
       ],
       "inhales": 0,
       "exhales": 0
     },
     "rest": {
-      "frames": 55,
-      "duration": 1.21067,
+      "frames": 73,
+      "duration": 1.19467,
       "speed": [
         0,
         0
@@ -108,115 +108,115 @@
         12.76596,
         12.76596
       ],
-      "peak": 0.02542,
+      "peak": 0.02555,
       "rms": [
-        0.00231,
-        0.00791
+        0.00223,
+        0.00759
       ],
       "inhales": 0,
       "exhales": 0
     },
     "ride": {
-      "frames": 395,
-      "duration": 7.584,
+      "frames": 449,
+      "duration": 7.472,
       "speed": [
-        0.00026,
-        4.28528
+        0.00025,
+        4.28647
       ],
       "effort": [
         0,
-        0.67189
+        0.67174
       ],
       "bpm": [
         12.76596,
-        27.21169
+        27.20834
       ],
-      "peak": 0.07232,
+      "peak": 0.08857,
       "rms": [
-        0.00493,
-        0.02078
+        0.00492,
+        0.02698
       ],
       "inhales": 3,
       "exhales": 3
     },
     "brake": {
-      "frames": 72,
-      "duration": 1.46667,
+      "frames": 88,
+      "duration": 1.44533,
       "speed": [
         0,
-        4.02765
+        4.0641
       ],
       "effort": [
-        0.44965,
-        0.66809
+        0.45453,
+        0.66984
       ],
       "bpm": [
-        22.43343,
-        27.12987
+        22.53827,
+        27.16746
       ],
-      "peak": 0.04813,
+      "peak": 0.02916,
       "rms": [
-        0.0048,
-        0.0168
+        0.00461,
+        0.00819
       ],
       "inhales": 1,
       "exhales": 1
     },
     "run": {
-      "frames": 397,
-      "duration": 7.26933,
-      "speed": [
-        0.13333,
-        3.05
-      ],
-      "effort": [
-        0.42353,
-        0.99986
-      ],
-      "bpm": [
-        21.87191,
-        34.2629
-      ],
-      "peak": 0.1274,
-      "rms": [
-        0.00297,
-        0.03687
-      ],
-      "inhales": 4,
-      "exhales": 4
-    },
-    "recover": {
-      "frames": 186,
-      "duration": 3.12,
+      "frames": 440,
+      "duration": 7.31733,
       "speed": [
         0,
         3.05
       ],
       "effort": [
-        0.38111,
+        0.4253,
         0.99986
       ],
       "bpm": [
-        20.95988,
-        34.26296
+        21.90995,
+        34.26304
       ],
-      "peak": 0.08386,
+      "peak": 0.13788,
       "rms": [
-        0.00172,
-        0.02804
+        0.00313,
+        0.04222
+      ],
+      "inhales": 4,
+      "exhales": 3
+    },
+    "recover": {
+      "frames": 187,
+      "duration": 3.104,
+      "speed": [
+        0,
+        2.86667
+      ],
+      "effort": [
+        0.38111,
+        0.99975
+      ],
+      "bpm": [
+        20.95988,
+        34.26068
+      ],
+      "peak": 0.12131,
+      "rms": [
+        0.00179,
+        0.03533
       ],
       "inhales": 1,
-      "exhales": 1
+      "exhales": 2
     }
   },
   "speech": [
     {
-      "when": 3.001333333333333,
+      "when": 2.8146666666666667,
       "offset": 0,
       "duration": 3.04,
       "label": "hello"
     }
   ],
-  "maxClockDifferenceMs": 16,
+  "maxClockDifferenceMs": 10.66667,
   "passed": true
 }

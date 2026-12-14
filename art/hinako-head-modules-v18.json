@@ -1,30 +1,30 @@
 {
   "version": 18,
   "file": "hinako-head-modules-v18.glb",
-  "sha256": "bac12472aff39949127864162230166f0b476231eaf7ccef400df4f3eceff11a",
-  "bytes": 9828344,
+  "sha256": "f626b35fa5fb1ab319eea434455d6a0317c7f2671f3a7eb2febf8e0c465a91bd",
+  "bytes": 9675220,
   "kind": "Static editable authoring/inspection GLB",
   "animatedReplacement": false,
   "coordinateSystem": "Right-handed, Y up, +Z forward, metres. Origin and orientation use the production head bone at neutral evaluation.",
   "sourceHashes": {
-    "src/assets/hinako-head-v18.glb": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
-    "src/assets/hinako-bob-v18.glb": "d20f6ac2aafb18125a76d059d2a698b37f315cb634afec1f6ef7e03757fcc4a1",
+    "src/assets/hinako-head-v18.glb": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
+    "src/assets/hinako-bob-v18.glb": "08e814e6c080ebda2880dfc79e2e566f650e94e13b2eae41475a450a0d4eb638",
     "src/assets/hinako-oral.glb": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31",
     "src/assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
-    "src/meshy-character.js": "79761cc75bdfc5638a82a0e14460003d01f40f5b481456925e0ab825667468c7",
+    "src/meshy-character.js": "45ffa87fdaa894fd4eeb5159408ed9743685ca50b9f7f34e4883b466552bceaa",
     "src/meshy-head.js": "d5718ac1445f52b6bbe4306feba0bada8c20154fca9f1fc391649aac04b7e307",
     "src/meshy-mouth.js": "69ca0ec0e4faf0c957a388bda85728cfc69f8aa4da8fcfadb53e091126c3488e",
-    "src/eye-parts.js": "12f77afdc5525761773167c5e4b0840fa940a54fa257ca1846fa8aa535170797",
+    "src/eye-parts.js": "6215c7593b7d9d604ca5c295d6ef3f69a730c0e323e1d6965b5247c926763bb9",
     "src/facial-landmarks.js": "156c5b8129b083f0609bc987970c7e2e4de857445311c48b62d60f687c0c3248",
-    "src/facial-rig.js": "f4344deb0af9e9adec9f45d906d2c119429936acc3371e46f656509f6ae1895a",
-    "src/hair-modules.js": "80d03ab285bd1b033808669c2d5dc09b38e1778413149ecf9d12431489733762",
-    "src/hair-material.js": "195ea29fa55f3baac8f54816fe4e7914920ffe236b3e642f112bcee0f48be651",
+    "src/facial-rig.js": "44f3d906ea0aad0beede69c4415f7681c6f752ab57a885b30f11d635defc04b8",
+    "src/hair-modules.js": "faa6475a700a5ff4c758e02d28db21245557596afb96683d500053a7f1bd4d14",
+    "src/hair-material.js": "07f603fbf39f36fc4c6f538d04f4382ec2d49700a256948c70b65ff7b259943a",
     "src/secondary-motion.js": "a8f2dad2dd04248d689d7e1267dcaf30fac3574a64793a78a660f260ac9db237",
     "src/rider.js": "1643158eb01daf04384b9e03693d06cee0d38ad58f10ef5e1edc7510b9ba8ff0",
     "src/meshy-appearance.js": "6ad98a195d8e59b64607e6f1f692ce7cc013d16204cc65ed1c24a7f0b1560f20",
-    "scripts/sculpt-v13.py": "01770c74ff7ff0d3f58b942dafc4556fb4b653377cde70637927508a3e12a64d",
-    "scripts/skin-v13.py": "85aaacdcf06251f353f8cb84be2f53e4d32d11e22b77302a9a8c38bfd37a890e",
-    "scripts/fit-v14-hair.mjs": "48ed7967839b54ad3342ecefba57d0a3690df92abbd623c07f3334f8527d67a9",
+    "scripts/sculpt-v13.py": "d09abde27eb60f819c44ed5f51ff67e886bc9e458442f63059c91ad2872056da",
+    "scripts/skin-v13.py": "de59e5a76eb1ec20c391cd9b55b9e0c65625cf74e99d23a306d8025d60887c1c",
+    "scripts/fit-v14-hair.mjs": "afa7af2db9b0c16c23b50052f5a18e040adc43ac615169cb7971b4e76e4895f6",
     "scripts/finish-v13-studio.py": "f6284a8178cd1c54d7b8dff9f3dadb3bdb7b7f955808a6a7c7cf0aefb1e6a04e",
     "scripts/finish-v14-studio.py": "5ff742a67100235740658780845e5c4d0a3033e18ed37481424ce8e527e6db3f",
     "scripts/groom-v14.py": "8cc75e4ef69d90e5022909d456561405f2bc8f8f2c7ecc1c01e603bfe4c83a9b",
@@ -38,8 +38,8 @@
     {
       "name": "Eye_Left_Globe",
       "sourceMesh": "阳菜子 · negativeX · 完整眼球",
-      "vertices": 2498,
-      "triangles": 4992,
+      "vertices": 1122,
+      "triangles": 2240,
       "attributes": [
         "POSITION",
         "NORMAL",
@@ -49,8 +49,8 @@
     {
       "name": "Eye_Left_Iris",
       "sourceMesh": "阳菜子 · negativeX · 虹膜",
-      "vertices": 715,
-      "triangles": 1280,
+      "vertices": 627,
+      "triangles": 1120,
       "attributes": [
         "POSITION",
         "NORMAL",
@@ -61,8 +61,8 @@
     {
       "name": "Eye_Left_Pupil",
       "sourceMesh": "阳菜子 · negativeX · 瞳孔",
-      "vertices": 261,
-      "triangles": 448,
+      "vertices": 169,
+      "triangles": 280,
       "attributes": [
         "POSITION",
         "NORMAL",
@@ -72,8 +72,8 @@
     {
       "name": "Eye_Left_Cornea",
       "sourceMesh": "阳菜子 · negativeX · 角膜",
-      "vertices": 781,
-      "triangles": 1472,
+      "vertices": 505,
+      "triangles": 952,
       "attributes": [
         "POSITION",
         "NORMAL",
@@ -83,8 +83,8 @@
     {
       "name": "Eye_Right_Globe",
       "sourceMesh": "阳菜子 · positiveX · 完整眼球",
-      "vertices": 2498,
-      "triangles": 4992,
+      "vertices": 1122,
+      "triangles": 2240,
       "attributes": [
         "POSITION",
         "NORMAL",
@@ -94,8 +94,8 @@
     {
       "name": "Eye_Right_Iris",
       "sourceMesh": "阳菜子 · positiveX · 虹膜",
-      "vertices": 715,
-      "triangles": 1280,
+      "vertices": 627,
+      "triangles": 1120,
       "attributes": [
         "POSITION",
         "NORMAL",
@@ -106,8 +106,8 @@
     {
       "name": "Eye_Right_Pupil",
       "sourceMesh": "阳菜子 · positiveX · 瞳孔",
-      "vertices": 261,
-      "triangles": 448,
+      "vertices": 169,
+      "triangles": 280,
       "attributes": [
         "POSITION",
         "NORMAL",
@@ -117,8 +117,8 @@
     {
       "name": "Eye_Right_Cornea",
       "sourceMesh": "阳菜子 · positiveX · 角膜",
-      "vertices": 781,
-      "triangles": 1472,
+      "vertices": 505,
+      "triangles": 952,
       "attributes": [
         "POSITION",
         "NORMAL",
@@ -232,8 +232,8 @@
     {
       "name": "Hair_Rear",
       "sourceMesh": "阳菜子 · rear · high",
-      "vertices": 5460,
-      "triangles": 6422,
+      "vertices": 5605,
+      "triangles": 6646,
       "attributes": [
         "POSITION",
         "NORMAL",
@@ -267,8 +267,8 @@
     {
       "name": "Hair_Clip",
       "sourceMesh": "阳菜子 · 镂空发夹",
-      "vertices": 320,
-      "triangles": 640,
+      "vertices": 264,
+      "triangles": 528,
       "attributes": [
         "POSITION",
         "NORMAL",
@@ -289,19 +289,19 @@
     },
     {
       "image": 1,
-      "bytes": 2317052,
-      "sha256": "b8744cdebc128f3d69d6b29f2d9eaae027d2b16edf361000dfc10604cbef7a3f",
+      "bytes": 2315946,
+      "sha256": "d8795c444608cfb8c018d2d5ff1d60f83f2f3a32f4adac2d9c1ad1b717807487",
       "originalEncodedBytesPreserved": true,
       "generatedGroom": false,
-      "roundTripSHA256": "b8744cdebc128f3d69d6b29f2d9eaae027d2b16edf361000dfc10604cbef7a3f"
+      "roundTripSHA256": "d8795c444608cfb8c018d2d5ff1d60f83f2f3a32f4adac2d9c1ad1b717807487"
     },
     {
       "image": 2,
-      "bytes": 726139,
-      "sha256": "1d97cc4faa4f44195dc5ed6f61d64e5b3aa12d292e49c080a27326484c49930c",
+      "bytes": 727673,
+      "sha256": "8c8976589189e82dfad2ba5d3c91aba546c949a7c145d4bd5c542b991560e40a",
       "originalEncodedBytesPreserved": true,
       "generatedGroom": false,
-      "roundTripSHA256": "1d97cc4faa4f44195dc5ed6f61d64e5b3aa12d292e49c080a27326484c49930c"
+      "roundTripSHA256": "8c8976589189e82dfad2ba5d3c91aba546c949a7c145d4bd5c542b991560e40a"
     },
     {
       "image": 3,
@@ -313,11 +313,11 @@
     },
     {
       "image": 4,
-      "bytes": 186639,
-      "sha256": "aa7637e215ab44ea845d5b2e2f6815aa6e76b736856aeec76f841559d2500d74",
+      "bytes": 185358,
+      "sha256": "c6602cc2bfe6b4486563be0f0d016a677b699ca4c508782e5e7300725dae82e0",
       "originalEncodedBytesPreserved": false,
       "generatedGroom": true,
-      "roundTripSHA256": "aa7637e215ab44ea845d5b2e2f6815aa6e76b736856aeec76f841559d2500d74"
+      "roundTripSHA256": "c6602cc2bfe6b4486563be0f0d016a677b699ca4c508782e5e7300725dae82e0"
     }
   ],
   "extensionsUsed": [
@@ -331,248 +331,248 @@
       "accessor": 0,
       "view": 0,
       "start": 0,
-      "end": 29976
+      "end": 13464
     },
     {
       "accessor": 3,
       "view": 3,
-      "start": 79936,
-      "end": 109888
+      "start": 35904,
+      "end": 49344
     },
     {
       "accessor": 4,
       "view": 4,
-      "start": 109888,
-      "end": 118468
+      "start": 49344,
+      "end": 56868
     },
     {
       "accessor": 8,
       "view": 8,
-      "start": 141348,
-      "end": 149028
+      "start": 76932,
+      "end": 83652
     },
     {
       "accessor": 9,
       "view": 9,
-      "start": 149028,
-      "end": 152160
+      "start": 83652,
+      "end": 85680
     },
     {
       "accessor": 12,
       "view": 12,
-      "start": 157380,
-      "end": 160068
+      "start": 89060,
+      "end": 90740
     },
     {
       "accessor": 13,
       "view": 13,
-      "start": 160068,
-      "end": 169440
+      "start": 90740,
+      "end": 96800
     },
     {
       "accessor": 16,
       "view": 16,
-      "start": 185060,
-      "end": 193892
+      "start": 106900,
+      "end": 112612
     },
     {
       "accessor": 17,
       "view": 17,
-      "start": 193892,
-      "end": 223868
+      "start": 112612,
+      "end": 126076
     },
     {
       "accessor": 20,
       "view": 20,
-      "start": 273828,
-      "end": 303780
+      "start": 148516,
+      "end": 161956
     },
     {
       "accessor": 21,
       "view": 21,
-      "start": 303780,
-      "end": 312360
+      "start": 161956,
+      "end": 169480
     },
     {
       "accessor": 25,
       "view": 25,
-      "start": 335240,
-      "end": 342920
+      "start": 189544,
+      "end": 196264
     },
     {
       "accessor": 26,
       "view": 26,
-      "start": 342920,
-      "end": 346052
+      "start": 196264,
+      "end": 198292
     },
     {
       "accessor": 29,
       "view": 29,
-      "start": 351272,
-      "end": 353960
+      "start": 201672,
+      "end": 203352
     },
     {
       "accessor": 30,
       "view": 30,
-      "start": 353960,
-      "end": 363332
+      "start": 203352,
+      "end": 209412
     },
     {
       "accessor": 33,
       "view": 33,
-      "start": 378952,
-      "end": 387784
+      "start": 219512,
+      "end": 225224
     },
     {
       "accessor": 34,
       "view": 34,
-      "start": 387784,
-      "end": 437764
+      "start": 225224,
+      "end": 275204
     },
     {
       "accessor": 38,
       "view": 38,
-      "start": 571044,
-      "end": 610662
+      "start": 408484,
+      "end": 448102
     },
     {
       "accessor": 39,
       "view": 39,
-      "start": 610664,
-      "end": 655136
+      "start": 448104,
+      "end": 492576
     },
     {
       "accessor": 43,
       "view": 43,
-      "start": 773728,
-      "end": 807334
+      "start": 611168,
+      "end": 644774
     },
     {
       "accessor": 44,
       "view": 45,
-      "start": 1767424,
-      "end": 1825204
+      "start": 1604864,
+      "end": 1662644
     },
     {
       "accessor": 48,
       "view": 49,
-      "start": 1979284,
-      "end": 2021758
+      "start": 1816724,
+      "end": 1859198
     },
     {
       "accessor": 49,
       "view": 50,
-      "start": 2021760,
-      "end": 2272020
+      "start": 1859200,
+      "end": 2109460
     },
     {
       "accessor": 55,
       "view": 56,
-      "start": 3273060,
-      "end": 3451902
+      "start": 3110500,
+      "end": 3289342
     },
     {
       "accessor": 56,
       "view": 60,
-      "start": 6990708,
-      "end": 7139748
+      "start": 6828580,
+      "end": 6977620
     },
     {
       "accessor": 66,
       "view": 70,
-      "start": 8083668,
-      "end": 8167116
+      "start": 7921540,
+      "end": 8004988
     },
     {
       "accessor": 67,
       "view": 72,
-      "start": 8353756,
-      "end": 8399116
+      "start": 8190348,
+      "end": 8235708
     },
     {
       "accessor": 77,
       "view": 82,
-      "start": 8686396,
-      "end": 8713072
+      "start": 8522988,
+      "end": 8549664
     },
     {
       "accessor": 78,
       "view": 83,
-      "start": 8713072,
-      "end": 8758432
+      "start": 8549664,
+      "end": 8595024
     },
     {
       "accessor": 88,
       "view": 93,
-      "start": 9045712,
-      "end": 9072388
+      "start": 8882304,
+      "end": 8908980
     },
     {
       "accessor": 89,
       "view": 94,
-      "start": 9072388,
-      "end": 9137908
+      "start": 8908980,
+      "end": 8976240
     },
     {
       "accessor": 99,
       "view": 104,
-      "start": 9552868,
-      "end": 9591400
+      "start": 9402220,
+      "end": 9442096
     },
     {
       "accessor": 100,
       "view": 105,
-      "start": 9591400,
-      "end": 9616852
+      "start": 9442096,
+      "end": 9467548
     },
     {
       "accessor": 109,
       "view": 114,
-      "start": 9752596,
-      "end": 9774412
+      "start": 9603292,
+      "end": 9625108
     },
     {
       "accessor": 110,
       "view": 115,
-      "start": 9774412,
-      "end": 9778252
+      "start": 9625108,
+      "end": 9628276
     },
     {
       "accessor": 115,
       "view": 120,
-      "start": 9792332,
-      "end": 9796172
+      "start": 9639892,
+      "end": 9643060
     }
   ],
   "irisChecks": [
     {
       "name": "Eye_Left_Iris",
-      "vertices": 715,
+      "vertices": 627,
       "minimum": [
-        0.023000000044703484,
-        0.010999999940395355,
-        0.008999999612569809
+        0.026145635172724724,
+        0.013080247677862644,
+        0.011038637720048428
       ],
       "maximum": [
-        0.09562152624130249,
-        0.04622845724225044,
-        0.026823075488209724
+        0.10313650220632553,
+        0.055503785610198975,
+        0.03146478533744812
       ],
       "brown": true,
       "materialUsesVertexColours": true
     },
     {
       "name": "Eye_Right_Iris",
-      "vertices": 715,
+      "vertices": 627,
       "minimum": [
-        0.023000000044703484,
-        0.010999999940395355,
-        0.008999999612569809
+        0.026145635172724724,
+        0.013080247677862644,
+        0.011038637720048428
       ],
       "maximum": [
-        0.09562152624130249,
-        0.04622845724225044,
-        0.026823075488209724
+        0.10313650220632553,
+        0.055503785610198975,
+        0.03146478533744812
       ],
       "brown": true,
       "materialUsesVertexColours": true

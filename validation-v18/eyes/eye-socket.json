@@ -10,17 +10,17 @@
     "background": 0,
     "exposedWhenClosed": 0
   },
-  "referenceRays": 18320058,
-  "rays": 18320056,
+  "referenceRays": 18319788,
+  "rays": 18319786,
   "escaped": 0,
   "method": "Perspective first opaque hit in a padded projected eye window, near and far eyes, open, half and closed, both LODs. Reject missing hits, opposite eye, sagittal crossover, posterior hits and globe exposure at full closure. Far views exclude peripheral rays outside the uncut facial surface and empty pixels beyond the moving head silhouette.",
   "step": 0.0001,
   "margin": 0.0012,
   "distance": 0.24,
-  "headAssetHash": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
+  "headAssetHash": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
   "sourceHashes": {
-    "eye-parts.js": "12f77afdc5525761773167c5e4b0840fa940a54fa257ca1846fa8aa535170797",
-    "facial-rig.js": "f4344deb0af9e9adec9f45d906d2c119429936acc3371e46f656509f6ae1895a",
+    "eye-parts.js": "6215c7593b7d9d604ca5c295d6ef3f69a730c0e323e1d6965b5247c926763bb9",
+    "facial-rig.js": "44f3d906ea0aad0beede69c4415f7681c6f752ab57a885b30f11d635defc04b8",
     "facial-landmarks.js": "156c5b8129b083f0609bc987970c7e2e4de857445311c48b62d60f687c0c3248"
   },
   "limits": [
@@ -34,8 +34,8 @@
       "yaw": 40,
       "pitch": -16,
       "far": true,
-      "rays": 50196,
-      "masked": 1004,
+      "rays": 50151,
+      "masked": 1049,
       "exterior": 0,
       "visibleEye": 16388,
       "escaped": 0,
@@ -59,7 +59,7 @@
       "rays": 44024,
       "masked": 2386,
       "exterior": 0,
-      "visibleEye": 16573,
+      "visibleEye": 16564,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -81,7 +81,7 @@
       "rays": 44898,
       "masked": 3615,
       "exterior": 1,
-      "visibleEye": 13582,
+      "visibleEye": 13567,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -103,7 +103,7 @@
       "rays": 57319,
       "masked": 299,
       "exterior": 0,
-      "visibleEye": 20153,
+      "visibleEye": 20149,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -125,7 +125,7 @@
       "rays": 51310,
       "masked": 1470,
       "exterior": 0,
-      "visibleEye": 20679,
+      "visibleEye": 20674,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -147,7 +147,7 @@
       "rays": 50357,
       "masked": 2530,
       "exterior": 0,
-      "visibleEye": 17417,
+      "visibleEye": 17389,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -169,7 +169,7 @@
       "rays": 62188,
       "masked": 17,
       "exterior": 0,
-      "visibleEye": 22784,
+      "visibleEye": 22781,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -191,7 +191,7 @@
       "rays": 57171,
       "masked": 523,
       "exterior": 0,
-      "visibleEye": 23975,
+      "visibleEye": 23963,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -213,7 +213,7 @@
       "rays": 54792,
       "masked": 824,
       "exterior": 0,
-      "visibleEye": 20602,
+      "visibleEye": 20581,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -235,7 +235,7 @@
       "rays": 70499,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 25714,
+      "visibleEye": 25707,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -257,7 +257,7 @@
       "rays": 68250,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 27017,
+      "visibleEye": 27009,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -279,7 +279,7 @@
       "rays": 64702,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 24209,
+      "visibleEye": 24192,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -301,7 +301,7 @@
       "rays": 76830,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 25275,
+      "visibleEye": 25268,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -323,7 +323,7 @@
       "rays": 71526,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 26135,
+      "visibleEye": 26133,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -345,7 +345,7 @@
       "rays": 69207,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 23228,
+      "visibleEye": 23201,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -367,7 +367,7 @@
       "rays": 74227,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 22750,
+      "visibleEye": 22749,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -389,7 +389,7 @@
       "rays": 67704,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 23181,
+      "visibleEye": 23183,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -411,7 +411,7 @@
       "rays": 68080,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 20120,
+      "visibleEye": 20075,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -433,7 +433,7 @@
       "rays": 65272,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 18572,
+      "visibleEye": 18568,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -455,7 +455,7 @@
       "rays": 59514,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 18587,
+      "visibleEye": 18578,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -477,7 +477,7 @@
       "rays": 62266,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 15527,
+      "visibleEye": 15473,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -499,7 +499,7 @@
       "rays": 53265,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 13286,
+      "visibleEye": 13292,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -521,7 +521,7 @@
       "rays": 48230,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 12983,
+      "visibleEye": 12980,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -543,7 +543,7 @@
       "rays": 52272,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 10208,
+      "visibleEye": 10210,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -565,7 +565,7 @@
       "rays": 38994,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 7333,
+      "visibleEye": 7341,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -587,7 +587,7 @@
       "rays": 35490,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 6954,
+      "visibleEye": 6967,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -609,7 +609,7 @@
       "rays": 39382,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 5012,
+      "visibleEye": 4995,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -631,7 +631,7 @@
       "rays": 43510,
       "masked": 3485,
       "exterior": 0,
-      "visibleEye": 14324,
+      "visibleEye": 14322,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -653,7 +653,7 @@
       "rays": 38947,
       "masked": 4493,
       "exterior": 0,
-      "visibleEye": 14827,
+      "visibleEye": 14821,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -675,7 +675,7 @@
       "rays": 39368,
       "masked": 5086,
       "exterior": 0,
-      "visibleEye": 11316,
+      "visibleEye": 11301,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -697,7 +697,7 @@
       "rays": 52588,
       "masked": 1645,
       "exterior": 0,
-      "visibleEye": 18301,
+      "visibleEye": 18295,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -719,7 +719,7 @@
       "rays": 47334,
       "masked": 3165,
       "exterior": 0,
-      "visibleEye": 19201,
+      "visibleEye": 19188,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -741,7 +741,7 @@
       "rays": 45359,
       "masked": 3569,
       "exterior": 0,
-      "visibleEye": 15430,
+      "visibleEye": 15402,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -763,7 +763,7 @@
       "rays": 59522,
       "masked": 708,
       "exterior": 0,
-      "visibleEye": 21142,
+      "visibleEye": 21138,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -785,7 +785,7 @@
       "rays": 55323,
       "masked": 1692,
       "exterior": 0,
-      "visibleEye": 22708,
+      "visibleEye": 22701,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -807,7 +807,7 @@
       "rays": 51081,
       "masked": 1985,
       "exterior": 0,
-      "visibleEye": 18713,
+      "visibleEye": 18694,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -829,7 +829,7 @@
       "rays": 68264,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 23960,
+      "visibleEye": 23959,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -851,7 +851,7 @@
       "rays": 66789,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 26036,
+      "visibleEye": 26028,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -873,7 +873,7 @@
       "rays": 61456,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 22729,
+      "visibleEye": 22711,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -895,7 +895,7 @@
       "rays": 72765,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 23455,
+      "visibleEye": 23451,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -917,7 +917,7 @@
       "rays": 69323,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 25140,
+      "visibleEye": 25131,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -939,7 +939,7 @@
       "rays": 66086,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 21869,
+      "visibleEye": 21844,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -983,7 +983,7 @@
       "rays": 65522,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 22247,
+      "visibleEye": 22242,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1005,7 +1005,7 @@
       "rays": 64258,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 18894,
+      "visibleEye": 18842,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1027,7 +1027,7 @@
       "rays": 65400,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 17050,
+      "visibleEye": 17054,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1049,7 +1049,7 @@
       "rays": 59514,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 17720,
+      "visibleEye": 17719,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1071,7 +1071,7 @@
       "rays": 59984,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 14470,
+      "visibleEye": 14446,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1093,7 +1093,7 @@
       "rays": 55013,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 11991,
+      "visibleEye": 11996,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1115,7 +1115,7 @@
       "rays": 49322,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 12198,
+      "visibleEye": 12202,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1137,7 +1137,7 @@
       "rays": 51840,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 9491,
+      "visibleEye": 9452,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1159,7 +1159,7 @@
       "rays": 40590,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 6329,
+      "visibleEye": 6337,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1181,7 +1181,7 @@
       "rays": 36036,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 6381,
+      "visibleEye": 6389,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1203,7 +1203,7 @@
       "rays": 39203,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 4658,
+      "visibleEye": 4652,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1222,10 +1222,10 @@
       "yaw": 40,
       "pitch": -16,
       "far": true,
-      "rays": 50196,
-      "masked": 1004,
+      "rays": 50151,
+      "masked": 1049,
       "exterior": 0,
-      "visibleEye": 7985,
+      "visibleEye": 7986,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1247,7 +1247,7 @@
       "rays": 44024,
       "masked": 2386,
       "exterior": 0,
-      "visibleEye": 8160,
+      "visibleEye": 8151,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1269,7 +1269,7 @@
       "rays": 44899,
       "masked": 3615,
       "exterior": 0,
-      "visibleEye": 5294,
+      "visibleEye": 5265,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1291,7 +1291,7 @@
       "rays": 57319,
       "masked": 299,
       "exterior": 0,
-      "visibleEye": 9654,
+      "visibleEye": 9649,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1313,7 +1313,7 @@
       "rays": 51310,
       "masked": 1470,
       "exterior": 0,
-      "visibleEye": 10123,
+      "visibleEye": 10112,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1335,7 +1335,7 @@
       "rays": 50357,
       "masked": 2530,
       "exterior": 0,
-      "visibleEye": 7006,
+      "visibleEye": 6948,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1357,7 +1357,7 @@
       "rays": 62188,
       "masked": 17,
       "exterior": 0,
-      "visibleEye": 10914,
+      "visibleEye": 10912,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1379,7 +1379,7 @@
       "rays": 57171,
       "masked": 523,
       "exterior": 0,
-      "visibleEye": 11760,
+      "visibleEye": 11746,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1401,7 +1401,7 @@
       "rays": 54792,
       "masked": 824,
       "exterior": 0,
-      "visibleEye": 8442,
+      "visibleEye": 8378,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1423,7 +1423,7 @@
       "rays": 70499,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 12376,
+      "visibleEye": 12372,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1445,7 +1445,7 @@
       "rays": 68250,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 13372,
+      "visibleEye": 13358,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1467,7 +1467,7 @@
       "rays": 64702,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 10308,
+      "visibleEye": 10234,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1489,7 +1489,7 @@
       "rays": 76830,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 12148,
+      "visibleEye": 12147,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1511,7 +1511,7 @@
       "rays": 71526,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 12865,
+      "visibleEye": 12854,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1533,7 +1533,7 @@
       "rays": 69207,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 10324,
+      "visibleEye": 10228,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1555,7 +1555,7 @@
       "rays": 74227,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 10925,
+      "visibleEye": 10924,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1577,7 +1577,7 @@
       "rays": 67704,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 11478,
+      "visibleEye": 11463,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1599,7 +1599,7 @@
       "rays": 68080,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 9094,
+      "visibleEye": 9014,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1621,7 +1621,7 @@
       "rays": 65272,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 8939,
+      "visibleEye": 8944,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1643,7 +1643,7 @@
       "rays": 59514,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 9319,
+      "visibleEye": 9307,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1665,7 +1665,7 @@
       "rays": 62266,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 7069,
+      "visibleEye": 7013,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1687,7 +1687,7 @@
       "rays": 53265,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 6420,
+      "visibleEye": 6424,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1731,7 +1731,7 @@
       "rays": 52272,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 4762,
+      "visibleEye": 4722,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1753,7 +1753,7 @@
       "rays": 38994,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 3621,
+      "visibleEye": 3622,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1775,7 +1775,7 @@
       "rays": 35490,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 3825,
+      "visibleEye": 3827,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1797,7 +1797,7 @@
       "rays": 39382,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 2413,
+      "visibleEye": 2407,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1841,7 +1841,7 @@
       "rays": 38947,
       "masked": 4493,
       "exterior": 0,
-      "visibleEye": 7122,
+      "visibleEye": 7118,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1863,7 +1863,7 @@
       "rays": 39368,
       "masked": 5086,
       "exterior": 0,
-      "visibleEye": 3847,
+      "visibleEye": 3827,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1907,7 +1907,7 @@
       "rays": 47334,
       "masked": 3165,
       "exterior": 0,
-      "visibleEye": 9313,
+      "visibleEye": 9304,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1929,7 +1929,7 @@
       "rays": 45359,
       "masked": 3569,
       "exterior": 0,
-      "visibleEye": 5581,
+      "visibleEye": 5544,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1951,7 +1951,7 @@
       "rays": 59522,
       "masked": 708,
       "exterior": 0,
-      "visibleEye": 9814,
+      "visibleEye": 9815,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1973,7 +1973,7 @@
       "rays": 55323,
       "masked": 1692,
       "exterior": 0,
-      "visibleEye": 11001,
+      "visibleEye": 10991,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -1995,7 +1995,7 @@
       "rays": 51081,
       "masked": 1985,
       "exterior": 0,
-      "visibleEye": 7089,
+      "visibleEye": 7014,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2039,7 +2039,7 @@
       "rays": 66789,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 12853,
+      "visibleEye": 12830,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2061,7 +2061,7 @@
       "rays": 61456,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 9067,
+      "visibleEye": 8977,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2083,7 +2083,7 @@
       "rays": 72765,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 10923,
+      "visibleEye": 10922,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2105,7 +2105,7 @@
       "rays": 69323,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 12329,
+      "visibleEye": 12319,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2127,7 +2127,7 @@
       "rays": 66086,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 9237,
+      "visibleEye": 9169,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2149,7 +2149,7 @@
       "rays": 70980,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 9718,
+      "visibleEye": 9722,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2171,7 +2171,7 @@
       "rays": 65522,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 10968,
+      "visibleEye": 10960,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2193,7 +2193,7 @@
       "rays": 64258,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 8075,
+      "visibleEye": 7983,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2215,7 +2215,7 @@
       "rays": 65400,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 7803,
+      "visibleEye": 7804,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2237,7 +2237,7 @@
       "rays": 59514,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 8795,
+      "visibleEye": 8781,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2259,7 +2259,7 @@
       "rays": 59984,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 6213,
+      "visibleEye": 6144,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2281,7 +2281,7 @@
       "rays": 55013,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 5392,
+      "visibleEye": 5395,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2303,7 +2303,7 @@
       "rays": 49322,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 6194,
+      "visibleEye": 6185,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2325,7 +2325,7 @@
       "rays": 51840,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 4028,
+      "visibleEye": 4004,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2347,7 +2347,7 @@
       "rays": 40590,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 2806,
+      "visibleEye": 2809,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2369,7 +2369,7 @@
       "rays": 36036,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 3285,
+      "visibleEye": 3287,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2391,7 +2391,7 @@
       "rays": 39203,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 1893,
+      "visibleEye": 1878,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -2410,8 +2410,8 @@
       "yaw": 40,
       "pitch": -16,
       "far": true,
-      "rays": 50196,
-      "masked": 1004,
+      "rays": 50151,
+      "masked": 1049,
       "exterior": 0,
       "visibleEye": 0,
       "escaped": 0,
@@ -3598,10 +3598,10 @@
       "yaw": 40,
       "pitch": -16,
       "far": true,
-      "rays": 50196,
-      "masked": 1004,
+      "rays": 50151,
+      "masked": 1049,
       "exterior": 0,
-      "visibleEye": 16289,
+      "visibleEye": 16329,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3623,7 +3623,7 @@
       "rays": 44024,
       "masked": 2386,
       "exterior": 0,
-      "visibleEye": 16501,
+      "visibleEye": 16535,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3645,7 +3645,7 @@
       "rays": 44898,
       "masked": 3615,
       "exterior": 1,
-      "visibleEye": 13584,
+      "visibleEye": 13618,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3667,7 +3667,7 @@
       "rays": 57319,
       "masked": 299,
       "exterior": 0,
-      "visibleEye": 20045,
+      "visibleEye": 20052,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3689,7 +3689,7 @@
       "rays": 51310,
       "masked": 1470,
       "exterior": 0,
-      "visibleEye": 20570,
+      "visibleEye": 20587,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3711,7 +3711,7 @@
       "rays": 50357,
       "masked": 2530,
       "exterior": 0,
-      "visibleEye": 17365,
+      "visibleEye": 17407,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3733,7 +3733,7 @@
       "rays": 62188,
       "masked": 17,
       "exterior": 0,
-      "visibleEye": 22663,
+      "visibleEye": 22684,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3755,7 +3755,7 @@
       "rays": 57171,
       "masked": 523,
       "exterior": 0,
-      "visibleEye": 23851,
+      "visibleEye": 23863,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3777,7 +3777,7 @@
       "rays": 54792,
       "masked": 824,
       "exterior": 0,
-      "visibleEye": 20524,
+      "visibleEye": 20572,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3799,7 +3799,7 @@
       "rays": 70499,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 25576,
+      "visibleEye": 25610,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3821,7 +3821,7 @@
       "rays": 68250,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 26886,
+      "visibleEye": 26908,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3843,7 +3843,7 @@
       "rays": 64702,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 24068,
+      "visibleEye": 24121,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3865,7 +3865,7 @@
       "rays": 76830,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 25139,
+      "visibleEye": 25184,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3887,7 +3887,7 @@
       "rays": 71526,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 25983,
+      "visibleEye": 26037,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3909,7 +3909,7 @@
       "rays": 69207,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 23143,
+      "visibleEye": 23226,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3931,7 +3931,7 @@
       "rays": 74227,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 22622,
+      "visibleEye": 22674,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3953,7 +3953,7 @@
       "rays": 67704,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 23031,
+      "visibleEye": 23100,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3975,7 +3975,7 @@
       "rays": 68080,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 20172,
+      "visibleEye": 20255,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -3997,7 +3997,7 @@
       "rays": 65272,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 18460,
+      "visibleEye": 18522,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4019,7 +4019,7 @@
       "rays": 59514,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 18488,
+      "visibleEye": 18545,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4041,7 +4041,7 @@
       "rays": 62266,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 15673,
+      "visibleEye": 15751,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4063,7 +4063,7 @@
       "rays": 53265,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 13252,
+      "visibleEye": 13268,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4085,7 +4085,7 @@
       "rays": 48230,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 13012,
+      "visibleEye": 13041,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4107,7 +4107,7 @@
       "rays": 52272,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 10417,
+      "visibleEye": 10458,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4129,7 +4129,7 @@
       "rays": 38994,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 7341,
+      "visibleEye": 7345,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4151,7 +4151,7 @@
       "rays": 35490,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 6964,
+      "visibleEye": 6973,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4173,7 +4173,7 @@
       "rays": 39382,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 5109,
+      "visibleEye": 5131,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4195,7 +4195,7 @@
       "rays": 43510,
       "masked": 3485,
       "exterior": 0,
-      "visibleEye": 14225,
+      "visibleEye": 14263,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4217,7 +4217,7 @@
       "rays": 38947,
       "masked": 4493,
       "exterior": 0,
-      "visibleEye": 14769,
+      "visibleEye": 14801,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4239,7 +4239,7 @@
       "rays": 39368,
       "masked": 5086,
       "exterior": 0,
-      "visibleEye": 11352,
+      "visibleEye": 11404,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4261,7 +4261,7 @@
       "rays": 52588,
       "masked": 1645,
       "exterior": 0,
-      "visibleEye": 18198,
+      "visibleEye": 18206,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4283,7 +4283,7 @@
       "rays": 47334,
       "masked": 3165,
       "exterior": 0,
-      "visibleEye": 19108,
+      "visibleEye": 19120,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4305,7 +4305,7 @@
       "rays": 45359,
       "masked": 3569,
       "exterior": 0,
-      "visibleEye": 15396,
+      "visibleEye": 15435,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4327,7 +4327,7 @@
       "rays": 59522,
       "masked": 708,
       "exterior": 0,
-      "visibleEye": 21040,
+      "visibleEye": 21047,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4349,7 +4349,7 @@
       "rays": 55323,
       "masked": 1692,
       "exterior": 0,
-      "visibleEye": 22599,
+      "visibleEye": 22606,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4371,7 +4371,7 @@
       "rays": 51081,
       "masked": 1985,
       "exterior": 0,
-      "visibleEye": 18658,
+      "visibleEye": 18702,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4393,7 +4393,7 @@
       "rays": 68264,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 23854,
+      "visibleEye": 23866,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4415,7 +4415,7 @@
       "rays": 66789,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 25935,
+      "visibleEye": 25936,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4437,7 +4437,7 @@
       "rays": 61456,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 22622,
+      "visibleEye": 22660,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4459,7 +4459,7 @@
       "rays": 72765,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 23342,
+      "visibleEye": 23376,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4481,7 +4481,7 @@
       "rays": 69323,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 25002,
+      "visibleEye": 25039,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4503,7 +4503,7 @@
       "rays": 66086,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 21837,
+      "visibleEye": 21887,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4525,7 +4525,7 @@
       "rays": 70980,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 20890,
+      "visibleEye": 20928,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4547,7 +4547,7 @@
       "rays": 65522,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 22111,
+      "visibleEye": 22156,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4569,7 +4569,7 @@
       "rays": 64258,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 18945,
+      "visibleEye": 19009,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4591,7 +4591,7 @@
       "rays": 65400,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 16947,
+      "visibleEye": 17012,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4613,7 +4613,7 @@
       "rays": 59514,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 17657,
+      "visibleEye": 17698,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4635,7 +4635,7 @@
       "rays": 59984,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 14632,
+      "visibleEye": 14687,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4657,7 +4657,7 @@
       "rays": 55013,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 11961,
+      "visibleEye": 11981,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4679,7 +4679,7 @@
       "rays": 49322,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 12214,
+      "visibleEye": 12230,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4701,7 +4701,7 @@
       "rays": 51840,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 9629,
+      "visibleEye": 9649,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4723,7 +4723,7 @@
       "rays": 40590,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 6349,
+      "visibleEye": 6356,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4745,7 +4745,7 @@
       "rays": 36036,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 6391,
+      "visibleEye": 6394,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4767,7 +4767,7 @@
       "rays": 39203,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 4756,
+      "visibleEye": 4775,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4786,10 +4786,10 @@
       "yaw": 40,
       "pitch": -16,
       "far": true,
-      "rays": 50196,
-      "masked": 1004,
+      "rays": 50151,
+      "masked": 1049,
       "exterior": 0,
-      "visibleEye": 7929,
+      "visibleEye": 7951,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4811,7 +4811,7 @@
       "rays": 44024,
       "masked": 2386,
       "exterior": 0,
-      "visibleEye": 8155,
+      "visibleEye": 8168,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4833,7 +4833,7 @@
       "rays": 44899,
       "masked": 3615,
       "exterior": 0,
-      "visibleEye": 5666,
+      "visibleEye": 5702,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4855,7 +4855,7 @@
       "rays": 57319,
       "masked": 299,
       "exterior": 0,
-      "visibleEye": 9583,
+      "visibleEye": 9594,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4899,7 +4899,7 @@
       "rays": 50357,
       "masked": 2530,
       "exterior": 0,
-      "visibleEye": 7450,
+      "visibleEye": 7488,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4921,7 +4921,7 @@
       "rays": 62188,
       "masked": 17,
       "exterior": 0,
-      "visibleEye": 10832,
+      "visibleEye": 10850,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4943,7 +4943,7 @@
       "rays": 57171,
       "masked": 523,
       "exterior": 0,
-      "visibleEye": 11737,
+      "visibleEye": 11736,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4965,7 +4965,7 @@
       "rays": 54792,
       "masked": 824,
       "exterior": 0,
-      "visibleEye": 8948,
+      "visibleEye": 8988,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -4987,7 +4987,7 @@
       "rays": 70499,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 12288,
+      "visibleEye": 12309,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5009,7 +5009,7 @@
       "rays": 68250,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 13330,
+      "visibleEye": 13331,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5031,7 +5031,7 @@
       "rays": 64702,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 10898,
+      "visibleEye": 10939,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5053,7 +5053,7 @@
       "rays": 76830,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 12062,
+      "visibleEye": 12091,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5075,7 +5075,7 @@
       "rays": 71526,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 12839,
+      "visibleEye": 12852,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5097,7 +5097,7 @@
       "rays": 69207,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 10941,
+      "visibleEye": 10985,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5119,7 +5119,7 @@
       "rays": 74227,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 10832,
+      "visibleEye": 10874,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5141,7 +5141,7 @@
       "rays": 67704,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 11462,
+      "visibleEye": 11478,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5163,7 +5163,7 @@
       "rays": 68080,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 9649,
+      "visibleEye": 9709,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5185,7 +5185,7 @@
       "rays": 65272,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 8860,
+      "visibleEye": 8896,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5207,7 +5207,7 @@
       "rays": 59514,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 9329,
+      "visibleEye": 9343,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5229,7 +5229,7 @@
       "rays": 62266,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 7601,
+      "visibleEye": 7634,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5251,7 +5251,7 @@
       "rays": 53265,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 6379,
+      "visibleEye": 6402,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5273,7 +5273,7 @@
       "rays": 48230,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 6749,
+      "visibleEye": 6757,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5295,7 +5295,7 @@
       "rays": 52272,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 5176,
+      "visibleEye": 5189,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5317,7 +5317,7 @@
       "rays": 38994,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 3601,
+      "visibleEye": 3609,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5339,7 +5339,7 @@
       "rays": 35490,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 3832,
+      "visibleEye": 3834,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5361,7 +5361,7 @@
       "rays": 39382,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 2595,
+      "visibleEye": 2616,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5383,7 +5383,7 @@
       "rays": 43510,
       "masked": 3485,
       "exterior": 0,
-      "visibleEye": 6812,
+      "visibleEye": 6833,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5405,7 +5405,7 @@
       "rays": 38947,
       "masked": 4493,
       "exterior": 0,
-      "visibleEye": 7141,
+      "visibleEye": 7147,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5427,7 +5427,7 @@
       "rays": 39368,
       "masked": 5086,
       "exterior": 0,
-      "visibleEye": 4187,
+      "visibleEye": 4225,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5449,7 +5449,7 @@
       "rays": 52588,
       "masked": 1645,
       "exterior": 0,
-      "visibleEye": 8547,
+      "visibleEye": 8556,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5471,7 +5471,7 @@
       "rays": 47334,
       "masked": 3165,
       "exterior": 0,
-      "visibleEye": 9305,
+      "visibleEye": 9309,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5493,7 +5493,7 @@
       "rays": 45359,
       "masked": 3569,
       "exterior": 0,
-      "visibleEye": 6049,
+      "visibleEye": 6078,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5515,7 +5515,7 @@
       "rays": 59522,
       "masked": 708,
       "exterior": 0,
-      "visibleEye": 9749,
+      "visibleEye": 9764,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5537,7 +5537,7 @@
       "rays": 55323,
       "masked": 1692,
       "exterior": 0,
-      "visibleEye": 11000,
+      "visibleEye": 10998,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5559,7 +5559,7 @@
       "rays": 51081,
       "masked": 1985,
       "exterior": 0,
-      "visibleEye": 7596,
+      "visibleEye": 7653,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5581,7 +5581,7 @@
       "rays": 68264,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 11143,
+      "visibleEye": 11165,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5603,7 +5603,7 @@
       "rays": 66789,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 12830,
+      "visibleEye": 12825,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5625,7 +5625,7 @@
       "rays": 61456,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 9665,
+      "visibleEye": 9708,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5647,7 +5647,7 @@
       "rays": 72765,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 10853,
+      "visibleEye": 10881,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5669,7 +5669,7 @@
       "rays": 69323,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 12324,
+      "visibleEye": 12338,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5691,7 +5691,7 @@
       "rays": 66086,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 9865,
+      "visibleEye": 9904,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5713,7 +5713,7 @@
       "rays": 70980,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 9655,
+      "visibleEye": 9689,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5735,7 +5735,7 @@
       "rays": 65522,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 10989,
+      "visibleEye": 11002,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5757,7 +5757,7 @@
       "rays": 64258,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 8638,
+      "visibleEye": 8670,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5779,7 +5779,7 @@
       "rays": 65400,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 7751,
+      "visibleEye": 7777,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5801,7 +5801,7 @@
       "rays": 59514,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 8826,
+      "visibleEye": 8842,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5823,7 +5823,7 @@
       "rays": 59984,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 6693,
+      "visibleEye": 6726,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5845,7 +5845,7 @@
       "rays": 55013,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 5355,
+      "visibleEye": 5365,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5867,7 +5867,7 @@
       "rays": 49322,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 6218,
+      "visibleEye": 6228,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5889,7 +5889,7 @@
       "rays": 51840,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 4402,
+      "visibleEye": 4433,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5911,7 +5911,7 @@
       "rays": 40590,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 2800,
+      "visibleEye": 2810,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5933,7 +5933,7 @@
       "rays": 36036,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 3299,
+      "visibleEye": 3302,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5955,7 +5955,7 @@
       "rays": 39203,
       "masked": 0,
       "exterior": 0,
-      "visibleEye": 2058,
+      "visibleEye": 2069,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -5974,8 +5974,8 @@
       "yaw": 40,
       "pitch": -16,
       "far": true,
-      "rays": 50196,
-      "masked": 1004,
+      "rays": 50151,
+      "masked": 1049,
       "exterior": 0,
       "visibleEye": 0,
       "escaped": 0,

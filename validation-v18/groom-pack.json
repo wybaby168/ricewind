@@ -1,37 +1,37 @@
 {
   "passed": true,
-  "rawBytes": 3218912,
-  "packedBytes": 177385,
-  "packedSHA256": "6e4e3df5c474dc5f575236ccab4c57cd0dbdbd3b280a0b7168bedf191ea2ad1e",
-  "sourceSHA256": "d20f6ac2aafb18125a76d059d2a698b37f315cb634afec1f6ef7e03757fcc4a1",
+  "rawBytes": 3240292,
+  "packedBytes": 177379,
+  "packedSHA256": "fccb7ec1c071903dfcf520c8bfa1338eadf60217b5947204b797a21d38848f5f",
+  "sourceSHA256": "08e814e6c080ebda2880dfc79e2e566f650e94e13b2eae41475a450a0d4eb638",
   "gpuBufferMatches": [
     {
       "level": "high",
       "part": "fringe",
       "vertices": 12420,
       "triangles": 13908,
-      "sha256": "86210c49bbf8bc35f144ccc28bdd5a51e7e8796ad0abb224f1b97f1ea8424382"
+      "sha256": "52a5c1d30357b148e0f37ea2ca9713046a2e4998674eddcaf29bbee8347fb25c"
     },
     {
       "level": "high",
       "part": "side-left",
       "vertices": 3780,
       "triangles": 4446,
-      "sha256": "2d0193c3aaf7b51d96cd59b94e9b3a40b25e35b7e660fd715be142ddec2b077b"
+      "sha256": "d741dfd1631ec7b9d7670dfa42dafa6d283b3c9763085f02cf4c6ea043408196"
     },
     {
       "level": "high",
       "part": "side-right",
       "vertices": 3780,
       "triangles": 4446,
-      "sha256": "5b988829d32bceb18ba1662832d525d6a32d7aebd2bc6d1c40076160f0e2e1a2"
+      "sha256": "5317002abbe1efdf27775175e411ee1967b4eac2bfc767d9bd81a72e0e58676a"
     },
     {
       "level": "high",
       "part": "rear",
-      "vertices": 5460,
-      "triangles": 6422,
-      "sha256": "d7cbf9327458d254416b7f4681e30e6d0905e96bce581a4d44c84f7c0f62af0b"
+      "vertices": 5605,
+      "triangles": 6646,
+      "sha256": "557350706652a68e40d03276a54dcdd7f8fec8da9d5c9528ead99734f8a6d78e"
     },
     {
       "level": "high",
@@ -45,28 +45,28 @@
       "part": "fringe",
       "vertices": 2916,
       "triangles": 3498,
-      "sha256": "2d1771d3690ad680d120d7b08e521d4223797ccbe4bdb55b5037349bb50f988d"
+      "sha256": "6934f38b0d897ba1cc713439cbdb6b140740ba9f765bbb0b3cc8a14154eb448c"
     },
     {
       "level": "low",
       "part": "side-left",
       "vertices": 756,
       "triangles": 990,
-      "sha256": "4b2f9fcde9288638c601a457a1ccc7ab83adf6c159f463ed33cc12918f9ad3f6"
+      "sha256": "e1843057633ed16fc7dae5b381f8efebd13d73612d77d2ec2518ef5f64ae120c"
     },
     {
       "level": "low",
       "part": "side-right",
       "vertices": 756,
       "triangles": 990,
-      "sha256": "817f9dd8df0dae646a11d64a0fedab0049dfea854f5c8480a9e3e2e84d4e5886"
+      "sha256": "629f1320fa00bbb6f56eec2ac639c7df4372ebde3219a349acb6c046c4b286f8"
     },
     {
       "level": "low",
       "part": "rear",
-      "vertices": 1092,
-      "triangles": 1430,
-      "sha256": "b3a862d4ea8776a8d482a0459b60ea4104060269bf0b6adae450aa7026ab8e88"
+      "vertices": 1167,
+      "triangles": 1542,
+      "sha256": "5e916868ea571afff391f5d1289b9a8e9466207c4c0c76c7f1a2c64851e9648a"
     },
     {
       "level": "low",

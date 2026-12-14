@@ -25,7 +25,7 @@ assert len(flyaways)==4 and min(flyaways.values())>0
 assert len(panels)==4 and all(set(o.data.shape_keys.key_blocks.keys())=={'Basis | Game','Sweep','Lift'} for o in panels)
 assert all(not k.value for o in panels for k in o.data.shape_keys.key_blocks[1:])
 assert len(ms)==20 and len(studies)==2
-assert all(len(o.data.shape_keys.key_blocks)==(22 if edition==18 else 16 if edition==17 else 11 if edition==16 else 10) for o in studies)
+assert all(len(o.data.shape_keys.key_blocks)==(25 if edition==18 else 16 if edition==17 else 11 if edition==16 else 10) for o in studies)
 assert sc['Assembly SHA256']==sha256((p/f'art/hinako-head-modules-v{edition}.glb').read_bytes()).hexdigest()
 images=[im for im in bpy.data.images if im.source=='FILE']
 actual=[sha256(im.packed_file.data).hexdigest() for im in images]

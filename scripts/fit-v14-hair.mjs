@@ -72,6 +72,16 @@ for (const lod of ['high','low']) {
  const contour=version>=17&&checkMandible(prev,head.scene.userData.hinakoFit);
  for(let i=0;i<a.count;i++){
   if(a.getY(i)<.770&&a.getZ(i)>.062&&Math.abs(a.getX(i))<.059)continue;
+  // Sculta relief is strictly normal to the portrait plane. The nose
+  // ends medial to both canthi and well above the mobile lip line.
+  if(version>=18&&a.getY(i)>=.770&&a.getY(i)<.825&&a.getZ(i)>.080&&Math.abs(a.getX(i))<.017){
+   // The base scan also includes V18's cheek fairing below 785 mm.
+   const tolerance=a.getY(i)<.785?.00090:0;
+   assert.ok(Math.abs(a.getX(i)-b.getX(i))<=tolerance);
+   assert.ok(Math.abs(a.getY(i)-b.getY(i))<=tolerance);
+   assert.ok(Math.abs(a.getZ(i)-b.getZ(i))<.0062,'Dorsum outside the measured profile');
+   continue;
+  }
   // Only the new orbital relief may change the surface above the cheek.
   // Keep scalp, eye corners and the registration of the cap unchanged.
   if(version>=18&&a.getY(i)>.780&&a.getY(i)<.824&&a.getZ(i)>.073&&

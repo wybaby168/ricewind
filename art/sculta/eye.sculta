@@ -1,0 +1,19 @@
+# Measured globe in millimetres. Revolve axial sections from the back,
+# with a shared annulus for the sclera and a recessed optical assembly.
+units("mm")
+r = 20.365324
+a = 7.53
+b = sqrt(r*r-a*a)
+def arc(t) = (r*sin(t),r*cos(t))
+def dent(t) = (a*t,b-1.24*(1-t*t))
+sclera = revolve([(0,-r),arc(2.90),arc(2.64),arc(2.38),arc(2.12),arc(1.87),arc(1.64),arc(1.43),arc(1.25),arc(1.10),arc(.97),arc(.86),arc(.76),arc(.67),arc(.59),arc(.52),arc(.45),dent(1),dent(.78),dent(.54),dent(.32),dent(0)],segs=56)
+  | smooth(angle=32) | mat("sclera",color=(.82,.768,.752),roughness=.44)
+# Anterior stroma curls down into the pupil. The collarette is slightly
+# raised. Return faces on each optical solid are stripped in the game.
+iris = revolve([(2.95,b-.85),(7.53,b-.39),(7.53,b+.065),(7.20,b+.043),(6.68,b-.052),(6.10,b-.15),(5.46,b-.243),(4.8,b-.29),(4.22,b-.254),(3.98,b-.238),(3.62,b-.334),(3.23,b-.40),(2.95,b-.491),(2.95,b-.85)],segs=56)
+  | smooth(angle=32) | mat("umber",color=(.34,.225,.15),roughness=.51)
+pupil = revolve([(0,b-1.09),(2.95,b-.85),(2.95,b-.491),(2.46,b-.68),(1.50,b-.81),(0,b-.88)],segs=56)
+  | smooth(angle=38) | mat("pupil",color=(.07,.05,.06),roughness=.82)
+def cap(t) = (a*1.035*t,sqrt(r*r-pow(a*1.035*t,2))+.188*(1-t*t))
+cornea = revolve([(0,b+.30),(7.79,b-.29),cap(1),cap(.89),cap(.78),cap(.67),cap(.56),cap(.45),cap(.34),cap(.23),cap(.12),cap(0)],segs=56)
+  | smooth(angle=30) | mat("corneal film",color=(.88,.933,1),roughness=.096,alpha=.11,ior=1.376)

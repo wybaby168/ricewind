@@ -1,11 +1,11 @@
 {
-  "version": "18.3.0",
+  "version": "18.4.0",
   "passed": true,
   "hostBytes": 43724,
-  "indexSHA256": "c43c0116690bcd6484c9a86fc9bac23dbdd80bf3287cfc541e3d18c44db60770",
+  "indexSHA256": "488e9509764ba4589f61d8fb56d95bae32bc331b66d7577456497204558da77d",
   "profiles": {
     "desktop": {
-      "bytes": 11705219,
+      "bytes": 11721811,
       "models": {
         "rig": {
           "sourceSHA256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
@@ -22,7 +22,7 @@
           "preservedViews": 635
         },
         "head": {
-          "sourceSHA256": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
+          "sourceSHA256": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
           "imageSizes": [
             [
               2048,
@@ -40,7 +40,7 @@
           "preservedViews": 8
         },
         "hair": {
-          "sourceSHA256": "d20f6ac2aafb18125a76d059d2a698b37f315cb634afec1f6ef7e03757fcc4a1",
+          "sourceSHA256": "08e814e6c080ebda2880dfc79e2e566f650e94e13b2eae41475a450a0d4eb638",
           "preservedViews": 20,
           "guideBounds": 8,
           "guideCount": 73
@@ -58,7 +58,7 @@
       }
     },
     "mobile": {
-      "bytes": 8194471,
+      "bytes": 8210491,
       "models": {
         "rig": {
           "sourceSHA256": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
@@ -75,7 +75,7 @@
           "preservedViews": 635
         },
         "head": {
-          "sourceSHA256": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
+          "sourceSHA256": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
           "imageSizes": [
             [
               1536,
@@ -93,7 +93,7 @@
           "preservedViews": 8
         },
         "hair": {
-          "sourceSHA256": "d20f6ac2aafb18125a76d059d2a698b37f315cb634afec1f6ef7e03757fcc4a1",
+          "sourceSHA256": "08e814e6c080ebda2880dfc79e2e566f650e94e13b2eae41475a450a0d4eb638",
           "preservedViews": 20,
           "guideBounds": 8,
           "guideCount": 73
@@ -112,8 +112,8 @@
     }
   },
   "offline": {
-    "bytes": 14920407,
-    "sha256": "8d00bd9f736d6f0fcf16d02b899e4f891170ce8ada78c73b2ee99c8c1c24b691"
+    "bytes": 14937320,
+    "sha256": "908acffcfa262dc5e6873bc5e7e345c8f81ba6b11d955a91776b0db3b1c49e0a"
   },
   "sourceModules": 21,
   "audio": {
@@ -127,9 +127,9 @@
     }
   },
   "artifacts": {
-    "./assets/ricewind-534bcf3eb586.js": {
-      "bytes": 2013795,
-      "sha256": "534bcf3eb58617fd22901e95b35e496502abaf753915c3c7df817917c361a42b"
+    "./assets/ricewind-e70ded06bd96.js": {
+      "bytes": 2029424,
+      "sha256": "e70ded06bd960150f720a835dfaebe198949e5ebb04afea9a9b78bd9dfc506c2"
     },
     "./assets/bark-0fbc49b723d8.webp": {
       "bytes": 131574,
@@ -167,13 +167,13 @@
       "bytes": 3424486,
       "sha256": "70b43f9f0dc7ef3e0279e9c902719e1ab7a2a75ac2957c26200c1678843576bd"
     },
-    "./assets/head-35dde13793ea.bin": {
-      "bytes": 4510949,
-      "sha256": "35dde13793eaeee30fbcc84b176dc18198a63b3209bb4ac278f363194a88f880"
+    "./assets/head-0ccf18201d2a.bin": {
+      "bytes": 4511918,
+      "sha256": "0ccf18201d2a322bf3714b7baf04989100dead4e5e81b072fa3c5740873e0fef"
     },
-    "./assets/hair-6e4e3df5c474.bin": {
-      "bytes": 177385,
-      "sha256": "6e4e3df5c474dc5f575236ccab4c57cd0dbdbd3b280a0b7168bedf191ea2ad1e"
+    "./assets/hair-fccb7ec1c071.bin": {
+      "bytes": 177379,
+      "sha256": "fccb7ec1c071903dfcf520c8bfa1338eadf60217b5947204b797a21d38848f5f"
     },
     "./assets/oral-2423e8b4df55.bin": {
       "bytes": 359022,
@@ -183,9 +183,9 @@
       "bytes": 2441572,
       "sha256": "a1cea00d94b0f7abf04197ebfce97bf9487876d25ff8a2eb9e68abdab718c8d6"
     },
-    "./assets/head-dcfe60f5ec55.bin": {
-      "bytes": 1983115,
-      "sha256": "dcfe60f5ec55be11904486eeea44b47540b13333df7931c01a5e3819755df08b"
+    "./assets/head-bc11a62aa8ed.bin": {
+      "bytes": 1983512,
+      "sha256": "bc11a62aa8ed7f9d67fa32a51d36a2a6d0cd8e46ac8d664eac41676bace14bd2"
     }
   }
 }

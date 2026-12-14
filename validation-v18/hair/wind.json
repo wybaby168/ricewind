@@ -6,36 +6,36 @@
       "lod": "high",
       "updates": 60,
       "fringeX": [
-        0.0005026,
-        0.0004513,
-        -0.0004595
+        0.0005022,
+        0.0004514,
+        -0.0004691
       ],
-      "turnLagX": -0.0001793,
+      "turnLagX": -0.0001808,
       "napeZ": [
-        -0.0033101,
-        -0.0050681
+        -0.0032052,
+        -0.0048836
       ],
-      "templeZ": -0.0052094,
+      "templeZ": -0.0051982,
       "maxBudgetRatio": 0.9937944,
-      "maxFringeStep": 0.0001479,
+      "maxFringeStep": 0.0001485,
       "maxLockedDisplacement": 0
     },
     {
       "lod": "low",
       "updates": 20,
       "fringeX": [
-        0.0004511,
+        0.0004517,
         0.0003982,
-        -0.0004302
+        -0.0004411
       ],
-      "turnLagX": -0.0001552,
+      "turnLagX": -0.0001566,
       "napeZ": [
-        -0.0028668,
-        -0.0047277
+        -0.0026598,
+        -0.0043845
       ],
-      "templeZ": -0.0048937,
-      "maxBudgetRatio": 0.9931408,
-      "maxFringeStep": 0.0002862,
+      "templeZ": -0.0048638,
+      "maxBudgetRatio": 0.9931385,
+      "maxFringeStep": 0.0002879,
       "maxLockedDisplacement": 0
     }
   ]

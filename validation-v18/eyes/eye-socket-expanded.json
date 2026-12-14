@@ -17,10 +17,10 @@
   "step": 0.0000125,
   "margin": 0.0012,
   "distance": 0.24,
-  "headAssetHash": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
+  "headAssetHash": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
   "sourceHashes": {
-    "eye-parts.js": "12f77afdc5525761773167c5e4b0840fa940a54fa257ca1846fa8aa535170797",
-    "facial-rig.js": "f4344deb0af9e9adec9f45d906d2c119429936acc3371e46f656509f6ae1895a",
+    "eye-parts.js": "6215c7593b7d9d604ca5c295d6ef3f69a730c0e323e1d6965b5247c926763bb9",
+    "facial-rig.js": "44f3d906ea0aad0beede69c4415f7681c6f752ab57a885b30f11d635defc04b8",
     "facial-landmarks.js": "156c5b8129b083f0609bc987970c7e2e4de857445311c48b62d60f687c0c3248"
   },
   "limits": [
@@ -37,7 +37,7 @@
       "rays": 2814332,
       "masked": 148628,
       "exterior": 0,
-      "visibleEye": 1061320,
+      "visibleEye": 1060921,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -59,7 +59,7 @@
       "rays": 2485858,
       "masked": 286594,
       "exterior": 0,
-      "visibleEye": 948819,
+      "visibleEye": 948485,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -81,7 +81,7 @@
       "rays": 2814332,
       "masked": 148628,
       "exterior": 0,
-      "visibleEye": 522491,
+      "visibleEye": 522129,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -103,7 +103,7 @@
       "rays": 2485858,
       "masked": 286594,
       "exterior": 0,
-      "visibleEye": 455622,
+      "visibleEye": 455359,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -169,7 +169,7 @@
       "rays": 2814332,
       "masked": 148628,
       "exterior": 0,
-      "visibleEye": 1056360,
+      "visibleEye": 1058765,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -191,7 +191,7 @@
       "rays": 2485858,
       "masked": 286594,
       "exterior": 0,
-      "visibleEye": 945603,
+      "visibleEye": 947451,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -213,7 +213,7 @@
       "rays": 2814332,
       "masked": 148628,
       "exterior": 0,
-      "visibleEye": 522192,
+      "visibleEye": 523029,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,
@@ -235,7 +235,7 @@
       "rays": 2485858,
       "masked": 286594,
       "exterior": 0,
-      "visibleEye": 456557,
+      "visibleEye": 457236,
       "escaped": 0,
       "counts": {
         "oppositeEye": 0,

@@ -5,52 +5,52 @@
     {
       "name": "high neutral hair clears animated skin and eyes",
       "passed": true,
-      "minimumWorldSeparation": 0.0011317445276370088
+      "minimumWorldSeparation": 0.001343815355139026
     },
     {
       "name": "high blink hair clears animated skin and eyes",
       "passed": true,
-      "minimumWorldSeparation": 0.00118688433321501
+      "minimumWorldSeparation": 0.0013438250632078843
     },
     {
       "name": "high greeting hair clears animated skin and eyes",
       "passed": true,
-      "minimumWorldSeparation": 0.0012412308450192259
+      "minimumWorldSeparation": 0.001343816669095076
     },
     {
       "name": "high crosswind-left hair clears animated skin and eyes",
       "passed": true,
-      "minimumWorldSeparation": 0.0011679812617944219
+      "minimumWorldSeparation": 0.0012984813043587483
     },
     {
       "name": "high crosswind-right hair clears animated skin and eyes",
       "passed": true,
-      "minimumWorldSeparation": 0.0012351145649189112
+      "minimumWorldSeparation": 0.0013438203228120734
     },
     {
       "name": "low neutral hair clears animated skin and eyes",
       "passed": true,
-      "minimumWorldSeparation": 0.001077027981945101
+      "minimumWorldSeparation": 0.0013041167561676195
     },
     {
       "name": "low blink hair clears animated skin and eyes",
       "passed": true,
-      "minimumWorldSeparation": 0.0011434249966636092
+      "minimumWorldSeparation": 0.0013041122988483626
     },
     {
       "name": "low greeting hair clears animated skin and eyes",
       "passed": true,
-      "minimumWorldSeparation": 0.0012088674987338476
+      "minimumWorldSeparation": 0.0013041145868943566
     },
     {
       "name": "low crosswind-left hair clears animated skin and eyes",
       "passed": true,
-      "minimumWorldSeparation": 0.0011211510050011023
+      "minimumWorldSeparation": 0.001304118065591304
     },
     {
       "name": "low crosswind-right hair clears animated skin and eyes",
       "passed": true,
-      "minimumWorldSeparation": 0.0012015809256312952
+      "minimumWorldSeparation": 0.0013041209151262298
     }
   ],
   "poses": [
@@ -63,7 +63,7 @@
       "parts": [
         {
           "module": "fringe",
-          "minimumWorldSeparation": 0.0011317445276370088,
+          "minimumWorldSeparation": 0.001938340704350375,
           "intersectingTriangles": 0
         },
         {
@@ -73,7 +73,7 @@
         },
         {
           "module": "side-right",
-          "minimumWorldSeparation": 0.003733986812299965,
+          "minimumWorldSeparation": 0.004370356862699996,
           "intersectingTriangles": 0
         },
         {
@@ -97,22 +97,22 @@
       "parts": [
         {
           "module": "fringe",
-          "minimumWorldSeparation": 0.00118688433321501,
+          "minimumWorldSeparation": 0.002295084179842531,
           "intersectingTriangles": 0
         },
         {
           "module": "side-left",
-          "minimumWorldSeparation": 0.005963734292048244,
+          "minimumWorldSeparation": 0.005974399352835573,
           "intersectingTriangles": 0
         },
         {
           "module": "side-right",
-          "minimumWorldSeparation": 0.003733992327789575,
+          "minimumWorldSeparation": 0.005168314615822204,
           "intersectingTriangles": 0
         },
         {
           "module": "rear",
-          "minimumWorldSeparation": 0.012002187793410663,
+          "minimumWorldSeparation": 0.012001461703616495,
           "intersectingTriangles": 0
         },
         {
@@ -131,22 +131,22 @@
       "parts": [
         {
           "module": "fringe",
-          "minimumWorldSeparation": 0.0012412308450192259,
+          "minimumWorldSeparation": 0.0020736537882680406,
           "intersectingTriangles": 0
         },
         {
           "module": "side-left",
-          "minimumWorldSeparation": 0.0050593870407404,
+          "minimumWorldSeparation": 0.0058134860078713916,
           "intersectingTriangles": 0
         },
         {
           "module": "side-right",
-          "minimumWorldSeparation": 0.0037339865364895567,
+          "minimumWorldSeparation": 0.005406616528760305,
           "intersectingTriangles": 0
         },
         {
           "module": "rear",
-          "minimumWorldSeparation": 0.011996395579464273,
+          "minimumWorldSeparation": 0.011995685781424016,
           "intersectingTriangles": 0
         },
         {
@@ -165,22 +165,22 @@
       "parts": [
         {
           "module": "fringe",
-          "minimumWorldSeparation": 0.0011679812617944219,
+          "minimumWorldSeparation": 0.0012984813043587483,
           "intersectingTriangles": 0
         },
         {
           "module": "side-left",
-          "minimumWorldSeparation": 0.005895425265280438,
+          "minimumWorldSeparation": 0.005905827455653136,
           "intersectingTriangles": 0
         },
         {
           "module": "side-right",
-          "minimumWorldSeparation": 0.0037339793482246498,
+          "minimumWorldSeparation": 0.00388837386219705,
           "intersectingTriangles": 0
         },
         {
           "module": "rear",
-          "minimumWorldSeparation": 0.012032713473379534,
+          "minimumWorldSeparation": 0.01203207620250081,
           "intersectingTriangles": 0
         },
         {
@@ -199,22 +199,22 @@
       "parts": [
         {
           "module": "fringe",
-          "minimumWorldSeparation": 0.0012351145649189112,
+          "minimumWorldSeparation": 0.0014728065159227432,
           "intersectingTriangles": 0
         },
         {
           "module": "side-left",
-          "minimumWorldSeparation": 0.005281710544302998,
+          "minimumWorldSeparation": 0.005817695193517844,
           "intersectingTriangles": 0
         },
         {
           "module": "side-right",
-          "minimumWorldSeparation": 0.003733982130371829,
+          "minimumWorldSeparation": 0.00540662398400628,
           "intersectingTriangles": 0
         },
         {
           "module": "rear",
-          "minimumWorldSeparation": 0.011991843485136046,
+          "minimumWorldSeparation": 0.011991129758098096,
           "intersectingTriangles": 0
         },
         {
@@ -233,7 +233,7 @@
       "parts": [
         {
           "module": "fringe",
-          "minimumWorldSeparation": 0.001077027981945101,
+          "minimumWorldSeparation": 0.002396657268571124,
           "intersectingTriangles": 0
         },
         {
@@ -243,7 +243,7 @@
         },
         {
           "module": "side-right",
-          "minimumWorldSeparation": 0.003569585255245119,
+          "minimumWorldSeparation": 0.004771418756170116,
           "intersectingTriangles": 0
         },
         {
@@ -267,22 +267,22 @@
       "parts": [
         {
           "module": "fringe",
-          "minimumWorldSeparation": 0.0011434249966636092,
+          "minimumWorldSeparation": 0.002432385999408591,
           "intersectingTriangles": 0
         },
         {
           "module": "side-left",
-          "minimumWorldSeparation": 0.005821521098006582,
+          "minimumWorldSeparation": 0.005821368041120505,
           "intersectingTriangles": 0
         },
         {
           "module": "side-right",
-          "minimumWorldSeparation": 0.003570782462438466,
+          "minimumWorldSeparation": 0.005429981468307883,
           "intersectingTriangles": 0
         },
         {
           "module": "rear",
-          "minimumWorldSeparation": 0.012010775734729888,
+          "minimumWorldSeparation": 0.012010009852838762,
           "intersectingTriangles": 0
         },
         {
@@ -301,22 +301,22 @@
       "parts": [
         {
           "module": "fringe",
-          "minimumWorldSeparation": 0.0012088674987338476,
+          "minimumWorldSeparation": 0.002466563550591666,
           "intersectingTriangles": 0
         },
         {
           "module": "side-left",
-          "minimumWorldSeparation": 0.005098973574493663,
+          "minimumWorldSeparation": 0.005783741447228988,
           "intersectingTriangles": 0
         },
         {
           "module": "side-right",
-          "minimumWorldSeparation": 0.0035712779315451282,
+          "minimumWorldSeparation": 0.005556406004147282,
           "intersectingTriangles": 0
         },
         {
           "module": "rear",
-          "minimumWorldSeparation": 0.012004875152212184,
+          "minimumWorldSeparation": 0.012004166377829584,
           "intersectingTriangles": 0
         },
         {
@@ -335,22 +335,22 @@
       "parts": [
         {
           "module": "fringe",
-          "minimumWorldSeparation": 0.0011211510050011023,
+          "minimumWorldSeparation": 0.0024195100058240003,
           "intersectingTriangles": 0
         },
         {
           "module": "side-left",
-          "minimumWorldSeparation": 0.005796077429317795,
+          "minimumWorldSeparation": 0.005795237565455608,
           "intersectingTriangles": 0
         },
         {
           "module": "side-right",
-          "minimumWorldSeparation": 0.0035693012208569365,
+          "minimumWorldSeparation": 0.004207309415230779,
           "intersectingTriangles": 0
         },
         {
           "module": "rear",
-          "minimumWorldSeparation": 0.01202394388135427,
+          "minimumWorldSeparation": 0.012023830182485132,
           "intersectingTriangles": 0
         },
         {
@@ -369,22 +369,22 @@
       "parts": [
         {
           "module": "fringe",
-          "minimumWorldSeparation": 0.0012015809256312952,
+          "minimumWorldSeparation": 0.0024625154412936195,
           "intersectingTriangles": 0
         },
         {
           "module": "side-left",
-          "minimumWorldSeparation": 0.0052114862539813745,
+          "minimumWorldSeparation": 0.005785133776235216,
           "intersectingTriangles": 0
         },
         {
           "module": "side-right",
-          "minimumWorldSeparation": 0.003571272867880367,
+          "minimumWorldSeparation": 0.005549688772331263,
           "intersectingTriangles": 0
         },
         {
           "module": "rear",
-          "minimumWorldSeparation": 0.012000236894739233,
+          "minimumWorldSeparation": 0.011999477742744874,
           "intersectingTriangles": 0
         },
         {

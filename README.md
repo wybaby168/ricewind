@@ -18,13 +18,15 @@
 
 <br clear="right">
 
-## 阳菜子 · V18.3
+## 阳菜子 · V18.4
 
-[![圆脸设定、V18.2 和 V18.3 的下颌与侧脸](art/hinako-v18-jaw.jpg)](art/hinako-v18-jaw.jpg)
+[![同机位对照，依次为圆脸设定、V18.3 与 V18.4](art/hinako-v18-sculta.jpg)](art/hinako-v18-sculta.jpg)
 
-V18.2 的侧脸下巴向后缩，颏下曲线几乎直接连到脖子。对照圆脸设定，用 Meshy 7.5 生成头颈、面部、耳廓和短发四组参考曲面，再在 Blender 里调整下巴前突、下颌转折和面颊起伏。侧脸截图中下巴前缘的平均位置偏差从 19.22 像素降到 0.32 像素，底部从 8.55 像素降到 1.29 像素。测量范围见[轮廓记录](validation-v18/portrait/jaw.json)。
+这一版用 [Sculta](art/sculta/README.md) 做了鼻梁和鼻尖、脸颊、下眼睑、眼球组件、发夹和后颈发束内层。在 Blender 里可以独立调整三组面部形态键。新眼球保留了原来的转动中心和眼睑开口，近景双眼合计从 16,384 个三角形降到 9,184 个，远景从 2,496 个降到 2,208 个。
 
-[分部模型预览](art/hinako-v18-parts.png)　·　[可编辑形态键说明](START_HERE_中文.md)　·　[上版对照](https://github.com/wybaby168/ricewind/tree/v18.2.0)
+将设定图与角色侧脸按同一头宽对齐，鼻部轮廓的平均横向偏差从 8.83 像素降至 0.51 像素。下巴前缘和底部的平均偏差仍为 0.32 和 1.29 像素。这个测试只比较[局部侧影](validation-v18/portrait/jaw.json)。眼角的明暗、嘴角的弧度与发梢的聚散仍能看出差别。
+
+[可编辑头部](art/hinako-v18.blend)　·　[Sculta 源文件](art/sculta/)　·　[上版对照](https://github.com/wybaby168/ricewind/tree/v18.3.0)
 
 [![上排是圆脸三视图，下排是游戏角色的三维正交视图](art/hinako-v18-comparison.jpg)](art/hinako-v18-comparison.jpg)
 
@@ -71,10 +73,10 @@ V18.2 的侧脸下巴向后缩，颏下曲线几乎直接连到脖子。对照�
 
 [![V14 与 V15 日落对照](art/hinako-v15-light.jpg)](art/hinako-v15-light.jpg)
 
-| 文件合计 | V17 | V18.3 |
+| 文件合计 | V18.3 | V18.4 |
 | --- | ---: | ---: |
-| 手机网页首载 | 8.03 MB | 8.19 MB |
-| 完整离线 HTML | 14.21 MB | 14.92 MB |
+| 手机网页首载 | 8.19 MB | 8.21 MB |
+| 完整离线 HTML | 14.92 MB | 14.94 MB |
 
 网页加载发根、发束范围和 Blender 引导曲线，再按距离生成 503 束或 146 束头发。压缩前后两档共十个模块的渲染数据完全一致。桌面和移动版分别使用不同尺寸的纹理。首载为浏览器选择的文件总大小，实际网络流量受缓存和传输压缩影响。
 
@@ -97,4 +99,4 @@ npm run preview
 
 ## 素材与依赖
 
-角色身体、基础动作、头发、头模和口腔沿用原工程中的 Meshy 素材，V18 沿用角色骨骼，在本地用 Blender 与游戏着色器完成精修。原工程保留了角色设定、场景参考与资源来源。游戏以 Three.js 驱动，环境声由浏览器合成。[问候](third_party/hinako-voice.md)在本地用 Qwen3-TTS 设计原创音色，[运动呼吸](third_party/hinako-breath.md)取自 Ashe Kirk 的 CC0 录音。两者都能离线播放。第三方依赖声明见 [third_party](third_party/README.md)，参考模型的原始许可见 [MakeHuman 资源目录](src/references/makehuman/)。
+角色身体、基础动作、头发、头模和口腔沿用原工程中的 Meshy 素材，V18 沿用角色骨骼，在本地用 Sculta、Blender 与游戏着色器完成精修。原工程保留了角色设定、场景参考与资源来源。游戏以 Three.js 驱动，环境声由浏览器合成。[问候](third_party/hinako-voice.md)在本地用 Qwen3-TTS 设计原创音色，[运动呼吸](third_party/hinako-breath.md)取自 Ashe Kirk 的 CC0 录音。两者都能离线播放。第三方依赖声明见 [third_party](third_party/README.md)，参考模型的原始许可见 [MakeHuman 资源目录](src/references/makehuman/)。

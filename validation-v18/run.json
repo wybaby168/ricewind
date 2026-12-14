@@ -1,7 +1,7 @@
 {
   "artVersion": 18,
   "sourceSHA256": {
-    "meshy-character.js": "79761cc75bdfc5638a82a0e14460003d01f40f5b481456925e0ab825667468c7",
+    "meshy-character.js": "45ffa87fdaa894fd4eeb5159408ed9743685ca50b9f7f34e4883b466552bceaa",
     "secondary-motion.js": "a8f2dad2dd04248d689d7e1267dcaf30fac3574a64793a78a660f260ac9db237",
     "gameplay.js": "d71c2ec88616143e305113a9b4b5aca25b4f0994562484d8567f7d8f1711575f",
     "assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd"

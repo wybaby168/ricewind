@@ -2,7 +2,7 @@
   "artVersion": 18,
   "sourceSHA256": {
     "secondary-motion.js": "a8f2dad2dd04248d689d7e1267dcaf30fac3574a64793a78a660f260ac9db237",
-    "meshy-character.js": "79761cc75bdfc5638a82a0e14460003d01f40f5b481456925e0ab825667468c7",
+    "meshy-character.js": "45ffa87fdaa894fd4eeb5159408ed9743685ca50b9f7f34e4883b466552bceaa",
     "assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd"
   },
   "checks": [
@@ -225,7 +225,7 @@
       "coverageFailures": 0,
       "maxPenetrationMm": 1.775,
       "peakWindMm": 30,
-      "medianCpuPoseMs": 4.456
+      "medianCpuPoseMs": 4.975
     },
     {
       "mode": "run",
@@ -235,7 +235,7 @@
       "coverageFailures": 0,
       "maxPenetrationMm": 0,
       "peakWindMm": 30,
-      "medianCpuPoseMs": 6.314
+      "medianCpuPoseMs": 6.504
     },
     {
       "mode": "ride",
@@ -245,7 +245,7 @@
       "coverageFailures": 0,
       "maxPenetrationMm": 0,
       "peakWindMm": 30,
-      "medianCpuPoseMs": 5.067
+      "medianCpuPoseMs": 6.065
     }
   ],
   "sampledTrajectory": [

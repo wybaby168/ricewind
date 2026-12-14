@@ -1,0 +1,6 @@
+# Continuous lining under the staggered locks. X left-right, Y forward,
+# Z height. The half-ellipse stays inside the outer guides at the nape.
+units("mm")
+def arc(w,d,z,fall) = [(w*sin(t*.090),-d*cos(t*.090)-49*pow(sin(t*.090),2),z+fall*pow(sin(t*.090),2)+1.9*sin(t*.86+z*.1)) for t in range(-14,15)]
+nape = sheet([arc(74,93,682,1),arc(85,99,695,1),arc(90,105,711,0),arc(91,111,730,1),arc(91,115,747,4)],t=.36)
+ | smooth(angle=42) | mat("deep chestnut",color=(.175,.111,.090),roughness=.51)

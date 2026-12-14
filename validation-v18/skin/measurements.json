@@ -5,8 +5,8 @@
     "appearance": "6ad98a195d8e59b64607e6f1f692ce7cc013d16204cc65ed1c24a7f0b1560f20",
     "graft": "d5718ac1445f52b6bbe4306feba0bada8c20154fca9f1fc391649aac04b7e307",
     "rig": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
-    "head": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
-    "hair": "d20f6ac2aafb18125a76d059d2a698b37f315cb634afec1f6ef7e03757fcc4a1",
+    "head": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
+    "hair": "08e814e6c080ebda2880dfc79e2e566f650e94e13b2eae41475a450a0d4eb638",
     "oral": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31"
   },
   "info": {
@@ -186,61 +186,61 @@
           "maxChange": 13
         },
         "ear": {
-          "n": 1393,
+          "n": 1446,
           "raw": [
             226,
-            152,
+            151,
             113
           ],
           "albedo": [
-            236,
+            235,
             151,
-            127
+            126
           ],
           "lit": [
             176,
             124,
-            103
+            102
           ],
           "maxChange": 18
         },
         "cheek": {
-          "n": 2575,
+          "n": 2570,
           "raw": [
-            237,
+            245,
             182,
-            169
+            171
           ],
           "albedo": [
-            249,
-            169,
-            168
+            253,
+            170,
+            169
           ],
           "lit": [
-            188,
-            145,
-            139
+            191,
+            146,
+            140
           ],
           "maxChange": 18
         },
         "nose": {
-          "n": 369,
+          "n": 368,
           "raw": [
-            233,
+            234,
             184,
             167
           ],
           "albedo": [
-            247,
+            248,
             175,
             163
           ],
           "lit": [
-            197,
-            157,
-            145
+            196,
+            155,
+            143
           ],
-          "maxChange": 18
+          "maxChange": 19
         },
         "hand": {
           "n": 24694,
@@ -263,7 +263,7 @@
         }
       },
       "metrics": {
-        "maxCheekBodyRedGreenGap": 3,
+        "maxCheekBodyRedGreenGap": 5,
         "maxNeckChannelGap": 4,
         "maxFabricShift": 0
       }
@@ -466,12 +466,12 @@
           "lit": [
             184,
             151,
-            136
+            135
           ],
-          "maxChange": 11
+          "maxChange": 12
         },
         "ear": {
-          "n": 202,
+          "n": 205,
           "raw": [
             218,
             147,
@@ -490,46 +490,46 @@
           "maxChange": 16
         },
         "cheek": {
-          "n": 262,
+          "n": 260,
           "raw": [
-            235,
+            243,
             180,
-            168
+            169
           ],
           "albedo": [
-            247,
+            251,
             168,
-            166
+            167
           ],
           "lit": [
-            195,
-            153,
-            146
+            198,
+            154,
+            147
           ],
           "maxChange": 15
         },
         "nose": {
-          "n": 33,
+          "n": 32,
           "raw": [
-            230,
+            232,
             182,
             165
           ],
           "albedo": [
-            245,
-            173,
-            160
+            247,
+            174,
+            161
           ],
           "lit": [
-            195,
+            196,
             159,
-            149
+            147
           ],
           "maxChange": 16
         }
       },
       "metrics": {
-        "maxCheekBodyRedGreenGap": 5,
+        "maxCheekBodyRedGreenGap": 7,
         "maxNeckChannelGap": 3,
         "maxFabricShift": 0
       }
@@ -736,10 +736,10 @@
             130,
             116
           ],
-          "maxChange": 10
+          "maxChange": 11
         },
         "ear": {
-          "n": 163,
+          "n": 164,
           "raw": [
             215,
             143,
@@ -748,56 +748,56 @@
           "albedo": [
             224,
             142,
-            117
+            118
           ],
           "lit": [
-            185,
+            186,
             132,
             107
           ],
           "maxChange": 16
         },
         "cheek": {
-          "n": 256,
+          "n": 249,
           "raw": [
-            235,
+            242,
             180,
-            168
+            169
           ],
           "albedo": [
-            247,
+            251,
             168,
-            166
+            167
           ],
           "lit": [
-            180,
-            137,
-            131
+            185,
+            139,
+            133
           ],
           "maxChange": 15
         },
         "nose": {
-          "n": 37,
+          "n": 38,
           "raw": [
-            229,
+            230,
             180,
             163
           ],
           "albedo": [
-            244,
+            245,
             171,
             159
           ],
           "lit": [
             188,
             150,
-            138
+            139
           ],
           "maxChange": 16
         }
       },
       "metrics": {
-        "maxCheekBodyRedGreenGap": 7,
+        "maxCheekBodyRedGreenGap": 10,
         "maxNeckChannelGap": 3,
         "maxFabricShift": 0
       }
@@ -1005,50 +1005,50 @@
             157,
             139
           ],
-          "maxChange": 11
+          "maxChange": 12
         },
         "cheek": {
           "n": 172,
           "raw": [
-            235,
+            242,
             180,
-            167
+            169
           ],
           "albedo": [
-            247,
+            251,
             168,
-            166
+            167
           ],
           "lit": [
-            213,
-            157,
-            146
+            217,
+            159,
+            147
           ],
-          "maxChange": 15
+          "maxChange": 14
         },
         "nose": {
-          "n": 22,
+          "n": 24,
           "raw": [
-            234,
+            235,
             186,
             168
           ],
           "albedo": [
-            249,
+            251,
             177,
-            164
+            163
           ],
           "lit": [
-            210,
-            158,
-            143
+            214,
+            161,
+            145
           ],
           "maxChange": 16
         },
         "ear": {
           "n": 277,
           "raw": [
-            220,
+            221,
             148,
             111
           ],
@@ -1066,7 +1066,7 @@
         }
       },
       "metrics": {
-        "maxCheekBodyRedGreenGap": 8,
+        "maxCheekBodyRedGreenGap": 10,
         "maxNeckChannelGap": 2,
         "maxFabricShift": 0
       }

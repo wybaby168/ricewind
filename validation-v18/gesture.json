@@ -4,22 +4,22 @@
     {
       "lod": "high",
       "tests": 55,
-      "hairGapMm": 1.6095,
+      "hairGapMm": 1.9795,
       "skinGapMm": 20,
-      "clipGapMm": 6.356,
-      "loadedFrames": 29,
-      "rebound": -0.0899,
+      "clipGapMm": 3.5795,
+      "loadedFrames": 32,
+      "rebound": -0.1186,
       "maxLockShiftMeshUnits": 0.006
     },
     {
       "lod": "low",
       "tests": 55,
-      "hairGapMm": 2.7006,
+      "hairGapMm": 2.2115,
       "skinGapMm": 20,
-      "clipGapMm": 5.4631,
+      "clipGapMm": 2.3005,
       "loadedFrames": 32,
-      "rebound": -0.1316,
-      "maxLockShiftMeshUnits": 0.0058
+      "rebound": -0.1359,
+      "maxLockShiftMeshUnits": 0.0059
     }
   ],
   "greet": {
@@ -31,6 +31,6 @@
     "returnErrorMm": 1.0078
   },
   "autoToGreetingMaxStepMm": 35.0235,
-  "interruptionMaxStepMm": 48.3979,
+  "interruptionMaxStepMm": 48.4143,
   "sharedWind": 4
 }

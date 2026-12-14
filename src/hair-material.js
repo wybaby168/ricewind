@@ -135,9 +135,9 @@ window.createHinakoFibreMap=function(T){
    const u=(i+random())/count,base=6+(stripe-12)*u;
    // Vary length within each lock. Shorter neighbours break up the
    // silhouette below the temples, while narrow wisp tips extend farther.
-   const edge=4*u*(1-u),taper=[.125,.108,.096,.080][layer];
+   const edge=4*u*(1-u),taper=[.141,.138,.118,.098][layer];
    const stop=.998-taper*(.11+.75*random()+.54*(1-edge));
-   const phase=random()*Math.PI*2,curl=(random()-.5)*.14,drift=random()-.5;
+   const phase=random()*Math.PI*2,curl=(random()-.5)*.192,drift=random()-.5;
    const tone=124+random()*100+24*Math.sin(u*23+tile);
    const radius=[1.67,1.20,1.02,1.33][layer]*(.70+random()*.58);
    const strength=(.82+.18*random())*(.30+.70*smooth(edge*1.78));
@@ -197,16 +197,16 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
     float unresolved=smoothstep(1.2,8.,footprint);
     vec4 fibres=texture2D(hinakoFibreMap,vHinakoLock,.14+.20*unresolved);
     float layer=floor(vHinakoLock.x*4.);
-    float tail=smoothstep(.76,1.,vHinakoLock.y);
+    float tail=smoothstep(.79,1.,vHinakoLock.y);
     float body=1.-smoothstep(.66,.88,vHinakoLock.y);
-    float coverage=min(1.,fibres.a*(1.32-.083*layer-.43*tail));
+    float coverage=min(1.,fibres.a*(1.33-.084*layer-.32*tail));
     coverage=mix(coverage,smoothstep(.04,.87,fibres.a),body*.48);
     coverage*=vHinakoFlow.w*smoothstep(.012,.105,coverage);
     if(coverage<.025) discard;
     diffuseColor.a=coverage;
-    diffuseColor.rgb*=fibres.rgb*vec3(1.15,1.11,1.06);
+    diffuseColor.rgb*=fibres.rgb*vec3(1.19,1.12,1.07);
     float grain=(fibres.g-0.47)*(1.-.61*unresolved);
-    diffuseColor.rgb*=vec3(1.0)+grain*vec3(.89,.76,.59);`:`float grain=0.;
+    diffuseColor.rgb*=vec3(1.0)+grain*vec3(1.05,.91,.71);`:`float grain=0.;
     diffuseColor.a=vHinakoLock.x;
     if(diffuseColor.a<.025)discard;
     diffuseColor.rgb*=vHinakoFlow.w;`}`)
@@ -236,7 +236,7 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
      vec3 rim=edge*vec3(4.35,2.70,1.62);
      // Diffuse skylight reaches the outward strands on the unlit side.
      vec3 sky=reflectedLight.indirectDiffuse;
-     reflectedLight.directSpecular+=((reflectedLight.directDiffuse+sky*.31)*sheen+
+     reflectedLight.directSpecular+=((reflectedLight.directDiffuse+sky*.40)*sheen+
         (reflectedLight.directDiffuse+sky*.41)*rim)*(1.0+grain*1.35);
     #endif`);
  };

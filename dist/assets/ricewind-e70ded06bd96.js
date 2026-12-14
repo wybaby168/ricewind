@@ -5236,9 +5236,9 @@ window.createHinakoFibreMap=function(T){
    const u=(i+random())/count,base=6+(stripe-12)*u;
    // Vary length within each lock. Shorter neighbours break up the
    // silhouette below the temples, while narrow wisp tips extend farther.
-   const edge=4*u*(1-u),taper=[.125,.108,.096,.080][layer];
+   const edge=4*u*(1-u),taper=[.141,.138,.118,.098][layer];
    const stop=.998-taper*(.11+.75*random()+.54*(1-edge));
-   const phase=random()*Math.PI*2,curl=(random()-.5)*.14,drift=random()-.5;
+   const phase=random()*Math.PI*2,curl=(random()-.5)*.192,drift=random()-.5;
    const tone=124+random()*100+24*Math.sin(u*23+tile);
    const radius=[1.67,1.20,1.02,1.33][layer]*(.70+random()*.58);
    const strength=(.82+.18*random())*(.30+.70*smooth(edge*1.78));
@@ -5298,16 +5298,16 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
     float unresolved=smoothstep(1.2,8.,footprint);
     vec4 fibres=texture2D(hinakoFibreMap,vHinakoLock,.14+.20*unresolved);
     float layer=floor(vHinakoLock.x*4.);
-    float tail=smoothstep(.76,1.,vHinakoLock.y);
+    float tail=smoothstep(.79,1.,vHinakoLock.y);
     float body=1.-smoothstep(.66,.88,vHinakoLock.y);
-    float coverage=min(1.,fibres.a*(1.32-.083*layer-.43*tail));
+    float coverage=min(1.,fibres.a*(1.33-.084*layer-.32*tail));
     coverage=mix(coverage,smoothstep(.04,.87,fibres.a),body*.48);
     coverage*=vHinakoFlow.w*smoothstep(.012,.105,coverage);
     if(coverage<.025) discard;
     diffuseColor.a=coverage;
-    diffuseColor.rgb*=fibres.rgb*vec3(1.15,1.11,1.06);
+    diffuseColor.rgb*=fibres.rgb*vec3(1.19,1.12,1.07);
     float grain=(fibres.g-0.47)*(1.-.61*unresolved);
-    diffuseColor.rgb*=vec3(1.0)+grain*vec3(.89,.76,.59);`:`float grain=0.;
+    diffuseColor.rgb*=vec3(1.0)+grain*vec3(1.05,.91,.71);`:`float grain=0.;
     diffuseColor.a=vHinakoLock.x;
     if(diffuseColor.a<.025)discard;
     diffuseColor.rgb*=vHinakoFlow.w;`}`)
@@ -5337,7 +5337,7 @@ window.createHinakoIndependentHairMaterial=function(T,{lod='high',atlas=null}={}
      vec3 rim=edge*vec3(4.35,2.70,1.62);
      // Diffuse skylight reaches the outward strands on the unlit side.
      vec3 sky=reflectedLight.indirectDiffuse;
-     reflectedLight.directSpecular+=((reflectedLight.directDiffuse+sky*.31)*sheen+
+     reflectedLight.directSpecular+=((reflectedLight.directDiffuse+sky*.40)*sheen+
         (reflectedLight.directDiffuse+sky*.41)*rim)*(1.0+grain*1.35);
     #endif`);
  };
@@ -5584,6 +5584,15 @@ function guideSurface(T,part,lock){
    p.z+=tip*temple*(.005+.003*side)+.0065*wrap;
    p.x+=Math.sign(p.x)*.0078*wrap;
   }
+  // Part the bangs in small families. Long arcs stay anchored above the
+  // brow, shorter tips separate rather than ending on a single cut line.
+  if(fringe&&!cheek&&!tucked){
+   const loose=smooth(.42,1,t),centre=1-smooth(.034,.055,Math.abs(p.x));
+   const wave=.0054*Math.sin(p.x*137+1.9*t)+.0032*side;
+   p.x+=loose*centre*(wave-.0032+.0033*phase);
+   p.y+=loose*centre*(.0031*phase+.0016*side);
+   p.z+=loose*centre*(.0034+.0023*phase);
+  }
   if(fringe&&cheek){
    // Round the cheekbone and let the side locks turn behind it. The
    // wider outer arcs sit farther off the skin throughout the turn.
@@ -5619,6 +5628,20 @@ function guideSurface(T,part,lock){
     p.addScaledVector(up,(.0043*phase+.0048)*smooth(.62,1,t));
    }
   }
+  if(!fringe){
+   const ends=smooth(.762,.689,p.y);
+   const curl=ends*(.004+phase*.0036);
+   // Vary the inward turn along the nape without shifting the roots.
+   const lining=layer===0||layer===1;
+   p.y+=ends*(phase*.0056+.0025*side+(part==='rear'&&lining?-.0056:.0007));
+   // Tuck the base in towards the nape. Keep an overlap behind the
+   // moving outer locks when the head turns away from the camera.
+   if(part==='rear'&&lining)p.x+=ends*.010*Math.sign(p.x)*smooth(.033,.055,Math.abs(p.x));
+   if(part!=='rear')p.x-=ends*(lining?.0074:.0034)*smooth(.069,.088,Math.abs(p.x))*Math.sign(p.x);
+   p.z+=curl*(1-smooth(-.098,-.018,p.z));
+   p.addScaledVector(up,ends*(.0043+.0033*side));
+   p.addScaledVector(edge,ends*(.0063*side+.0032*phase));
+  }
   // Sweep the barrette side behind the ear in one arc. Keep a few
   // separate flyaways and the cheek wisps in front of the helix.
   if(part==='side-right'){
@@ -5636,13 +5659,44 @@ function guideSurface(T,part,lock){
   if(!fringe)p.y-=.0036*(1-smooth(.002,.024,Math.abs(p.x-.009)))*(1-smooth(.035,.12,t));
   if(p.x>.04&&p.z>-.008){
    const radial=Math.hypot(p.x,p.z+.025);
-   const mask=(1-smooth(.13,.44,Math.abs(Math.atan2(p.x,p.z+.025)-.876)))*(1-smooth(.014,.053,Math.abs(p.y-.845)));
+   const mask=(1-smooth(.13,.44,Math.abs(Math.atan2(p.x,p.z+.025)-.928)))*(1-smooth(.014,.053,Math.abs(p.y-.847)));
    const limit=Math.min(1,(.1107+.0004*phase+.00042*layer)/radial);
    const shrink=1-mask*(1-limit);
    p.x*=shrink;p.z=(p.z+.025)*shrink-.025;
   }
   return p;
  };
+}
+
+// Sculta bake: napeShell
+const napeShell={
+ rows:5,
+ cols:29,
+ positions:[-7045,68219,-7286,-6814,68371,-7783,-6526,68462,-8195,-6187,68424,-8528,-5797,68278,-8788,-5360,68120,-8983,-4879,68054,-9122,-4360,68119,-9215,-3805,68266,-9272,-3219,68385,-9301,-2607,68390,-9312,-1974,68273,-9312,-1325,68111,-9307,-665,68015,-9302,0,68049,-9300,665,68190,-9302,1325,68340,-9307,1974,68396,-9312,2607,68322,-9312,3219,68173,-9301,3805,68057,-9272,4360,68059,-9215,4879,68184,-9122,5360,68350,-8983,5797,68449,-8788,6187,68416,-8528,6526,68282,-8195,6814,68143,-7783,7045,68102,-7286,-8093,69741,-7469,-7826,69771,-8017,-7497,69671,-8478,-7106,69505,-8857,-6658,69384,-9161,-6156,69386,-9397,-5605,69504,-9573,-5008,69649,-9700,-4370,69716,-9787,-3697,69652,-9841,-2994,69496,-9873,-2267,69353,-9890,-1522,69318,-9897,-764,69414,-9900,0,69571,-9900,764,69681,-9900,1522,69667,-9897,2267,69541,-9890,2994,69392,-9873,3697,69329,-9841,4370,69399,-9787,5008,69558,-9700,5605,69701,-9573,6156,69736,-9397,6658,69642,-9161,7106,69492,-8857,7497,69396,-8478,7826,69425,-8017,8093,69564,-7469,-8569,71212,-7653,-8287,71057,-8251,-7938,70932,-8760,-7524,70923,-9186,-7050,71038,-9534,-6519,71196,-9810,-5934,71287,-10024,-5302,71248,-10185,-4627,71106,-10301,-3915,70960,-10382,-3170,70911,-10435,-2401,70993,-10468,-1611,71150,-10487,-809,71271,-10497,0,71274,-10500,809,71156,-10497,1611,70999,-10487,2401,70912,-10468,3170,70956,-10435,3915,71100,-10382,4627,71244,-10301,5302,71288,-10185,5934,71201,-10024,6519,71044,-9810,7050,70926,-9534,7524,70929,-9186,7938,71051,-8760,8287,71207,-8251,8569,71289,-7653,-8664,72909,-7836,-8379,72924,-8485,-8026,73049,-9043,-7608,73193,-9515,-7128,73251,-9907,-6591,73177,-10224,-6000,73016,-10476,-5361,72874,-10670,-4679,72845,-10816,-3958,72942,-10922,-3206,73094,-10997,-2427,73190,-11046,-1629,73161,-11078,-818,73023,-11095,0,72871,-11100,818,72811,-11095,1629,72884,-11078,2427,73041,-11046,3206,73176,-10997,3958,73199,-10922,4679,73097,-10816,5361,72947,-10670,6000,72859,-10476,6591,72899,-10224,7128,73046,-9907,7608,73203,-9515,8026,73267,-9043,8379,73199,-8485,8664,73050,-7836,-8664,75030,-7959,-8379,75160,-8641,-8026,75201,-9232,-7608,75107,-9735,-7128,74921,-10155,-6591,74751,-10500,-6000,74691,-10776,-5361,74759,-10993,-4679,74884,-11159,-3958,74958,-11282,-3206,74909,-11371,-2427,74754,-11432,-1629,74587,-11471,-818,74513,-11493,0,74578,-11500,818,74734,-11493,1629,74875,-11471,2427,74909,-11432,3206,74824,-11371,3958,74691,-11282,4679,74622,-11159,5361,74683,-10993,6000,74855,-10776,6591,75041,-10500,7128,75135,-10155,7608,75097,-9735,8026,74974,-9232,8379,74874,-8641,8664,74884,-7959]
+};
+// End Sculta bake
+// Submit the inside of the bob first, in the rear material's existing
+// draw. Each four-column span stays within one fibre atlas tile.
+function addNape(T,arrays,indices,near){
+ const {rows,cols,positions}=napeShell,step=near?1:2;
+ const point=(j,i)=>new T.Vector3().fromArray(positions,3*(j*cols+i)).multiplyScalar(.00001);
+ // Share vertices and the wind phase across all spans. Mirror the same
+ // UV tile at each boundary to avoid splitting the moving surface.
+ const stride=(cols-1)/step+1;
+ for(let j=rows-1;j>=0;j--)for(let i=0;i<cols;i+=step){
+   const p=point(j,i),k=arrays.position.length/3;
+   const flow=point(Math.max(j-1,0),i).sub(point(Math.min(j+1,rows-1),i)).normalize();
+   const n=point(j,Math.min(i+1,cols-1)).sub(point(j,Math.max(i-1,0))).cross(flow).normalize();
+   if(n.z>0)n.negate();
+   const t=1-j/(rows-1),motion=t*.76;
+   arrays.position.push(p.x,p.y,p.z);arrays.normal.push(n.x,n.y,n.z);
+   arrays.hinakoHairData.push(1,flow.x,flow.y,flow.z);
+   arrays.hinakoHairTipWeight.push(motion);arrays.hinakoHairRootWeight.push(1-motion);
+   arrays.hinakoHairRestClearance.push(.008);arrays.hinakoHairCollisionBudget.push(.0048*motion);
+   arrays.color.push(.31-.055*t,.29-.05*t,.28-.04*t);
+   arrays.uv.push((.17+.66*(1-Math.abs(i%8-4)/4))/8,.45+.541*t);
+   if(i>0&&j<rows-1)indices.push(k-stride-1,k-1,k-stride,k-1,k,k-stride);
+ }
 }
 
 function groomLocks(T,part,lod,profile){
@@ -5709,6 +5763,7 @@ function groomLocks(T,part,lod,profile){
  }
  const arrays={position:[],normal:[],color:[],uv:[],hinakoHairData:[],hinakoHairRootWeight:[],hinakoHairTipWeight:[],hinakoHairRestClearance:[],hinakoHairCollisionBudget:[]};
  const indices=[],V=()=>new T.Vector3(),up=V(),flow=V(),normal=V(),edgeDir=V(),a=V(),b=V(),c=V();
+ if(profile.guides&&part==='rear')addNape(T,arrays,indices,near);
  for(const lock of locks){
   const {angle,tip,width,sweep,layer,seed}=lock;
   const fine=layer===3,start=arrays.position.length/3,rows=near?19:11,cols=layer===0?(near?(lock.tucked?2:lock.frames?4:5):3):layer===1?2:1;
@@ -5756,7 +5811,7 @@ function groomLocks(T,part,lod,profile){
    // Bend inward above the ear where the rigid barrette grips this side.
    if(x>.04&&z>-.008){
     const radial=Math.hypot(x,z+.025);
-    const mask=(1-smooth(.13,.44,Math.abs(Math.atan2(x,z+.025)-.876)))*(1-smooth(.014,.053,Math.abs(y-.845)));
+    const mask=(1-smooth(.13,.44,Math.abs(Math.atan2(x,z+.025)-.928)))*(1-smooth(.014,.053,Math.abs(y-.845)));
     const limit=Math.min(1,(.110+.0008*ridge+.0006*layer)/radial);
     const pull=1-mask*(1-limit);
     x*=pull;z=(z+.025)*pull-.025;
@@ -5790,11 +5845,11 @@ function groomLocks(T,part,lod,profile){
     const brow=fringe?(1-smooth(.044,.068,Math.abs(p.x)))*smooth(.891,.825,p.y):0;
     const temple=fringe?smooth(.836,.766,p.y):0;
     const feather=Math.max(brow,temple*.74);
-    const alpha=1-feather*[.81,.49,.13,.04][layer];
+    const alpha=1-feather*[.86,.58,.16,.04][layer];
     arrays.hinakoHairData.push(alpha,flow.x,flow.y,flow.z);
     arrays.hinakoHairRootWeight.push(1-motion);arrays.hinakoHairTipWeight.push(motion);
     arrays.hinakoHairRestClearance.push(finishClearance);arrays.hinakoHairCollisionBudget.push(budget);
-    const bounce=part==='fringe'?.41:.48;
+    const bounce=part==='fringe'?.52:.61;
     // Keep COLOR_0 in glTF's unit interval. The shared material restores
     // this scale in linear space, including the reflected light at the tips.
     const gain=tint*(.64+.31*smooth(0,.25,t)+.075*t+bounce*smooth(.62,1,t))/3;
@@ -5831,9 +5886,9 @@ function holdTemple(g){
  for(let i=0;i<p.count;i++){
   const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
   if(x<.041||z<-.005||y<.801||y>.89)continue;
-  const d=(Math.atan2(x,z+.025)-.876)*.110,h=y-.845;
-  const u=d*.882+h*.472,v=-d*.472+h*.882;
-  const weight=smooth(.008,.023,Math.hypot(Math.max(0,Math.abs(u)-.019),v));
+  const d=(Math.atan2(x,z+.025)-.928)*.110,h=y-.847;
+  const u=d*.857+h*.515,v=-d*.515+h*.857;
+  const weight=smooth(.012,.028,Math.hypot(Math.max(0,Math.abs(u)-.023),v));
   if(weight>=1)continue;
   const tip=weight*a.hinakoHairTipWeight.getX(i);
   const shade=.83+.17*weight;
@@ -5843,25 +5898,23 @@ function holdTemple(g){
  }
 }
 
-// Rigid, open-centred enamel clasp. Sweep the bevel around a tapered oval
-// and bend it around the temple. The lining and edge share one draw call.
+// Sculta bake: claspMesh
+const claspMesh={
+ microns:[-20600,0,-744,-20600,0,340,-20563,0,-780,-20534,0,580,-20354,0,756,-20204,-1820,-744,-20204,-1820,340,-20204,1820,-744,-20204,1820,340,-20171,-1805,-780,-20171,1805,-780,-20144,-1794,580,-20144,1794,580,-20109,0,820,-19980,-1721,756,-19980,1721,756,-19756,1621,820,-19756,-1621,820,-19032,-3449,-744,-19032,-3449,340,-19032,3449,-744,-19032,3449,340,-19006,-3423,-780,-19006,3423,-780,-18986,-3403,580,-18986,3403,580,-18862,-3275,756,-18862,3275,756,-18692,-3100,820,-18692,3100,820,-17128,-4740,-744,-17128,-4740,340,-17128,4740,-744,-17128,4740,340,-17112,-4707,-780,-17112,4707,-780,-17099,-4682,580,-17099,4682,580,-17020,-4523,756,-17020,4523,756,-16912,-4307,820,-16912,4307,820,-14566,-5617,-744,-14566,-5617,340,-14566,5617,-744,-14566,5617,340,-14558,-5581,-780,-14558,5581,-780,-14551,-5554,580,-14551,5554,580,-14509,-5382,756,-14509,5382,756,-14453,-5148,820,-14453,5148,820,-11445,-6079,-744,-11445,-6079,340,-11445,6079,-744,-11445,6079,340,-11442,-6043,-780,-11442,6043,-780,-11439,-6015,580,-11439,6015,580,-11423,-5840,756,-11423,5840,756,-11402,-5600,820,-11402,5600,820,-9539,0,-780,-9500,0,-744,-9500,0,820,-9116,944,-780,-9116,-944,-780,-9088,919,-744,-9088,919,820,-9088,-919,-744,-9088,-919,820,-7893,1708,-780,-7893,-1708,-780,-7886,-5705,820,-7886,5705,820,-7885,-5945,756,-7885,5945,756,-7884,-6121,580,-7884,6121,580,-7884,-6150,-780,-7884,6150,-780,-7883,-6186,-744,-7883,-6186,340,-7883,6186,-744,-7883,6186,340,-7879,1674,-744,-7879,1674,820,-7879,-1674,-744,-7879,-1674,820,-5962,2202,-780,-5962,-2202,-780,-5956,2166,-744,-5956,2166,820,-5956,-2166,-744,-5956,-2166,820,-4051,-5540,820,-4051,5540,820,-4035,-5780,756,-4035,5780,756,-4023,-5955,580,-4023,5955,580,-4021,-5983,-780,-4021,5983,-780,-4019,-6019,-744,-4019,-6019,340,-4019,6019,-744,-4019,6019,340,-3452,2418,-780,-3452,-2418,-780,-3450,2382,-744,-3450,2382,820,-3450,-2382,-744,-3450,-2382,820,-532,-2376,-744,-532,-2376,820,-532,2376,-744,-532,2376,820,-531,-2412,-780,-531,2412,-780,-51,-5183,820,-51,5183,820,-25,-5421,756,-25,5421,756,-7,-5596,580,-7,5596,580,-4,-5624,-780,-4,5624,-780,0,-5660,-744,0,-5660,340,0,5660,-744,0,5660,340,2600,2220,-744,2600,2220,820,2600,-2220,-744,2600,-2220,820,2602,2256,-780,2602,-2256,-780,3954,-4692,820,3954,4692,820,3986,-4930,756,3986,4930,756,4010,-5104,580,4010,5104,580,4014,-5132,-780,4014,5132,-780,4019,-5168,-744,4019,-5168,340,4019,5168,-744,4019,5168,340,5732,1971,-744,5732,1971,820,5732,-1971,-744,5732,-1971,820,5735,2006,-780,5735,-2006,-780,7803,4106,820,7803,-4106,820,7843,4342,756,7843,-4342,756,7873,4516,580,7873,-4516,580,7877,4544,-780,7877,-4544,-780,7883,4579,-744,7883,4579,340,7883,-4579,-744,7883,-4579,340,8650,-1655,-744,8650,-1655,820,8650,1655,-744,8650,1655,820,8655,-1691,-780,8655,1691,-780,11156,1287,-744,11156,1287,820,11156,-1287,-744,11156,-1287,820,11162,1323,-780,11162,-1323,-780,11346,-3444,820,11346,3444,820,11396,-3679,756,11396,3679,756,11432,-3851,580,11432,3851,580,11437,-3879,-780,11437,3879,-780,11445,-3914,-744,11445,-3914,340,11445,3914,-744,11445,3914,340,13079,879,-744,13079,879,820,13079,-879,-744,13079,-879,820,13089,913,-780,13089,-913,-780,14288,445,-744,14288,445,820,14288,-445,-744,14288,-445,820,14308,476,-780,14308,-476,-780,14443,-2724,820,14443,2724,820,14505,-2956,756,14505,2956,756,14550,-3126,580,14550,3126,580,14557,-3154,-780,14557,3154,-780,14566,-3188,-744,14566,-3188,340,14566,3188,-744,14566,3188,340,14700,0,-744,14700,0,820,14749,0,-780,16966,-1966,820,16966,1966,820,17047,-2192,756,17047,2192,756,17107,-2358,580,17107,2358,580,17116,-2385,-780,17116,2385,-780,17128,-2419,-744,17128,-2419,340,17128,2419,-744,17128,2419,340,18800,-1199,820,18800,1199,820,18916,-1410,756,18916,1410,756,19001,-1565,580,19001,1565,580,19015,-1590,-780,19015,1590,-780,19032,-1622,-744,19032,-1622,340,19032,1622,-744,19032,1622,340,19828,-490,820,19828,490,820,20016,-651,756,20016,651,756,20066,0,820,20154,-770,580,20154,770,580,20176,-789,-780,20176,789,-780,20204,-813,-744,20204,-813,340,20204,813,-744,20204,813,340,20333,0,756,20528,0,580,20560,0,-780,20600,0,-744,20600,0,340],
+ indices:[262,257,258,262,258,263,257,244,245,257,245,258,244,232,233,244,233,245,232,217,218,232,218,233,217,193,194,217,194,218,193,167,168,193,168,194,167,151,152,167,152,168,151,133,134,151,134,152,133,109,110,133,110,134,109,87,88,109,88,110,87,56,57,87,57,88,56,44,45,56,45,57,44,32,33,44,33,45,32,20,21,32,21,33,20,7,8,20,8,21,7,0,1,7,1,8,0,5,6,0,6,1,5,18,19,5,19,6,18,30,31,18,31,19,30,42,43,30,43,31,42,54,55,42,55,43,54,85,86,54,86,55,85,107,108,85,108,86,107,131,132,107,132,108,131,149,150,131,150,132,149,169,170,149,170,150,169,191,192,169,192,170,191,215,216,191,216,192,215,230,231,215,231,216,230,242,243,230,243,231,242,255,256,242,256,243,255,262,263,255,263,256,263,258,252,263,252,260,258,245,239,258,239,252,245,233,227,245,227,239,233,218,212,233,212,227,218,194,188,218,188,212,194,168,163,194,163,188,168,152,146,168,146,163,152,134,128,152,128,146,134,110,104,134,104,128,110,88,82,110,82,104,88,57,61,88,61,82,57,45,49,57,49,61,45,33,37,45,37,49,33,21,25,33,25,37,21,8,12,21,12,25,8,1,3,8,3,12,1,6,11,1,11,3,6,19,24,6,24,11,19,31,36,19,36,24,31,43,48,31,48,36,43,55,60,43,60,48,55,86,81,55,81,60,86,108,103,86,103,81,108,132,127,108,127,103,132,150,145,132,145,127,150,170,164,150,164,145,170,192,187,170,187,164,192,216,211,192,211,187,216,231,226,216,226,211,231,243,238,231,238,226,243,256,251,243,251,238,256,263,260,256,260,251,260,252,249,260,249,259,252,239,237,252,237,249,239,227,225,239,225,237,227,212,210,227,210,225,212,188,186,212,186,210,188,163,161,188,161,186,163,146,144,163,144,161,146,128,126,146,126,144,128,104,102,128,102,126,104,82,80,104,80,102,82,61,63,82,63,80,61,49,51,61,51,63,49,37,39,49,39,51,37,25,27,37,27,39,25,12,15,25,15,27,12,3,4,12,4,15,3,11,14,3,14,4,11,24,26,11,26,14,24,36,38,24,38,26,36,48,50,36,50,38,48,60,62,48,62,50,60,81,79,60,79,62,81,103,101,81,101,79,103,127,125,103,125,101,127,145,143,127,143,125,145,164,162,145,162,143,164,187,185,164,185,162,187,211,209,187,209,185,211,226,224,211,224,209,226,238,236,226,236,224,238,251,248,238,248,236,251,260,259,251,259,248,259,249,247,259,247,250,249,237,235,249,235,247,237,225,223,237,223,235,225,210,208,225,208,223,210,186,184,210,184,208,186,161,159,186,159,184,161,144,142,161,142,159,144,126,124,144,124,142,126,102,100,126,100,124,102,80,78,102,78,100,80,63,65,80,65,78,63,51,53,63,53,65,51,39,41,51,41,53,39,27,29,39,29,41,27,15,16,27,16,29,15,4,13,15,13,16,4,14,17,4,17,13,14,26,28,14,28,17,26,38,40,26,40,28,38,50,52,38,52,40,50,62,64,50,64,52,62,79,77,62,77,64,79,101,99,79,99,77,101,125,123,101,123,99,125,143,141,125,141,123,143,162,160,143,160,141,162,185,183,162,183,160,185,209,207,185,207,183,209,224,222,209,222,207,224,236,234,224,234,222,236,248,246,236,246,234,248,259,250,248,250,246,219,203,204,219,204,220,203,197,198,203,198,204,197,179,180,197,180,198,179,171,172,179,172,180,171,155,156,171,156,172,155,137,138,155,138,156,137,117,118,137,118,138,117,115,116,117,116,118,115,97,98,115,98,116,97,91,92,97,92,98,91,73,74,91,74,92,73,67,68,73,68,74,67,71,72,67,72,68,71,89,90,71,90,72,89,95,96,89,96,90,95,113,114,95,114,96,113,119,120,113,120,114,119,135,136,119,136,120,135,153,154,135,154,136,153,173,174,153,174,154,173,177,178,173,178,174,177,195,196,177,196,178,195,201,202,195,202,196,201,219,220,201,220,202,253,254,261,253,241,254,253,229,241,253,221,229,253,206,221,253,200,206,253,182,200,253,175,182,253,158,175,205,229,221,199,229,205,181,229,199,176,229,181,157,229,176,139,229,157,122,229,139,111,229,122,111,214,229,111,190,214,93,190,111,93,165,190,93,148,165,75,148,93,75,130,148,75,106,130,69,106,75,69,84,106,66,84,69,66,59,84,66,47,59,70,47,66,70,35,47,70,23,35,76,23,70,76,10,23,76,2,10,94,2,76,94,9,2,112,9,94,112,22,9,121,22,112,140,22,121,140,34,22,158,34,140,253,34,158,253,46,34,253,58,46,253,83,58,253,105,83,253,129,105,253,147,129,253,166,147,253,189,166,253,213,189,253,228,213,228,253,240,246,250,247,246,247,235,246,235,223,246,223,220,246,220,204,246,204,198,246,198,180,246,180,172,246,172,156,202,220,223,196,202,223,178,196,223,174,178,223,154,174,223,136,154,223,120,136,223,120,223,208,114,120,208,114,208,184,114,184,159,96,114,159,96,159,142,96,142,124,90,96,124,90,124,100,72,90,100,72,100,78,68,72,78,68,78,65,68,65,53,74,68,53,74,53,41,74,41,29,92,74,29,92,29,16,92,16,13,98,92,13,98,13,17,116,98,17,116,17,28,118,116,28,118,28,40,138,118,40,156,138,40,156,40,52,246,156,52,246,52,64,246,64,77,246,77,99,246,99,123,246,123,141,246,141,160,246,160,183,246,183,207,246,207,222,222,234,246,262,261,254,262,254,257,255,253,261,255,261,262,257,254,241,257,241,244,244,241,229,244,229,232,232,229,214,232,214,217,217,214,190,217,190,193,193,190,165,193,165,167,167,165,148,167,148,151,151,148,130,151,130,133,133,130,106,133,106,109,109,106,84,109,84,87,87,84,59,87,59,56,56,59,47,56,47,44,44,47,35,44,35,32,32,35,23,32,23,20,20,23,10,20,10,7,7,10,2,7,2,0,0,2,9,0,9,5,5,9,22,5,22,18,18,22,34,18,34,30,30,34,46,30,46,42,42,46,58,42,58,54,54,58,83,54,83,85,85,83,105,85,105,107,107,105,129,107,129,131,131,129,147,131,147,149,149,147,166,149,166,169,169,166,189,169,189,191,191,189,213,191,213,215,215,213,228,215,228,230,230,228,240,230,240,242,242,240,253,242,253,255,219,221,206,219,206,203,201,205,221,201,221,219,203,206,200,203,200,197,197,200,182,197,182,179,179,182,175,179,175,171,171,175,158,171,158,155,155,158,140,155,140,137,137,140,121,137,121,117,117,121,112,117,112,115,115,112,94,115,94,97,97,94,76,97,76,91,91,76,70,91,70,73,73,70,66,73,66,67,67,66,69,67,69,71,71,69,75,71,75,89,89,75,93,89,93,95,95,93,111,95,111,113,113,111,122,113,122,119,119,122,139,119,139,135,135,139,157,135,157,153,153,157,176,153,176,173,173,176,181,173,181,177,177,181,199,177,199,195,195,199,205,195,205,201]
+};
+// End Sculta bake
+// Sculta supplies the pierced solid, rounded heel and bevel. Conform it
+// to the temple with the same local frame used for the pinned hair roots.
 function makeTempleClip(T,head,toMesh){
- const positions=[],colours=[],indices=[],steps=32;
- // interpolation toward the inner profile, section height, edge tint
- const rings=[[0,0,.78],[.07,.45,.96],[.18,.64,1],[.80,.64,1],[.94,.47,.96],[1,.06,.80],[1,-.47,.61],[.89,-.72,.56],[.11,-.72,.55],[0,-.46,.67]];
- for(let j=0;j<rings.length;j++){
-  const [mix,height,tint]=rings[j];
-  for(let i=0;i<steps;i++){
-   const t=i*Math.PI*2/steps,c=Math.cos(t),s=Math.sin(t);
-   const u=(17.3*c*(1-mix)+(2.4+11.8*c)*mix)*.001;
-   const v=(4.40*(1-.39*c)*(1-mix)+1.86*(1-.42*c)*mix)*s*.001;
-   const angle=.876+(.882*u-.472*v)/.110,y=.845+.472*u+.882*v;
-   const r=.1140+.0010*(1-(u/.0173)**2)+.001*height;
-   positions.push(Math.sin(angle)*r,y,Math.cos(angle)*r-.025);
-   colours.push(tint,tint*(.94+.034*tint),tint*(.82+.10*tint));
-   const a=j*steps+i,b=j*steps+(i+1)%steps,c0=((j+1)%rings.length)*steps;
-   indices.push(a,b,c0+i,c0+i,b,c0+(i+1)%steps);
-  }
+ const positions=[],colours=[],{microns,indices}=claspMesh;
+ for(let i=0;i<microns.length;i+=3){
+  const u=microns[i]*1e-6,v=microns[i+1]*1e-6,lift=microns[i+2]*1e-6;
+  const angle=.928+(.857*u-.515*v)/.110,y=.847+.515*u+.857*v;
+  const r=.1156-.153*u+.0010*(1-(u/.0206)**2)+lift;
+  positions.push(Math.sin(angle)*r,y,Math.cos(angle)*r-.025);
+  const tint=.68+.32*smooth(-.00067,.00076,lift);
+  colours.push(tint,tint*.975,tint*.939);
  }
  const g=new T.BufferGeometry(),p=new T.Float32BufferAttribute(positions,3);
  g.setAttribute('hinakoCanonical',p.clone());g.setAttribute('position',p);g.setIndex(indices);
@@ -5869,7 +5922,8 @@ function makeTempleClip(T,head,toMesh){
  const joint=head.skeleton.bones.findIndex(b=>/head$/i.test(b.name)),ids=new Uint16Array(p.count*4),weights=new Float32Array(p.count*4);
  for(let i=0;i<p.count;i++){ids[i*4]=joint;weights[i*4]=1;}
  g.setAttribute('skinIndex',new T.BufferAttribute(ids,4));g.setAttribute('skinWeight',new T.BufferAttribute(weights,4));
- const material=new T.MeshStandardMaterial({color:0xfff4df,metalness:.04,roughness:.28,vertexColors:true});
+ const material=new T.MeshStandardMaterial({color:0xfff5f0,metalness:.03,roughness:.235,vertexColors:true});
+ material.color.multiplyScalar(1.38);
  material.name='阳菜子 · 象牙白珐琅';const mesh=new T.SkinnedMesh(g,material);
  mesh.name='阳菜子 · 镂空发夹';mesh.position.copy(head.position);mesh.quaternion.copy(head.quaternion);mesh.scale.copy(head.scale);
  mesh.bindMode=head.bindMode;mesh.castShadow=false;mesh.receiveShadow=true;mesh.frustumCulled=false;
@@ -5901,7 +5955,12 @@ function buildPrepared(T,options,asset,sourceRoot){
    const c=g.attributes.hinakoCanonical,p=g.attributes.position,n=g.attributes.normal,f=g.attributes.hinakoHairData,budget=g.attributes.hinakoHairCollisionBudget,skinI=new Uint16Array(p.count*4),skinW=new Float32Array(p.count*4);
    if(!f||!budget||!g.attributes.hinakoHairTipWeight)throw new Error('Prepared wig lost its strand weights or clearance bounds.');
    for(let i=0;i<p.count;i++){point.fromBufferAttribute(c,i).applyMatrix4(toMesh);p.setXYZ(i,point.x,point.y,point.z);normal.fromBufferAttribute(n,i).applyMatrix3(normalMatrix).normalize();n.setXYZ(i,normal.x,normal.y,normal.z);flow.set(f.getY(i),f.getZ(i),f.getW(i)).applyMatrix3(direction).normalize();f.setY(i,flow.x);f.setZ(i,flow.y);f.setW(i,flow.z);budget.setX(i,budget.getX(i)*minimumScale);skinI[i*4]=headIndex;skinW[i*4]=1;}
-   g.setAttribute('skinIndex',new T.BufferAttribute(skinI,4));g.setAttribute('skinWeight',new T.BufferAttribute(skinW,4));g.computeBoundingBox();g.computeBoundingSphere();const m=new T.SkinnedMesh(g,part==='roots'?baseMaterial:material);if(part==='roots')m.renderOrder=-1;else m.customDepthMaterial=depth;m.name='阳菜子 · '+source.userData.hinakoHairModule+' · '+lod;m.position.copy(head.position);m.quaternion.copy(head.quaternion);m.scale.copy(head.scale);m.bindMode=head.bindMode;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;head.parent.add(m);m.bind(head.skeleton,head.bindMatrix.clone());Object.assign(m.userData,{hinakoHeadLod:lod,hinakoMeshyHead:true,hinakoHairModule:source.userData.hinakoHairModule,hinakoHairMaterial:true,hinakoHairRootsPinned:true,hinakoIndependentWig:true});meshes.push(m);geometries.push(g);level.modules.push(m);
+   g.setAttribute('skinIndex',new T.BufferAttribute(skinI,4));g.setAttribute('skinWeight',new T.BufferAttribute(skinW,4));g.computeBoundingBox();g.computeBoundingSphere();const m=new T.SkinnedMesh(g,part==='roots'?baseMaterial:material);
+   // Behind the translucent tips, draw the dense nape before drawing the
+   // side locks. Maintain the same coverage order at both distances.
+   m.renderOrder=part==='roots'?-2:part==='rear'?-1:part==='fringe'?1:0;
+   if(part!=='roots')m.customDepthMaterial=depth;
+   m.name='阳菜子 · '+source.userData.hinakoHairModule+' · '+lod;m.position.copy(head.position);m.quaternion.copy(head.quaternion);m.scale.copy(head.scale);m.bindMode=head.bindMode;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;head.parent.add(m);m.bind(head.skeleton,head.bindMatrix.clone());Object.assign(m.userData,{hinakoHeadLod:lod,hinakoMeshyHead:true,hinakoHairModule:source.userData.hinakoHairModule,hinakoHairMaterial:true,hinakoHairRootsPinned:true,hinakoIndependentWig:true});meshes.push(m);geometries.push(g);level.modules.push(m);
   }
   head.userData.hinakoSkinOnly=true;head.userData.hinakoHairMaterial=false;level.hairTriangles=level.modules.reduce((s,m)=>s+m.geometry.index.count/3,0);level.skinTriangles=head.geometry.index.count/3;levels.push(level);
  }
@@ -6553,6 +6612,14 @@ window.createHinakoOralParts=function(T,{asset,parent,landmarks,jawPivot}={}){
  */
 (function(){
 'use strict';
+// Sculta bake: eyeSections
+const eyeSections={
+ sclera:[[0,17.682091],[2.4096,17.809067],[4.0662,18.043675],[5.8734,18.436507],[7.53,18.922091],[8.858214,18.337897],[10.119125,17.673419],[11.330472,16.922376],[12.646581,15.962782],[14.030108,14.76152],[15.433709,13.2871],[16.799065,11.512508],[18.149727,9.237632],[19.326379,6.421642],[20.1638,2.857899],[20.316577,-1.408231],[19.460524,-6.00287],[17.370409,-10.630866],[14.053601,-14.739156],[9.792108,-17.85668],[4.87239,-19.773878],[0,-20.365324]],
+ iris:[[2.95,18.431091],[3.23,18.522091],[3.62,18.588091],[3.98,18.684091],[4.22,18.668091],[4.8,18.632091],[5.46,18.679091],[6.1,18.772091],[6.68,18.870091],[7.2,18.965091],[7.53,18.987091]],
+ pupil:[[0,18.042091],[1.5,18.112091],[2.46,18.242091],[2.95,18.431091]],
+ cornea:[[0,20.553324],[0.935226,20.529132],[1.792517,20.464338],[2.649807,20.358467],[3.507097,20.211004],[4.364388,20.021216],[5.221679,19.788131],[6.078969,19.510507],[6.93626,19.186793],[7.79355,18.815074]]
+};
+// End Sculta bake
 window.createHinakoEyeParts=function(T,options={}){
  const parent=options.parent,regions=options.regions||[];
  if(!parent||regions.length!==2)throw new Error('Independent eyes require two measured eyelid apertures.');
@@ -6560,30 +6627,54 @@ window.createHinakoEyeParts=function(T,options={}){
  const geometries=[],materials=[],eyes=[];
  const report={version:18,gaze:[0,0],method:'Closed independent globe, annular iris cup, recessed pupil and corneal cap; rigid ocular pivots',eyeCount:2,completeGlobes:2,sourceFaceTextureUsed:false,triangles:0,drawCalls:0,eyes:[]};
  function geometry(p,uv,indices){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();geometries.push(g);return g;}
- function globeGeometry(radius,irisRadius,detail='high'){
-  const segments=detail==='low'?24:64,globeRings=detail==='low'?16:40;
-  const p=[],uv=[],indices=[],baseZ=Math.sqrt(radius*radius-irisRadius*irisRadius),dent=radius*.060;
-  // Make the transition from convex sclera to the iris cup an actual ring
-  // on both LODs. Otherwise an interpolated globe triangle can cover the rim.
-  const rim=Math.asin(irisRadius/radius),frontRings=Math.max(3,Math.round(globeRings*rim/Math.PI));
-  function depth(r,z){return z>0&&r<irisRadius?baseZ-dent*(1-r*r/(irisRadius*irisRadius)):z;}
-  p.push(0,0,depth(0,radius));uv.push(.5,0);
-  for(let k=1;k<globeRings;k++){const angle=k<=frontRings?rim*k/frontRings:rim+(Math.PI-rim)*(k-frontRings)/(globeRings-frontRings),r=radius*Math.sin(angle),z=depth(r,radius*Math.cos(angle));for(let j=0;j<segments;j++){const a=TAU*j/segments;p.push(r*Math.cos(a),r*Math.sin(a),z);uv.push(j/segments,angle/Math.PI);}}
-  const south=p.length/3;p.push(0,0,-radius);uv.push(.5,1);
-  for(let j=0;j<segments;j++)indices.push(0,1+j,1+(j+1)%segments);
-  for(let k=0;k<globeRings-2;k++)for(let j=0;j<segments;j++){const a=1+k*segments+j,b=a+segments,c=1+(k+1)*segments+(j+1)%segments,d=1+k*segments+(j+1)%segments;indices.push(a,b,c,a,c,d);}
-  const last=1+(globeRings-2)*segments;for(let j=0;j<segments;j++)indices.push(last+j,south,last+(j+1)%segments);
-  return geometry(p,uv,indices);
- }
- function radialSurface(radius,innerRadius,rings,depth,segments=64){
-  const p=[],uv=[],indices=[],hasPole=innerRadius===0;
-  if(hasPole){p.push(0,0,depth(0));uv.push(.5,0);}
-  const first=hasPole?1:0;
-  for(let k=first;k<=rings;k++){const r=innerRadius+(radius-innerRadius)*k/rings;for(let j=0;j<=segments;j++){const a=TAU*j/segments;p.push(r*Math.cos(a),r*Math.sin(a),depth(r));uv.push(j/segments,r/radius);}}
-  if(hasPole)for(let j=0;j<segments;j++)indices.push(0,1+j,1+j+1);
-  const ringCount=hasPole?rings:rings+1,offset=hasPole?1:0;
-  for(let k=0;k<ringCount-1;k++)for(let j=0;j<segments;j++){const a=offset+k*(segments+1)+j,b=a+segments+1;indices.push(a,b,b+1,a,b+1,a+1);}
-  return geometry(p,uv,indices);
+ // Reconstruct the Sculta meridians in the measured socket. One column
+ // of vertices defines a complete lathe. Close the sclera at both poles,
+ // splitting only the angular UV seam of the visible iris stroma.
+ function optic(name,radius,irisRadius,high){
+  const source=eyeSections[name],globe=name==='sclera',split=name==='iris';
+  const segments=high?56:24,cols=segments+Number(split);
+  const maxR=eyeSections.iris.at(-1)[0],baseR=-eyeSections.sclera.at(-1)[1];
+  const baseZ=Math.sqrt(baseR*baseR-maxR*maxR),seat=Math.sqrt(radius*radius-irisRadius*irisRadius);
+  const p=[],uv=[],indices=[];
+  let prev=-1,pole=false;
+  for(let i=0;i<source.length;i++){
+   const [x,z]=source[i];
+   // Spend angular resolution around the silhouette and corneal margin.
+   if(!high&&i<source.length-1){
+    if(globe? (i%2===1&&i!==5&&i!==7) : i%2===1)continue;
+   }
+   let r=x*irisRadius/maxR,depth=seat+(z-baseZ)*radius/baseR;
+   if(globe&&(z<0||x>maxR)){
+    const arc=Math.atan2(x,z),start=Math.asin(maxR/baseR),end=Math.asin(irisRadius/radius);
+    const phi=end+(arc-start)*(Math.PI-end)/(Math.PI-start);
+    r=radius*Math.sin(phi);depth=radius*Math.cos(phi);
+   }else if(name==='cornea'){
+    const bulge=z-Math.sqrt(baseR*baseR-x*x);
+    depth=Math.sqrt(radius*radius-r*r)+bulge*.001;
+   }
+   const start=p.length/3;
+   for(let j=0;j<(x?cols:1);j++){
+    const a=TAU*j/segments;
+    p.push(x?r*Math.cos(a):0,x?r*Math.sin(a):0,depth);
+    uv.push(j/segments,globe?Math.atan2(r,depth)/Math.PI:r/irisRadius);
+   }
+   if(prev>=0)for(let j=0;j<segments;j++){
+    const k=(j+1)%cols;
+    if(pole)indices.push(prev,start+j,start+k);
+    else if(!x)indices.push(prev+j,start,prev+k);
+    else indices.push(prev+j,start+j,start+k,prev+j,start+k,prev+k);
+   }
+   prev=start;pole=!x;
+  }
+  const g=geometry(p,uv,indices);
+  if(split){
+   const normal=g.attributes.normal,left=V(),right=V();
+   for(let j=0;j<normal.count;j+=cols){
+    left.fromBufferAttribute(normal,j).add(right.fromBufferAttribute(normal,j+segments)).normalize();
+    for(const k of [j,j+segments])normal.setXYZ(k,left.x,left.y,left.z);
+   }
+  }
+  return g;
  }
  // The lids are measured in the head frame while the optics rotate inside
  // them. Both eyes share materials but carry separate orientation matrices.
@@ -6648,14 +6739,14 @@ window.createHinakoEyeParts=function(T,options={}){
     fibres+=.25*(crypt-.5)*smoothstep(.32,.58,r)*(1.0-smoothstep(.68,.90,r))*(1.0-smoothstep(.09,.34,arc));
     float collarette=r-.54+.033*sin(12.0*a)+.014*sin(21.0*a);
     float glintRing=(1.0-smoothstep(.00,.078,abs(collarette)))*(1.0-smoothstep(.12,.45,arc));
-    float outer=1.-smoothstep(.80,.986,r);
+    float outer=1.-smoothstep(.79,.959,r);
     float inner=smoothstep(.345,.458,r);
     diffuseColor.rgb*=1.0+fibres+glintRing*vec3(.29,.17,.05);
     diffuseColor.rgb*=mix(.87,1.,outer)*mix(.81,1.,inner);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
     float top=vHinakoMargin.x,bottom=vHinakoMargin.y;
     float horizontal=vHinakoMargin.z;
-    float lidShadow=mix(.115,1.0,smoothstep(-.035,.50,top))*mix(.55,1.0,smoothstep(-.032,.15,bottom));
+    float lidShadow=mix(.218,1.0,smoothstep(-.046,.425,top))*mix(.55,1.0,smoothstep(-.032,.15,bottom));
     ${iris?
       'outgoingLight=(totalDiffuse+.075*totalSpecular)*lidShadow;':
       `float along=horizontal;
@@ -6663,14 +6754,14 @@ window.createHinakoEyeParts=function(T,options={}){
        float temple=smoothstep(.59,.98,along);
        float corner=max(.86*canthus,temple);
        vec3 vascular=mix(vec3(1.0),vec3(.58,.32,.32),corner);
-       float edge=smoothstep(hinakoLimbus-.005,hinakoLimbus+.027,vHinakoPolar.y);
+       float edge=smoothstep(hinakoLimbus-.005,hinakoLimbus+.031,vHinakoPolar.y);
        // A thin peach transition into the tarsal surfaces, with deeper
        // occlusion where the upper lid overhangs the eye white.
        float upperFold=1.0-smoothstep(-.06,.34,top);
        float wetRim=1.0-smoothstep(-.025,.134,bottom);
        vec3 fold=mix(vec3(1.0),vec3(.41,.32,.33),upperFold);
        fold*=mix(vec3(1.0),vec3(.82,.57,.53),wetRim);
-       outgoingLight=(totalDiffuse*vascular+.33*totalSpecular)*fold*lidShadow*mix(.39,.89,edge)*(1.-.38*temple);`}
+       outgoingLight=(totalDiffuse*vascular+.33*totalSpecular)*fold*lidShadow*mix(.32,.953,edge)*(1.-.38*temple);`}
     #include <opaque_fragment>`);
   };
   m.customProgramCacheKey=()=>iris?'hinako-iris-v18':'hinako-sclera-v18';
@@ -6681,11 +6772,11 @@ window.createHinakoEyeParts=function(T,options={}){
   const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
   // Linear reflectance. A warm pupillary zone, an umber collarette and a
   // narrow dark limbus are preserved as vertex colours in the editable GLB.
-  const core=[.026,.013,.011],stroma=[.070,.034,.021],limbus=[.023,.011,.009];
+  const core=[.026,.013,.011],stroma=[.075,.040,.024],limbus=[.041,.024,.021];
   for(let i=0;i<uv.count;i++){
    const a=uv.getX(i)*TAU,r=uv.getY(i);
    const fibre=.105*Math.sin(17*a+Math.sin(10*r))+.087*Math.sin(9*a-8*r)+.068*Math.sin(5*a+11*r);
-   const scatter=smooth(.34,.56,r)*(1-.33*Math.sin(a)),rim=smooth(.847,.99,r);
+   const scatter=smooth(.385,.541,r)*(1-.33*Math.sin(a)),rim=smooth(.816,.977,r);
    for(let c=0;c<3;c++){
     const brown=core[c]+(stroma[c]-core[c])*scatter*(1+fibre);
     colours[i*3+c]=brown*(1-rim)+limbus[c]*rim;
@@ -6693,9 +6784,9 @@ window.createHinakoEyeParts=function(T,options={}){
   }
   g.setAttribute('color',new T.BufferAttribute(colours,3));return g;
  }
- const scleraMat=shadeEye(new T.MeshStandardMaterial({name:'阳菜子 · 完整巩膜球',color:0xc5b8bd,roughness:.43,metalness:0,envMapIntensity:.33}));
+ const scleraMat=shadeEye(new T.MeshStandardMaterial({name:'阳菜子 · 完整巩膜球',color:0xcfc4c3,roughness:.43,metalness:0,envMapIntensity:.33}));
  const irisMat=shadeEye(new T.MeshStandardMaterial({name:'阳菜子 · 独立虹膜纤维',color:0xffffff,vertexColors:true,roughness:.59,metalness:0,envMapIntensity:.43}),true);
- const pupilMat=new T.MeshStandardMaterial({name:'阳菜子 · 独立瞳孔',color:0x171418,roughness:.89,metalness:0,envMapIntensity:.09});
+ const pupilMat=new T.MeshStandardMaterial({name:'阳菜子 · 独立瞳孔',color:0x19161c,roughness:.89,metalness:0,envMapIntensity:.09});
  // The pupil shares the dynamic upper-lid shadow with the iris. Keep
  // the dark aperture visible through the reflected sky on the cornea.
  pupilMat.onBeforeCompile=shader=>{
@@ -6733,8 +6824,8 @@ window.createHinakoEyeParts=function(T,options={}){
    vec2 footprint=fwidth(delta);
    float blur=clamp(max(footprint.x,footprint.y),.012,.55);
    vec2 d=vec2(delta.x+.10*delta.y,delta.y-.084*delta.x);
-   float glint=1.-smoothstep(.075-.10*blur,.205+.42*blur,length((d+vec2(.104,.015))*vec2(.92,1.14)));
-   float echo=1.-smoothstep(.055-.08*blur,.158+.39*blur,length((d-vec2(.154,-.013))*vec2(.832,1.11)));
+   float glint=1.-smoothstep(.075-.10*blur,.205+.42*blur,length((d+vec2(.122,.022))*vec2(.92,1.14)));
+   float echo=1.-smoothstep(.055-.08*blur,.158+.39*blur,length((d-vec2(.198,-.035))*vec2(.832,1.11)));
    float oblique=smoothstep(.21,.57,abs(vHinakoCornea.w));
    vec2 perimeter=reflected.xy-vec2(sign(vHinakoCornea.w)*.575,.26);
    float sideGlow=1.-smoothstep(.020-.11*blur,.139+.33*blur,length(perimeter));
@@ -6742,7 +6833,7 @@ window.createHinakoEyeParts=function(T,options={}){
    float halo=1.-smoothstep(.079,.475,length(d*vec2(.74,1.17)));
    float facing=smoothstep(.23,.79,reflected.z);
    float visible=smoothstep(-.035,.085,vHinakoMargin.x)*smoothstep(-.015,.10,vHinakoMargin.y);
-   float energy=clamp(glint+.65*echo+.70*sideGlow*oblique,0.,1.)*visible*facing;
+   float energy=clamp(glint+.82*echo+.70*sideGlow*oblique,0.,1.)*visible*facing;
    energy*=smoothstep(.01,.67,skyRadiance.g)*(1.-smoothstep(.22,.55,blur));
    outgoingLight=min(outgoingLight,vec3(1.25))+skyRadiance*vec3(.115,.139,.184)*(horizon+halo*1.31)*facing*visible;
    outgoingLight=mix(outgoingLight,skyRadiance*vec3(4.9,5.6,6.1),energy);
@@ -6754,7 +6845,7 @@ window.createHinakoEyeParts=function(T,options={}){
  const fitCandidates=regions.map(r=>{const width=r.upper.at(-1)[0]-r.upper[0][0],cx=r.centre[0],cy=r.centre[1],furthest=Math.max(...r.upper.concat(r.lower).map(p=>Math.hypot(p[0]-cx,p[1]-cy)));return{width,cx,cy,radius:clamp(Math.max(width*.52,furthest*1.035),.0125,.0210)};});
  const sharedRadius=(fitCandidates[0].radius+fitCandidates[1].radius)*.5;
  for(let side=0;side<regions.length;side++){
-  const region=regions[side],fit=fitCandidates[side],explicit=region.globe||{},radius=explicit.radius??Math.max(sharedRadius,fit.radius),irisRadius=explicit.irisRadius??clamp((fitCandidates[0].width+fitCandidates[1].width)*.1146,radius*.32,radius*.45),pupilRadius=irisRadius*.356;
+  const region=regions[side],fit=fitCandidates[side],explicit=region.globe||{},radius=explicit.radius??Math.max(sharedRadius,fit.radius),irisRadius=explicit.irisRadius??clamp((fitCandidates[0].width+fitCandidates[1].width)*.1146,radius*.32,radius*.45),pupilRadius=irisRadius*eyeSections.pupil.at(-1)[0]/eyeSections.iris.at(-1)[0];
   const cx=explicit.centre?.[0]??fit.cx,cy=explicit.centre?.[1]??fit.cy,cover=.00035,envelope=radius+.00022;
   const candidates=region.upper.concat(region.lower).map(p=>{const d2=(p[0]-cx)**2+(p[1]-cy)**2;return d2<envelope*envelope?p[2]-Math.sqrt(envelope*envelope-d2)-cover:Infinity;}).filter(Number.isFinite);
   // Fit the globe just inside the moving lids. The old minimum came
@@ -6762,8 +6853,10 @@ window.createHinakoEyeParts=function(T,options={}){
   const centreZ=explicit.centre?.[2]??(Math.min(...candidates)+.00084),centre=V(cx,cy,centreZ);
   if(!Number.isFinite(centreZ))throw new Error('Independent eye has no valid orbital fit: '+region.name);
   const pivot=new T.Group();pivot.name='阳菜子 · '+region.name+' · 眼球转动中心';pivot.position.copy(centre);parent.add(pivot);
-  const baseZ=Math.sqrt(radius*radius-irisRadius*irisRadius),pupilBase=baseZ-radius*.048,pupilRim=baseZ-radius*.031*(1-pupilRadius*pupilRadius/(irisRadius*irisRadius))+.00006;
-  function shapes(detail){const high=detail==='high',segments=high?64:24;return{globe:globeGeometry(radius,irisRadius,detail),iris:colourIris(radialSurface(irisRadius,pupilRadius,high?10:4,r=>baseZ-radius*.031*(1-r*r/(irisRadius*irisRadius))+.00006,segments)),pupil:radialSurface(pupilRadius,0,high?4:2,r=>pupilBase+(pupilRim-pupilBase)*(r/pupilRadius)**2,segments),cornea:radialSurface(irisRadius*1.035,0,high?12:6,r=>Math.sqrt(Math.max(0,radius*radius-r*r))+.00018*(1-(r/(irisRadius*1.035))**2),segments)};}
+  function shapes(detail){
+   const part=name=>optic(name,radius,irisRadius,detail==='high');
+   return {globe:part('sclera'),iris:colourIris(part('iris')),pupil:part('pupil'),cornea:part('cornea')};
+  }
   const lodGeometry={high:shapes('high'),low:shapes('low')},initial=lodGeometry[options.detail==='low'?'low':'high'],globeG=initial.globe,irisG=initial.iris,pupilG=initial.pupil,corneaG=initial.cornea;
   const upper=lidPolynomial(region,radius,'upper'),lower=lidPolynomial(region,radius,'lower');
   const lidFit=upper.map((y,i)=>new T.Vector2(y,lower[i]));
@@ -7267,10 +7360,10 @@ window.createHinakoFacialRig=function(T,options={}){
   const regions=regionSpecs().filter(r=>r.kind==='eye'),steps=64;
   // The two film channels carry local wetness and soft tissue fill.
   const positions=[],indices=[],samples=[],lining=[],lashes=[],colours=[],moisture=[];
-  const rimTop=new T.Color(0x49271f),rimOuter=new T.Color(0x7e4f40),rimBottom=new T.Color(0xae6862);
-  const tearDuct=new T.Color(0xb56a62),lashBase=new T.Color(0x34221f),lashTip=new T.Color(0x764932);
+  const rimTop=new T.Color(0x623a2b),rimOuter=new T.Color(0x7e4f40),rimBottom=new T.Color(0xae6862);
+  const tearDuct=new T.Color(0xb56a62),lashBase=new T.Color(0x452f26),lashTip=new T.Color(0x764932);
   const lowerBase=new T.Color(0x886059),lowerTip=new T.Color(0xb58072);
-  const canthalSkin=new T.Color(0xa65e56),outerSkin=new T.Color(0x7f4f47),lashRoot=new T.Color(0x412722);
+  const canthalSkin=new T.Color(0xa65e56),outerSkin=new T.Color(0x915c50),lashRoot=new T.Color(0x5d392e);
   // Measure the actual cut skin on the visible layer, including any authored
   // brow edits. The source landmark alone may sit behind the resulting edge.
   function measureRim(r,upper){
@@ -7391,7 +7484,7 @@ window.createHinakoFacialRig=function(T,options={}){
    // spacing and curvature together so the roots follow the wet margin.
    const cluster=Math.sin(1.49*i+.42*Math.sin(i*.57));
    const variation=.89+.117*cluster+.104*Math.sin(2.32*i);
-   const length=(s.upper?.00162+.00383*Math.sin(Math.PI*(u-.12)):.00188)*variation;
+   const length=(s.upper?.00183+.00433*Math.sin(Math.PI*(u-.12)):.00188)*variation;
    const base=positions.length/3,dx=s.side*length*(u*.675+.171*Math.cos(i*1.49)+.053*Math.sin(i*.43));
    lashes.push({base,root:i*3+1,upper:s.upper,length,dx,tilt:.096*cluster+.079*Math.sin(i*2.31),width:(s.upper?.000123:.000073)*variation});
    for(let j=0;j<5;j++){
@@ -8499,8 +8592,10 @@ window.createMeshyRider=function(T,asset,bicycle){
     // Approach outside the loose temple wisps before the fingers settle
     // against the shorter locks behind the ear. Pin the arc to hand time.
     const approach=1-smoothUnit((brush-.08)*2.22);
+    // The tapered clasp pins the shorter strands closer to the head.
+    // Follow the new temple contour while retaining room for rebound.
     const wrist=wave?V(.195+.017*sweep,.057+.006*Math.sin(t*5),.178)
-      :V(.1408+.0234*approach+.020*brush+.0034*smoothUnit(brush/.41)+.00535*smoothUnit((brush-.34)/.34)-outer,
+      :V(.1398+.0234*approach+.020*brush+.0034*smoothUnit(brush/.41)+.00535*smoothUnit((brush-.34)/.34)-outer,
         -.013+.022*Math.sin(brush*Math.PI),.162+.008*approach-.066*brush);
     const forward=(wave?V(.31*sweep+.04,.99,-.033):V(-.30,.83,-.47)).normalize();
     const width=wave?V(-1,0,-.06):V(0,-.47,-.83);

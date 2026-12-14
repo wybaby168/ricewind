@@ -1,8 +1,8 @@
 {
   "passed": true,
   "version": "5.2.1 LTS",
-  "sha256": "47e2a283dbdccf942a9509a5bcf97f6f9efbe00d3f06e825f4f137c9ec9f8f2a",
-  "assemblySHA256": "bac12472aff39949127864162230166f0b476231eaf7ccef400df4f3eceff11a",
+  "sha256": "7f1e31e098218eb0d7020a0228179ba03a6780b91b240a092325b604b2822b49",
+  "assemblySHA256": "f626b35fa5fb1ab319eea434455d6a0317c7f2671f3a7eb2febf8e0c465a91bd",
   "parts": 18,
   "editableGroom": 4,
   "fineStrands": {
@@ -36,7 +36,10 @@
         "18  Meshy - chin and mandibular arch",
         "19  Meshy 4K - malar and nasal planes",
         "20  Meshy 4K - helix and concha",
-        "21  Submental arc and buccal volume"
+        "21  Submental arc and buccal volume",
+        "22  Sculta nasal dorsum and tip",
+        "23  Sculta malar plane",
+        "24  Sculta lower tarsal roll"
       ]
     },
     {
@@ -63,7 +66,10 @@
         "18  Meshy - chin and mandibular arch",
         "19  Meshy 4K - malar and nasal planes",
         "20  Meshy 4K - helix and concha",
-        "21  Submental arc and buccal volume"
+        "21  Submental arc and buccal volume",
+        "22  Sculta nasal dorsum and tip",
+        "23  Sculta malar plane",
+        "24  Sculta lower tarsal roll"
       ]
     }
   ],
@@ -82,7 +88,7 @@
         1024,
         128
       ],
-      "sha256": "aa7637e215ab44ea845d5b2e2f6815aa6e76b736856aeec76f841559d2500d74"
+      "sha256": "c6602cc2bfe6b4486563be0f0d016a677b699ca4c508782e5e7300725dae82e0"
     },
     {
       "name": "Hinako • V17 design",
@@ -114,7 +120,7 @@
         2048,
         2048
       ],
-      "sha256": "b8744cdebc128f3d69d6b29f2d9eaae027d2b16edf361000dfc10604cbef7a3f"
+      "sha256": "d8795c444608cfb8c018d2d5ff1d60f83f2f3a32f4adac2d9c1ad1b717807487"
     },
     {
       "name": "Hinako_V11_Fine_Skin_Normal_Linear",
@@ -138,7 +144,7 @@
         2048,
         2048
       ],
-      "sha256": "1d97cc4faa4f44195dc5ed6f61d64e5b3aa12d292e49c080a27326484c49930c"
+      "sha256": "8c8976589189e82dfad2ba5d3c91aba546c949a7c145d4bd5c542b991560e40a"
     },
     {
       "name": "Hinako_V18_Visibility_Roughness_Linear.001",
@@ -146,7 +152,7 @@
         2048,
         2048
       ],
-      "sha256": "1d97cc4faa4f44195dc5ed6f61d64e5b3aa12d292e49c080a27326484c49930c"
+      "sha256": "8c8976589189e82dfad2ba5d3c91aba546c949a7c145d4bd5c542b991560e40a"
     },
     {
       "name": "Image_0.001",
@@ -154,7 +160,7 @@
         2048,
         2048
       ],
-      "sha256": "b8744cdebc128f3d69d6b29f2d9eaae027d2b16edf361000dfc10604cbef7a3f"
+      "sha256": "d8795c444608cfb8c018d2d5ff1d60f83f2f3a32f4adac2d9c1ad1b717807487"
     },
     {
       "name": "Original Meshy N1 colour map",

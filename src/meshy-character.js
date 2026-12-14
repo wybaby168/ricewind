@@ -268,8 +268,10 @@ window.createMeshyRider=function(T,asset,bicycle){
     // Approach outside the loose temple wisps before the fingers settle
     // against the shorter locks behind the ear. Pin the arc to hand time.
     const approach=1-smoothUnit((brush-.08)*2.22);
+    // The tapered clasp pins the shorter strands closer to the head.
+    // Follow the new temple contour while retaining room for rebound.
     const wrist=wave?V(.195+.017*sweep,.057+.006*Math.sin(t*5),.178)
-      :V(.1408+.0234*approach+.020*brush+.0034*smoothUnit(brush/.41)+.00535*smoothUnit((brush-.34)/.34)-outer,
+      :V(.1398+.0234*approach+.020*brush+.0034*smoothUnit(brush/.41)+.00535*smoothUnit((brush-.34)/.34)-outer,
         -.013+.022*Math.sin(brush*Math.PI),.162+.008*approach-.066*brush);
     const forward=(wave?V(.31*sweep+.04,.99,-.033):V(-.30,.83,-.47)).normalize();
     const width=wave?V(-1,0,-.06):V(0,-.47,-.83);

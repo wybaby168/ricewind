@@ -135,7 +135,7 @@
       ],
       "tested": 4261,
       "visible": 0,
-      "minimumCover": 0.0010030421723821181
+      "minimumCover": 0.001003097569201139
     },
     {
       "mouthOpen": 0,
@@ -297,7 +297,7 @@
           ],
           "tested": 4261,
           "visible": 0,
-          "minimumCover": 0.0010030421723821181
+          "minimumCover": 0.001003097569201139
         },
         {
           "mouthOpen": 0,

@@ -1,6 +1,6 @@
 {
   "name": "ricewind-cycling",
-  "version": "18.3.0",
+  "version": "18.4.0",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -13,6 +13,7 @@
     "verify:package": "node tests/package-audit-v14.mjs",
     "export:head": "node scripts/export-v14-modular-head.mjs",
     "verify:character": "node tests/verify-character.mjs",
+    "bake:sculta": "node scripts/bake-sculta.mjs",
     "bake:hair": "node scripts/fit-v14-hair.mjs",
     "verify:files": "node tools/verify-files.mjs",
     "verify:wind": "node tests/v16-wind.mjs",

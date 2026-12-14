@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "sourceSHA256": "79761cc75bdfc5638a82a0e14460003d01f40f5b481456925e0ab825667468c7",
+  "sourceSHA256": "45ffa87fdaa894fd4eeb5159408ed9743685ca50b9f7f34e4883b466552bceaa",
   "scope": "Actual production skeleton and skinned sole sampling; full face excluded because it cannot change limb trajectories",
   "gpuValidated": false,
   "gaits": [

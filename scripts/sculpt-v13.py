@@ -642,6 +642,7 @@ for m in doc['meshes']:
         layers[label] = final-start
         sys.path.insert(0,str(root/'scripts'))
         from profile_v18 import layers_for, finish
+        from sculta_v18 import load_forms, layers as sculta_layers
         source = final.copy()
         radius = max(fit['skinHeight'],fit['blendHeight'])
         protected = (distance<=radius)|(points[:,1]>=.828)
@@ -651,6 +652,7 @@ for m in doc['meshes']:
             # Use the actual Blender-evaluated coordinates after the first
             # three layers, including their float32 interpolation.
             yield '21  Submental arc and buccal volume',finish(final,tri,distance,1.25,1.15)
+            yield from sculta_layers(load_forms(),final,tri,distance)
         for label,displacement in study_layers():
             start = final.copy()
             key = obj.shape_key_add(name=label,from_mix=False)

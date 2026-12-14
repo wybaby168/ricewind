@@ -453,10 +453,10 @@ window.createHinakoFacialRig=function(T,options={}){
   const regions=regionSpecs().filter(r=>r.kind==='eye'),steps=64;
   // The two film channels carry local wetness and soft tissue fill.
   const positions=[],indices=[],samples=[],lining=[],lashes=[],colours=[],moisture=[];
-  const rimTop=new T.Color(0x49271f),rimOuter=new T.Color(0x7e4f40),rimBottom=new T.Color(0xae6862);
-  const tearDuct=new T.Color(0xb56a62),lashBase=new T.Color(0x34221f),lashTip=new T.Color(0x764932);
+  const rimTop=new T.Color(0x623a2b),rimOuter=new T.Color(0x7e4f40),rimBottom=new T.Color(0xae6862);
+  const tearDuct=new T.Color(0xb56a62),lashBase=new T.Color(0x452f26),lashTip=new T.Color(0x764932);
   const lowerBase=new T.Color(0x886059),lowerTip=new T.Color(0xb58072);
-  const canthalSkin=new T.Color(0xa65e56),outerSkin=new T.Color(0x7f4f47),lashRoot=new T.Color(0x412722);
+  const canthalSkin=new T.Color(0xa65e56),outerSkin=new T.Color(0x915c50),lashRoot=new T.Color(0x5d392e);
   // Measure the actual cut skin on the visible layer, including any authored
   // brow edits. The source landmark alone may sit behind the resulting edge.
   function measureRim(r,upper){
@@ -577,7 +577,7 @@ window.createHinakoFacialRig=function(T,options={}){
    // spacing and curvature together so the roots follow the wet margin.
    const cluster=Math.sin(1.49*i+.42*Math.sin(i*.57));
    const variation=.89+.117*cluster+.104*Math.sin(2.32*i);
-   const length=(s.upper?.00162+.00383*Math.sin(Math.PI*(u-.12)):.00188)*variation;
+   const length=(s.upper?.00183+.00433*Math.sin(Math.PI*(u-.12)):.00188)*variation;
    const base=positions.length/3,dx=s.side*length*(u*.675+.171*Math.cos(i*1.49)+.053*Math.sin(i*.43));
    lashes.push({base,root:i*3+1,upper:s.upper,length,dx,tilt:.096*cluster+.079*Math.sin(i*2.31),width:(s.upper?.000123:.000073)*variation});
    for(let j=0;j<5;j++){

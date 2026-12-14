@@ -11,8 +11,8 @@
   "presets": {
     "medium": {
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
-      "version": "18.3.0",
-      "script": "ricewind-534bcf3eb586.js",
+      "version": "18.4.0",
+      "script": "ricewind-e70ded06bd96.js",
       "samples": {
         "ride": {
           "audio": true,
@@ -34,10 +34,10 @@
           "changed": 259,
           "hidden": false,
           "renderedFPS": 60.002,
-          "p95IntervalMs": 16.7,
+          "p95IntervalMs": 16.8,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 793815,
+          "meanTriangles": 793463,
           "wave": [
             0,
             0
@@ -62,7 +62,7 @@
         },
         "run": {
           "audio": true,
-          "breaths": 5,
+          "breaths": 4,
           "greetings": 0,
           "mode": "walk",
           "camera": 0,
@@ -80,10 +80,10 @@
           "changed": 259,
           "hidden": false,
           "renderedFPS": 60.001,
-          "p95IntervalMs": 16.7,
+          "p95IntervalMs": 16.8,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 679322,
+          "meanTriangles": 678851,
           "wave": [
             0,
             0
@@ -97,7 +97,7 @@
             3.05
           ],
           "lips": [
-            0.112,
+            0.111,
             0.868
           ],
           "smiles": [
@@ -121,15 +121,15 @@
             1099
           ],
           "scale": 1,
-          "seconds": 4.917,
-          "callbacks": 295,
-          "changed": 295,
+          "seconds": 4.95,
+          "callbacks": 293,
+          "changed": 293,
           "hidden": false,
-          "renderedFPS": 60.002,
+          "renderedFPS": 59.194,
           "p95IntervalMs": 16.7,
-          "worstIntervalMs": 16.8,
+          "worstIntervalMs": 50.1,
           "intervalsOver50ms": 0,
-          "meanTriangles": 710641,
+          "meanTriangles": 697617,
           "wave": [
             0,
             0
@@ -143,8 +143,8 @@
             0
           ],
           "lips": [
-            0.034,
-            0.456
+            0.035,
+            0.484
           ],
           "smiles": [
             0,
@@ -175,7 +175,7 @@
           "p95IntervalMs": 16.8,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 710641,
+          "meanTriangles": 697617,
           "wave": [
             0,
             0
@@ -217,11 +217,11 @@
           "callbacks": 193,
           "changed": 193,
           "hidden": false,
-          "renderedFPS": 60.003,
-          "p95IntervalMs": 16.7,
+          "renderedFPS": 60.005,
+          "p95IntervalMs": 16.8,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 709360,
+          "meanTriangles": 696318,
           "wave": [
             0,
             1
@@ -235,12 +235,12 @@
             0
           ],
           "lips": [
-            0.005,
-            0.978
+            0.007,
+            0.979
           ],
           "smiles": [
-            0.009,
-            0.784
+            0.013,
+            0.798
           ],
           "distance": 0
         },
@@ -264,17 +264,17 @@
           "changed": 199,
           "hidden": false,
           "renderedFPS": 60.003,
-          "p95IntervalMs": 16.7,
+          "p95IntervalMs": 16.8,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 636785,
+          "meanTriangles": 623682,
           "wave": [
             0,
             0
           ],
           "brush": [
-            -0.1,
-            1.12
+            -0.128,
+            1.13
           ],
           "speed": [
             0,
@@ -294,8 +294,8 @@
     },
     "low": {
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
-      "version": "18.3.0",
-      "script": "ricewind-534bcf3eb586.js",
+      "version": "18.4.0",
+      "script": "ricewind-e70ded06bd96.js",
       "samples": {
         "ride": {
           "audio": true,
@@ -316,11 +316,11 @@
           "callbacks": 259,
           "changed": 259,
           "hidden": false,
-          "renderedFPS": 60.004,
+          "renderedFPS": 60.002,
           "p95IntervalMs": 16.8,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 445213,
+          "meanTriangles": 445116,
           "wave": [
             0,
             0
@@ -330,22 +330,22 @@
             0
           ],
           "speed": [
-            1.814,
+            1.813,
             4.275
           ],
           "lips": [
-            0.07,
-            0.602
+            0.069,
+            0.6
           ],
           "smiles": [
             0,
             0
           ],
-          "distance": 14.392
+          "distance": 14.391
         },
         "run": {
           "audio": true,
-          "breaths": 5,
+          "breaths": 4,
           "greetings": 0,
           "mode": "walk",
           "camera": 0,
@@ -362,11 +362,11 @@
           "callbacks": 259,
           "changed": 259,
           "hidden": false,
-          "renderedFPS": 60.001,
+          "renderedFPS": 60.002,
           "p95IntervalMs": 16.7,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 355648,
+          "meanTriangles": 354521,
           "wave": [
             0,
             0
@@ -380,8 +380,8 @@
             3.05
           ],
           "lips": [
-            0.099,
-            0.865
+            0.096,
+            0.864
           ],
           "smiles": [
             0,
@@ -391,7 +391,7 @@
         },
         "portrait": {
           "audio": true,
-          "breaths": 2,
+          "breaths": 3,
           "greetings": 0,
           "mode": "walk",
           "camera": 3,
@@ -412,7 +412,7 @@
           "p95IntervalMs": 16.7,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 441389,
+          "meanTriangles": 433931,
           "wave": [
             0,
             0
@@ -427,7 +427,7 @@
           ],
           "lips": [
             0.006,
-            0.403
+            0.416
           ],
           "smiles": [
             0,
@@ -458,7 +458,7 @@
           "p95IntervalMs": 16.7,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 441389,
+          "meanTriangles": 433931,
           "wave": [
             0,
             0
@@ -496,15 +496,15 @@
             804
           ],
           "scale": 1,
-          "seconds": 3.217,
-          "callbacks": 193,
-          "changed": 193,
+          "seconds": 3.2,
+          "callbacks": 192,
+          "changed": 192,
           "hidden": false,
-          "renderedFPS": 60.001,
+          "renderedFPS": 60,
           "p95IntervalMs": 16.7,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 440383,
+          "meanTriangles": 433081,
           "wave": [
             0,
             1
@@ -519,11 +519,11 @@
           ],
           "lips": [
             0.005,
-            0.978
+            0.976
           ],
           "smiles": [
             0.009,
-            0.784
+            0.747
           ],
           "distance": 0
         },
@@ -542,22 +542,22 @@
             804
           ],
           "scale": 1,
-          "seconds": 3.3,
-          "callbacks": 198,
-          "changed": 198,
+          "seconds": 3.317,
+          "callbacks": 199,
+          "changed": 199,
           "hidden": false,
-          "renderedFPS": 60,
+          "renderedFPS": 59.999,
           "p95IntervalMs": 16.7,
           "worstIntervalMs": 16.8,
           "intervalsOver50ms": 0,
-          "meanTriangles": 368583,
+          "meanTriangles": 360835,
           "wave": [
             0,
             0
           ],
           "brush": [
-            -0.099,
-            1.122
+            -0.13,
+            1.133
           ],
           "speed": [
             0,

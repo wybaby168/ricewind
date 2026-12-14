@@ -145,8 +145,8 @@
     }
   },
   "sourceHashes": {
-    "meshy-character.js": "79761cc75bdfc5638a82a0e14460003d01f40f5b481456925e0ab825667468c7",
-    "facial-rig.js": "f4344deb0af9e9adec9f45d906d2c119429936acc3371e46f656509f6ae1895a",
+    "meshy-character.js": "45ffa87fdaa894fd4eeb5159408ed9743685ca50b9f7f34e4883b466552bceaa",
+    "facial-rig.js": "44f3d906ea0aad0beede69c4415f7681c6f752ab57a885b30f11d635defc04b8",
     "meshy-mouth.js": "69ca0ec0e4faf0c957a388bda85728cfc69f8aa4da8fcfadb53e091126c3488e"
   },
   "samples": [
@@ -2307,7 +2307,7 @@
       "focus": 8.903516255354351e-19,
       "pitch": -7.499841081080249,
       "aperture": 6.26,
-      "corners": 736.723,
+      "corners": 736.722,
       "chest": 131.763,
       "shoulder": 284.952,
       "jaw": 0.04070869548844458,
@@ -2497,7 +2497,7 @@
       "focus": 1.5259811580423265e-33,
       "pitch": -7.613619996781891,
       "aperture": 6.19,
-      "corners": 736.74,
+      "corners": 736.739,
       "chest": 132.033,
       "shoulder": 283.958,
       "jaw": 0.0402507217149697,
@@ -2573,7 +2573,7 @@
       "focus": 1.892972118658157e-39,
       "pitch": -7.636255718691161,
       "aperture": 1.983,
-      "corners": 737.872,
+      "corners": 737.871,
       "chest": 132.087,
       "shoulder": 283.76,
       "jaw": 0.012780837529984802,
@@ -4796,7 +4796,7 @@
       "focus": 3.271894684830582e-212,
       "pitch": -1.5948789351012502,
       "aperture": 9.004,
-      "corners": 736.084,
+      "corners": 736.083,
       "chest": 56.684,
       "shoulder": 320.38,
       "jaw": 0.05871303771746922,

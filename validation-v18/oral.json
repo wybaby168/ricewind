@@ -59,10 +59,10 @@
     }
   ],
   "hashes": {
-    "hinako-head-v18.glb": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
-    "facial-rig.js": "f4344deb0af9e9adec9f45d906d2c119429936acc3371e46f656509f6ae1895a",
+    "hinako-head-v18.glb": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
+    "facial-rig.js": "44f3d906ea0aad0beede69c4415f7681c6f752ab57a885b30f11d635defc04b8",
     "meshy-mouth.js": "69ca0ec0e4faf0c957a388bda85728cfc69f8aa4da8fcfadb53e091126c3488e",
-    "meshy-character.js": "79761cc75bdfc5638a82a0e14460003d01f40f5b481456925e0ab825667468c7",
+    "meshy-character.js": "45ffa87fdaa894fd4eeb5159408ed9743685ca50b9f7f34e4883b466552bceaa",
     "hinako-oral.glb": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31"
   },
   "views": [
@@ -147,14 +147,14 @@
       "yaw": -52,
       "pitch": 0,
       "empty": 0,
-      "skin": 25207,
+      "skin": 25214,
       "upper": 0,
       "lower": 0,
       "tongue": 0,
       "gum": 0,
       "lining": 0,
       "rear": 0,
-      "exterior": 10633
+      "exterior": 10626
     },
     {
       "label": "sealed",
@@ -162,14 +162,14 @@
       "yaw": 52,
       "pitch": 0,
       "empty": 0,
-      "skin": 25780,
+      "skin": 25787,
       "upper": 0,
       "lower": 0,
       "tongue": 0,
       "gum": 0,
       "lining": 0,
       "rear": 0,
-      "exterior": 10060
+      "exterior": 10053
     },
     {
       "label": "sealed smile",
@@ -252,14 +252,14 @@
       "yaw": -52,
       "pitch": 0,
       "empty": 0,
-      "skin": 25160,
+      "skin": 25166,
       "upper": 0,
       "lower": 0,
       "tongue": 0,
       "gum": 0,
       "lining": 0,
       "rear": 0,
-      "exterior": 10680
+      "exterior": 10674
     },
     {
       "label": "sealed smile",
@@ -267,14 +267,14 @@
       "yaw": 52,
       "pitch": 0,
       "empty": 0,
-      "skin": 25740,
+      "skin": 25743,
       "upper": 0,
       "lower": 0,
       "tongue": 0,
       "gum": 0,
       "lining": 0,
       "rear": 0,
-      "exterior": 10100
+      "exterior": 10097
     },
     {
       "label": "greet-17",
@@ -372,14 +372,14 @@
       "yaw": -52,
       "pitch": 0,
       "empty": 0,
-      "skin": 20345,
+      "skin": 20355,
       "upper": 1015,
       "lower": 209,
       "tongue": 0,
       "gum": 0,
       "lining": 3752,
       "rear": 0,
-      "exterior": 10519
+      "exterior": 10509
     },
     {
       "label": "greet-22",
@@ -387,14 +387,14 @@
       "yaw": 52,
       "pitch": 0,
       "empty": 0,
-      "skin": 21012,
+      "skin": 21021,
       "upper": 1193,
       "lower": 232,
       "tongue": 0,
       "gum": 0,
       "lining": 3416,
       "rear": 0,
-      "exterior": 9987
+      "exterior": 9978
     },
     {
       "label": "greet-35",
@@ -537,14 +537,14 @@
       "yaw": -52,
       "pitch": 0,
       "empty": 0,
-      "skin": 23804,
+      "skin": 23811,
       "upper": 346,
       "lower": 0,
       "tongue": 0,
       "gum": 0,
       "lining": 1055,
       "rear": 0,
-      "exterior": 10635
+      "exterior": 10628
     },
     {
       "label": "greet-87",
@@ -552,14 +552,14 @@
       "yaw": 52,
       "pitch": 0,
       "empty": 0,
-      "skin": 24493,
+      "skin": 24502,
       "upper": 428,
       "lower": 0,
       "tongue": 0,
       "gum": 0,
       "lining": 851,
       "rear": 0,
-      "exterior": 10068
+      "exterior": 10059
     },
     {
       "label": "greet-90",
@@ -672,14 +672,14 @@
       "yaw": -52,
       "pitch": 0,
       "empty": 0,
-      "skin": 25207,
+      "skin": 25214,
       "upper": 0,
       "lower": 0,
       "tongue": 0,
       "gum": 0,
       "lining": 0,
       "rear": 0,
-      "exterior": 10633
+      "exterior": 10626
     },
     {
       "label": "sealed",
@@ -687,14 +687,14 @@
       "yaw": 52,
       "pitch": 0,
       "empty": 0,
-      "skin": 25780,
+      "skin": 25787,
       "upper": 0,
       "lower": 0,
       "tongue": 0,
       "gum": 0,
       "lining": 0,
       "rear": 0,
-      "exterior": 10060
+      "exterior": 10053
     },
     {
       "label": "sealed smile",
@@ -777,14 +777,14 @@
       "yaw": -52,
       "pitch": 0,
       "empty": 0,
-      "skin": 25160,
+      "skin": 25166,
       "upper": 0,
       "lower": 0,
       "tongue": 0,
       "gum": 0,
       "lining": 0,
       "rear": 0,
-      "exterior": 10680
+      "exterior": 10674
     },
     {
       "label": "sealed smile",
@@ -792,14 +792,14 @@
       "yaw": 52,
       "pitch": 0,
       "empty": 0,
-      "skin": 25740,
+      "skin": 25743,
       "upper": 0,
       "lower": 0,
       "tongue": 0,
       "gum": 0,
       "lining": 0,
       "rear": 0,
-      "exterior": 10100
+      "exterior": 10097
     },
     {
       "label": "greet-17",
@@ -897,14 +897,14 @@
       "yaw": -52,
       "pitch": 0,
       "empty": 0,
-      "skin": 20345,
+      "skin": 20355,
       "upper": 1015,
       "lower": 209,
       "tongue": 0,
       "gum": 0,
       "lining": 3752,
       "rear": 0,
-      "exterior": 10519
+      "exterior": 10509
     },
     {
       "label": "greet-22",
@@ -912,14 +912,14 @@
       "yaw": 52,
       "pitch": 0,
       "empty": 0,
-      "skin": 21012,
+      "skin": 21021,
       "upper": 1193,
       "lower": 232,
       "tongue": 0,
       "gum": 0,
       "lining": 3416,
       "rear": 0,
-      "exterior": 9987
+      "exterior": 9978
     },
     {
       "label": "greet-35",
@@ -1062,14 +1062,14 @@
       "yaw": -52,
       "pitch": 0,
       "empty": 0,
-      "skin": 23804,
+      "skin": 23812,
       "upper": 346,
       "lower": 0,
       "tongue": 0,
       "gum": 0,
       "lining": 1055,
       "rear": 0,
-      "exterior": 10635
+      "exterior": 10627
     },
     {
       "label": "greet-87",
@@ -1077,14 +1077,14 @@
       "yaw": 52,
       "pitch": 0,
       "empty": 0,
-      "skin": 24493,
+      "skin": 24502,
       "upper": 428,
       "lower": 0,
       "tongue": 0,
       "gum": 0,
       "lining": 851,
       "rear": 0,
-      "exterior": 10068
+      "exterior": 10059
     },
     {
       "label": "greet-90",

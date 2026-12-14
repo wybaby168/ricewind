@@ -303,7 +303,7 @@ def complexion(world,original,ref,land,version=13,design=None,anatomy=None):
             crease=np.exp(-((plate-2.24-.54*corner)/.72)**2)
             lash=np.exp(-((plate-.24)/1.02)**2)
             den=np.exp(-((plate-1.50)/3.49)**2)
-            colour-=(span*(.28*crease+.93*lash+.135*den))[:,None]*[.24,.27,.23]
+            colour-=(span*(.37*crease+.65*lash+.084*den))[:,None]*[.24,.27,.23]
             cuff=np.exp(-((base-1.12)/1.36)**2)
             trough=np.exp(-((base-5.95)/1.92)**2)
             roll=np.exp(-((base-3.40)/2.16)**2)
@@ -364,9 +364,17 @@ def complexion(world,original,ref,land,version=13,design=None,anatomy=None):
             colour[select]+=(cartilage-colour[select])*(.49*ear[select,None])
             # Lower-lip blush is diffuse. Keep the wet reflection dynamic.
             blush=front*(1-ramp(16,29,v))*np.exp(-((y-smile+3.7)/3.8)**2)
-            colour+=blush[:,None]*[.039,-.034,-.017]
+            colour+=blush[:,None]*[.056,-.056,-.021]
             seal=front*(1-ramp(21,31,v))*np.exp(-((y-smile)/.95)**2)
-            colour-=seal[:,None]*[.064,.066,.051]
+            colour-=seal[:,None]*[.098,.104,.077]
+            # Low frequency cheek pigment and small scattered ephelides
+            # stay in the UV bake, with no change to live texture bindings.
+            warmth=gauss(38,769,22,16)*ramp(62,92,z)
+            colour+=warmth[:,None]*[.050,.004,.010]
+            for cx,cy,r,opacity in [(-46,775,.61,.29),(44,771,.48,.23),(40,763,.56,.18),
+                                    (-37,769,.39,.23),(11,779,.38,.21),(-15,782,.41,.25)]:
+                spot=np.exp(-((x-cx)**2+(y-cy)**2)/r**2)*ramp(75,92,z)
+                colour-=(opacity*spot)[:,None]*[.58,.66,.52]
     return np.clip(colour,0,1),int(np.sum(weight>.01))
 
 def pad_jaw_gutters(image,i,j,xyz):

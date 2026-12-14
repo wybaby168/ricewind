@@ -1,14 +1,14 @@
 {
   "version": 18,
   "passed": true,
-  "headSHA256": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
-  "hairSHA256": "d20f6ac2aafb18125a76d059d2a698b37f315cb634afec1f6ef7e03757fcc4a1",
+  "headSHA256": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
+  "hairSHA256": "08e814e6c080ebda2880dfc79e2e566f650e94e13b2eae41475a450a0d4eb638",
   "checks": [
     {
       "name": "baked clearance belongs to the delivered head",
       "passed": true,
-      "headSHA256": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840",
-      "bakedAgainst": "9a5fec8b12360e1f8d90f670a6f4c351034c670ef80f8181188003bb6b788840"
+      "headSHA256": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c",
+      "bakedAgainst": "0df0010a6767ff89b86c1bb1ef0d4e27bd7982316a892d98b1c0860676aeb16c"
     },
     {
       "name": "head vertex buffers are unchanged by hair attachment",
@@ -29,22 +29,22 @@
     {
       "name": "high actual triangle surfaces are outside and disjoint",
       "passed": true,
-      "minimumSeparation": 0.0013576274594941963
+      "minimumSeparation": 0.0016120237011550947
     },
     {
       "name": "high bounded wind cannot cross the neutral skin surface",
       "passed": true,
-      "minimumRemainingSeparation": 0.000997282719164886
+      "minimumRemainingSeparation": 0.0012322582540389747
     },
     {
       "name": "low actual triangle surfaces are outside and disjoint",
       "passed": true,
-      "minimumSeparation": 0.0012919913713936905
+      "minimumSeparation": 0.0015644117588492715
     },
     {
       "name": "low bounded wind cannot cross the neutral skin surface",
       "passed": true,
-      "minimumRemainingSeparation": 0.000813760081504027
+      "minimumRemainingSeparation": 0.0014769850992693298
     },
     {
       "name": "all hair hidden leaves complete low bald head intact",
@@ -70,11 +70,11 @@
         {
           "module": "fringe",
           "triangles": 13908,
-          "minimumTriangleClearance": 0.0013576274594941963,
+          "minimumTriangleClearance": 0.002729796314799065,
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.0013229999458417296,
-          "minimumProvenRemainingSeparation": 0.000997282719164886,
+          "minimumProvenRemainingSeparation": 0.0024983375529533496,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },
@@ -85,14 +85,14 @@
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.006200000178068876,
-          "minimumProvenRemainingSeparation": 0.0020757276930390006,
+          "minimumProvenRemainingSeparation": 0.0035485235134165728,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },
         {
           "module": "side-right",
           "triangles": 4446,
-          "minimumTriangleClearance": 0.004479257484875073,
+          "minimumTriangleClearance": 0.005242692982154772,
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.006200000178068876,
@@ -102,12 +102,12 @@
         },
         {
           "module": "rear",
-          "triangles": 6422,
-          "minimumTriangleClearance": 0.014384175835743149,
+          "triangles": 6646,
+          "minimumTriangleClearance": 0.01083873353354147,
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.006200000178068876,
-          "minimumProvenRemainingSeparation": 0.008628101063076266,
+          "minimumProvenRemainingSeparation": 0.004638733355472593,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },
@@ -130,11 +130,11 @@
         {
           "module": "fringe",
           "triangles": 3498,
-          "minimumTriangleClearance": 0.0012919913713936905,
+          "minimumTriangleClearance": 0.002875009152889841,
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.0013229999458417296,
-          "minimumProvenRemainingSeparation": 0.000813760081504027,
+          "minimumProvenRemainingSeparation": 0.002405996384882026,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },
@@ -145,29 +145,29 @@
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.006200000178068876,
-          "minimumProvenRemainingSeparation": 0.0019155801153282748,
+          "minimumProvenRemainingSeparation": 0.0036793435090964853,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },
         {
           "module": "side-right",
           "triangles": 990,
-          "minimumTriangleClearance": 0.004282046035101383,
+          "minimumTriangleClearance": 0.005723764351113021,
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.006200000178068876,
-          "minimumProvenRemainingSeparation": 0.0014629034979098728,
+          "minimumProvenRemainingSeparation": 0.0014769850992693298,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },
         {
           "module": "rear",
-          "triangles": 1430,
-          "minimumTriangleClearance": 0.014394433970454729,
+          "triangles": 1542,
+          "minimumTriangleClearance": 0.011317638217924543,
           "intersectingTriangles": 0,
           "verticesInsideHeadEnvelope": 0,
           "maximumVertexDisplacement": 0.006200000178068876,
-          "minimumProvenRemainingSeparation": 0.008783092032103484,
+          "minimumProvenRemainingSeparation": 0.005117638039855666,
           "invalidAttributes": 0,
           "windBudgetViolations": 0
         },
