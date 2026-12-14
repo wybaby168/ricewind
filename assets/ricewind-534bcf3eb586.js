@@ -6149,7 +6149,7 @@ window.graftHinakoMeshyHead=function(T,options){
     float nostril=hinakoRegion(face-vec2(.0071,.7598),vec2(.00302,.0027))*inset;
     float smile=.73575+5.14*face.x*face.x;
     float crease=(1.0-smoothstep(.00015,.0019,abs(face.y-smile)))*(1.0-smoothstep(.0168,.02625,face.x));
-    vHinakoComplexion=front*vec4(trough,cheek,lips,.39*nostril+.078*crease);
+    vHinakoComplexion=front*vec4(trough,cheek,lips,.39*nostril+.132*crease);
     float nasal=hinakoRegion(face-vec2(.002,.770),vec2(.012,.021));
     float orbit=hinakoRegion(face-vec2(.034,.801),vec2(.024,.0076));
     // Lower-lid roll follows the measured asymmetry of the original eyes.
@@ -6166,7 +6166,19 @@ window.graftHinakoMeshyHead=function(T,options){
       *hinakoRegion(face-vec2(.084,.777),vec2(.027,.043));
     float contour=smoothstep(.048,.082,face.x)*smoothstep(.704,.753,face.y);
     float chin=front*hinakoRegion(face-vec2(.007,.708),vec2(.023,.014));
-    float contourLight=jawVisibility(hinakoCanonical)*(1.-.034*contour+.053*chin);
+    float contourLight=jawVisibility(hinakoCanonical)*(1.-.025*contour+.036*chin);
+    // Mandibular arch. Use depth along the curved body of the jaw so the
+    // occlusion falls on the actual undersurface, clear of the cheeks.
+    float back=clamp((.078-hinakoCanonical.z)/.089,0.,1.);
+    float arch=.692+.012*back+.040*back*back;
+    float recess=arch-face.y;
+    float angle=smoothstep(.017,.037,face.x)*(1.-smoothstep(.062,.074,face.x));
+    float lateral=angle*smoothstep(-.024,.010,hinakoCanonical.z)*(1.-smoothstep(.050,.083,hinakoCanonical.z));
+    float underside=(1.-smoothstep(.041,.080,face.x))*smoothstep(.027,.056,hinakoCanonical.z)*(1.-smoothstep(.070,.094,hinakoCanonical.z));
+    float hinge=smoothstep(.680,.695,face.y);
+    float bounce=smoothstep(-.005,.005,recess)*(1.-smoothstep(.004,.036,recess));
+    float occluded=hinge*max(.32*lateral*bounce,.265*underside*smoothstep(-.009,.005,recess));
+    contourLight*=1.-occluded;
     vHinakoSkinUV=vec4(uv*7.25,ear,contourLight);`);
    shader.fragmentShader=varyings+'uniform sampler2D hinakoSurface;\n'+shader.fragmentShader;
    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
@@ -6175,12 +6187,12 @@ window.graftHinakoMeshyHead=function(T,options){
     float lips=vHinakoComplexion.z;
     // Ease the yellow cast under the jaw, keep a pink cheek and a
     // slightly translucent-looking outer ear without changing the eye meshes.
-    vec3 warmth=vec3(.984,.914,1.049)+vec3(.142,-.095,-.107)*cheek;
+    vec3 warmth=vec3(.984,.914,1.049)+vec3(.151,-.076,-.096)*cheek;
     warmth+=vec3(.157,-.008,-.098)*vHinakoSheen.x;
     warmth+=vec3(.127,.092,.248)*vHinakoSkinUV.z;
     warmth+=vec3(.078,.126,.153)*trough-vec3(.065,.125,.081)*lips;
     vec4 grain=texture2D(hinakoSurface,vHinakoSkinUV.xy)-.5;
-    warmth+=grain.a*(.067+.031*vHinakoSheen.x+.023*cheek);
+    warmth+=grain.a*(.082+.032*vHinakoSheen.x+.041*cheek);
     warmth-=vec3(.038,.047,.041)*vHinakoSheen.y;
     warmth+=vec3(.005,.001,.003)*vHinakoSheen.z-vec3(.081,.113,.102)*vHinakoSheen.w;
     warmth*=vec3(1.0)-vHinakoComplexion.w*vec3(.95,1.05,1.03);
