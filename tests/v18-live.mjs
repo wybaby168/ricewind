@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 const [url='http://127.0.0.1:4194/',out,commit]=process.argv.slice(2);
 const version=JSON.parse(readFileSync('package.json')).version;
-const sculpt=JSON.parse(readFileSync('validation-v22/surface.json'));
+const sculpt=JSON.parse(readFileSync('validation-v23/surface.json'));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const report={url,commit,runs:[],passed:false};
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--enable-unsafe-swiftshader']});

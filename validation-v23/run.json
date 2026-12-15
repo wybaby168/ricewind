@@ -1,0 +1,332 @@
+{
+  "artVersion": 23,
+  "sourceSHA256": {
+    "meshy-character.js": "45ffa87fdaa894fd4eeb5159408ed9743685ca50b9f7f34e4883b466552bceaa",
+    "secondary-motion.js": "a8f2dad2dd04248d689d7e1267dcaf30fac3574a64793a78a660f260ac9db237",
+    "gameplay.js": "d71c2ec88616143e305113a9b4b5aca25b4f0994562484d8567f7d8f1711575f",
+    "assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd"
+  },
+  "gaits": [
+    {
+      "name": "walk",
+      "speed": 1.55,
+      "hz": 60,
+      "stepsPerMinute": 166.154,
+      "alternating": true,
+      "stepCount": 10,
+      "legArmCorrelation": [
+        -0.895,
+        -0.902
+      ],
+      "flightFraction": 0,
+      "elbowFlexDeg": [
+        21.451,
+        21.597
+      ],
+      "kneeFlexDeg": [
+        23.452,
+        65.63
+      ],
+      "headFromPelvisDeg": [
+        -5.295,
+        -4.787
+      ],
+      "maxHeadRotationDeg": 1.197,
+      "wristTravelMm": [
+        224.491,
+        225.854
+      ],
+      "minWristLateralMm": 183.727,
+      "maxSoleLiftMm": 42.804,
+      "maxAnkleYMm": 208.317,
+      "maxPlantedSlipMm": 0,
+      "minSkinnedSoleMm": -0.001,
+      "maxSkinnedSupportGapMm": 0,
+      "peakHipStepMm": 0.866,
+      "maxReachCorrectionMm": 0
+    },
+    {
+      "name": "run",
+      "speed": 3.05,
+      "hz": 60,
+      "stepsPerMinute": 181.006,
+      "alternating": true,
+      "stepCount": 10,
+      "legArmCorrelation": [
+        -0.992,
+        -0.993
+      ],
+      "flightFraction": 0.243,
+      "elbowFlexDeg": [
+        73.295,
+        100.164
+      ],
+      "kneeFlexDeg": [
+        16.654,
+        112.725
+      ],
+      "headFromPelvisDeg": [
+        5.658,
+        6.84
+      ],
+      "maxHeadRotationDeg": 2.953,
+      "wristTravelMm": [
+        369.188,
+        371.306
+      ],
+      "minWristLateralMm": 86.57,
+      "maxSoleLiftMm": 168.183,
+      "maxAnkleYMm": 380.538,
+      "maxPlantedSlipMm": 0,
+      "minSkinnedSoleMm": -0.001,
+      "maxSkinnedSupportGapMm": 0,
+      "peakHipStepMm": 3.752,
+      "maxReachCorrectionMm": 0
+    },
+    {
+      "name": "mud run",
+      "speed": 2.745,
+      "hz": 30,
+      "stepsPerMinute": 165.306,
+      "alternating": true,
+      "stepCount": 10,
+      "legArmCorrelation": [
+        -0.992,
+        -0.993
+      ],
+      "flightFraction": 0.276,
+      "elbowFlexDeg": [
+        73.293,
+        100.166
+      ],
+      "kneeFlexDeg": [
+        20.781,
+        112.756
+      ],
+      "headFromPelvisDeg": [
+        5.66,
+        6.814
+      ],
+      "maxHeadRotationDeg": 4.032,
+      "wristTravelMm": [
+        368.671,
+        372.5
+      ],
+      "minWristLateralMm": 86.624,
+      "maxSoleLiftMm": 168.166,
+      "maxAnkleYMm": 380.387,
+      "maxPlantedSlipMm": 0,
+      "minSkinnedSoleMm": -0.001,
+      "maxSkinnedSupportGapMm": 0,
+      "peakHipStepMm": 6.858,
+      "maxReachCorrectionMm": 0
+    },
+    {
+      "name": "grass incline",
+      "speed": 1.4,
+      "hz": 60,
+      "stepsPerMinute": 157.377,
+      "alternating": true,
+      "stepCount": 9,
+      "legArmCorrelation": [
+        -0.902,
+        -0.91
+      ],
+      "flightFraction": 0,
+      "elbowFlexDeg": [
+        21.451,
+        21.596
+      ],
+      "kneeFlexDeg": [
+        19.263,
+        74.259
+      ],
+      "headFromPelvisDeg": [
+        -5.44,
+        -4.575
+      ],
+      "maxHeadRotationDeg": 1.756,
+      "wristTravelMm": [
+        226.864,
+        225.888
+      ],
+      "minWristLateralMm": 183.717,
+      "maxSoleLiftMm": 42.803,
+      "maxAnkleYMm": 206.617,
+      "maxPlantedSlipMm": 0,
+      "minSkinnedSoleMm": -2.018,
+      "maxSkinnedSupportGapMm": 0.381,
+      "peakHipStepMm": 0.821,
+      "maxReachCorrectionMm": 0
+    }
+  ],
+  "checks": [
+    {
+      "name": "walk exchanges support",
+      "passed": true
+    },
+    {
+      "name": "walk has counter-swing",
+      "passed": true
+    },
+    {
+      "name": "walk plants actual shoes",
+      "passed": true
+    },
+    {
+      "name": "walk stabilizes head",
+      "passed": true
+    },
+    {
+      "name": "run exchanges support",
+      "passed": true
+    },
+    {
+      "name": "run has counter-swing",
+      "passed": true
+    },
+    {
+      "name": "run plants actual shoes",
+      "passed": true
+    },
+    {
+      "name": "run stabilizes head",
+      "passed": true
+    },
+    {
+      "name": "mud run exchanges support",
+      "passed": true
+    },
+    {
+      "name": "mud run has counter-swing",
+      "passed": true
+    },
+    {
+      "name": "mud run plants actual shoes",
+      "passed": true
+    },
+    {
+      "name": "mud run stabilizes head",
+      "passed": true
+    },
+    {
+      "name": "grass incline exchanges support",
+      "passed": true
+    },
+    {
+      "name": "grass incline has counter-swing",
+      "passed": true
+    },
+    {
+      "name": "grass incline plants actual shoes",
+      "passed": true
+    },
+    {
+      "name": "grass incline stabilizes head",
+      "passed": true
+    },
+    {
+      "name": "Walking has continuous support",
+      "passed": true
+    },
+    {
+      "name": "run keeps cadence and flight",
+      "passed": true
+    },
+    {
+      "name": "run folds trailing leg and extends before strike",
+      "passed": true
+    },
+    {
+      "name": "run bends arms and stays on own side",
+      "passed": true
+    },
+    {
+      "name": "run leans forward without reach pop",
+      "passed": true
+    },
+    {
+      "name": "mud run keeps cadence and flight",
+      "passed": true
+    },
+    {
+      "name": "mud run folds trailing leg and extends before strike",
+      "passed": true
+    },
+    {
+      "name": "mud run bends arms and stays on own side",
+      "passed": true
+    },
+    {
+      "name": "mud run leans forward without reach pop",
+      "passed": true
+    },
+    {
+      "name": "Crosses the 26 cm threshold and tatami at 1.55",
+      "passed": true
+    },
+    {
+      "name": "Collision stops motion at 1.55",
+      "passed": true
+    },
+    {
+      "name": "Crosses the 26 cm threshold and tatami at 3.05",
+      "passed": true
+    },
+    {
+      "name": "Collision stops motion at 3.05",
+      "passed": true
+    },
+    {
+      "name": "Ignores {\"height\":0.18,\"surface\":\"water\"}",
+      "passed": true
+    },
+    {
+      "name": "Ignores {\"height\":0.17,\"walkable\":false}",
+      "passed": true
+    },
+    {
+      "name": "Ignores {\"height\":null}",
+      "passed": true
+    },
+    {
+      "name": "Ignores {\"height\":0.23,\"houseId\":\"neighbor\"}",
+      "passed": true
+    },
+    {
+      "name": "Ignores {\"height\":1}",
+      "passed": true
+    }
+  ],
+  "crossings": [
+    {
+      "sprint": false,
+      "surfaces": [
+        "stone",
+        "wood",
+        "tatami"
+      ],
+      "topSpeed": 1.55,
+      "finalZ": 6.77,
+      "finalSpeed": 0,
+      "peakHipStepMm": 28.759,
+      "peakAnkleStepMm": 35.31,
+      "idleSlipMm": 0
+    },
+    {
+      "sprint": true,
+      "surfaces": [
+        "stone",
+        "wood",
+        "tatami"
+      ],
+      "topSpeed": 3.05,
+      "finalZ": 6.77,
+      "finalSpeed": 0,
+      "peakHipStepMm": 33.439,
+      "peakAnkleStepMm": 73.493,
+      "idleSlipMm": 0
+    }
+  ],
+  "passed": true
+}

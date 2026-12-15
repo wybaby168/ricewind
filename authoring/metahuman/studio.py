@@ -16,7 +16,8 @@ bpy.ops.import_scene.gltf(filepath=str(out/'Hinako-poses.glb'),merge_vertices=Fa
 created=[o for o in bpy.data.objects if o not in known]
 byname={o.name.split('.')[0]:o for o in created if o.type=='MESH'}
 assert set(old)==set(byname)
-modules=json.loads((root/'art/hinako-head-modules-v22.json').read_text())['modules']
+manifest=json.loads((root/'art/hinako-head-modules-v23.json').read_text())
+modules=manifest['modules']
 expected={m['name']:(m['vertices'],m['triangles']) for m in modules}
 keys={}
 for name,ob in byname.items():
@@ -52,11 +53,20 @@ for name,ob in byname.items():
  ob.parent=src.parent
  bpy.data.objects.remove(src,do_unlink=True)
  ob.name=name
+# GLB exporter remaps indices into the same first-use order as the poses.
+# Keep a common lid mesh so edits and blink keys share the tear boundary.
+margins=byname['Eyelid_Inner_Margins']
+assert len(manifest['lidGroups'])==19
+for label,ids in manifest['lidGroups'].items():
+ assert ids and min(ids)>=0 and max(ids)<len(margins.data.vertices)
+ grp=margins.vertex_groups.new(name=label)
+ grp.add(ids,1.,'REPLACE')
+ assert all(grp.weight(i)>.99 for i in ids)
 for o in created:
  if o.type!='MESH' or o.name.startswith('Hair_'):bpy.data.objects.remove(o,do_unlink=True)
 for o in collection.objects:
  if o.type=='EMPTY' and 'STATIC_AUTHORING' in o.name:
-  o.name='Hinako • V22'
+  o.name='Hinako • V23'
   o['animated']=True
   o['liveRuntime']='Ricewind · OpenRigLogic 13.2.9 · WebGL 2'
 # Keep V18's editable layer stack, add the actual V22 neutral transfer as a
@@ -165,11 +175,12 @@ scene.cycles.use_denoising=True
 scene.frame_set(50)
 scene['FaceSolver']='Epic OpenRigLogic 13.2.9 · custom behaviour'
 scene['DNA_SHA256']=hashlib.sha256((root/'src/metahuman/hinako.dna').read_bytes()).hexdigest()
-scene['Version']='22.0.0'
-scene['Surface_SHA256']=json.loads((root/'validation-v22/surface.json').read_text())['surfaceSHA256']
+scene['Version']='23.0.0'
+scene['Surface_SHA256']=json.loads((root/'validation-v23/surface.json').read_text())['surfaceSHA256']
 scene['Source']='MH_Hinako_Rig • game retopology'
-note=bpy.data.texts.new('V22 · 表情与校准')
+note=bpy.data.texts.new('V23 · 眼角与表情校准')
 note.write('阳菜子　/　MetaHuman 游戏拓扑与表情检查\n\n时间线上从第 0 帧开始播放。第 27 帧闭眼，第 50 帧微笑，第 65 帧开口，第 122 帧吸气。\n')
+note.write('Eyelid_Inner_Margins 保留左右眼共 19 个顶点组。Caruncle 为泪阜，Plica 为半月皱襞，Lacrimal_lake 为内眦区，Punctum 为泪点，Meniscus 为泪河。L 和 R 延用游戏模块的屏幕左右命名。\n')
 note.write('第二组的高低模分别保留 V21 基础脸型和 V22 眼睑、颧颊支撑两个独立形态键。\n')
 note.write('第一组包含从游戏中采样的表情形态键。眼球和下颌在游戏里由关节连续旋转，样片用顶点插值记录关键姿态。\n编辑单个形态前先静音对应的动作轨道。第二组是保留的中性雕刻模型。\n')
 bpy.ops.object.select_all(action='DESELECT')
@@ -183,7 +194,7 @@ scene.render.image_settings.file_format='PNG'
 scene.render.resolution_percentage=100
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'Hinako.blend'),compress=True,relative_remap=False)
-(out/'blender.json').write_text(json.dumps(dict(version=bpy.app.version_string,sculpt=sculpt,animatedMeshes=keys,frames=154,poseChecks=6,dna=scene['DNA_SHA256']),indent=2)+'\n')
+(out/'blender.json').write_text(json.dumps(dict(version=bpy.app.version_string,sculpt=sculpt,animatedMeshes=keys,lidGroups={k:len(v) for k,v in manifest["lidGroups"].items()},frames=154,poseChecks=6,dna=scene['DNA_SHA256']),indent=2)+'\n')
 scene.render.resolution_percentage=100
 scene.cycles.samples=48
 scene.render.filepath=str(out/'Blender.png')

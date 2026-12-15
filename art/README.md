@@ -1,3 +1,11 @@
+# 阳菜子 V23 · 动态眼角
+
+[Blender 工程](hinako-v23.blend)　·　[动画 GLB](hinako-poses-v23.glb)　·　[18 个部件](hinako-head-modules-v23.glb)　·　[装配与顶点组](hinako-head-modules-v23.json)　·　[游戏实景](hinako-v23-game-front.jpg)
+
+[![左侧 V22，右侧 V23](hinako-v23-canthus.jpg)](../validation-v23/review.html#corner)
+
+集合 01 的 `Eyelid_Inner_Margins` 包含 19 个顶点组。Caruncle 对应泪阜，Plica 对应半月皱襞，Punctum 对应泪点，Meniscus 对应泪河。L 和 R 延续网页工程的屏幕左右命名。时间线第 0 帧平视，第 27 帧闭眼，第 50 帧微笑。集合 02 保留 V21 和 V22 的底层雕刻形态键。网页动态几何由游戏代码控制，见[测量和限制](../validation-v23/README.md)。
+
 # 阳菜子 V22 · 眼睑与神态
 
 [Blender 工程](hinako-v22.blend)　·　[动画 GLB](hinako-poses-v22.glb)　·　[18 个部件](hinako-head-modules-v22.glb)　·　[装配记录](hinako-head-modules-v22.json)　·　[游戏实景](hinako-v22-game-front.jpg)

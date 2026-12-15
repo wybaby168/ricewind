@@ -9,6 +9,24 @@
 3. [metahuman.js](../../src/metahuman.js) 在模型解码时加载求解器。它只接受随游戏打包的固定格式。若浏览器禁止运行 WASM，保留基础的程序表情。[facial-rig.js](../../src/facial-rig.js) 将结果传递给眉、颊、眼睑、口腔和鼻翼。眼球绕实测球心旋转，上下睑缘按视线和眨眼比例重新贴合。
 4. 播放器内的 `hinako.dna` 只保存为网页设计的精简行为。它没有网格、完整人脸绑定或 Creator 身体模型，不能作为 Creator 的整套角色 DNA 导入。游戏不连接 Epic 服务，玩家无需安装 Unreal Editor。
 
+## V23 的内眦与睑缘
+
+沿用 V22 的中性头模、表情位移和眼球中心。根据[装配区段](../../validation-v23/eyes/assembly-sections.json)确定鼻侧和颞侧的深度趋势。可选脚本 `measure23.py` 接受本地 HinakoCreator 工作区路径，需要私有 Tools 和配准后的本机数据。公开包直接使用测量结果。
+
+- `src/facial-rig.js` 用保形三次插值连接眼裂控制点。内眼角增加采样，让皮肤切口和睑缘遵循相同的开合曲线。对鼻侧相邻皮肤使用连续法线过渡。
+- 每只眼的泪湖区域沿湿缘共享顶点，泪阜与半月皱襞分别造型。闭眼时先减弱高光，再将组织收至眼睑后方。泪点用小范围局部凹陷表示。保护眼窝的内表面从切口向后退，外眼角的睑板沿球面转向。
+- `src/eye-parts.js` 调整眼角的巩膜明暗和暖色。近景保留 144 根上下睫毛，远景移除 432 个三角形。全部睑缘仍用一次绘制。
+- `npm run export:head` 以索引首次出现的顺序压缩顶点，同时重映射 19 组眼周顶点。Blender 从装配清单重建选择组，表情导出沿用同一索引顺序。
+
+```sh
+node tests/v23-canthus.mjs
+node tests/v17-portrait.mjs work/portrait --audit-return
+RICEWIND_ART_VERSION=23 node tests/v13-eye-socket.mjs
+RICEWIND_ART_VERSION=23 node tests/v13-eye-socket.mjs --far-detail
+```
+
+使用相同机位生成 `validation-v23/portrait` 与横竖两组实景后，运行 `node scripts/measure-v23.mjs`、`node scripts/review-v23.mjs` 可重建比较图。参见[解剖参考与测试边界](../../validation-v23/README.md)。
+
 ## V22 的眼周和颧颊
 
 原生工程保留原装配的骨骼、眼球中心和 DNA。Creator 中的两份角色与左右眼材质共用[更新后的眼部参数](../../validation-v22/studio/Eyes22.json)。原生角色单独增加上下眼睑的[两组位移](../../validation-v22/studio/Sculpt22.json)，动画闭眼时两层都回到零。原生关卡有[独立的表演曲线](../../validation-v22/studio/Animation.json)。游戏使用移动网格、实时 OpenRigLogic 和程序化湿润睑缘，不加载 UE 资源。
@@ -116,6 +134,6 @@ blender -b --disable-autoexec work/studio/Hinako.blend --python-exit-code 1 --py
 ```sh
 node tests/v17-portrait.mjs work/portrait --motion
 ffmpeg -framerate 30 -i work/portrait/frames/%04d.jpg -i src/assets/hinako-greeting.wav -af 'adelay=920:all=1,apad' -shortest -c:v libx264 -pix_fmt yuv420p -crf 16 -c:a aac -b:a 128k -movflags +faststart work/portrait.mp4
-node tests/v19-review.mjs validation-v22
-node tests/v22-review.mjs validation-v22
+node tests/v19-review.mjs validation-v23
+node tests/v22-review.mjs validation-v23
 ```

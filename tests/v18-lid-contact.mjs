@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve,join,dirname} from 'node:path';
-process.env.RICEWIND_ART_VERSION??='22';
+process.env.RICEWIND_ART_VERSION??='23';
 const {createCharacter,THREE:T,headAssetPath,sourceRoot,validationDir}=await import('./character-runtime.mjs');
 const rider=await createCharacter(),face=rider.parts.face;
 const out=resolve(process.argv[2]||join(validationDir,'eyes','lid-contact.json'));

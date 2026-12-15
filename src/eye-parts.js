@@ -144,9 +144,9 @@ window.createHinakoEyeParts=function(T,options={}){
       'outgoingLight=(totalDiffuse+.057*totalSpecular)*lidShadow*mix(vec3(1.19,1.23,1.24),vec3(1.50,1.48,1.49),smoothstep(.20,.72,top));':
       `float along=horizontal;
        float canthus=1.0-smoothstep(.065,.365,along);
-       float temple=smoothstep(.59,.98,along);
+       float temple=smoothstep(.67,.98,along);
        float corner=max(.86*canthus,temple);
-       vec3 vascular=mix(vec3(1.0),vec3(.96,.757,.74),corner);
+       vec3 vascular=mix(vec3(1.0),vec3(.97,.716,.70),corner);
        float edge=smoothstep(hinakoLimbus-.005,hinakoLimbus+.031,vHinakoPolar.y);
        // A thin peach transition into the tarsal surfaces, with deeper
        // occlusion where the upper lid overhangs the eye white.
@@ -154,10 +154,10 @@ window.createHinakoEyeParts=function(T,options={}){
        float wetRim=1.0-smoothstep(-.025,.134,bottom);
        vec3 fold=mix(vec3(1.0),vec3(.66,.49,.47),upperFold);
        fold*=mix(vec3(1.0),vec3(.79,.50,.46),wetRim);
-       outgoingLight=(totalDiffuse*vascular+.20*totalSpecular)*fold*lidShadow*mix(.46,.795,edge)*(1.-.22*temple);`}
+       outgoingLight=(totalDiffuse*vascular+.20*totalSpecular)*fold*mix(lidShadow,max(lidShadow,.41),corner)*mix(.46,.795,edge);`}
     #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey=()=>iris?'hinako-iris-v22':'hinako-sclera-v22';
+  m.customProgramCacheKey=()=>iris?'hinako-iris-v22':'hinako-sclera-v23';
   return m;
  }
  function colourIris(g){

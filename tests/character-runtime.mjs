@@ -25,12 +25,13 @@ globalThis.ProgressEvent=class ProgressEvent{constructor(type,values={}){this.ty
 export {THREE,createCanvas,loadImage};
 export async function loadGLTF(file){const data=fs.readFileSync(file);return new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'');}
 export const sourceRoot=path.resolve(process.env.HINAKO_SOURCE_DIR||path.join(root,'src'));
-export const artVersion=({12:12,13:13,14:14,16:16,17:17,18:18,20:20,21:21,22:22})[process.env.RICEWIND_ART_VERSION]||11;
+export const artVersion=({12:12,13:13,14:14,16:16,17:17,18:18,20:20,21:21,22:22,23:23})[process.env.RICEWIND_ART_VERSION]||11;
 export const validationDir=process.env.RICEWIND_VALIDATION_DIR||'validation-v'+artVersion;
 // V14 keeps the V13 facial topology and the paired V13 eyelid anchors.
-export const headVersion=artVersion===14?13:artVersion;
+// V23 builds both eyelids and canthi dynamically on the registered V22 head.
+export const headVersion=artVersion===14?13:artVersion===23?22:artVersion;
 export const headAssetPath=path.resolve(process.env.HINAKO_HEAD_ASSET||path.join(sourceRoot,'assets/hinako-head-v'+headVersion+'.glb'));
-export const hairAssetPath=path.resolve(process.env.HINAKO_HAIR_ASSET||path.join(sourceRoot,'assets/hinako-bob-v'+artVersion+'.glb'));
+export const hairAssetPath=path.resolve(process.env.HINAKO_HAIR_ASSET||path.join(sourceRoot,'assets/hinako-bob-v'+(artVersion===23?22:artVersion)+'.glb'));
 if(artVersion>=18 && fs.existsSync(path.join(sourceRoot,'metahuman.js'))){
  const {packFace}=await import('../scripts/pack-face.mjs');
  window.RICEWIND_DNA=packFace(sourceRoot);

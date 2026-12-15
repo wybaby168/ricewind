@@ -1,0 +1,25 @@
+{
+ "accessoryCenterCm": [
+  -0.0558,
+  3.3303,
+  145.6734
+ ],
+ "actor": "/Game/MetaHumans/Hinako/BP_Hinako",
+ "map": "/Game/Hinako/Studio",
+ "attached": true,
+ "frames": 267,
+ "first": 0.0,
+ "range": [
+  0.0,
+  9.38752
+ ],
+ "peakChangeMm": {
+  "FACIAL_C_Jaw": 1.7064,
+  "FACIAL_L_LipCorner": 3.3933,
+  "FACIAL_L_EyelidUpperA": 0.1826,
+  "FACIAL_L_EyelidUpperB": 10.5348,
+  "FACIAL_L_Eye": 0.5207,
+  "FACIAL_C_Nose": 0.0222,
+  "head": 0.0
+ }
+}

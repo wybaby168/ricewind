@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "name": "open",
+      "angle": 0,
+      "blink": 0,
+      "gazeX": 0,
+      "width": 1024,
+      "height": 352,
+      "solid": 0,
+      "edge": 0,
+      "locations": [],
+      "taggedTriangles": 872
+    },
+    {
+      "name": "glance",
+      "angle": 0,
+      "blink": 0,
+      "gazeX": 0.105,
+      "width": 1024,
+      "height": 352,
+      "solid": 0,
+      "edge": 0,
+      "locations": [],
+      "taggedTriangles": 872
+    },
+    {
+      "name": "eye-turn",
+      "angle": 0.87,
+      "blink": 0,
+      "gazeX": 0,
+      "width": 864,
+      "height": 384,
+      "solid": 0,
+      "edge": 0,
+      "locations": [],
+      "taggedTriangles": 872
+    },
+    {
+      "name": "eye-side",
+      "angle": 1.39,
+      "blink": 0,
+      "gazeX": 0,
+      "width": 864,
+      "height": 384,
+      "solid": 0,
+      "edge": 0,
+      "locations": [],
+      "taggedTriangles": 872
+    },
+    {
+      "name": "eye-opposite",
+      "angle": -1.13,
+      "blink": 0,
+      "gazeX": 0,
+      "width": 864,
+      "height": 384,
+      "solid": 0,
+      "edge": 0,
+      "locations": [],
+      "taggedTriangles": 872
+    },
+    {
+      "name": "eye-half",
+      "angle": 1.15,
+      "blink": 0.62,
+      "gazeX": 0,
+      "width": 864,
+      "height": 384,
+      "solid": 0,
+      "edge": 0,
+      "locations": [],
+      "taggedTriangles": 872
+    },
+    {
+      "name": "blink",
+      "angle": 0,
+      "blink": 0.52,
+      "gazeX": 0,
+      "width": 1024,
+      "height": 352,
+      "solid": 0,
+      "edge": 0,
+      "locations": [],
+      "taggedTriangles": 872
+    },
+    {
+      "name": "closed",
+      "angle": 0,
+      "blink": 1,
+      "gazeX": 0,
+      "width": 1024,
+      "height": 352,
+      "solid": 0,
+      "edge": 0,
+      "locations": [],
+      "taggedTriangles": 872
+    }
+  ],
+  "source": [
+    "d5001f4f2de74fcefb5c8539192935dea225543e82f0776b6bedb878df4155f3",
+    "393ee7dd2deeef5cb95d58e1e1c94cc16f1e668b3187a835f2431725bed11c7f",
+    "6bb698a4ba24b72481ab0c0e76a8fd5b6ff4b4498c395227f9c215d1776bfd64",
+    "770c1ecc6f191a2e6f452cd37e2038bcbd79949146293e75611db2368b107e90",
+    "62ec785e325cc01b8abcd402322dff2ce47cd3b9165947fac16f14a8ffc62693",
+    "cc6b50e066534719fe60b2c80ea846086eaf98a1463e151bd5e22303e6260f8d",
+    "7ca863605b47360da3349abf9a13d206ca5b5c56480b06b72c7c943294c2c2b1",
+    "9ced56248f9ecf7bb7e959f72715ca369bd146d995ce0b849ce63226e4a2c36f"
+  ],
+  "method": "First visible WebGL fragment, normal draw order and depth test. Green ID for the clipped skin return only. Solid and partial pixels use G - max(R,B) above 240 and above 30 respectively.",
+  "passed": true
+}

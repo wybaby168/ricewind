@@ -1,0 +1,73 @@
+{
+  "unit": "px",
+  "pitch": "724 px registered front panel, screen left to right. No rescaling.",
+  "method": "Median of 5 central horizontal luminance edges for iris diameter, 7 vertical columns from upper lash contrast edge to lower iris edge for darkSpan. Dark span includes lashes, not a physical measure of lid separation. Approximate precision 1 px.",
+  "results": {
+    "reference": {
+      "sha256": "fcf98aa9658706fce6d1bbafe982008b7123b4b685f3928111a3fed9c383d5d6",
+      "eyes": [
+        {
+          "diameter": 25.15,
+          "x": 340.45,
+          "top": 270.45,
+          "bottom": 291.19,
+          "darkSpan": 20.74
+        },
+        {
+          "diameter": 24.63,
+          "x": 460.97,
+          "top": 268.6,
+          "bottom": 290.39,
+          "darkSpan": 21.79
+        }
+      ],
+      "diameter": 24.89,
+      "spacing": 120.52,
+      "darkSpan": 21.27
+    },
+    "v22": {
+      "sha256": "bd202e2876dfbc772ff0e0bbd452e86eaecbb28fbb3689ca3ae2dfa54e1dc5e5",
+      "eyes": [
+        {
+          "diameter": 24.99,
+          "x": 340.47,
+          "top": 270.26,
+          "bottom": 291,
+          "darkSpan": 20.74
+        },
+        {
+          "diameter": 24.67,
+          "x": 461.32,
+          "top": 268.82,
+          "bottom": 289.9,
+          "darkSpan": 21.08
+        }
+      ],
+      "diameter": 24.83,
+      "spacing": 120.85,
+      "darkSpan": 20.91
+    },
+    "v23": {
+      "sha256": "8b2a73aece15186d7e7b94d08b1307df714e422579a7041950698ea39fcc5e37",
+      "eyes": [
+        {
+          "diameter": 24.99,
+          "x": 340.47,
+          "top": 269.8,
+          "bottom": 291,
+          "darkSpan": 21.2
+        },
+        {
+          "diameter": 24.68,
+          "x": 461.32,
+          "top": 268.28,
+          "bottom": 289.91,
+          "darkSpan": 21.63
+        }
+      ],
+      "diameter": 24.84,
+      "spacing": 120.85,
+      "darkSpan": 21.41
+    }
+  }
+}

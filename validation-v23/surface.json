@@ -1,0 +1,65 @@
+{
+  "version": 22,
+  "character": "MH_Hinako_Rig",
+  "sourceSHA256": "81cad6e4229c0e14839c422b727393a36429efc78d6a651c465ed474b5d14b53",
+  "surfaceSHA256": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+  "parentHead": "41c67482e522990fe93a2deb67acfef864228aed46e5790e1a1e24fc0ec7c69d",
+  "headSHA256": "e49228db385f9fa8898d2cdf8c44c315f84bf5caa4c103fefce62741c1264a1b",
+  "hairSHA256": "5e3c0e2ba5d7f565f680c34b53344f13b74d49e221e7fa09b5292eacc6d7ad9a",
+  "levels": [
+    {
+      "lod": "high",
+      "triangles": 31568,
+      "positionSHA256": "3104b4ead02fcf72137b6fb4ffe5953ee53b3f06943bf202c1e35f4702682ba1",
+      "basePositions": "b3afd46bcbab3f7ba588df3e834642a024ae94e18e2fc74d5fbfa770d0085dd5",
+      "movedPoints": 3275,
+      "maximumMm": 1.4111,
+      "minNormalDot": 0.9334,
+      "reversals": 0
+    },
+    {
+      "lod": "low",
+      "triangles": 15784,
+      "positionSHA256": "50c37bbc10ad8d76845477657b29d67d24e7fbb5f32317aa7928d717e2af7985",
+      "basePositions": "a93406befd1171083191af3028ea52d3dc68cb451f40681aa7fd1ed7b71f1ddd",
+      "movedPoints": 3275,
+      "maximumMm": 1.4111,
+      "minNormalDot": 0.9334,
+      "reversals": 0
+    }
+  ],
+  "assembly": {
+    "base": "74bb7592422c55bb3fa7cbcd1ec77ae0ef84793a9d50bd8f323e8e4fc17bf18f",
+    "sourceSHA256": "81cad6e4229c0e14839c422b727393a36429efc78d6a651c465ed474b5d14b53",
+    "surfaceSHA256": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+    "sections": {
+      "0": 3203,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 552,
+      "6": 1935,
+      "7": 268,
+      "8": 385
+    },
+    "minimumNormalDot": 0.9842,
+    "layers": [
+      "Hinako_Upper22",
+      "Hinako_Lower22"
+    ],
+    "apertureMm": {
+      "left": [
+        10.4525,
+        12.3184,
+        10.8546
+      ],
+      "right": [
+        10.4861,
+        12.3492,
+        10.9256
+      ]
+    }
+  },
+  "method": "Open eye orbital delta from two blink-aware MetaHuman layers onto V21 web meshes with cheek support and anchored canthi. The wet line is cut at runtime."
+}

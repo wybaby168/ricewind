@@ -1,0 +1,12 @@
+{
+ "asset": "/Game/Hinako/A_Hinako_Greeting",
+ "voice": "/Game/Hinako/Hinako_Greeting",
+ "notifyCount": 1,
+ "onsetSeconds": 0.92,
+ "duration": 9.399999618530273,
+ "fps": 30,
+ "frames": 282,
+ "curves": 55,
+ "peakError": 2.9610959573211915e-08,
+ "webSampleError": 0
+}

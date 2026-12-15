@@ -9,7 +9,21 @@ try {
   const page=await browser.newPage({viewport:{width,height:860},hasTouch:width===360,isMobile:width===360});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(pathToFileURL(resolve(process.argv[2]||'validation-v22','review.html')).href);
+  await page.goto(pathToFileURL(resolve(process.argv[2]||'validation-v23','review.html')).href);
+  if(await page.locator('#cornerTabs').count()){
+   const names=['eye-turn','eye-opposite','eye-side','eye-half','open','glance','closed'];
+   for(const [i,key] of names.entries()){
+    await page.locator('#cornerTabs button').nth(i).click();
+    const saved=await page.evaluate(async()=>{
+     const frames=[document.getElementById('oldEye'),document.getElementById('newEye')];
+     await Promise.all(frames.map(f=>f.decode()));
+     return frames.map(f=>[f.getAttribute('src'),f.closest('a').href===f.src,
+       f.naturalWidth,f.naturalHeight,document.documentElement.scrollWidth<=innerWidth]);
+    });
+    assert.deepEqual(saved,['../validation-v22/',''].map(base=>[base+'portrait/'+key+'.png',true,
+      ...(i<4?[864,384]:[1024,352]),true]));
+   }
+  }
   for(const [idx,suffix] of ['-mobile',''].entries()){
    await page.locator('#format button').nth(idx).click();
    for(const [i,key] of ['front','turn','profile','greet','default'].entries()){

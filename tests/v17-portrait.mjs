@@ -8,7 +8,7 @@ import {chromium} from 'playwright-core';
 import {buildSync} from 'esbuild';
 import assert from 'node:assert/strict';
 
-const out=process.argv[2]||'validation-v22/portrait';
+const out=process.argv[2]||'validation-v23/portrait';
 mkdirSync(out,{recursive:true});
 const scripts=['meshy-appearance','hair-material','hair-modules','meshy-head','facial-landmarks','meshy-mouth',
  'eye-parts','metahuman','facial-rig','secondary-motion','meshy-character','rider'];
@@ -94,7 +94,7 @@ try{
   const surface=face.levels[0].mesh,skin=surface.material;
   const clay=new T.MeshStandardMaterial({color:0xb7b4b0,side:T.DoubleSide,roughness:.68});
   const normal=new T.MeshNormalMaterial({side:T.DoubleSide});
-  window.capture=({angle=0,shift=0,mode='beauty',blink=0,side=-1,gazeX=0,pose})=>{
+  window.capture=({inspectReturn=false,angle=0,shift=0,mode='beauty',blink=0,side=-1,gazeX=0,pose})=>{
    const detail=mode==='eye',study=mode==='clay'||mode==='normal';
    surface.material=study?(mode==='clay'?clay:normal):skin;
    if(mode==='beauty'){
@@ -123,6 +123,30 @@ try{
    }
    camera.position.copy(point).add(new T.Vector3(Math.sin(angle),0,Math.cos(angle)).applyQuaternion(orientation));
    camera.up.set(0,1,0).applyQuaternion(orientation);camera.lookAt(point);
+   if(inspectReturn){
+    // Tag only the inward-facing safety surface. Normal depth testing and
+    // antialiasing remain active. No changes to the delivered beauty frames.
+    const g=surface.geometry,groups=g.groups.slice();
+    const count=3*face.levels[0].metrics.lidReturnTriangles;
+    const stop=g.index.count-count;
+    const tag=new T.MeshBasicMaterial({color:0x00ff00,toneMapped:false,side:skin.side});
+    try{
+     g.clearGroups();g.addGroup(0,stop,0);g.addGroup(stop,count,1);
+     surface.material=[skin,tag];
+     renderer.render(scene,camera);
+     const gl=renderer.getContext(),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+     const pixels=new Uint8Array(w*h*4);
+     gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+     let solid=0,edge=0;const locations=[];
+     for(let k=0;k<pixels.length;k+=4){
+      const excess=pixels[k+1]-Math.max(pixels[k],pixels[k+2]);
+      if(excess>30)locations.push([k/4%w,h-1-Math.floor(k/(4*w)),excess]);if(excess>240)solid++;else if(excess>30)edge++;
+     }
+     return {width:w,height:h,solid,edge,locations,taggedTriangles:count/3};
+    }finally{
+     g.groups=groups;surface.material=skin;tag.dispose();
+    }
+   }
    renderer.render(scene,camera);
    const project=v=>{
     const p=face.root.localToWorld(v.clone()).project(camera);
@@ -200,6 +224,19 @@ try{
  report.passed=true;
  writeFileSync(path.join(out,'camera.json'),JSON.stringify(report,null,2)+'\n');
  console.log(report.poses,report.frontEyeSeparation);
+ if(process.argv.includes('--audit-return')){
+  const checks=[];
+  for(const pose of report.inspections.filter(p=>p.mode==='eye')){
+   const {name,angle=0,blink=0,gazeX=0}=pose;
+   const result=await page.evaluate(p=>capture({...p,inspectReturn:true}),pose);
+   checks.push({name,angle,blink,gazeX,...result});
+  }
+  const data={checks,source:report.inspections.filter(p=>p.mode==='eye').map(p=>p.sha256),
+   method:'First visible WebGL fragment, normal draw order and depth test. Green ID for the clipped skin return only. Solid and partial pixels use G - max(R,B) above 240 and above 30 respectively.',
+   passed:checks.length===8&&checks.every(c=>c.taggedTriangles>0&&c.solid===0&&c.edge===0)};
+  writeFileSync(path.join(out,'return-visibility.json'),JSON.stringify(data,null,2)+'\n');
+  assert(data.passed,'exposed inward-facing safety surface');
+ }
  if(process.argv.includes('--motion')){
   const dir=path.join(out,'frames');mkdirSync(dir,{recursive:true});
   const samples=[];

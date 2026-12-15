@@ -1,0 +1,1078 @@
+{
+  "artVersion": 23,
+  "profile": "mobile",
+  "sha256": {
+    "appearance": "6ad98a195d8e59b64607e6f1f692ce7cc013d16204cc65ed1c24a7f0b1560f20",
+    "graft": "e4f88773aa96398288ee98497a02b51d2b84ee23600945bfab8c5d4eda279a40",
+    "rig": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+    "head": "e49228db385f9fa8898d2cdf8c44c315f84bf5caa4c103fefce62741c1264a1b",
+    "hair": "5e3c0e2ba5d7f565f680c34b53344f13b74d49e221e7fa09b5292eacc6d7ad9a",
+    "oral": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31"
+  },
+  "info": {
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "three": "170",
+    "material": [
+      0.926,
+      0.614,
+      0.581
+    ]
+  },
+  "method": "Chrome WebGL 2. Production avatar and packed assets under the game summer-light rig. Mean visible sRGB bytes from unlit atlas, corrected diffuse and AgX framebuffer. No scenery, shadows, postprocessing or device performance measurements.",
+  "scenes": [
+    {
+      "name": "wave",
+      "hours": 12,
+      "cloud": 0.25,
+      "dist": 1.49,
+      "y": 0.668,
+      "greet": true,
+      "lod": "high",
+      "seam": {
+        "samples": 212,
+        "maxError": 0
+      },
+      "stats": {
+        "shirt": {
+          "n": 146418,
+          "raw": [
+            250,
+            248,
+            249
+          ],
+          "albedo": [
+            250,
+            248,
+            249
+          ],
+          "lit": [
+            188,
+            187,
+            184
+          ],
+          "maxChange": 0
+        },
+        "tie": {
+          "n": 20319,
+          "raw": [
+            134,
+            55,
+            63
+          ],
+          "albedo": [
+            134,
+            55,
+            63
+          ],
+          "lit": [
+            121,
+            54,
+            59
+          ],
+          "maxChange": 0
+        },
+        "collar": {
+          "n": 14041,
+          "raw": [
+            39,
+            38,
+            51
+          ],
+          "albedo": [
+            39,
+            38,
+            51
+          ],
+          "lit": [
+            45,
+            48,
+            60
+          ],
+          "maxChange": 0
+        },
+        "arm": {
+          "n": 22875,
+          "raw": [
+            239,
+            205,
+            188
+          ],
+          "albedo": [
+            231,
+            164,
+            147
+          ],
+          "lit": [
+            188,
+            147,
+            131
+          ],
+          "maxChange": 49
+        },
+        "throat": {
+          "n": 8596,
+          "raw": [
+            235,
+            203,
+            185
+          ],
+          "albedo": [
+            227,
+            163,
+            144
+          ],
+          "lit": [
+            176,
+            136,
+            119
+          ],
+          "maxChange": 48
+        },
+        "belowJoin": {
+          "n": 792,
+          "raw": [
+            244,
+            212,
+            193
+          ],
+          "albedo": [
+            236,
+            170,
+            151
+          ],
+          "lit": [
+            147,
+            109,
+            93
+          ],
+          "maxChange": 47
+        },
+        "aboveJoin": {
+          "n": 792,
+          "raw": [
+            223,
+            161,
+            116
+          ],
+          "albedo": [
+            234,
+            167,
+            146
+          ],
+          "lit": [
+            144,
+            106,
+            89
+          ],
+          "maxChange": 43
+        },
+        "jaw": {
+          "n": 1865,
+          "raw": [
+            227,
+            176,
+            152
+          ],
+          "albedo": [
+            232,
+            172,
+            155
+          ],
+          "lit": [
+            178,
+            143,
+            128
+          ],
+          "maxChange": 12
+        },
+        "ear": {
+          "n": 1732,
+          "raw": [
+            224,
+            149,
+            111
+          ],
+          "albedo": [
+            240,
+            152,
+            124
+          ],
+          "lit": [
+            180,
+            124,
+            101
+          ],
+          "maxChange": 20
+        },
+        "cheek": {
+          "n": 2580,
+          "raw": [
+            246,
+            183,
+            172
+          ],
+          "albedo": [
+            255,
+            181,
+            174
+          ],
+          "lit": [
+            201,
+            153,
+            144
+          ],
+          "maxChange": 28
+        },
+        "nose": {
+          "n": 368,
+          "raw": [
+            233,
+            184,
+            168
+          ],
+          "albedo": [
+            252,
+            179,
+            165
+          ],
+          "lit": [
+            199,
+            158,
+            145
+          ],
+          "maxChange": 23
+        },
+        "hand": {
+          "n": 24694,
+          "raw": [
+            239,
+            195,
+            178
+          ],
+          "albedo": [
+            231,
+            156,
+            139
+          ],
+          "lit": [
+            188,
+            142,
+            126
+          ],
+          "maxChange": 49
+        }
+      },
+      "metrics": {
+        "maxCheekBodyRedGreenGap": 8,
+        "maxNeckChannelGap": 4,
+        "maxFabricShift": 0
+      }
+    },
+    {
+      "name": "standing",
+      "hours": 14,
+      "cloud": 0.8,
+      "dist": 4.65,
+      "y": 0.82,
+      "lod": "low",
+      "seam": {
+        "samples": 214,
+        "maxError": 0
+      },
+      "stats": {
+        "knee": {
+          "n": 10273,
+          "raw": [
+            240,
+            203,
+            186
+          ],
+          "albedo": [
+            232,
+            162,
+            145
+          ],
+          "lit": [
+            189,
+            148,
+            132
+          ],
+          "maxChange": 46
+        },
+        "hand": {
+          "n": 979,
+          "raw": [
+            241,
+            200,
+            182
+          ],
+          "albedo": [
+            233,
+            161,
+            142
+          ],
+          "lit": [
+            189,
+            147,
+            129
+          ],
+          "maxChange": 44
+        },
+        "arm": {
+          "n": 4704,
+          "raw": [
+            242,
+            208,
+            189
+          ],
+          "albedo": [
+            234,
+            166,
+            147
+          ],
+          "lit": [
+            189,
+            151,
+            135
+          ],
+          "maxChange": 47
+        },
+        "shirt": {
+          "n": 16971,
+          "raw": [
+            250,
+            248,
+            249
+          ],
+          "albedo": [
+            250,
+            248,
+            249
+          ],
+          "lit": [
+            190,
+            191,
+            188
+          ],
+          "maxChange": 0
+        },
+        "tie": {
+          "n": 1954,
+          "raw": [
+            134,
+            55,
+            63
+          ],
+          "albedo": [
+            134,
+            55,
+            63
+          ],
+          "lit": [
+            124,
+            56,
+            62
+          ],
+          "maxChange": 0
+        },
+        "collar": {
+          "n": 1103,
+          "raw": [
+            43,
+            42,
+            54
+          ],
+          "albedo": [
+            43,
+            42,
+            54
+          ],
+          "lit": [
+            37,
+            44,
+            60
+          ],
+          "maxChange": 0
+        },
+        "throat": {
+          "n": 862,
+          "raw": [
+            235,
+            203,
+            185
+          ],
+          "albedo": [
+            227,
+            163,
+            145
+          ],
+          "lit": [
+            174,
+            137,
+            121
+          ],
+          "maxChange": 45
+        },
+        "belowJoin": {
+          "n": 85,
+          "raw": [
+            244,
+            212,
+            193
+          ],
+          "albedo": [
+            236,
+            171,
+            151
+          ],
+          "lit": [
+            160,
+            122,
+            103
+          ],
+          "maxChange": 44
+        },
+        "aboveJoin": {
+          "n": 82,
+          "raw": [
+            223,
+            162,
+            116
+          ],
+          "albedo": [
+            233,
+            167,
+            146
+          ],
+          "lit": [
+            158,
+            119,
+            100
+          ],
+          "maxChange": 41
+        },
+        "jaw": {
+          "n": 174,
+          "raw": [
+            227,
+            175,
+            151
+          ],
+          "albedo": [
+            232,
+            171,
+            153
+          ],
+          "lit": [
+            188,
+            153,
+            137
+          ],
+          "maxChange": 11
+        },
+        "ear": {
+          "n": 212,
+          "raw": [
+            218,
+            145,
+            109
+          ],
+          "albedo": [
+            233,
+            147,
+            121
+          ],
+          "lit": [
+            189,
+            134,
+            109
+          ],
+          "maxChange": 18
+        },
+        "cheek": {
+          "n": 254,
+          "raw": [
+            244,
+            181,
+            170
+          ],
+          "albedo": [
+            255,
+            179,
+            173
+          ],
+          "lit": [
+            208,
+            161,
+            152
+          ],
+          "maxChange": 30
+        },
+        "nose": {
+          "n": 32,
+          "raw": [
+            232,
+            183,
+            165
+          ],
+          "albedo": [
+            251,
+            178,
+            163
+          ],
+          "lit": [
+            201,
+            162,
+            150
+          ],
+          "maxChange": 21
+        }
+      },
+      "metrics": {
+        "maxCheekBodyRedGreenGap": 10,
+        "maxNeckChannelGap": 3,
+        "maxFabricShift": 0
+      }
+    },
+    {
+      "name": "run",
+      "hours": 9,
+      "cloud": 0.28,
+      "dist": 4.65,
+      "y": 0.82,
+      "speed": 3.9,
+      "angle": -0.32,
+      "lod": "low",
+      "seam": {
+        "samples": 214,
+        "maxError": 0
+      },
+      "stats": {
+        "knee": {
+          "n": 10272,
+          "raw": [
+            239,
+            203,
+            185
+          ],
+          "albedo": [
+            232,
+            161,
+            144
+          ],
+          "lit": [
+            183,
+            141,
+            125
+          ],
+          "maxChange": 45
+        },
+        "hand": {
+          "n": 2103,
+          "raw": [
+            236,
+            195,
+            177
+          ],
+          "albedo": [
+            229,
+            156,
+            138
+          ],
+          "lit": [
+            177,
+            134,
+            117
+          ],
+          "maxChange": 44
+        },
+        "arm": {
+          "n": 3971,
+          "raw": [
+            239,
+            204,
+            186
+          ],
+          "albedo": [
+            231,
+            163,
+            145
+          ],
+          "lit": [
+            191,
+            150,
+            132
+          ],
+          "maxChange": 47
+        },
+        "shirt": {
+          "n": 14347,
+          "raw": [
+            250,
+            248,
+            249
+          ],
+          "albedo": [
+            250,
+            248,
+            249
+          ],
+          "lit": [
+            172,
+            174,
+            172
+          ],
+          "maxChange": 0
+        },
+        "tie": {
+          "n": 1335,
+          "raw": [
+            132,
+            53,
+            61
+          ],
+          "albedo": [
+            132,
+            53,
+            61
+          ],
+          "lit": [
+            104,
+            44,
+            50
+          ],
+          "maxChange": 0
+        },
+        "collar": {
+          "n": 1328,
+          "raw": [
+            41,
+            40,
+            53
+          ],
+          "albedo": [
+            41,
+            40,
+            53
+          ],
+          "lit": [
+            32,
+            37,
+            50
+          ],
+          "maxChange": 0
+        },
+        "throat": {
+          "n": 993,
+          "raw": [
+            235,
+            202,
+            184
+          ],
+          "albedo": [
+            227,
+            163,
+            144
+          ],
+          "lit": [
+            152,
+            116,
+            101
+          ],
+          "maxChange": 44
+        },
+        "belowJoin": {
+          "n": 91,
+          "raw": [
+            244,
+            212,
+            193
+          ],
+          "albedo": [
+            236,
+            170,
+            151
+          ],
+          "lit": [
+            132,
+            98,
+            84
+          ],
+          "maxChange": 45
+        },
+        "aboveJoin": {
+          "n": 85,
+          "raw": [
+            222,
+            161,
+            115
+          ],
+          "albedo": [
+            234,
+            168,
+            146
+          ],
+          "lit": [
+            131,
+            96,
+            81
+          ],
+          "maxChange": 41
+        },
+        "jaw": {
+          "n": 175,
+          "raw": [
+            226,
+            175,
+            150
+          ],
+          "albedo": [
+            232,
+            171,
+            153
+          ],
+          "lit": [
+            169,
+            132,
+            116
+          ],
+          "maxChange": 9
+        },
+        "ear": {
+          "n": 148,
+          "raw": [
+            216,
+            144,
+            107
+          ],
+          "albedo": [
+            231,
+            147,
+            119
+          ],
+          "lit": [
+            192,
+            137,
+            112
+          ],
+          "maxChange": 18
+        },
+        "cheek": {
+          "n": 250,
+          "raw": [
+            244,
+            181,
+            170
+          ],
+          "albedo": [
+            255,
+            179,
+            173
+          ],
+          "lit": [
+            194,
+            146,
+            136
+          ],
+          "maxChange": 31
+        },
+        "nose": {
+          "n": 38,
+          "raw": [
+            230,
+            180,
+            163
+          ],
+          "albedo": [
+            248,
+            175,
+            161
+          ],
+          "lit": [
+            191,
+            151,
+            138
+          ],
+          "maxChange": 21
+        }
+      },
+      "metrics": {
+        "maxCheekBodyRedGreenGap": 12,
+        "maxNeckChannelGap": 3,
+        "maxFabricShift": 0
+      }
+    },
+    {
+      "name": "ride",
+      "hours": 17.2,
+      "cloud": 0.44,
+      "dist": 4.9,
+      "y": 0.91,
+      "speed": 5.8,
+      "ride": true,
+      "angle": 0.8,
+      "lod": "low",
+      "seam": {
+        "samples": 214,
+        "maxError": 0
+      },
+      "stats": {
+        "knee": {
+          "n": 7874,
+          "raw": [
+            239,
+            203,
+            186
+          ],
+          "albedo": [
+            231,
+            161,
+            145
+          ],
+          "lit": [
+            217,
+            160,
+            140
+          ],
+          "maxChange": 46
+        },
+        "arm": {
+          "n": 3465,
+          "raw": [
+            239,
+            205,
+            187
+          ],
+          "albedo": [
+            232,
+            163,
+            146
+          ],
+          "lit": [
+            214,
+            158,
+            137
+          ],
+          "maxChange": 46
+        },
+        "tie": {
+          "n": 311,
+          "raw": [
+            134,
+            55,
+            63
+          ],
+          "albedo": [
+            134,
+            55,
+            63
+          ],
+          "lit": [
+            123,
+            50,
+            54
+          ],
+          "maxChange": 0
+        },
+        "shirt": {
+          "n": 7600,
+          "raw": [
+            249,
+            247,
+            248
+          ],
+          "albedo": [
+            249,
+            247,
+            248
+          ],
+          "lit": [
+            202,
+            190,
+            184
+          ],
+          "maxChange": 0
+        },
+        "hand": {
+          "n": 2157,
+          "raw": [
+            236,
+            194,
+            177
+          ],
+          "albedo": [
+            228,
+            155,
+            138
+          ],
+          "lit": [
+            211,
+            152,
+            131
+          ],
+          "maxChange": 44
+        },
+        "collar": {
+          "n": 901,
+          "raw": [
+            43,
+            41,
+            55
+          ],
+          "albedo": [
+            43,
+            41,
+            55
+          ],
+          "lit": [
+            44,
+            41,
+            51
+          ],
+          "maxChange": 0
+        },
+        "throat": {
+          "n": 568,
+          "raw": [
+            233,
+            202,
+            184
+          ],
+          "albedo": [
+            226,
+            162,
+            144
+          ],
+          "lit": [
+            169,
+            121,
+            104
+          ],
+          "maxChange": 44
+        },
+        "belowJoin": {
+          "n": 59,
+          "raw": [
+            244,
+            212,
+            193
+          ],
+          "albedo": [
+            236,
+            171,
+            151
+          ],
+          "lit": [
+            165,
+            113,
+            95
+          ],
+          "maxChange": 44
+        },
+        "aboveJoin": {
+          "n": 49,
+          "raw": [
+            223,
+            162,
+            117
+          ],
+          "albedo": [
+            234,
+            168,
+            146
+          ],
+          "lit": [
+            166,
+            113,
+            93
+          ],
+          "maxChange": 44
+        },
+        "jaw": {
+          "n": 120,
+          "raw": [
+            229,
+            177,
+            152
+          ],
+          "albedo": [
+            235,
+            173,
+            155
+          ],
+          "lit": [
+            207,
+            156,
+            137
+          ],
+          "maxChange": 10
+        },
+        "cheek": {
+          "n": 164,
+          "raw": [
+            244,
+            181,
+            170
+          ],
+          "albedo": [
+            255,
+            179,
+            172
+          ],
+          "lit": [
+            221,
+            163,
+            149
+          ],
+          "maxChange": 27
+        },
+        "nose": {
+          "n": 24,
+          "raw": [
+            232,
+            182,
+            164
+          ],
+          "albedo": [
+            250,
+            177,
+            162
+          ],
+          "lit": [
+            210,
+            158,
+            141
+          ],
+          "maxChange": 21
+        },
+        "ear": {
+          "n": 308,
+          "raw": [
+            221,
+            150,
+            112
+          ],
+          "albedo": [
+            236,
+            152,
+            125
+          ],
+          "lit": [
+            223,
+            155,
+            127
+          ],
+          "maxChange": 18
+        }
+      },
+      "metrics": {
+        "maxCheekBodyRedGreenGap": 10,
+        "maxNeckChannelGap": 2,
+        "maxFabricShift": 0
+      }
+    }
+  ],
+  "errors": [],
+  "failures": [],
+  "passed": true
+}

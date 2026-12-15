@@ -1,0 +1,30 @@
+{
+ "layers": {
+  "MH_Hinako": {
+   "maxDriftMm": 0.0,
+   "canBuild": false,
+   "hd": false
+  },
+  "MH_Hinako_Rig": {
+   "maxDriftMm": 0.0,
+   "canBuild": true,
+   "hd": true
+  }
+ },
+ "materials": {
+  "L": {
+   "Cornea Size": 0.16349999606609344,
+   "Corneal Limbus Softness": 0.13300000131130219,
+   "Limbal Ring Size": 0.6480000019073486,
+   "Limbal Ring Softness": 0.17499999701976776,
+   "Pupil Dilation": 0.8600000143051147
+  },
+  "R": {
+   "Cornea Size": 0.16349999606609344,
+   "Corneal Limbus Softness": 0.13300000131130219,
+   "Limbal Ring Size": 0.6480000019073486,
+   "Limbal Ring Softness": 0.17499999701976776,
+   "Pupil Dilation": 0.8600000143051147
+  }
+ }
+}
