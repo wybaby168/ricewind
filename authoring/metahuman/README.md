@@ -2,6 +2,8 @@
 
 ## 游戏怎样计算表情
 
+项目只交付网页角色和 Blender 制作素材。下文涉及本机 Creator 工程的命令是历史制作记录，原生工程已移除。运行网页、导出网页头模和重建 Blender 表情可直接使用现有数据。
+
 [OpenRigLogic](https://github.com/EpicGames/OpenRigLogic) 的原生库和 WebAssembly 版本使用同一份 C++ 源码。游戏只加载浏览器版。WebGL 继续使用稻风自己的两档头模、发型和口腔，离线版也包含完整的求解器与角色数据。授权文本见 [OpenRigLogic-LICENSE.txt](../../third_party/OpenRigLogic-LICENSE.txt)。
 
 1. `author.cpp` 用 DNA Writer 写出项目专用的行为层。下颌与双眼的旋转中心从中性模型取样，单位为厘米。眼动、眉、嘴、脸颊和鼻翼共用 20 个原始输入与 8 个姿态组合项。

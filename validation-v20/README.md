@@ -1,8 +1,8 @@
 # 阳菜子 V20 · 游戏角色检查
 
-[直接骑行](https://wybaby168.github.io/ricewind/)　·　[三视图对照](../art/hinako-v20-angles.jpg)　·　[网页正面](../art/hinako-v20-front.jpg)　·　[原生前后变化](../art/hinako-v20-before-after.jpg)　·　[游戏录像](play.mp4)　·　[有声近景](portrait.mp4)　·　[可编辑头模](../art/hinako-v20.blend)
+[直接骑行](https://wybaby168.github.io/ricewind/)　·　[网页正面](../art/hinako-v20-front.jpg)　·　[游戏录像](play.mp4)　·　[有声近景](portrait.mp4)　·　[可编辑头模](../art/hinako-v20.blend)
 
-下载工程后打开[对照页](review.html)，可以切换原画、V19、正面、斜侧与侧面，逐帧查看表情。原生摄影棚关卡使用透视镜头，网页三视图使用正交镜头。材质、发型与光照各自保留，轮廓对照只能用于造型判断。
+下载工程后打开[对照页](review.html)，可以切换原画、V19、正面、斜侧与侧面，逐帧查看表情。网页三视图使用正交镜头。
 
 ## 从原生角色到游戏中的脸
 
@@ -30,7 +30,7 @@
 | 桌面首次选择 | 11,887,643 字节 |
 | 完整离线 HTML | 15,080,680 字节 |
 
-[构建审计](package.json)按所选文件计算，实际传输会受压缩和缓存影响。移动首载比 V19 增加 47,929 字节。完整的 UE 工程、原生绑定和高清制作资产保存在本地。
+[构建审计](package.json)按所选文件计算，实际传输会受压缩和缓存影响。移动首载比 V19 增加 47,929 字节。
 
 ## 公网核验
 

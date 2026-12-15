@@ -28,40 +28,6 @@ const sheet=(w,h)=>{
  save('expressions');
 }
 {
- const {g,text,draw,save}=sheet(1400,1568);
- const sources=['圆脸三视图   /   设定','MetaHuman   /   UE 5.9 关卡实拍','网页游戏   /   V20 角色近景'];
- for(let i=0;i<3;i++){
-  const y=522*i;
-  text(sources[i],20,y+37,21);
-  ['正面','斜侧','侧面'].forEach((label,j)=>text(label,1236+j*56,y+35,16,'#63766c'));
-  for(const [j,key] of ['front','turn','profile'].entries()){
-   if(i===1){
-    // The native studio uses perspective. Crop at the same eye height.
-    const im=await loadImage('validation-v20/studio/'+key+'.jpg'),k=im.width/1080;
-    const srcX=[540,460,401][j],scale=1.77;
-    const sx=srcX-226*scale,sy=515-244*scale;
-    g.drawImage(im,sx*k,sy*k,452*scale*k,468*scale*k,18+456*j,y+50,452,468);
-   }else draw(i===0?ref:await photo(key),18+456*j,y+50,452,468,[174,112,36][j]+(i===0?724*j:0),38);
-  }
- }
- save('angles');
-}
-
-{
- const {g,text,draw,save}=sheet(1400,576);
- const before=await loadImage('validation-v20/studio/before.jpg');
- const after=await loadImage('validation-v20/studio/front.jpg');
- const game=await photo('front');
- for(const [i,title] of ['UE 关卡   /   V19','UE 关卡   /   V20','网页游戏   /   V20'].entries()){
-  const x=18+456*i;
-  text(title,x+2,37,21);
-  if(i<2)g.drawImage(i?after:before,124,62,832,920,x,50,452,500);
-  else draw(game,x,50,452,500,174,2);
- }
- save('before-after');
-}
-
-{
  const {text,draw,save}=sheet(1400,540);
  for(const [i,title] of ['圆脸三视图   /   设定','网页游戏   /   V19','网页游戏   /   V20'].entries()){
   const x=18+456*i;
