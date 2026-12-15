@@ -1,3 +1,11 @@
+# 阳菜子 V22 · 眼睑与神态
+
+[Blender 工程](hinako-v22.blend)　·　[动画 GLB](hinako-poses-v22.glb)　·　[18 个部件](hinako-head-modules-v22.glb)　·　[装配记录](hinako-head-modules-v22.json)　·　[游戏实景](hinako-v22-game-front.jpg)
+
+[![三组眼周放大对照](hinako-v22-eyes.jpg)](../validation-v22/review.html#lids)
+
+集合 01 有 12 个表情动画网格。集合 02 的两档中性雕刻头上可以分别切换 `V21 • MetaHuman face` 和 `V22 • Eyelids and cheek support`，对照眼眶和颧颊变化。睑缘、眼球和睫毛的联动在集合 01 的时间线上查看。网页实景使用游戏自己的照明，见[三视图](hinako-v22-angles.jpg)与[表情](hinako-v22-expressions.jpg)。
+
 # 阳菜子 V21 · 网页实景
 
 [Blender 工程](hinako-v21.blend)　·　[动画 GLB](hinako-poses-v21.glb)　·　[静态部件](hinako-head-modules-v21.glb)　·　[装配摘要](hinako-head-modules-v21.json)　·　[制作说明](../authoring/metahuman/README.md)

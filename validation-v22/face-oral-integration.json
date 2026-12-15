@@ -1,0 +1,356 @@
+{
+  "version": 22,
+  "scope": "Actual evaluated independent head and oral fit; sampled geometric containment, not visual acceptance",
+  "oralFit": {
+    "version": 16,
+    "source": "Meshy dental arches, articulated tongue and fitted inner lip margins",
+    "sourceTask": "01a263d1-4e7a-7043-b873-08ba0b7e9845",
+    "fit": {
+      "sourceAnchor": [
+        0,
+        0.733,
+        0.10106283
+      ],
+      "targetAnchor": [
+        0.0005199999999999996,
+        0.7362926,
+        0.10476118000000001
+      ],
+      "scale": [
+        0.8941935483870967,
+        0.8,
+        0.9
+      ],
+      "legacyChinDeformationApplied": false
+    },
+    "upperTriangles": 5601,
+    "lowerTriangles": 7079,
+    "triangles": 12680,
+    "liningTriangles": 684,
+    "nativeUV": true,
+    "nativeCurvedArches": true,
+    "tongue": true,
+    "tongueInLowerMesh": true,
+    "drawCalls": 2,
+    "upperDrawCalls": 1,
+    "lowerDrawCalls": 1,
+    "jawPivot": [
+      0,
+      0.74605,
+      0.025
+    ],
+    "maximumJawAngle": 0.078,
+    "open": 1,
+    "updates": 36,
+    "tongueLift": 0.547599989771843,
+    "tongueVertices": 662,
+    "neutralUpperBounds": {
+      "min": [
+        -0.03448000177741051,
+        0.7212926149368286,
+        0.03856118023395538
+      ],
+      "max": [
+        0.03551999852061272,
+        0.7533279061317444,
+        0.10556118190288544
+      ]
+    },
+    "neutralLowerBounds": {
+      "min": [
+        -0.02585870772600174,
+        0.7156479358673096,
+        0.04926063120365143
+      ],
+      "max": [
+        0.026898708194494247,
+        0.7359532117843628,
+        0.0970546305179596
+      ]
+    },
+    "visualAcceptance": false
+  },
+  "oralClearance": [
+    {
+      "mouthOpen": 0,
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "tested": 450,
+      "visible": 0,
+      "minimumCover": 0.00654027852729655
+    },
+    {
+      "mouthOpen": 0,
+      "direction": [
+        -1,
+        0,
+        0
+      ],
+      "tested": 450,
+      "visible": 0,
+      "minimumCover": 0.0048713543420181304
+    },
+    {
+      "mouthOpen": 0,
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "tested": 450,
+      "visible": 0,
+      "minimumCover": 0.012409769281706673
+    },
+    {
+      "mouthOpen": 0,
+      "direction": [
+        0,
+        -0.5,
+        0.866
+      ],
+      "tested": 4261,
+      "visible": 0,
+      "minimumCover": 0.003093461411369791
+    },
+    {
+      "mouthOpen": 0,
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "tested": 4261,
+      "visible": 0,
+      "minimumCover": 0.002708183377822748
+    },
+    {
+      "mouthOpen": 0,
+      "direction": [
+        0,
+        -0.3,
+        0.95
+      ],
+      "tested": 4261,
+      "visible": 0,
+      "minimumCover": 0.001003097569201139
+    },
+    {
+      "mouthOpen": 0,
+      "direction": [
+        0,
+        -0.45,
+        0.9
+      ],
+      "tested": 4261,
+      "visible": 0,
+      "minimumCover": 0.0027795635594022317
+    },
+    {
+      "mouthOpen": 0,
+      "direction": [
+        0,
+        -0.6,
+        0.8
+      ],
+      "tested": 4261,
+      "visible": 0,
+      "minimumCover": 0.0039417635650561555
+    },
+    {
+      "mouthOpen": 1,
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "tested": 450,
+      "visible": 4,
+      "minimumCover": 0.003740075182997904
+    },
+    {
+      "mouthOpen": 1,
+      "direction": [
+        -1,
+        0,
+        0
+      ],
+      "tested": 450,
+      "visible": 5,
+      "minimumCover": 0.0033040595983088172
+    },
+    {
+      "mouthOpen": 1,
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "tested": 450,
+      "visible": 0,
+      "minimumCover": 0.0065409318291078655
+    },
+    {
+      "mouthOpen": 1,
+      "direction": [
+        0,
+        -0.5,
+        0.866
+      ],
+      "tested": 450,
+      "visible": 49,
+      "minimumCover": 0.00040407666271602416
+    },
+    {
+      "mouthOpen": 1,
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "tested": 450,
+      "visible": 69,
+      "minimumCover": 0.0020266594966301676
+    }
+  ],
+  "checks": [
+    {
+      "name": "head/neck seam remains closed during standing, turns, walk, run, blink and jaw movement",
+      "passed": true,
+      "detail": {
+        "maxSeam": 0,
+        "maxLowSeam": 0
+      }
+    },
+    {
+      "name": "native eye and oral submeshes remain articulated",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "closed lips conceal the original oral geometry in front/profile/under-chin probes",
+      "passed": true,
+      "detail": [
+        {
+          "mouthOpen": 0,
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "tested": 450,
+          "visible": 0,
+          "minimumCover": 0.00654027852729655
+        },
+        {
+          "mouthOpen": 0,
+          "direction": [
+            -1,
+            0,
+            0
+          ],
+          "tested": 450,
+          "visible": 0,
+          "minimumCover": 0.0048713543420181304
+        },
+        {
+          "mouthOpen": 0,
+          "direction": [
+            0,
+            -1,
+            0
+          ],
+          "tested": 450,
+          "visible": 0,
+          "minimumCover": 0.012409769281706673
+        },
+        {
+          "mouthOpen": 0,
+          "direction": [
+            0,
+            -0.5,
+            0.866
+          ],
+          "tested": 4261,
+          "visible": 0,
+          "minimumCover": 0.003093461411369791
+        },
+        {
+          "mouthOpen": 0,
+          "direction": [
+            0,
+            0,
+            1
+          ],
+          "tested": 4261,
+          "visible": 0,
+          "minimumCover": 0.002708183377822748
+        },
+        {
+          "mouthOpen": 0,
+          "direction": [
+            0,
+            -0.3,
+            0.95
+          ],
+          "tested": 4261,
+          "visible": 0,
+          "minimumCover": 0.001003097569201139
+        },
+        {
+          "mouthOpen": 0,
+          "direction": [
+            0,
+            -0.45,
+            0.9
+          ],
+          "tested": 4261,
+          "visible": 0,
+          "minimumCover": 0.0027795635594022317
+        },
+        {
+          "mouthOpen": 0,
+          "direction": [
+            0,
+            -0.6,
+            0.8
+          ],
+          "tested": 4261,
+          "visible": 0,
+          "minimumCover": 0.0039417635650561555
+        }
+      ]
+    },
+    {
+      "name": "opening the mouth does not expose oral geometry beneath the mandible",
+      "passed": true,
+      "detail": [
+        {
+          "mouthOpen": 0,
+          "direction": [
+            0,
+            -1,
+            0
+          ],
+          "tested": 450,
+          "visible": 0,
+          "minimumCover": 0.012409769281706673
+        },
+        {
+          "mouthOpen": 1,
+          "direction": [
+            0,
+            -1,
+            0
+          ],
+          "tested": 450,
+          "visible": 0,
+          "minimumCover": 0.0065409318291078655
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

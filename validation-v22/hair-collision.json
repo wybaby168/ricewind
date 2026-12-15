@@ -1,0 +1,189 @@
+{
+  "version": 22,
+  "passed": true,
+  "headSHA256": "e49228db385f9fa8898d2cdf8c44c315f84bf5caa4c103fefce62741c1264a1b",
+  "hairSHA256": "5e3c0e2ba5d7f565f680c34b53344f13b74d49e221e7fa09b5292eacc6d7ad9a",
+  "checks": [
+    {
+      "name": "baked clearance belongs to the delivered head",
+      "passed": true,
+      "headSHA256": "e49228db385f9fa8898d2cdf8c44c315f84bf5caa4c103fefce62741c1264a1b",
+      "bakedAgainst": "e49228db385f9fa8898d2cdf8c44c315f84bf5caa4c103fefce62741c1264a1b"
+    },
+    {
+      "name": "head vertex buffers are unchanged by hair attachment",
+      "passed": true
+    },
+    {
+      "name": "prepared production attachment performs no collision search",
+      "passed": true
+    },
+    {
+      "name": "each LOD has independent fringe, side locks, back, and hair roots",
+      "passed": true
+    },
+    {
+      "name": "independent hair never samples the facial atlas",
+      "passed": true
+    },
+    {
+      "name": "high actual triangle surfaces are outside and disjoint",
+      "passed": true,
+      "minimumSeparation": 0.0016120237011550947
+    },
+    {
+      "name": "high bounded wind cannot cross the neutral skin surface",
+      "passed": true,
+      "minimumRemainingSeparation": 0.0012322582540389747
+    },
+    {
+      "name": "low actual triangle surfaces are outside and disjoint",
+      "passed": true,
+      "minimumSeparation": 0.0015644117588492715
+    },
+    {
+      "name": "low bounded wind cannot cross the neutral skin surface",
+      "passed": true,
+      "minimumRemainingSeparation": 0.0014769850992693298
+    },
+    {
+      "name": "all hair hidden leaves complete low bald head intact",
+      "passed": true
+    },
+    {
+      "name": "all hair hidden leaves complete high bald head intact",
+      "passed": true
+    },
+    {
+      "name": "low restores all modules together",
+      "passed": true
+    },
+    {
+      "name": "high restores all modules together",
+      "passed": true
+    }
+  ],
+  "levels": [
+    {
+      "lod": "high",
+      "parts": [
+        {
+          "module": "fringe",
+          "triangles": 13908,
+          "minimumTriangleClearance": 0.0030964580408545284,
+          "intersectingTriangles": 0,
+          "verticesInsideHeadEnvelope": 0,
+          "maximumVertexDisplacement": 0.0013229999458417296,
+          "minimumProvenRemainingSeparation": 0.002709731665637206,
+          "invalidAttributes": 0,
+          "windBudgetViolations": 0
+        },
+        {
+          "module": "side-left",
+          "triangles": 4446,
+          "minimumTriangleClearance": 0.007013665984160058,
+          "intersectingTriangles": 0,
+          "verticesInsideHeadEnvelope": 0,
+          "maximumVertexDisplacement": 0.006200000178068876,
+          "minimumProvenRemainingSeparation": 0.002877433015267822,
+          "invalidAttributes": 0,
+          "windBudgetViolations": 0
+        },
+        {
+          "module": "side-right",
+          "triangles": 4446,
+          "minimumTriangleClearance": 0.005242692982154772,
+          "intersectingTriangles": 0,
+          "verticesInsideHeadEnvelope": 0,
+          "maximumVertexDisplacement": 0.006200000178068876,
+          "minimumProvenRemainingSeparation": 0.0012322582540389747,
+          "invalidAttributes": 0,
+          "windBudgetViolations": 0
+        },
+        {
+          "module": "rear",
+          "triangles": 6646,
+          "minimumTriangleClearance": 0.01083873353354147,
+          "intersectingTriangles": 0,
+          "verticesInsideHeadEnvelope": 0,
+          "maximumVertexDisplacement": 0.006200000178068876,
+          "minimumProvenRemainingSeparation": 0.004638733355472593,
+          "invalidAttributes": 0,
+          "windBudgetViolations": 0
+        },
+        {
+          "module": "roots",
+          "triangles": 3636,
+          "minimumTriangleClearance": 0.0016120237011550947,
+          "intersectingTriangles": 0,
+          "verticesInsideHeadEnvelope": 0,
+          "maximumVertexDisplacement": 0,
+          "minimumProvenRemainingSeparation": 0.0016120237011550947,
+          "invalidAttributes": 0,
+          "windBudgetViolations": 0
+        }
+      ]
+    },
+    {
+      "lod": "low",
+      "parts": [
+        {
+          "module": "fringe",
+          "triangles": 3498,
+          "minimumTriangleClearance": 0.0033851949144191418,
+          "intersectingTriangles": 0,
+          "verticesInsideHeadEnvelope": 0,
+          "maximumVertexDisplacement": 0.0013229999458417296,
+          "minimumProvenRemainingSeparation": 0.002981354179330108,
+          "invalidAttributes": 0,
+          "windBudgetViolations": 0
+        },
+        {
+          "module": "side-left",
+          "triangles": 990,
+          "minimumTriangleClearance": 0.006930817131544744,
+          "intersectingTriangles": 0,
+          "verticesInsideHeadEnvelope": 0,
+          "maximumVertexDisplacement": 0.006200000178068876,
+          "minimumProvenRemainingSeparation": 0.0034805645431413967,
+          "invalidAttributes": 0,
+          "windBudgetViolations": 0
+        },
+        {
+          "module": "side-right",
+          "triangles": 990,
+          "minimumTriangleClearance": 0.005723764351113021,
+          "intersectingTriangles": 0,
+          "verticesInsideHeadEnvelope": 0,
+          "maximumVertexDisplacement": 0.006200000178068876,
+          "minimumProvenRemainingSeparation": 0.0014769850992693298,
+          "invalidAttributes": 0,
+          "windBudgetViolations": 0
+        },
+        {
+          "module": "rear",
+          "triangles": 1542,
+          "minimumTriangleClearance": 0.011317638217924543,
+          "intersectingTriangles": 0,
+          "verticesInsideHeadEnvelope": 0,
+          "maximumVertexDisplacement": 0.006200000178068876,
+          "minimumProvenRemainingSeparation": 0.005117638039855666,
+          "invalidAttributes": 0,
+          "windBudgetViolations": 0
+        },
+        {
+          "module": "roots",
+          "triangles": 495,
+          "minimumTriangleClearance": 0.0015644117588492715,
+          "intersectingTriangles": 0,
+          "verticesInsideHeadEnvelope": 0,
+          "maximumVertexDisplacement": 0,
+          "minimumProvenRemainingSeparation": 0.0015644117588492715,
+          "invalidAttributes": 0,
+          "windBudgetViolations": 0
+        }
+      ]
+    }
+  ],
+  "method": "Exact triangle-to-triangle minimum distances through a balanced BVH. Per-corner displacement limits also bound every barycentric interior point. Facial expression geometry is tested separately in hair-motion.json."
+}

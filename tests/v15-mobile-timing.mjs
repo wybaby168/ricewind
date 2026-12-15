@@ -52,7 +52,7 @@ async function exercise(quality){
    result.samples[label]=sample;
    console.log(quality,label,sample.renderedFPS,sample.p95IntervalMs,sample.intervalsOver50ms,sample.speed,sample.lips,sample.smiles);
    assert.equal(sample.dna.backend,'OpenRigLogic');assert.equal(sample.dna.creator,true);
-   assert.equal(sample.surface,JSON.parse(fs.readFileSync('validation-v21/surface.json')).surfaceSHA256);
+   assert.equal(sample.surface,JSON.parse(fs.readFileSync('validation-v22/surface.json')).surfaceSHA256);
    assert(sample.solves>0);
    assert(sample.audio&&sample.preset===quality&&sample.profile==='mobile'&&sample.mobile&&!sample.post&&!sample.hidden&&sample.changed>20);
    if(label==='ride'||label==='run'){

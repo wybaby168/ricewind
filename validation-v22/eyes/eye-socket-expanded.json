@@ -1,0 +1,295 @@
+{
+  "version": 22,
+  "passed": true,
+  "views": 12,
+  "failedViews": 0,
+  "counts": {
+    "oppositeEye": 0,
+    "acrossMidline": 0,
+    "deep": 0,
+    "background": 0,
+    "exposedWhenClosed": 0
+  },
+  "referenceRays": 33027996,
+  "rays": 33027966,
+  "escaped": 0,
+  "method": "Perspective first opaque hit in a padded projected eye window, near and far eyes, open, half and closed, both LODs. Reject missing hits, opposite eye, sagittal crossover, posterior hits and globe exposure at full closure. Far views exclude peripheral rays outside the uncut facial surface and empty pixels beyond the moving head silhouette.",
+  "step": 0.0000125,
+  "margin": 0.0012,
+  "distance": 0.24,
+  "headAssetHash": "e49228db385f9fa8898d2cdf8c44c315f84bf5caa4c103fefce62741c1264a1b",
+  "sourceHashes": {
+    "eye-parts.js": "848823b87650f5eebbaa281a74fd18191374e563bc71b2d311767d853af35b87",
+    "facial-rig.js": "cb17addf57662647b513c152c67180ffbed369f865f8b46fef94d557c9b287b6",
+    "facial-landmarks.js": "cd954895b1c7116e1d55760990adc0646efe5a80e2d3c9f1ada27aaa01737aaf"
+  },
+  "limits": [
+    "Sampled geometry only; hair and clothing are deliberately excluded. No inference about shader colour, every pixel or every intermediate pose."
+  ],
+  "results": [
+    {
+      "lod": "high",
+      "eye": "negativeX",
+      "blink": 0,
+      "yaw": 40,
+      "pitch": 0,
+      "far": true,
+      "rays": 2824656,
+      "masked": 40624,
+      "exterior": 0,
+      "visibleEye": 1002429,
+      "escaped": 0,
+      "counts": {
+        "oppositeEye": 0,
+        "acrossMidline": 0,
+        "deep": 0,
+        "background": 0,
+        "exposedWhenClosed": 0
+      },
+      "examples": {},
+      "passed": true
+    },
+    {
+      "lod": "high",
+      "eye": "positiveX",
+      "blink": 0,
+      "yaw": -40,
+      "pitch": 0,
+      "far": true,
+      "rays": 2680010,
+      "masked": 63702,
+      "exterior": 0,
+      "visibleEye": 1009219,
+      "escaped": 0,
+      "counts": {
+        "oppositeEye": 0,
+        "acrossMidline": 0,
+        "deep": 0,
+        "background": 0,
+        "exposedWhenClosed": 0
+      },
+      "examples": {},
+      "passed": true
+    },
+    {
+      "lod": "high",
+      "eye": "negativeX",
+      "blink": 0.5,
+      "yaw": 40,
+      "pitch": 0,
+      "far": true,
+      "rays": 2824641,
+      "masked": 40624,
+      "exterior": 15,
+      "visibleEye": 487395,
+      "escaped": 0,
+      "counts": {
+        "oppositeEye": 0,
+        "acrossMidline": 0,
+        "deep": 0,
+        "background": 0,
+        "exposedWhenClosed": 0
+      },
+      "examples": {},
+      "passed": true
+    },
+    {
+      "lod": "high",
+      "eye": "positiveX",
+      "blink": 0.5,
+      "yaw": -40,
+      "pitch": 0,
+      "far": true,
+      "rays": 2680010,
+      "masked": 63702,
+      "exterior": 0,
+      "visibleEye": 485718,
+      "escaped": 0,
+      "counts": {
+        "oppositeEye": 0,
+        "acrossMidline": 0,
+        "deep": 0,
+        "background": 0,
+        "exposedWhenClosed": 0
+      },
+      "examples": {},
+      "passed": true
+    },
+    {
+      "lod": "high",
+      "eye": "negativeX",
+      "blink": 1,
+      "yaw": 40,
+      "pitch": 0,
+      "far": true,
+      "rays": 2824656,
+      "masked": 40624,
+      "exterior": 0,
+      "visibleEye": 0,
+      "escaped": 0,
+      "counts": {
+        "oppositeEye": 0,
+        "acrossMidline": 0,
+        "deep": 0,
+        "background": 0,
+        "exposedWhenClosed": 0
+      },
+      "examples": {},
+      "passed": true
+    },
+    {
+      "lod": "high",
+      "eye": "positiveX",
+      "blink": 1,
+      "yaw": -40,
+      "pitch": 0,
+      "far": true,
+      "rays": 2680010,
+      "masked": 63702,
+      "exterior": 0,
+      "visibleEye": 0,
+      "escaped": 0,
+      "counts": {
+        "oppositeEye": 0,
+        "acrossMidline": 0,
+        "deep": 0,
+        "background": 0,
+        "exposedWhenClosed": 0
+      },
+      "examples": {},
+      "passed": true
+    },
+    {
+      "lod": "low",
+      "eye": "negativeX",
+      "blink": 0,
+      "yaw": 40,
+      "pitch": 0,
+      "far": true,
+      "rays": 2824656,
+      "masked": 40624,
+      "exterior": 0,
+      "visibleEye": 998807,
+      "escaped": 0,
+      "counts": {
+        "oppositeEye": 0,
+        "acrossMidline": 0,
+        "deep": 0,
+        "background": 0,
+        "exposedWhenClosed": 0
+      },
+      "examples": {},
+      "passed": true
+    },
+    {
+      "lod": "low",
+      "eye": "positiveX",
+      "blink": 0,
+      "yaw": -40,
+      "pitch": 0,
+      "far": true,
+      "rays": 2680010,
+      "masked": 63702,
+      "exterior": 0,
+      "visibleEye": 1005825,
+      "escaped": 0,
+      "counts": {
+        "oppositeEye": 0,
+        "acrossMidline": 0,
+        "deep": 0,
+        "background": 0,
+        "exposedWhenClosed": 0
+      },
+      "examples": {},
+      "passed": true
+    },
+    {
+      "lod": "low",
+      "eye": "negativeX",
+      "blink": 0.5,
+      "yaw": 40,
+      "pitch": 0,
+      "far": true,
+      "rays": 2824641,
+      "masked": 40624,
+      "exterior": 15,
+      "visibleEye": 486934,
+      "escaped": 0,
+      "counts": {
+        "oppositeEye": 0,
+        "acrossMidline": 0,
+        "deep": 0,
+        "background": 0,
+        "exposedWhenClosed": 0
+      },
+      "examples": {},
+      "passed": true
+    },
+    {
+      "lod": "low",
+      "eye": "positiveX",
+      "blink": 0.5,
+      "yaw": -40,
+      "pitch": 0,
+      "far": true,
+      "rays": 2680010,
+      "masked": 63702,
+      "exterior": 0,
+      "visibleEye": 485932,
+      "escaped": 0,
+      "counts": {
+        "oppositeEye": 0,
+        "acrossMidline": 0,
+        "deep": 0,
+        "background": 0,
+        "exposedWhenClosed": 0
+      },
+      "examples": {},
+      "passed": true
+    },
+    {
+      "lod": "low",
+      "eye": "negativeX",
+      "blink": 1,
+      "yaw": 40,
+      "pitch": 0,
+      "far": true,
+      "rays": 2824656,
+      "masked": 40624,
+      "exterior": 0,
+      "visibleEye": 0,
+      "escaped": 0,
+      "counts": {
+        "oppositeEye": 0,
+        "acrossMidline": 0,
+        "deep": 0,
+        "background": 0,
+        "exposedWhenClosed": 0
+      },
+      "examples": {},
+      "passed": true
+    },
+    {
+      "lod": "low",
+      "eye": "positiveX",
+      "blink": 1,
+      "yaw": -40,
+      "pitch": 0,
+      "far": true,
+      "rays": 2680010,
+      "masked": 63702,
+      "exterior": 0,
+      "visibleEye": 0,
+      "escaped": 0,
+      "counts": {
+        "oppositeEye": 0,
+        "acrossMidline": 0,
+        "deep": 0,
+        "background": 0,
+        "exposedWhenClosed": 0
+      },
+      "examples": {},
+      "passed": true
+    }
+  ]
+}

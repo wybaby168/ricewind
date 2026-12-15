@@ -9,6 +9,29 @@
 3. [metahuman.js](../../src/metahuman.js) 在模型解码时加载求解器。它只接受随游戏打包的固定格式。若浏览器禁止运行 WASM，保留基础的程序表情。[facial-rig.js](../../src/facial-rig.js) 将结果传递给眉、颊、眼睑、口腔和鼻翼。眼球绕实测球心旋转，上下睑缘按视线和眨眼比例重新贴合。
 4. 播放器内的 `hinako.dna` 只保存为网页设计的精简行为。它没有网格、完整人脸绑定或 Creator 身体模型，不能作为 Creator 的整套角色 DNA 导入。游戏不连接 Epic 服务，玩家无需安装 Unreal Editor。
 
+## V22 的眼周和颧颊
+
+原生工程保留原装配的骨骼、眼球中心和 DNA。Creator 中的两份角色与左右眼材质共用[更新后的眼部参数](../../validation-v22/studio/Eyes22.json)。原生角色单独增加上下眼睑的[两组位移](../../validation-v22/studio/Sculpt22.json)，动画闭眼时两层都回到零。原生关卡有[独立的表演曲线](../../validation-v22/studio/Animation.json)。游戏使用移动网格、实时 OpenRigLogic 和程序化湿润睑缘，不加载 UE 资源。
+
+网页仓库包含降采样后的 `orbit22.json` 和表情位移。只重建网页时，在仓库根目录运行以下命令。Blender 通过 V21 的两档网格及标定坐标把位移送到眼周，在眼角淡出，补足下眼睑到面颊的过渡，再传递法线。头发网格沿用 V21，装配摘要绑定新的头部哈希。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P authoring/metahuman/bake22.py
+python3 tests/verify-v18-normals.py --base src/assets/hinako-head-v18.glb --candidate src/assets/hinako-head-v22.glb --out validation-v22/normals.json
+node tests/v22-surface.mjs validation-v22/fields-check.json
+npm run build
+npm run verify:character
+```
+
+如果更新了本地 Creator 装配，先在工作副本生成 `Work/studio22.xyz`、`Review/Sculpt22.json` 和原生表情采样。再执行以下两条命令，最后重做上面的网页烘焙。采样只导出局部位移网格和表情场。
+
+```sh
+python3 authoring/metahuman/sample22.py ../HinakoCreator
+python3 authoring/metahuman/muscles.py ../HinakoCreator
+```
+
+用 `node tests/v17-portrait.mjs validation-v22/portrait` 重新拍摄同一机位的正脸。用 `node scripts/measure-v22.mjs` 从三张图片的原始像素计算水平虹膜边界以及包含睫毛的垂直深色轮廓，再执行 `node scripts/review-v22.mjs` 拼版。三张图都按同一坐标采样，不会单独缩放眼睛。完整网页取景沿用 `tests/v21-camera.mjs`。
+
 ## V21 的网页头模
 
 [精修脚本](style21.py)读取 V20 的头部和短发 GLB，核对[来源摘要](../../validation-v20/surface.json)后，在头骨局部坐标中调整脸颊、颏下平面、下颌角与鼻梁。两档模型各自求解，合并同位置的 UV 副本后计算位移，再把法线修正传回原顶点。头颈接缝、眼睑和唇部活动边缘保留原有绑定。刘海的引导线、宽度和发梢分组存入短发资产。网页生成发束时处理鬓发弧度和透明度。UE 工程保留 V20 的制作状态。
@@ -18,10 +41,6 @@
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P authoring/metahuman/style21.py
 python3 tests/verify-v18-normals.py --base src/assets/hinako-head-v18.glb --candidate src/assets/hinako-head-v21.glb --out validation-v21/normals.json
-node tests/v21-surface.mjs validation-v21/fields-check.json
-npm run export:head
-npm run build
-npm run verify:character
 ```
 
 [曲面摘要](../../validation-v21/surface.json)中的 surfaceSHA256 标记原生来源。每档都有独立的 positionSHA256，网页回读这个值以核对实际加载的模型。[游戏截图](../../tests/v21-camera.mjs)使用打包后的网页，固定动画步长使两版的镜头操作可比。帧率另外使用真实时钟测量。
@@ -42,9 +61,11 @@ blender -b --factory-startup --python-exit-code 1 -P authoring/metahuman/bake20.
 c++ -O2 -std=c++17 -Iwork/OpenRigLogic/include authoring/metahuman/sample-muscles.cpp work/riglogic/build/libriglogic413_2_9.a -o work/sample-muscles
 mkdir -p "$project/Work/Muscles"
 work/sample-muscles "$project/Rig/MH_Hinako_Rig_Head.dna" "$project/Work/Muscles"
-python3 authoring/metahuman/muscles.py "$project"
 blender -b --factory-startup --python-exit-code 1 -P authoring/metahuman/style21.py
-node tests/v21-surface.mjs validation-v21/fields-check.json
+python3 authoring/metahuman/sample22.py "$project"
+python3 authoring/metahuman/muscles.py "$project"
+blender -b --factory-startup --python-exit-code 1 -P authoring/metahuman/bake22.py
+node tests/v22-surface.mjs validation-v22/fields-check.json
 npm run export:head
 npm run build
 npm run verify:character
@@ -95,6 +116,6 @@ blender -b --disable-autoexec work/studio/Hinako.blend --python-exit-code 1 --py
 ```sh
 node tests/v17-portrait.mjs work/portrait --motion
 ffmpeg -framerate 30 -i work/portrait/frames/%04d.jpg -i src/assets/hinako-greeting.wav -af 'adelay=920:all=1,apad' -shortest -c:v libx264 -pix_fmt yuv420p -crf 16 -c:a aac -b:a 128k -movflags +faststart work/portrait.mp4
-node tests/v19-review.mjs validation-v21
-node tests/v21-review.mjs validation-v21
+node tests/v19-review.mjs validation-v22
+node tests/v22-review.mjs validation-v22
 ```

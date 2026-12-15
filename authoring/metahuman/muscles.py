@@ -13,7 +13,7 @@ work=pr/'Work'
 src=work/'Muscles'
 fac=np.loadtxt(work/'rigRead/0.xyz')
 base=np.loadtxt(work/'studio20-rest.xyz')
-sculpt=np.loadtxt(work/'studio20.xyz')
+sculpt=np.loadtxt(work/'studio22.xyz')
 skin=np.loadtxt(src/'weights.txt')
 vtx,j=skin[:,:2].astype(int).T
 w=skin[:,2]
@@ -71,7 +71,7 @@ for label,(x0,x1,y0,y1,step) in dict(cheek=(-66,66,750,790,2),brow=(-66,66,818,8
     out[label]=dict(x=x0,y=y0,steps=step,cols=1+(x1-x0)//step,rows=1+(y1-y0)//step,values=data.ravel().tolist())
     reports[label]=dict(samples=len(data),peakMm=np.round(abs(avg).max(axis=0),4).tolist(),avgMm=np.round(np.mean(avg,axis=0),4).tolist())
     print(label, reports[label],np.round(avg[np.argmin(np.linalg.norm(xy-[{'cheek':36,'brow':35,'breath':12}[label],(y0+y1)//2],axis=1))],3))
-out['surface']=hashlib.sha256((work/'studio20.xyz').read_bytes()).hexdigest()
+out['surface']=hashlib.sha256((work/'studio22.xyz').read_bytes()).hexdigest()
 file=here.parents[1]/'src/metahuman/muscles.json'
 file.write_text(json.dumps(out,separators=(',',':'))+'\n')
-(here.parents[1]/'validation-v20/muscles.json').write_text(json.dumps(dict(fields=reports,source=out['source'],surface=out['surface'],sha256=hashlib.sha256(file.read_bytes()).hexdigest()),indent=2)+'\n')
+(here.parents[1]/'validation-v22/muscles.json').write_text(json.dumps(dict(fields=reports,source=out['source'],surface=out['surface'],sha256=hashlib.sha256(file.read_bytes()).hexdigest()),indent=2)+'\n')

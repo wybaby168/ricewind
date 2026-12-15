@@ -16,7 +16,7 @@ bpy.ops.import_scene.gltf(filepath=str(out/'Hinako-poses.glb'),merge_vertices=Fa
 created=[o for o in bpy.data.objects if o not in known]
 byname={o.name.split('.')[0]:o for o in created if o.type=='MESH'}
 assert set(old)==set(byname)
-modules=json.loads((root/'art/hinako-head-modules-v21.json').read_text())['modules']
+modules=json.loads((root/'art/hinako-head-modules-v22.json').read_text())['modules']
 expected={m['name']:(m['vertices'],m['triangles']) for m in modules}
 keys={}
 for name,ob in byname.items():
@@ -56,10 +56,10 @@ for o in created:
  if o.type!='MESH' or o.name.startswith('Hair_'):bpy.data.objects.remove(o,do_unlink=True)
 for o in collection.objects:
  if o.type=='EMPTY' and 'STATIC_AUTHORING' in o.name:
-  o.name='Hinako • V21'
+  o.name='Hinako • V22'
   o['animated']=True
   o['liveRuntime']='Ricewind · OpenRigLogic 13.2.9 · WebGL 2'
-# Keep V18's editable layer stack, add the actual V21 neutral transfer as a
+# Keep V18's editable layer stack, add the actual V22 neutral transfer as a
 # reversible shape key, then verify the sum against both shipped GLBs.
 def raw(version,lod):
  b=(root/f'src/assets/hinako-head-v{version}.glb').read_bytes()
@@ -72,7 +72,7 @@ def raw(version,lod):
 sculpt={}
 for i,lod in enumerate(('High','Low')):
  obj=bpy.data.objects['Hinako_Head_'+lod+'_Sculpt']
- oldpos=raw(18,i);newpos=raw(21,i)
+ oldpos=raw(18,i);prior=raw(21,i);newpos=raw(22,i)
  blocks=obj.data.shape_keys.key_blocks
  def points(block):
   data=np.zeros(oldpos.size,dtype='f4')
@@ -82,7 +82,11 @@ for i,lod in enumerate(('High','Low')):
   return points(blocks[0])+sum((k.value*(points(k)-points(k.relative_key)) for k in blocks[1:] if not k.mute),np.zeros_like(oldpos))
  assert abs(evaluate()-oldpos).max()<1.e-6
  key=obj.shape_key_add(name='V21 • MetaHuman face',from_mix=False)
- key.data.foreach_set('co',(points(blocks[0])+newpos-oldpos).astype('f4').ravel())
+ key.data.foreach_set('co',(points(blocks[0])+prior-oldpos).astype('f4').ravel())
+ key.value=1.
+ assert abs(evaluate()-prior).max()<1.e-6
+ key=obj.shape_key_add(name='V22 • Eyelids and cheek support',from_mix=False)
+ key.data.foreach_set('co',(points(blocks[0])+newpos-prior).astype('f4').ravel())
  key.value=1.
  error=float(abs(evaluate()-newpos).max())
  assert error<1.e-6
@@ -161,11 +165,12 @@ scene.cycles.use_denoising=True
 scene.frame_set(50)
 scene['FaceSolver']='Epic OpenRigLogic 13.2.9 · custom behaviour'
 scene['DNA_SHA256']=hashlib.sha256((root/'src/metahuman/hinako.dna').read_bytes()).hexdigest()
-scene['Version']='21.0.0'
-scene['Surface_SHA256']=json.loads((root/'validation-v21/surface.json').read_text())['surfaceSHA256']
+scene['Version']='22.0.0'
+scene['Surface_SHA256']=json.loads((root/'validation-v22/surface.json').read_text())['surfaceSHA256']
 scene['Source']='MH_Hinako_Rig • game retopology'
-note=bpy.data.texts.new('V21 · 表情与校准')
+note=bpy.data.texts.new('V22 · 表情与校准')
 note.write('阳菜子　/　MetaHuman 游戏拓扑与表情检查\n\n时间线上从第 0 帧开始播放。第 27 帧闭眼，第 50 帧微笑，第 65 帧开口，第 122 帧吸气。\n')
+note.write('第二组的高低模分别保留 V21 基础脸型和 V22 眼睑、颧颊支撑两个独立形态键。\n')
 note.write('第一组包含从游戏中采样的表情形态键。眼球和下颌在游戏里由关节连续旋转，样片用顶点插值记录关键姿态。\n编辑单个形态前先静音对应的动作轨道。第二组是保留的中性雕刻模型。\n')
 bpy.ops.object.select_all(action='DESELECT')
 target=bpy.data.objects['Skin_And_Neck']

@@ -1,0 +1,33 @@
+{
+  "base": "74bb7592422c55bb3fa7cbcd1ec77ae0ef84793a9d50bd8f323e8e4fc17bf18f",
+  "sourceSHA256": "81cad6e4229c0e14839c422b727393a36429efc78d6a651c465ed474b5d14b53",
+  "surfaceSHA256": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+  "sections": {
+    "0": 3203,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 552,
+    "6": 1935,
+    "7": 268,
+    "8": 385
+  },
+  "minimumNormalDot": 0.9842,
+  "layers": [
+    "Hinako_Upper22",
+    "Hinako_Lower22"
+  ],
+  "apertureMm": {
+    "left": [
+      10.4525,
+      12.3184,
+      10.8546
+    ],
+    "right": [
+      10.4861,
+      12.3492,
+      10.9256
+    ]
+  }
+}

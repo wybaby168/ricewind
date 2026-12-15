@@ -14,7 +14,7 @@ const sha=data=>crypto.createHash('sha256').update(data).digest('hex');
 const read=file=>fs.readFileSync(path.join(source,file));
 const parts=['vegetation.js','landscape.js','world.js','meshy-appearance.js','hair-material.js','hair-modules.js','meshy-head.js','facial-landmarks.js','metahuman.js','meshy-mouth.js','eye-parts.js','facial-rig.js','secondary-motion.js','meshy-character.js','rider.js','physics.js','gameplay.js','soundscape.js','hinako-breath.js','hinako-voice.js','summer-light.js','main.js'];
 const assetNames=['bark','road','wood','roof','ground','fabric','hair','mountainPanorama'];
-const models={rig:'hinako-game.glb',head:'hinako-head-v21.glb',hair:'hinako-bob-v21.glb',oral:'hinako-oral.glb'};
+const models={rig:'hinako-game.glb',head:'hinako-head-v22.glb',hair:'hinako-bob-v22.glb',oral:'hinako-oral.glb'};
 const engine=await build({stdin:{contents:`import * as THREE from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';

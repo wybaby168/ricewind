@@ -1,0 +1,849 @@
+{
+  "version": 22,
+  "file": "hinako-head-modules-v22.glb",
+  "sha256": "25fa7d1a618a55541a132118d33fb7442ec2d40c2b8b787346a5bb9c9387b47d",
+  "bytes": 9729708,
+  "kind": "Static editable authoring/inspection GLB",
+  "animatedReplacement": false,
+  "coordinateSystem": "Right-handed, Y up, +Z forward, metres. Origin and orientation use the production head bone at neutral evaluation.",
+  "sourceHashes": {
+    "authoring/metahuman/bake22.py": "44a8dfb1bde520babc92cf9e959b78610807a8e359f250f1a4f62d769ddf264d",
+    "authoring/metahuman/sample22.py": "a45c20d5499bdc9dfffcb1eecddc0726fae61922317ddd471fad7c002b741027",
+    "authoring/metahuman/orbit22.json": "162048495043d07219cd54d7a975b70d67766a6e93b34382d6627bca8feaf2f1",
+    "src/assets/hinako-head-v21.glb": "41c67482e522990fe93a2deb67acfef864228aed46e5790e1a1e24fc0ec7c69d",
+    "src/assets/hinako-bob-v21.glb": "1e8e8decbd70554ff85d6d50ba7f4e50720376578ffd73c517b65271ceb99e9f",
+    "authoring/metahuman/bake20.py": "65cf0272e1eb8f4af4e5b57733c418602a986c0d0c4fdf23281ce572d18205c0",
+    "authoring/metahuman/style21.py": "6201910499309853f9f097e9a6c2c9e1f32ee39f5f38dc76225291de519823eb",
+    "src/assets/hinako-head-v20.glb": "e6954e0e8affb4e6803c222d242d4e815a73d289eda6a1a28aea16a1f3e91f84",
+    "src/assets/hinako-bob-v20.glb": "f6af182b20f6f69b7ed8b7a8184fdd9458f90d4e7eed334289f7eca58a0ba67c",
+    "authoring/metahuman/head-space.json": "50cc42f7cb3b603a63e6da1211d43df99d2e43bfc3f6cbfc2fed96c89edc2c2c",
+    "authoring/metahuman/muscles.py": "68896826d2ba047918f5c6a41bc2e9c21aad1255765eea3847d2247b1abea3b9",
+    "authoring/metahuman/sample-muscles.cpp": "60f2c0288c99d95e2a949c2161fa90dffc5e94e33ad3466b461ce83d9396fdb3",
+    "src/metahuman/muscles.json": "278f733d12485600b2e80dd2989648613c93a82023da42c6301dc236aa2abd16",
+    "src/metahuman.js": "9a3372cef4483e61d155944ee3e6d82f85cf130632177b4202daecbaae9e9318",
+    "src/metahuman/hinako.dna": "ecebdaa887f93fdeb2f2ab6f6cc3abf13b1d96ab14281e51506b0c18b2135f3e",
+    "src/metahuman/profile.json": "086a3c9320aa20ea96ad62b321b080995ee2d4290cdd4f244791ffab673fff6d",
+    "src/metahuman/openriglogic.wasm": "1847f4d0845c0f330909cc09cc56812ea833b0d7f885ed12f78664bf614ad7b5",
+    "authoring/metahuman/solve.cpp": "03067c1d5b1c820ab6419ea51c8c3444c1e172af143813bde37e933134d147ab",
+    "authoring/metahuman/author.cpp": "9399c547fcdbc42aad25618bb4a42c8b0bcb276bce087b1a2d5c581238a749d2",
+    "src/assets/hinako-head-v22.glb": "e49228db385f9fa8898d2cdf8c44c315f84bf5caa4c103fefce62741c1264a1b",
+    "src/assets/hinako-bob-v22.glb": "5e3c0e2ba5d7f565f680c34b53344f13b74d49e221e7fa09b5292eacc6d7ad9a",
+    "src/assets/hinako-oral.glb": "f3d2925dd652206b8186c926bf4fcec799615f281d0ed8f9ce5c0ce248758a31",
+    "src/assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd",
+    "src/meshy-character.js": "45ffa87fdaa894fd4eeb5159408ed9743685ca50b9f7f34e4883b466552bceaa",
+    "src/meshy-head.js": "e4f88773aa96398288ee98497a02b51d2b84ee23600945bfab8c5d4eda279a40",
+    "src/meshy-mouth.js": "69ca0ec0e4faf0c957a388bda85728cfc69f8aa4da8fcfadb53e091126c3488e",
+    "src/eye-parts.js": "848823b87650f5eebbaa281a74fd18191374e563bc71b2d311767d853af35b87",
+    "src/facial-landmarks.js": "cd954895b1c7116e1d55760990adc0646efe5a80e2d3c9f1ada27aaa01737aaf",
+    "src/facial-rig.js": "cb17addf57662647b513c152c67180ffbed369f865f8b46fef94d557c9b287b6",
+    "src/hair-modules.js": "1a54eefaec2cbbd64bedb493ccf6cf5d0906a0d11c1d4414356cb2eac062d0aa",
+    "src/hair-material.js": "2774a41296470860aeec1623edc7f6e46e71be66750539aa71ab9e0c3dbcff4e",
+    "src/secondary-motion.js": "a8f2dad2dd04248d689d7e1267dcaf30fac3574a64793a78a660f260ac9db237",
+    "src/rider.js": "1643158eb01daf04384b9e03693d06cee0d38ad58f10ef5e1edc7510b9ba8ff0",
+    "src/meshy-appearance.js": "6ad98a195d8e59b64607e6f1f692ce7cc013d16204cc65ed1c24a7f0b1560f20",
+    "scripts/sculpt-v13.py": "d09abde27eb60f819c44ed5f51ff67e886bc9e458442f63059c91ad2872056da",
+    "scripts/skin-v13.py": "de59e5a76eb1ec20c391cd9b55b9e0c65625cf74e99d23a306d8025d60887c1c",
+    "scripts/fit-v14-hair.mjs": "6a759375c4ee573137aacbc789957e4053d9502cbc55185f8ed8557f00343372",
+    "scripts/finish-v13-studio.py": "f6284a8178cd1c54d7b8dff9f3dadb3bdb7b7f955808a6a7c7cf0aefb1e6a04e",
+    "scripts/finish-v14-studio.py": "5ff742a67100235740658780845e5c4d0a3033e18ed37481424ce8e527e6db3f",
+    "scripts/groom-v14.py": "8cc75e4ef69d90e5022909d456561405f2bc8f8f2c7ecc1c01e603bfe4c83a9b",
+    "src/references/hinako-head-reference-v7.png": "51eec5e7095329de7f30bf1cd93030f26dfdec6d5df871a06be1866911b35dee",
+    "art/hinako-v17-design.png": "0f26ee2c837910c8d0b40684f9793fd1db4d27c51cec42c1db5db67229fe450d",
+    "art/hinako-v18-design.png": "fcf98aa9658706fce6d1bbafe982008b7123b4b685f3928111a3fed9c383d5d6",
+    "art/hinako-v18-anatomy.png": "ec496fe04190606dd632af2ad14cedef5b37ac40bc6584c838711beec1efcf36"
+  },
+  "runtimeAuthority": "The playable HTML retains skinning, eyelid/jaw articulation, secondary motion, neck blending and procedural hair/iris fine shading. This static GLB preserves separated production geometry at a neutral expression. It is not a replacement rig or an animation export.",
+  "modules": [
+    {
+      "name": "Eye_Left_Globe",
+      "sourceMesh": "阳菜子 · negativeX · 完整眼球",
+      "vertices": 1122,
+      "triangles": 2240,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "name": "Eye_Left_Iris",
+      "sourceMesh": "阳菜子 · negativeX · 虹膜",
+      "vertices": 627,
+      "triangles": 1120,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ]
+    },
+    {
+      "name": "Eye_Left_Pupil",
+      "sourceMesh": "阳菜子 · negativeX · 瞳孔",
+      "vertices": 169,
+      "triangles": 280,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "name": "Eye_Left_Cornea",
+      "sourceMesh": "阳菜子 · negativeX · 角膜",
+      "vertices": 505,
+      "triangles": 952,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "name": "Eye_Right_Globe",
+      "sourceMesh": "阳菜子 · positiveX · 完整眼球",
+      "vertices": 1122,
+      "triangles": 2240,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "name": "Eye_Right_Iris",
+      "sourceMesh": "阳菜子 · positiveX · 虹膜",
+      "vertices": 627,
+      "triangles": 1120,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ]
+    },
+    {
+      "name": "Eye_Right_Pupil",
+      "sourceMesh": "阳菜子 · positiveX · 瞳孔",
+      "vertices": 169,
+      "triangles": 280,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "name": "Eye_Right_Cornea",
+      "sourceMesh": "阳菜子 · positiveX · 角膜",
+      "vertices": 505,
+      "triangles": 952,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "name": "Eyelid_Inner_Margins",
+      "sourceMesh": "阳菜子 · 立体眼睑内缘",
+      "vertices": 4165,
+      "triangles": 6603,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ]
+    },
+    {
+      "name": "Oral_UpperArch",
+      "sourceMesh": "Hinako_Meshy_UpperArch",
+      "vertices": 3706,
+      "triangles": 5601,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ]
+    },
+    {
+      "name": "Oral_LowerArch_And_Tongue",
+      "sourceMesh": "Hinako_Meshy_LowerArchAndTongue",
+      "vertices": 4815,
+      "triangles": 7079,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ]
+    },
+    {
+      "name": "Skin_And_Neck",
+      "sourceMesh": "阳菜子 · 连续头颈",
+      "vertices": 21612,
+      "triangles": 30688,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "_HINAKO_CANONICAL",
+        "_HINAKO_NECK_BLEND",
+        "_HINAKO_NECK_COLOR"
+      ]
+    },
+    {
+      "name": "Hair_Fringe",
+      "sourceMesh": "阳菜子 · fringe · high",
+      "vertices": 12420,
+      "triangles": 13908,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "TANGENT",
+        "COLOR_0",
+        "_HINAKO_CANONICAL",
+        "_HINAKO_HAIR_ROOT",
+        "_HINAKO_HAIR_TIP",
+        "_HINAKO_HAIR_MAX_DISPLACEMENT",
+        "_HINAKO_HAIR_REST_CLEARANCE"
+      ]
+    },
+    {
+      "name": "Hair_SideLeft",
+      "sourceMesh": "阳菜子 · side-left · high",
+      "vertices": 3780,
+      "triangles": 4446,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "TANGENT",
+        "COLOR_0",
+        "_HINAKO_CANONICAL",
+        "_HINAKO_HAIR_ROOT",
+        "_HINAKO_HAIR_TIP",
+        "_HINAKO_HAIR_MAX_DISPLACEMENT",
+        "_HINAKO_HAIR_REST_CLEARANCE"
+      ]
+    },
+    {
+      "name": "Hair_SideRight",
+      "sourceMesh": "阳菜子 · side-right · high",
+      "vertices": 3780,
+      "triangles": 4446,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "TANGENT",
+        "COLOR_0",
+        "_HINAKO_CANONICAL",
+        "_HINAKO_HAIR_ROOT",
+        "_HINAKO_HAIR_TIP",
+        "_HINAKO_HAIR_MAX_DISPLACEMENT",
+        "_HINAKO_HAIR_REST_CLEARANCE"
+      ]
+    },
+    {
+      "name": "Hair_Rear",
+      "sourceMesh": "阳菜子 · rear · high",
+      "vertices": 5605,
+      "triangles": 6646,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "TANGENT",
+        "COLOR_0",
+        "_HINAKO_CANONICAL",
+        "_HINAKO_HAIR_ROOT",
+        "_HINAKO_HAIR_TIP",
+        "_HINAKO_HAIR_MAX_DISPLACEMENT",
+        "_HINAKO_HAIR_REST_CLEARANCE"
+      ]
+    },
+    {
+      "name": "Hair_RootCap",
+      "sourceMesh": "阳菜子 · roots · high",
+      "vertices": 2121,
+      "triangles": 3636,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "TANGENT",
+        "_HINAKO_CANONICAL",
+        "_HINAKO_HAIR_ROOT",
+        "_HINAKO_HAIR_TIP",
+        "_HINAKO_HAIR_MAX_DISPLACEMENT",
+        "_HINAKO_HAIR_REST_CLEARANCE"
+      ]
+    },
+    {
+      "name": "Hair_Clip",
+      "sourceMesh": "阳菜子 · 镂空发夹",
+      "vertices": 264,
+      "triangles": 528,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0",
+        "_HINAKO_CANONICAL"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "image": 0,
+      "bytes": 960087,
+      "sha256": "161f2092ed8f02eb6a95f29dd742865ad22d02b52e5925aca27bc0af38d75b6b",
+      "originalEncodedBytesPreserved": true,
+      "generatedGroom": false,
+      "roundTripSHA256": "161f2092ed8f02eb6a95f29dd742865ad22d02b52e5925aca27bc0af38d75b6b"
+    },
+    {
+      "image": 1,
+      "bytes": 2315968,
+      "sha256": "7baa35b6508494bb12e670530357570beba9bf9f1c36d613728396da5ab070e5",
+      "originalEncodedBytesPreserved": true,
+      "generatedGroom": false,
+      "roundTripSHA256": "7baa35b6508494bb12e670530357570beba9bf9f1c36d613728396da5ab070e5"
+    },
+    {
+      "image": 2,
+      "bytes": 728321,
+      "sha256": "3c316c31d7a0fcfc03a16653eb984dd89fc59128e8e0689a1c7bef5ad52cc5b5",
+      "originalEncodedBytesPreserved": true,
+      "generatedGroom": false,
+      "roundTripSHA256": "3c316c31d7a0fcfc03a16653eb984dd89fc59128e8e0689a1c7bef5ad52cc5b5"
+    },
+    {
+      "image": 3,
+      "bytes": 495611,
+      "sha256": "a61c5d161971bcfa6264a78c281e6a5684bf231ccbe6831f9d95cbe120504a82",
+      "originalEncodedBytesPreserved": true,
+      "generatedGroom": false,
+      "roundTripSHA256": "a61c5d161971bcfa6264a78c281e6a5684bf231ccbe6831f9d95cbe120504a82"
+    },
+    {
+      "image": 4,
+      "bytes": 188484,
+      "sha256": "bc631084344f2b8f5b9e8436472a53ee275e5b732afbcbc9eaf9f5ed60adabe7",
+      "originalEncodedBytesPreserved": false,
+      "generatedGroom": true,
+      "roundTripSHA256": "bc631084344f2b8f5b9e8436472a53ee275e5b732afbcbc9eaf9f5ed60adabe7"
+    }
+  ],
+  "extensionsUsed": [
+    "KHR_materials_ior",
+    "KHR_materials_clearcoat",
+    "KHR_materials_specular",
+    "KHR_materials_anisotropy"
+  ],
+  "bufferRanges": [
+    {
+      "accessor": 0,
+      "view": 0,
+      "start": 0,
+      "end": 13464
+    },
+    {
+      "accessor": 3,
+      "view": 3,
+      "start": 35904,
+      "end": 49344
+    },
+    {
+      "accessor": 4,
+      "view": 4,
+      "start": 49344,
+      "end": 56868
+    },
+    {
+      "accessor": 8,
+      "view": 8,
+      "start": 76932,
+      "end": 83652
+    },
+    {
+      "accessor": 9,
+      "view": 9,
+      "start": 83652,
+      "end": 85680
+    },
+    {
+      "accessor": 12,
+      "view": 12,
+      "start": 89060,
+      "end": 90740
+    },
+    {
+      "accessor": 13,
+      "view": 13,
+      "start": 90740,
+      "end": 96800
+    },
+    {
+      "accessor": 16,
+      "view": 16,
+      "start": 106900,
+      "end": 112612
+    },
+    {
+      "accessor": 17,
+      "view": 17,
+      "start": 112612,
+      "end": 126076
+    },
+    {
+      "accessor": 20,
+      "view": 20,
+      "start": 148516,
+      "end": 161956
+    },
+    {
+      "accessor": 21,
+      "view": 21,
+      "start": 161956,
+      "end": 169480
+    },
+    {
+      "accessor": 25,
+      "view": 25,
+      "start": 189544,
+      "end": 196264
+    },
+    {
+      "accessor": 26,
+      "view": 26,
+      "start": 196264,
+      "end": 198292
+    },
+    {
+      "accessor": 29,
+      "view": 29,
+      "start": 201672,
+      "end": 203352
+    },
+    {
+      "accessor": 30,
+      "view": 30,
+      "start": 203352,
+      "end": 209412
+    },
+    {
+      "accessor": 33,
+      "view": 33,
+      "start": 219512,
+      "end": 225224
+    },
+    {
+      "accessor": 34,
+      "view": 34,
+      "start": 225224,
+      "end": 275204
+    },
+    {
+      "accessor": 38,
+      "view": 38,
+      "start": 408484,
+      "end": 448102
+    },
+    {
+      "accessor": 39,
+      "view": 39,
+      "start": 448104,
+      "end": 492576
+    },
+    {
+      "accessor": 43,
+      "view": 43,
+      "start": 611168,
+      "end": 644774
+    },
+    {
+      "accessor": 44,
+      "view": 45,
+      "start": 1604864,
+      "end": 1662644
+    },
+    {
+      "accessor": 48,
+      "view": 49,
+      "start": 1816724,
+      "end": 1859198
+    },
+    {
+      "accessor": 49,
+      "view": 50,
+      "start": 1859200,
+      "end": 2118544
+    },
+    {
+      "accessor": 55,
+      "view": 56,
+      "start": 3155920,
+      "end": 3340048
+    },
+    {
+      "accessor": 56,
+      "view": 60,
+      "start": 6879952,
+      "end": 7028992
+    },
+    {
+      "accessor": 66,
+      "view": 70,
+      "start": 7972912,
+      "end": 8056360
+    },
+    {
+      "accessor": 67,
+      "view": 72,
+      "start": 8244844,
+      "end": 8290204
+    },
+    {
+      "accessor": 77,
+      "view": 82,
+      "start": 8577484,
+      "end": 8604160
+    },
+    {
+      "accessor": 78,
+      "view": 83,
+      "start": 8604160,
+      "end": 8649520
+    },
+    {
+      "accessor": 88,
+      "view": 93,
+      "start": 8936800,
+      "end": 8963476
+    },
+    {
+      "accessor": 89,
+      "view": 94,
+      "start": 8963476,
+      "end": 9030736
+    },
+    {
+      "accessor": 99,
+      "view": 104,
+      "start": 9456716,
+      "end": 9496592
+    },
+    {
+      "accessor": 100,
+      "view": 105,
+      "start": 9496592,
+      "end": 9522044
+    },
+    {
+      "accessor": 109,
+      "view": 114,
+      "start": 9657788,
+      "end": 9679604
+    },
+    {
+      "accessor": 110,
+      "view": 115,
+      "start": 9679604,
+      "end": 9682772
+    },
+    {
+      "accessor": 115,
+      "view": 120,
+      "start": 9694388,
+      "end": 9697556
+    }
+  ],
+  "irisChecks": [
+    {
+      "name": "Eye_Left_Iris",
+      "vertices": 627,
+      "minimum": [
+        0.026136718690395355,
+        0.014080247841775417,
+        0.012056470848619938
+      ],
+      "maximum": [
+        0.0984138548374176,
+        0.0565037876367569,
+        0.041910070925951004
+      ],
+      "brown": true,
+      "materialUsesVertexColours": true
+    },
+    {
+      "name": "Eye_Right_Iris",
+      "vertices": 627,
+      "minimum": [
+        0.026136718690395355,
+        0.014080247841775417,
+        0.012056470848619938
+      ],
+      "maximum": [
+        0.0984138548374176,
+        0.0565037876367569,
+        0.041910070925951004
+      ],
+      "brown": true,
+      "materialUsesVertexColours": true
+    }
+  ],
+  "corneaChecks": [
+    {
+      "name": "Eye_Left_Cornea",
+      "alphaMode": "BLEND",
+      "opacity": 0.095,
+      "colour": [
+        0,
+        0,
+        0
+      ],
+      "ior": 1.376,
+      "clearcoat": {
+        "clearcoatFactor": 1,
+        "clearcoatRoughnessFactor": 0.09
+      },
+      "transparentAfterReparse": true,
+      "depthWriteAfterReparse": false,
+      "sourceDepthWrite": false,
+      "sourceValues": {
+        "opacity": 0.095,
+        "colour": [
+          0,
+          0,
+          0
+        ],
+        "ior": 1.376,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.09
+      }
+    },
+    {
+      "name": "Eye_Right_Cornea",
+      "alphaMode": "BLEND",
+      "opacity": 0.095,
+      "colour": [
+        0,
+        0,
+        0
+      ],
+      "ior": 1.376,
+      "clearcoat": {
+        "clearcoatFactor": 1,
+        "clearcoatRoughnessFactor": 0.09
+      },
+      "transparentAfterReparse": true,
+      "depthWriteAfterReparse": false,
+      "sourceDepthWrite": false,
+      "sourceValues": {
+        "opacity": 0.095,
+        "colour": [
+          0,
+          0,
+          0
+        ],
+        "ior": 1.376,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.09
+      }
+    }
+  ],
+  "hairChecks": [
+    {
+      "name": "Hair_Fringe",
+      "channels": [
+        {
+          "name": "_HINAKO_CANONICAL",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_ROOT",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_TIP",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_MAX_DISPLACEMENT",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_REST_CLEARANCE",
+          "present": true
+        }
+      ],
+      "standardTangent": true,
+      "weightsFiniteAndBounded": true,
+      "budgetFiniteAndNonnegative": true
+    },
+    {
+      "name": "Hair_SideLeft",
+      "channels": [
+        {
+          "name": "_HINAKO_CANONICAL",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_ROOT",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_TIP",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_MAX_DISPLACEMENT",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_REST_CLEARANCE",
+          "present": true
+        }
+      ],
+      "standardTangent": true,
+      "weightsFiniteAndBounded": true,
+      "budgetFiniteAndNonnegative": true
+    },
+    {
+      "name": "Hair_SideRight",
+      "channels": [
+        {
+          "name": "_HINAKO_CANONICAL",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_ROOT",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_TIP",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_MAX_DISPLACEMENT",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_REST_CLEARANCE",
+          "present": true
+        }
+      ],
+      "standardTangent": true,
+      "weightsFiniteAndBounded": true,
+      "budgetFiniteAndNonnegative": true
+    },
+    {
+      "name": "Hair_Rear",
+      "channels": [
+        {
+          "name": "_HINAKO_CANONICAL",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_ROOT",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_TIP",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_MAX_DISPLACEMENT",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_REST_CLEARANCE",
+          "present": true
+        }
+      ],
+      "standardTangent": true,
+      "weightsFiniteAndBounded": true,
+      "budgetFiniteAndNonnegative": true
+    },
+    {
+      "name": "Hair_RootCap",
+      "channels": [
+        {
+          "name": "_HINAKO_CANONICAL",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_ROOT",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_TIP",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_MAX_DISPLACEMENT",
+          "present": true
+        },
+        {
+          "name": "_HINAKO_HAIR_REST_CLEARANCE",
+          "present": true
+        }
+      ],
+      "standardTangent": true,
+      "weightsFiniteAndBounded": true,
+      "budgetFiniteAndNonnegative": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "all 18 expected modules exist and have unique names",
+      "passed": true
+    },
+    {
+      "name": "separate position and index buffer ranges for every module",
+      "passed": true
+    },
+    {
+      "name": "native UV atlases and fibre coverage survive binary round-trip",
+      "passed": true
+    },
+    {
+      "name": "static purpose explicit, no external URIs, animation or skins",
+      "passed": true
+    },
+    {
+      "name": "all five hair modules retain root, tip, clearance, displacement and tangent channels",
+      "passed": true
+    },
+    {
+      "name": "finite reparsed attributes and valid triangle indices",
+      "passed": true
+    },
+    {
+      "name": "both iris meshes retain actual brown vertex colours after reparse",
+      "passed": true
+    },
+    {
+      "name": "both corneas retain transparency, IOR, clearcoat and depth handling",
+      "passed": true
+    },
+    {
+      "name": "both eyes retain four independently editable meshes plus a separate eyelid margin mesh",
+      "passed": true
+    },
+    {
+      "name": "skin retains authored roughness and normal data in standard glTF PBR",
+      "passed": true
+    },
+    {
+      "name": "file remains below 25 MiB",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

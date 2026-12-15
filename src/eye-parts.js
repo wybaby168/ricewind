@@ -135,29 +135,29 @@ window.createHinakoEyeParts=function(T,options={}){
     float outer=1.-smoothstep(.75,.968,r);
     float inner=smoothstep(.345,.458,r);
     diffuseColor.rgb*=1.0+fibres+glintRing*vec3(.29,.17,.05);
-    diffuseColor.rgb*=mix(.65,1.,outer)*mix(.74,1.,inner);`);
+    diffuseColor.rgb*=mix(.78,1.,outer)*mix(.74,1.,inner);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
     float top=vHinakoMargin.x,bottom=vHinakoMargin.y;
     float horizontal=vHinakoMargin.z;
-    float lidShadow=mix(.145,1.0,smoothstep(-.021,.517,top))*mix(.67,1.0,smoothstep(-.022,.158,bottom));
+    float lidShadow=mix(.19,1.0,smoothstep(-.03,.493,top))*mix(.67,1.0,smoothstep(-.022,.158,bottom));
     ${iris?
-      'outgoingLight=(totalDiffuse+.057*totalSpecular)*lidShadow*mix(vec3(.76,.84,1.),vec3(1.47,1.35,1.34),smoothstep(.20,.72,top));':
+      'outgoingLight=(totalDiffuse+.057*totalSpecular)*lidShadow*mix(vec3(1.19,1.23,1.24),vec3(1.50,1.48,1.49),smoothstep(.20,.72,top));':
       `float along=horizontal;
        float canthus=1.0-smoothstep(.065,.365,along);
        float temple=smoothstep(.59,.98,along);
        float corner=max(.86*canthus,temple);
-       vec3 vascular=mix(vec3(1.0),vec3(.80,.615,.58),corner);
+       vec3 vascular=mix(vec3(1.0),vec3(.96,.757,.74),corner);
        float edge=smoothstep(hinakoLimbus-.005,hinakoLimbus+.031,vHinakoPolar.y);
        // A thin peach transition into the tarsal surfaces, with deeper
        // occlusion where the upper lid overhangs the eye white.
        float upperFold=1.0-smoothstep(-.045,.31,top);
        float wetRim=1.0-smoothstep(-.025,.134,bottom);
-       vec3 fold=mix(vec3(1.0),vec3(.56,.40,.37),upperFold);
-       fold*=mix(vec3(1.0),vec3(.82,.57,.53),wetRim);
-       outgoingLight=(totalDiffuse*vascular+.20*totalSpecular)*fold*lidShadow*mix(.31,.901,edge)*(1.-.16*temple);`}
+       vec3 fold=mix(vec3(1.0),vec3(.66,.49,.47),upperFold);
+       fold*=mix(vec3(1.0),vec3(.79,.50,.46),wetRim);
+       outgoingLight=(totalDiffuse*vascular+.20*totalSpecular)*fold*lidShadow*mix(.46,.795,edge)*(1.-.22*temple);`}
     #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey=()=>iris?'hinako-iris-v21':'hinako-sclera-v21';
+  m.customProgramCacheKey=()=>iris?'hinako-iris-v22':'hinako-sclera-v22';
   return m;
  }
  function colourIris(g){
@@ -165,7 +165,7 @@ window.createHinakoEyeParts=function(T,options={}){
   const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
   // Linear reflectance. A warm pupillary zone, an umber collarette and a
   // narrow dark limbus are preserved as vertex colours in the editable GLB.
-  const core=[.018,.010,.009],stroma=[.064,.031,.021],limbus=[.031,.016,.013];
+  const core=[.026,.014,.012],stroma=[.072,.041,.031],limbus=[.050,.029,.022];
   for(let i=0;i<uv.count;i++){
    const a=uv.getX(i)*TAU,r=uv.getY(i);
    const fibre=.105*Math.sin(17*a+Math.sin(10*r))+.087*Math.sin(9*a-8*r)+.068*Math.sin(5*a+11*r);
@@ -177,9 +177,9 @@ window.createHinakoEyeParts=function(T,options={}){
   }
   g.setAttribute('color',new T.BufferAttribute(colours,3));return g;
  }
- const scleraMat=shadeEye(new T.MeshStandardMaterial({name:'阳菜子 · 完整巩膜球',color:0xcac1c3,roughness:.43,metalness:0,envMapIntensity:.33}));
+ const scleraMat=shadeEye(new T.MeshStandardMaterial({name:'阳菜子 · 完整巩膜球',color:0xcabdc2,roughness:.43,metalness:0,envMapIntensity:.33}));
  const irisMat=shadeEye(new T.MeshStandardMaterial({name:'阳菜子 · 独立虹膜纤维',color:0xffffff,vertexColors:true,roughness:.59,metalness:0,envMapIntensity:.43}),true);
- const pupilMat=new T.MeshStandardMaterial({name:'阳菜子 · 独立瞳孔',color:0x19161c,roughness:.89,metalness:0,envMapIntensity:.09});
+ const pupilMat=new T.MeshStandardMaterial({name:'阳菜子 · 独立瞳孔',color:0x211b19,roughness:.89,metalness:0,envMapIntensity:.09});
  // The pupil shares the dynamic upper-lid shadow with the iris. Keep
  // the dark aperture visible through the reflected sky on the cornea.
  pupilMat.onBeforeCompile=shader=>{
@@ -217,8 +217,8 @@ window.createHinakoEyeParts=function(T,options={}){
    vec2 footprint=fwidth(delta);
    float blur=clamp(max(footprint.x,footprint.y),.012,.55);
    vec2 d=vec2(delta.x+.10*delta.y,delta.y-.084*delta.x);
-   float glint=1.-smoothstep(.052-.10*blur,.187+.42*blur,length((d+vec2(.147,.020))*vec2(.92,1.14)));
-   float echo=1.-smoothstep(.039-.08*blur,.13+.39*blur,length((d-vec2(.152,-.065))*vec2(.832,1.11)));
+   float glint=1.-smoothstep(.052-.10*blur,.208+.459*blur,length((d+vec2(.134,-.043))*vec2(.92,1.14)));
+   float echo=1.-smoothstep(.039-.08*blur,.14+.38*blur,length((d-vec2(.155,-.031))*vec2(.832,1.11)));
    float oblique=smoothstep(.21,.57,abs(vHinakoCornea.w));
    vec2 perimeter=reflected.xy-vec2(sign(vHinakoCornea.w)*.575,.26);
    float sideGlow=1.-smoothstep(.020-.11*blur,.139+.33*blur,length(perimeter));
@@ -226,14 +226,14 @@ window.createHinakoEyeParts=function(T,options={}){
    float halo=1.-smoothstep(.079,.475,length(d*vec2(.74,1.17)));
    float facing=smoothstep(.23,.79,reflected.z);
    float visible=smoothstep(-.035,.085,vHinakoMargin.x)*smoothstep(-.015,.10,vHinakoMargin.y);
-   float energy=clamp(glint+.496*echo+.70*sideGlow*oblique,0.,1.)*visible*facing;
+   float energy=clamp(glint+.82*echo+.70*sideGlow*oblique,0.,1.)*visible*facing;
    energy*=smoothstep(.01,.67,skyRadiance.g)*(1.-smoothstep(.22,.55,blur));
-   outgoingLight=min(outgoingLight,vec3(1.25))+skyRadiance*vec3(.234,.260,.331)*(horizon+halo*1.26)*facing*visible;
+   outgoingLight=min(outgoingLight,vec3(1.25))+skyRadiance*vec3(.37,.41,.54)*(horizon+halo*1.26)*facing*visible;
    outgoingLight=mix(outgoingLight,skyRadiance*vec3(5.1,5.82,6.78),energy);
    diffuseColor.a=mix(.051+.150*(horizon+.62*halo)*facing*visible,.995,energy);
    #include <opaque_fragment>`);
  };
- corneaMat.customProgramCacheKey=()=> 'hinako-cornea-v18';
+ corneaMat.customProgramCacheKey=()=> 'hinako-cornea-v22';
  for(const m of[scleraMat,irisMat,pupilMat,corneaMat]){m.userData.hinakoIndependentEye=true;materials.push(m);}
  // Estimate the projection of the globe from the two lid arcs around
  // the iris. The canthi turn into the nose and temple and cannot determine
@@ -289,7 +289,7 @@ window.createHinakoEyeParts=function(T,options={}){
  },0)/regions.length;
  // The optical axis through the pupil is pitched down slightly relative
  // to the visual axis. Calibrate the offset from the measured lid centres.
- const restPitch=neutralPitch*.88-.038;
+ const restPitch=neutralPitch*.88-.035;
  const midpoint=eyes[0].centre.clone().lerp(eyes[1].centre,.5);
  // A single fixation point gives both eyes the same subject. At infinity the
  // two axes are parallel. Close subjects have a bounded, symmetric vergence.

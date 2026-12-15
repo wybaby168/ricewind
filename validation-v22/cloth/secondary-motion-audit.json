@@ -1,0 +1,131 @@
+{
+  "actualProductionAsset": true,
+  "actualGLTFLoader": true,
+  "actualAdapter": true,
+  "graphicsValidation": false,
+  "method": "bounded CPU garment drape and wind; shared colour/shadow geometry",
+  "poses": [
+    {
+      "quality": "high",
+      "samples": 288,
+      "verticesChecked": 953280,
+      "verticesInside3mm": 0,
+      "maxCapsulePenetration": 0
+    },
+    {
+      "quality": "low",
+      "samples": 144,
+      "verticesChecked": 476640,
+      "verticesInside3mm": 0,
+      "maxCapsulePenetration": 0
+    }
+  ],
+  "gaits": [
+    {
+      "name": "walk",
+      "speed": 1.2,
+      "radius": 0.108956,
+      "quality": "high",
+      "samples": 120,
+      "verticesChecked": 397200,
+      "verticesInside3mm": 0,
+      "maxCapsulePenetration": 0,
+      "coverageRays": 480,
+      "coverageFailures": 0,
+      "maxCoverageShortfall": 0,
+      "failures": []
+    },
+    {
+      "name": "run",
+      "speed": 2.65,
+      "radius": 0.119,
+      "quality": "high",
+      "samples": 120,
+      "verticesChecked": 397200,
+      "verticesInside3mm": 0,
+      "maxCapsulePenetration": 0,
+      "coverageRays": 480,
+      "coverageFailures": 0,
+      "maxCoverageShortfall": 0,
+      "failures": []
+    }
+  ],
+  "faceMaxDelta": 0,
+  "crownMaxDelta": 0,
+  "uvSeamMaxDelta": 8.534086384341926e-7,
+  "nonfinite": 0,
+  "handVerticesMoved": 0,
+  "maxWindMetres": 0.03,
+  "protectedVertexCount": 37963,
+  "windObservations": 972,
+  "cpuElapsedMs": 13014.031166,
+  "metrics": {
+    "method": "bounded CPU garment and hair deformation with measured head clearance",
+    "vertices": 90706,
+    "activeVertices": 34332,
+    "hairVertices": 25451,
+    "skirtVertices": 6650,
+    "collarVertices": 614,
+    "protectedFaceVertices": 37963,
+    "protectedFaceMoving": 0,
+    "crownMoving": 0,
+    "waistMoving": 0,
+    "rewrittenSkirtWeights": 7206,
+    "updates": 952,
+    "normalUpdates": 222,
+    "updatedRecords": 5,
+    "skippedHiddenRecords": 6,
+    "visibleActiveVertices": 29861,
+    "reactivatedRecords": 0,
+    "hairClearanceClamps": 0,
+    "maxWindMetres": 0.03,
+    "maxWindByRegionMetres": {
+      "hair": 0.0077415406981548186,
+      "skirt": 0.03,
+      "collar": 0.016359237609360578,
+      "tie": 0.024553935166971082
+    },
+    "maxGarmentCorrectionMetres": 0.34380969019002106,
+    "normalization": {
+      "height": 1.585,
+      "sourceHeight": 1.9013540148735046,
+      "rawHeight": 1.913939709808568
+    },
+    "quality": "high",
+    "flow": {
+      "x": 8.485070281995496,
+      "z": 8.240779886316837,
+      "speed": 11.828223485592723,
+      "windX": 0.7173579610100089,
+      "windZ": 0.6967047838041323,
+      "strength": 1.8,
+      "gust": 0.6046491527321188,
+      "time": 16.300000000000356,
+      "ride": 1.170031145041686e-57,
+      "run": 8.315280276641317e-7,
+      "walk": 8.315280276641303e-7
+    },
+    "tieVertices": 228,
+    "crossModuleNormalWelds": 0,
+    "brush": {
+      "weight": 0,
+      "gapMetres": null
+    },
+    "lastWind": {
+      "x": 8.485070281995496,
+      "z": 8.240779886316837
+    },
+    "rideBlend": 1.170031145041686e-57,
+    "currentClothWindMetres": {
+      "skirt": 0.03,
+      "collar": 0.01514745931019065,
+      "tie": 0.01768684579764945
+    }
+  },
+  "sourceSHA256": {
+    "src/secondary-motion.js": "a8f2dad2dd04248d689d7e1267dcaf30fac3574a64793a78a660f260ac9db237",
+    "src/meshy-character.js": "45ffa87fdaa894fd4eeb5159408ed9743685ca50b9f7f34e4883b466552bceaa",
+    "src/assets/hinako-game.glb": "8e424e76bc1408bcf0fd932082148fd54fb934133c77d7e11cef9b4e441579bd"
+  },
+  "pass": true
+}
