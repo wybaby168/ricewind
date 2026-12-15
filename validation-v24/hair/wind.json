@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "units": "mesh coordinates",
+  "results": [
+    {
+      "lod": "high",
+      "updates": 60,
+      "fringeX": [
+        0.0004753,
+        0.0004247,
+        -0.0004374
+      ],
+      "turnLagX": -0.0001702,
+      "napeZ": [
+        -0.0032052,
+        -0.0048836
+      ],
+      "templeZ": -0.0051982,
+      "maxBudgetRatio": 0.9937797,
+      "maxFringeStep": 0.000139,
+      "maxLockedDisplacement": 0
+    },
+    {
+      "lod": "low",
+      "updates": 20,
+      "fringeX": [
+        0.0004394,
+        0.0003845,
+        -0.0004177
+      ],
+      "turnLagX": -0.0001487,
+      "napeZ": [
+        -0.0026598,
+        -0.0043845
+      ],
+      "templeZ": -0.0048638,
+      "maxBudgetRatio": 0.9930589,
+      "maxFringeStep": 0.0002774,
+      "maxLockedDisplacement": 0
+    }
+  ]
+}

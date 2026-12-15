@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
-process.env.RICEWIND_ART_VERSION='23';
+process.env.RICEWIND_ART_VERSION='24';
 const {createCharacter,sourceRoot,validationDir}=await import('./character-runtime.mjs');
 const rider=await createCharacter(),face=rider.parts.face;
 const {mesh,steps,canthi,vertexGroups}=face.lidMargins;
@@ -71,7 +71,7 @@ try{
  }
 }finally{rider.dispose()}
 const sources=Object.fromEntries(['facial-rig.js','eye-parts.js'].map(n=>[n,createHash('sha256').update(readFileSync(join(sourceRoot,n))).digest('hex')]));
-const result={version:23,passed:true,sources,poses,eyePoses:poses*2,railSegments:rails,groups:Object.keys(groups).length,
+const result={version:24,passed:true,sources,poses,eyePoses:poses*2,railSegments:rails,groups:Object.keys(groups).length,
  method:'Canonical model mm. Height is maximum separation of wet margins within the nasal panel. Caruncle and plica report peak anterior displacement relative to the local wet-edge chord. Regression limits for this model only. Five gaze directions per pose, tabulated at centre.',
  samples};
 const out=join(validationDir,'eyes');mkdirSync(out,{recursive:true});

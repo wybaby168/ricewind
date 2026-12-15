@@ -8,7 +8,7 @@ import {chromium} from 'playwright-core';
 import {buildSync} from 'esbuild';
 import assert from 'node:assert/strict';
 
-const out=process.argv[2]||'validation-v23/portrait';
+const out=process.argv[2]||'validation-v24/portrait';
 mkdirSync(out,{recursive:true});
 const scripts=['meshy-appearance','hair-material','hair-modules','meshy-head','facial-landmarks','meshy-mouth',
  'eye-parts','metahuman','facial-rig','secondary-motion','meshy-character','rider'];

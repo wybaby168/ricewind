@@ -9,7 +9,21 @@ try {
   const page=await browser.newPage({viewport:{width,height:860},hasTouch:width===360,isMobile:width===360});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(pathToFileURL(resolve(process.argv[2]||'validation-v23','review.html')).href);
+  await page.goto(pathToFileURL(resolve(process.argv[2]||'validation-v24','review.html')).href);
+  if(await page.locator('#angles24').count()){
+   for(let detail=0;detail<2;detail++)for(const [i,key] of ['front','turn','oblique','profile'].entries()){
+    await page.locator('#detail24 button').nth(detail).click();
+    await page.locator('#angles24 button').nth(i).click();
+    const panels=await page.locator('#frames img').evaluateAll(async imgs=>{
+     await Promise.all(imgs.map(img=>img.decode()));
+     return imgs.map(img=>{
+      const a=img.closest('a'),box=a.getBoundingClientRect(),b=img.getBoundingClientRect();
+      return [img.getAttribute('src'),img.src===a.href,b.x<=box.x+.1&&b.right>=box.right-.1&&b.y<=box.y+.1&&b.bottom>=box.bottom-.1&&box.width>70];
+     });
+    });
+    assert.deepEqual(panels,['../art/hinako-v18-design.png','study-before/'+key+'.jpg','study/'+key+'.jpg'].map(u=>[u,true,true]));
+   }
+  }
   if(await page.locator('#cornerTabs').count()){
    const names=['eye-turn','eye-opposite','eye-side','eye-half','open','glance','closed'];
    for(const [i,key] of names.entries()){
@@ -20,7 +34,7 @@ try {
      return frames.map(f=>[f.getAttribute('src'),f.closest('a').href===f.src,
        f.naturalWidth,f.naturalHeight,document.documentElement.scrollWidth<=innerWidth]);
     });
-    assert.deepEqual(saved,['../validation-v22/',''].map(base=>[base+'portrait/'+key+'.png',true,
+    assert.deepEqual(saved,['../validation-v23/',''].map(base=>[base+'portrait/'+key+'.png',true,
       ...(i<4?[864,384]:[1024,352]),true]));
    }
   }

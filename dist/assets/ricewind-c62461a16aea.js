@@ -6335,13 +6335,17 @@ window.graftHinakoMeshyHead=function(T,options){
     warmth-=vec3(.013,.022,.019)*vHinakoSheen.y;
     warmth+=vec3(.018,.007,.009)*vHinakoSheen.z-vec3(.064,.079,.074)*vHinakoSheen.w;
     float radius=eye.x*eye.x;
-    float margin=eye.y-(10.30-.025*radius+.084*eye.x);
-    float lid=vHinakoSocket.z*exp2(-radius*.0040);
-    float crease=exp2(-1.13*margin*margin)*lid;
+    float margin=eye.y-(10.94-.0283*radius+.09*eye.x);
+    float lid=vHinakoSocket.z*exp2(-radius*.00285);
+    float crease=exp2(-1.63*margin*margin)*lid;
     float shelf=exp2(-.078*margin*margin)*lid;
-    float roll=eye.y+9.15-.0102*radius-.037*eye.x;
+    float roll=eye.y+8.89-.0139*radius-.077*eye.x;
     float meniscus=exp2(-.43*roll*roll)*lid;
-    warmth-=vec3(.276,.325,.304)*crease+vec3(.031,.057,.052)*shelf;
+    // Soft root shadow around the upper lash line and the outer junction.
+    float outerLid=exp2(-.039*(eye.x-15.)*(eye.x-15.)-.085*(eye.y-1.)*(eye.y-1.))*vHinakoSocket.z;
+    float lashRoot=exp2(-.38*(margin+2.95)*(margin+2.95))*lid;
+    warmth-=vec3(.382,.423,.388)*outerLid+vec3(.337,.347,.345)*lashRoot;
+    warmth-=vec3(.432,.493,.465)*crease+vec3(.031,.046,.042)*shelf;
     // Fade the inherited trough in the base colour, retaining the
     // fine moist edge and a gradual turn from the lid to the cheek.
     // Contrast is confined to existing brow hairs; leave forehead skin lit.
@@ -6350,8 +6354,8 @@ window.graftHinakoMeshyHead=function(T,options){
     warmth*=1.-.36*browZone*hairInk;
     float pocket=lid*exp2(-.11*(roll+3.1)*(roll+3.1));
     float cushion=lid*exp2(-.22*(roll-.6)*(roll-.6));
-    warmth+=vec3(.047,.022,.018)*meniscus
-           +vec3(.25,.32,.316)*pocket-vec3(.167,.154,.14)*cushion;
+    warmth+=vec3(.075,.087,.085)*meniscus
+           +vec3(.21,.274,.273)*pocket-vec3(.113,.13,.131)*cushion;
     warmth*=vec3(1.0)-vHinakoComplexion.w*vec3(.95,1.05,1.03);
     float seam=clamp(vHinakoNeckBlend,.0,1.0);
     diffuseColor.rgb=mix(diffuseColor.rgb*warmth,vHinakoNeckColor,seam);`);
@@ -6813,12 +6817,18 @@ window.createHinakoEyeParts=function(T,options={}){
  const parent=options.parent,regions=options.regions||[];
  if(!parent||regions.length!==2)throw new Error('Independent eyes require two measured eyelid apertures.');
  const clamp=T.MathUtils.clamp,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),TAU=Math.PI*2;
+ const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
  const geometries=[],materials=[],eyes=[];
  const report={version:18,gaze:[0,0],method:'Closed independent globe, refracted iris profile, entrance pupil and corneal cap; rigid ocular pivots',eyeCount:2,completeGlobes:2,sourceFaceTextureUsed:false,triangles:0,drawCalls:0,eyes:[]};
  function geometry(p,uv,indices){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();geometries.push(g);return g;}
  // Reconstruct the Sculta meridians in the measured socket. One column
  // of vertices defines a complete lathe. Close the sclera at both poles,
  // splitting only the angular UV seam of the visible iris stroma.
+ // Sag in the optical frame. A continuous limbal transition avoids a
+ // vertical edge when the cornea is viewed nearly tangent to the face.
+ function sag(distance2,irisRadius){
+  return .00041-.00102*Math.min(1,distance2/(irisRadius*irisRadius));
+ }
  function optic(name,radius,irisRadius,high){
   const source=eyeSections[name],globe=name==='sclera',split=name==='iris';
   const segments=high?56:24,cols=segments+Number(split);
@@ -6840,7 +6850,11 @@ window.createHinakoEyeParts=function(T,options={}){
    }else if(!globe){
     const bulge=z-Math.sqrt(baseR*baseR-x*x);
     depth=Math.sqrt(radius*radius-r*r)+bulge*radius/baseR;
+    // Apparent depth through the convex cornea. Keep the pupil and
+    // stroma continuous at their seam and taper to zero at the limbus.
+    if(name!=='cornea')depth+=.000396*Math.max(0,1-(r/irisRadius)**2);
    }
+   if(depth>0)depth+=sag(r*r,irisRadius)*smooth(.005,.014,depth);
    const start=p.length/3;
    for(let j=0;j<(x?cols:1);j++){
     const a=TAU*j/segments;
@@ -6874,6 +6888,7 @@ window.createHinakoEyeParts=function(T,options={}){
   const knots=region[curve],left=knots[0][0],right=knots.at(-1)[0],positive=region.centre[0]>0;
   const samples=[0,.25,.5,.75,1].map(u=>{
    const x=left+(right-left)*(positive?u:1-u);
+   if(options.shadowMargin)return (options.shadowMargin(region,x,curve==='upper',u)-region.centre[1])/radius;
    let i=1;while(i<knots.length-1&&knots[i][0]<x)i++;
    const a=knots[i-1],b=knots[i],t=(x-a[0])/(b[0]-a[0]);
    return (a[1]+(b[1]-a[1])*t-region.centre[1])/radius;
@@ -6930,44 +6945,43 @@ window.createHinakoEyeParts=function(T,options={}){
     float glintRing=(1.0-smoothstep(.00,.078,abs(collarette)))*(1.0-smoothstep(.12,.45,arc));
     float outer=1.-smoothstep(.75,.968,r);
     float inner=smoothstep(.345,.458,r);
-    diffuseColor.rgb*=1.0+fibres+glintRing*vec3(.29,.17,.05);
+    diffuseColor.rgb*=1.0+.56*fibres+glintRing*vec3(.29,.17,.05);
     diffuseColor.rgb*=mix(.78,1.,outer)*mix(.74,1.,inner);`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
     float top=vHinakoMargin.x,bottom=vHinakoMargin.y;
     float horizontal=vHinakoMargin.z;
-    float lidShadow=mix(.19,1.0,smoothstep(-.03,.493,top))*mix(.67,1.0,smoothstep(-.022,.158,bottom));
+    float lidShadow=mix(.19,1.0,smoothstep(-.08,.427,top))*mix(.68,1.0,smoothstep(-.035,.131,bottom));
     ${iris?
-      'outgoingLight=(totalDiffuse+.057*totalSpecular)*lidShadow*mix(vec3(1.19,1.23,1.24),vec3(1.50,1.48,1.49),smoothstep(.20,.72,top));':
+      'outgoingLight=(totalDiffuse+.057*totalSpecular)*lidShadow*mix(vec3(1.03,1.04,1.03),vec3(1.43,1.47,1.50),smoothstep(.17,.596,top));':
       `float along=horizontal;
        float canthus=1.0-smoothstep(.065,.365,along);
-       float temple=smoothstep(.67,.98,along);
+       float temple=smoothstep(.638,.96,along);
        float corner=max(.86*canthus,temple);
-       vec3 vascular=mix(vec3(1.0),vec3(.97,.716,.70),corner);
-       float edge=smoothstep(hinakoLimbus-.005,hinakoLimbus+.031,vHinakoPolar.y);
+       vec3 vascular=mix(vec3(1.0),vec3(.969,.757,.744),corner);
+       float edge=smoothstep(hinakoLimbus-.009,hinakoLimbus+.038,vHinakoPolar.y);
        // A thin peach transition into the tarsal surfaces, with deeper
        // occlusion where the upper lid overhangs the eye white.
-       float upperFold=1.0-smoothstep(-.045,.31,top);
-       float wetRim=1.0-smoothstep(-.025,.134,bottom);
-       vec3 fold=mix(vec3(1.0),vec3(.66,.49,.47),upperFold);
-       fold*=mix(vec3(1.0),vec3(.79,.50,.46),wetRim);
-       outgoingLight=(totalDiffuse*vascular+.20*totalSpecular)*fold*mix(lidShadow,max(lidShadow,.41),corner)*mix(.46,.795,edge);`}
+       float upperFold=1.0-smoothstep(-.018,.159,top);
+       float wetRim=1.0-smoothstep(-.034,.105,bottom);
+       vec3 fold=mix(vec3(1.0),vec3(.39,.285,.275),upperFold);
+       fold*=mix(vec3(1.0),vec3(.782,.587,.573),wetRim);
+       outgoingLight=(totalDiffuse*vascular+.20*totalSpecular)*fold*mix(lidShadow,max(lidShadow,.41),corner)*mix(.43,.742,edge);`}
     #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey=()=>iris?'hinako-iris-v22':'hinako-sclera-v23';
+  m.customProgramCacheKey=()=>iris?'hinako-iris-v24':'hinako-sclera-v24';
   return m;
  }
  function colourIris(g){
   const uv=g.attributes.uv,colours=new Float32Array(uv.count*3);
-  const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
   // Linear reflectance. A warm pupillary zone, an umber collarette and a
   // narrow dark limbus are preserved as vertex colours in the editable GLB.
-  const core=[.026,.014,.012],stroma=[.072,.041,.031],limbus=[.050,.029,.022];
+  const core=[.026,.014,.012],stroma=[.071,.037,.025],limbus=[.038,.021,.017];
   for(let i=0;i<uv.count;i++){
    const a=uv.getX(i)*TAU,r=uv.getY(i);
    const fibre=.105*Math.sin(17*a+Math.sin(10*r))+.087*Math.sin(9*a-8*r)+.068*Math.sin(5*a+11*r);
    const scatter=smooth(.385,.541,r)*(1-.33*Math.sin(a)),rim=smooth(.816,.977,r);
    for(let c=0;c<3;c++){
-    const brown=core[c]+(stroma[c]-core[c])*scatter*(1+fibre);
+    const brown=core[c]+(stroma[c]-core[c])*scatter*(1+.68*fibre);
     colours[i*3+c]=brown*(1-rim)+limbus[c]*rim;
    }
   }
@@ -6994,7 +7008,7 @@ window.createHinakoEyeParts=function(T,options={}){
   socketShader(shader);
   shader.vertexShader='varying vec4 vHinakoCornea;\n'+shader.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
    vec3 capNormal=position;
-   capNormal.z-=.565*length(position);
+   capNormal.z-=.602*length(position);
    vHinakoCornea=vec4(normalMatrix*capNormal,normalize(normalMatrix[2]).x);`);
   shader.fragmentShader='varying vec4 vHinakoCornea;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
    vec3 reflected=reflect(-geometryViewDir,normalize(vHinakoCornea.xyz));
@@ -7013,8 +7027,8 @@ window.createHinakoEyeParts=function(T,options={}){
    vec2 footprint=fwidth(delta);
    float blur=clamp(max(footprint.x,footprint.y),.012,.55);
    vec2 d=vec2(delta.x+.10*delta.y,delta.y-.084*delta.x);
-   float glint=1.-smoothstep(.052-.10*blur,.208+.459*blur,length((d+vec2(.134,-.043))*vec2(.92,1.14)));
-   float echo=1.-smoothstep(.039-.08*blur,.14+.38*blur,length((d-vec2(.155,-.031))*vec2(.832,1.11)));
+   float glint=1.-smoothstep(.052-.10*blur,.149+.324*blur,length((d+vec2(.146,-.043))*vec2(.92,1.14)));
+   float echo=1.-smoothstep(.039-.08*blur,.115+.257*blur,length((d-vec2(.164,-.031))*vec2(.832,1.11)));
    float oblique=smoothstep(.21,.57,abs(vHinakoCornea.w));
    vec2 perimeter=reflected.xy-vec2(sign(vHinakoCornea.w)*.575,.26);
    float sideGlow=1.-smoothstep(.020-.11*blur,.139+.33*blur,length(perimeter));
@@ -7024,12 +7038,19 @@ window.createHinakoEyeParts=function(T,options={}){
    float visible=smoothstep(-.035,.085,vHinakoMargin.x)*smoothstep(-.015,.10,vHinakoMargin.y);
    float energy=clamp(glint+.82*echo+.70*sideGlow*oblique,0.,1.)*visible*facing;
    energy*=smoothstep(.01,.67,skyRadiance.g)*(1.-smoothstep(.22,.55,blur));
-   outgoingLight=min(outgoingLight,vec3(1.25))+skyRadiance*vec3(.37,.41,.54)*(horizon+halo*1.26)*facing*visible;
-   outgoingLight=mix(outgoingLight,skyRadiance*vec3(5.1,5.82,6.78),energy);
-   diffuseColor.a=mix(.051+.150*(horizon+.62*halo)*facing*visible,.995,energy);
+   outgoingLight=min(outgoingLight,vec3(1.25))+skyRadiance*vec3(.21,.245,.31)*(horizon+halo*1.26)*facing*visible;
+   outgoingLight=mix(outgoingLight,skyRadiance*vec3(3.62,4.28,5.12),energy);
+   diffuseColor.a=mix(.043+.121*(horizon+.51*halo)*facing*visible,.995,energy);
+   // At a grazing angle the cornea catches a vertical strip of the sky.
+   // Couple the Fresnel term to the same cap normal and eyelid shadow.
+   vec3 cap=normalize(vHinakoCornea.xyz);
+   float graze=(1.-smoothstep(.02,.60,abs(cap.z)))*smoothstep(.75,.96,abs(vHinakoCornea.w));
+   float flank=graze*visible*exp2(-81.*(cap.y-.223)*(cap.y-.223));
+   outgoingLight+=skyRadiance*vec3(1.23,1.47,1.64)*flank;
+   diffuseColor.a+=flank*(1.-diffuseColor.a)*.83;
    #include <opaque_fragment>`);
  };
- corneaMat.customProgramCacheKey=()=> 'hinako-cornea-v22';
+ corneaMat.customProgramCacheKey=()=> 'hinako-cornea-v24';
  for(const m of[scleraMat,irisMat,pupilMat,corneaMat]){m.userData.hinakoIndependentEye=true;materials.push(m);}
  // Estimate the projection of the globe from the two lid arcs around
  // the iris. The canthi turn into the nose and temple and cannot determine
@@ -7053,7 +7074,7 @@ window.createHinakoEyeParts=function(T,options={}){
  for(let side=0;side<regions.length;side++){
   const region=regions[side],fit=fits[side],{cx,cy,radius,irisRadius}=fit;
   const pupilRadius=irisRadius*eyeSections.pupil.at(-1)[0]/eyeSections.iris.at(-1)[0];
-  const envelope=radius+.00022;
+  const lidRadius=radius+.00022,envelope=lidRadius+sag(0,irisRadius);
   // Tissue thickness is measured to the skin, before the tear film.
   const centreZ=region.globe?.centre?.[2]??(.75*meanApex+.25*fit.apex-.0007-radius);
   const centre=V(cx,cy,centreZ);
@@ -7074,10 +7095,20 @@ window.createHinakoEyeParts=function(T,options={}){
   }
   function part(g,material,suffix){const mesh=new T.Mesh(g,material);mesh.name='阳菜子 · '+region.name+' · '+suffix;mesh.castShadow=suffix!=='角膜';mesh.receiveShadow=true;mesh.frustumCulled=false;mesh.userData.hinakoIndependentEye=true;mesh.userData.hinakoEyePart=suffix;pivot.add(mesh);report.triangles+=g.index.count/3;report.drawCalls++;return mesh;}
   const globe=part(globeG,scleraMat,'完整眼球'),iris=part(irisG,irisMat,'虹膜'),pupil=part(pupilG,pupilMat,'瞳孔'),cornea=part(corneaG,corneaMat,'角膜');cornea.renderOrder=2;
-  const eye={r:region,region,lidFit,pivot,centre,radius,irisRadius,pupilRadius,envelopeRadius:envelope,mesh:globe,eye:globe,g:globeG,iris,pupil,cornea,lodGeometry,meshes:[globe,iris,pupil,cornea]};eyes.push(eye);
+  const eye={r:region,region,orientation:sockets[side],lidFit,pivot,centre,radius,irisRadius,pupilRadius,lidRadius,envelopeRadius:envelope,mesh:globe,eye:globe,g:globeG,iris,pupil,cornea,lodGeometry,meshes:[globe,iris,pupil,cornea]};eyes.push(eye);
   report.eyes.push({name:region.name,centre:centre.toArray(),radius,irisRadius,pupilRadius,globeVertices:globeG.attributes.position.count,globeTriangles:globeG.index.count/3,parts:eye.meshes.map(m=>({name:m.userData.hinakoEyePart,vertices:m.geometry.attributes.position.count,triangles:m.geometry.index.count/3})),closedGlobe:true,faceAtlasUsed:false});
  }
- function envelopeDepth(region,x,y){const eye=eyes.find(e=>e.r===region||e.r.name===region.name);if(!eye)return -Infinity;const d2=(x-eye.centre.x)**2+(y-eye.centre.y)**2,r2=eye.envelopeRadius**2;return d2>=r2?-Infinity:eye.centre.z+Math.sqrt(r2-d2);}
+ function envelopeDepth(region,x,y){const eye=eyes.find(e=>e.r===region||e.r.name===region.name);if(!eye)return -Infinity;const d2=(x-eye.centre.x)**2+(y-eye.centre.y)**2,r2=eye.lidRadius**2;return d2>=r2?-Infinity:eye.centre.z+Math.sqrt(r2-d2);}
+ // Project the stationary eyelid section into the current eye frame.
+ // Offset the wet line with the changing convexity, independent of the
+ // skinning and the normal cache. Projection needs only the optical axis.
+ function wetDepth(eye,x,y,z){
+  const dx=x-eye.centre.x,dy=y-eye.centre.y,dz=z-eye.centre.z;
+  const axis=eye.orientation.elements;
+  const axial=dx*axis[6]+dy*axis[7]+dz*axis[8];
+  const radial=Math.max(0,dx*dx+dy*dy+dz*dz-axial*axial);
+  return z+sag(radial,eye.irisRadius)*smooth(.005,.014,axial);
+ }
  // Centre the resting optical axis between the measured lid margins.
  const neutralPitch=regions.reduce((sum,r)=>{
   const nearest=curve=>curve.reduce((a,b)=>Math.abs(a[0]-r.centre[0])<Math.abs(b[0]-r.centre[0])?a:b);
@@ -7107,16 +7138,60 @@ window.createHinakoEyeParts=function(T,options={}){
  function setBlink(amount){blink.value=clamp(amount,0,1);}
  function setDetail(value){const lod=value==='low'?'low':'high';if(report.activeLod===lod)return;report.activeLod=lod;report.triangles=0;for(const eye of eyes){const geometry=eye.lodGeometry[lod];eye.mesh.geometry=geometry.globe;eye.g=geometry.globe;eye.iris.geometry=geometry.iris;eye.pupil.geometry=geometry.pupil;eye.cornea.geometry=geometry.cornea;for(const mesh of eye.meshes)report.triangles+=mesh.geometry.index.count/3;}}
  function dispose(){for(const eye of eyes)eye.pivot.removeFromParent();for(const g of geometries)g.dispose();for(const m of materials)m.dispose();}
- setGaze(0,0);setDetail(options.detail);return{eyes,metrics:report,envelopeDepth,midpoint,restPitch,setGaze,setBlink,setDetail,dispose};
+ setGaze(0,0);setDetail(options.detail);return{eyes,metrics:report,wetDepth,envelopeDepth,midpoint,restPitch,setGaze,setBlink,setDetail,dispose};
 };
 })();
 
-/* Hinako V22: independent complete eyes with fitted native eyelid and lip skin.
+/* Hinako V24: independent complete eyes with fitted native eyelid and lip skin.
  * Both near and far heads have real apertures. A far LOD never restores painted
  * eyeballs; only the independent ocular geometry changes detail.
  */
 (function(){
 'use strict';
+ // Evaluated relative offsets in micrometres. Use authoring/eyes/sculpt.py to rebake.
+ // Blender lid bake begin
+ const sculpt={
+  upper:[
+   -170,-172,-178,-191,-213,-246,-291,-347,-410,-473,-521,-539,-550,-554,-550,-535,-509,-470,-418,-355,-279,-190,-95,0,86,157,208,
+   236,243,228,197,153,102,48,-5,-54,-98,-137,-170,-198,-221,-239,-253,-263,-269,-270,-268,-261,-252,-240,-227,-213,-201,-190,
+   -183,-181,-185,-197,-216,-241,-266,-290,-312,-329,-340,-343,-335,-314,-279,-231,-166,-68,54,187,317,432,527,599,646,672,680,
+  ],
+  recess:[
+   -1226,-1236,-1246,-1256,-1266,-1276,-1283,-1286,-1283,-1270,-1242,-1197,-1132,-1045,-939,-820,-695,-571,-454,-348,-253,-171,-101,-48,-13,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  ],
+  lower:[
+   -170,-168,-160,-143,-112,-62,9,100,203,297,357,362,347,322,273,186,58,-68,-119,-76,-11,-3,-57,-142,-232,-312,-372,
+   -399,-391,-354,-297,-231,-162,-100,-42,22,95,170,241,304,353,392,429,468,510,555,601,648,688,711,720,721,719,721,
+   728,740,753,767,789,823,880,959,1058,1173,1300,1434,1572,1705,1805,1870,1883,1802,1652,1467,1275,1086,922,792,714,684,680,
+  ],
+  fold:[
+   0,0,-1,-1,-2,-3,-4,-4,-3,-2,-1,-1,0,0,0,
+   0,-1,-2,-3,-5,-6,-7,-7,-6,-4,-3,-2,-1,-1,0,
+   0,-1,-3,-6,-9,-12,-14,-13,-11,-8,-5,-3,-1,-1,0,
+   -1,-2,-5,-11,-17,-24,-27,-25,-20,-13,-8,-4,-2,-1,0,
+   -1,-4,-10,-20,-33,-45,-50,-46,-35,-23,-12,-6,-2,-1,0,
+   -2,-7,-18,-37,-61,-80,-88,-79,-59,-36,-19,-8,-3,-1,0,
+   -3,-12,-32,-64,-103,-134,-143,-125,-91,-54,-26,-10,-3,0,0,
+   -4,-18,-50,-100,-158,-200,-208,-177,-124,-71,-32,-10,-1,1,1,
+   -5,-25,-69,-136,-209,-258,-261,-215,-145,-78,-32,-8,2,3,2,
+   -6,-29,-79,-153,-230,-277,-271,-216,-138,-69,-23,-1,7,6,4,
+   -4,-26,-72,-138,-202,-236,-223,-169,-101,-43,-7,9,13,10,5,
+   -1,-15,-46,-91,-133,-153,-141,-103,-57,-19,6,16,18,14,7,
+   4,-1,-16,-42,-72,-94,-100,-89,-68,-43,-21,-3,8,11,7,
+   3,-1,-20,-54,-95,-126,-138,-136,-125,-111,-94,-71,-44,-19,-4,
+   -10,-37,-78,-116,-133,-130,-119,-107,-99,-95,-94,-91,-81,-59,-28,
+   -38,-81,-104,-107,-99,-90,-85,-81,-77,-74,-70,-67,-62,-52,-33,
+   -46,-73,-87,-99,-110,-120,-127,-129,-126,-119,-107,-92,-73,-52,-29,
+   -40,-74,-105,-133,-156,-174,-184,-188,-184,-173,-156,-133,-104,-72,-37,
+   -44,-87,-126,-161,-189,-210,-223,-228,-223,-210,-189,-161,-126,-87,-44,
+   -46,-91,-132,-168,-198,-220,-234,-238,-234,-220,-198,-168,-132,-91,-46,
+   -48,-94,-136,-173,-204,-226,-240,-245,-240,-226,-204,-173,-136,-94,-48,
+   -49,-96,-139,-177,-208,-231,-245,-250,-245,-231,-208,-177,-139,-96,-49,
+  ],
+ };
+ // Blender lid bake end
 const greeting=window.HinakoGreeting={
  caption:'你好呀！今天的风，很舒服呢。',lead:.42,
  // Seconds relative to hinako-greeting.wav, jaw opening, tongue, smile,
@@ -7152,7 +7227,12 @@ window.createHinakoFacialRig=function(T,options={}){
  const root=new T.Group();root.name='阳菜子 · 独立眼球与面部动作';bones.head.add(root);root.matrixAutoUpdate=false;
  head.updateWorldMatrix(true,false);bones.head.updateWorldMatrix(true,false);
  root.matrix.copy(bones.head.matrixWorld).invert().multiply(head.matrixWorld).multiply(graft.canonicalToMesh);
- const eyeAssemblies=window.createHinakoEyeParts(T,{regions:data.eyes,parent:root}),eyeParts=eyeAssemblies.eyes;
+ // Use the same sculpted contour for light falling across the eyeball.
+ function shadowMargin(region,x,upper,u){
+  const xmin=region.upper[0][0],xmax=region.upper.at(-1)[0];
+  return lidArc({...region,xmin,xmax},x,upper)+(upper?-.00158:.00078)*Math.sin(Math.PI*u)**.55;
+ }
+ const eyeAssemblies=window.createHinakoEyeParts(T,{regions:data.eyes,parent:root,shadowMargin}),eyeParts=eyeAssemblies.eyes;
  report.eyes=eyeAssemblies.metrics;
  const channels=window.createHinakoChannels?.();
  if(channels)report.dna=channels.info;
@@ -7248,18 +7328,24 @@ window.createHinakoFacialRig=function(T,options={}){
   return T.MathUtils.lerp(a[1],b[1],t*t*(3-2*t))+t*(1-t)*w*((1-t)*tangent(k-1)-t*tangent(k));
  }
 
- // Common profile of the cut and free margin, fitted to the assembled
- // MetaHuman eye-edge section. The outer wall turns back towards the ear.
+ // Blend the lacrimal lake into the surface of the globe.
  function softUnion(a,b,w){
   const k=Math.max(0,1-Math.abs(a-b)/w);
   return Math.max(a,b)+w*k*k*.25;
  }
+ // Invert station() to interpolate the two Blender control rails at
+ // arbitrary skin vertices. The fine mesh and LOD share the same section.
+ function reliefAt(table,t){
+  const n=t<14/72?22*(Math.sqrt(36+2304*t)-6)/16:8+72*t;
+  const j=Math.min(79,Math.floor(n));
+  return (table[j]+(table[j+1]-table[j])*(n-j))*1e-6;
+ }
  function rimSurface(r,x,y,upper,blink){
   const eye=eyeParts[r.eyeIndex],c=eye.centre;
   const u=clamp((x-r.xmin)/(r.xmax-r.xmin),0,1),t=x<0?1-u:u;
-  const ball=c.z+Math.sqrt(Math.max(.000001,eye.envelopeRadius**2-(x-c.x)**2-(y-c.y)**2));
+  const ball=c.z+Math.sqrt(Math.max(.000001,eye.lidRadius**2-(x-c.x)**2-(y-c.y)**2));
   const sclera=ball+.00065+.00037*Number(upper)*(1-blink);
-  const duct=c.z+.01839-.00132*smooth(0,.121,t);
+  const duct=c.z+.01839-.00132*smooth(0,.121,t)+reliefAt(sculpt.recess,t);
   const temporal=c.z+.01813-.00894*((Math.max(0,t-.704)/.296)**2);
   return t<.50?softUnion(sclera,duct-.011*smooth(.194,.324,t),.00275)
     :sclera+smooth(.705,.835,t)*(softUnion(sclera,temporal,.001)-sclera);
@@ -7271,7 +7357,8 @@ window.createHinakoFacialRig=function(T,options={}){
   const t=clamp(d/.0028,0,1),turn=Math.sqrt(t)*(1-t)**2;
   const tip=(1-t)**2;
   const papilla=Math.exp(-(((d-.00469)/.00115)**2));
-  return arc(upper?r.upper:r.lower,x)+.00131*tip+(upper?.00215:-.00135)*turn+(upper?-.00017:.00047)*papilla;
+  const delta=reliefAt(upper?sculpt.upper:sculpt.lower,clamp(d/(r.xmax-r.xmin),0,1));
+  return arc(upper?r.upper:r.lower,x)+delta+.00131*tip+(upper?.00215:-.00135)*turn+(upper?-.00017:.00047)*papilla;
  }
  function regionSpecs(){
   const regions=data.eyes.map((e,i)=>({...e,eyeIndex:i,contactRadius:eyeParts[i].radius*.385,kind:'eye',xmin:e.upper[0][0],xmax:e.upper.at(-1)[0],ymin:Math.min(...e.lower.map(p=>p[1])),ymax:Math.max(...e.upper.map(p=>p[1]))}));
@@ -7477,7 +7564,13 @@ window.createHinakoFacialRig=function(T,options={}){
     metrics.neutralLidFitMax=Math.max(metrics.neutralLidFitMax,neutralZ-z);
     const seam=curveAt(r.closedCurve,x),exact=lidArc(r,x,above);
     const weight=1-smooth(0,.0038,Math.hypot(d,outside));
-    records.push({i,kind:'lid',r,x,y,z:z+falloff*(neutralZ-z),upper:above,up,lo,w,edge:onAperture,
+    // Shape the anterior tarsal roll and the shallow crease above it.
+    // Their displacement dies at the cut and is cached at rest in both LODs.
+    const section=clamp((Math.abs(x)-Math.min(Math.abs(r.xmin),Math.abs(r.xmax)))/(r.xmax-r.xmin),0,1);
+    const bandWeight=smooth(.046,.246,section)*(1-smooth(.751,.946,section))*smooth(0,.00125,d);
+    const ridge=bandWeight*(above?.00072*Math.exp(-(((d-.00125)/.00114)**2))-.00039*Math.exp(-(((d-.0034)/.00114)**2))
+     :.00045*Math.exp(-(((d-.00192)/.00173)**2)));
+    records.push({i,kind:'lid',ridge,r,x,y,z:z+falloff*(neutralZ-z),upper:above,up,lo,w,edge:onAperture,
      seam,exact,weight,closedY:arc(r.closedCurve,x),falloff});
     active[i]=1;found=true;break;
    }
@@ -7548,6 +7641,7 @@ window.createHinakoFacialRig=function(T,options={}){
       point.y+=(y-(edge+(closed-edge)*blink))*fit;
       point.z+=(rimSurface(r.r,r.x,point.y,r.upper,blink)-point.z)*fit;
      }
+     point.z+=r.ridge*(1-blink);
      point.applyMatrix4(graft.canonicalToMesh);p.setXYZ(r.i,point.x,point.y,point.z);
     }
   }
@@ -7574,7 +7668,7 @@ window.createHinakoFacialRig=function(T,options={}){
     // Never average the opposite lip of an open palpebral fissure.
     const d=Math.abs(r.x)-Math.min(Math.abs(r.r.xmin),Math.abs(r.r.xmax));
     const bridge=1-smooth(.0004,.0056,d);
-    const sigma=T.MathUtils.lerp(r.upper?.00265:.00315,.00252,bridge),rr=2*sigma*sigma;
+    const sigma=T.MathUtils.lerp(r.upper?.00188:.00265,.00308,bridge),rr=2*sigma*sigma;
     for(let j=0;j<samples.length;j++){
      const s=samples[j];
      if(s.r!==r.r||(!bridge&&s.upper!==r.upper))continue;
@@ -7750,10 +7844,10 @@ window.createHinakoFacialRig=function(T,options={}){
   const positions=[],indices=[],samples=[],lashes=[],colours=[],moisture=[],corners=[];
   const rowCount=steps+1,canthi=[];
   const colour=hex=>new T.Color(hex);
-  const skin=colour(0xbc7e70),lid=colour(0x9e6254),lower=colour(0xb87a6c);
-  const rootTone=colour(0x3d251e),limb=colour(0x6c443b),wetTone=colour(0xac655e);
-  const lashBase=colour(0x381f1b),lashTip=colour(0x815444);
-  const lowerBase=colour(0x885c4e),lowerTip=colour(0xbb8574);
+  const skin=colour(0xbc7e70),lid=colour(0x9e6254),lower=colour(0xa77162);
+  const rootTone=colour(0x38211d),limb=colour(0x6c443b),wetTone=colour(0x9e645b);
+  const lashBase=colour(0x381f1b),lashTip=colour(0x7b5140);
+  const lowerBase=colour(0x875546),lowerTip=colour(0xbb8574);
   const blend=(a,b,t)=>a+(b-a)*t;
   function vertex(tone,film,bounce){
    const index=positions.length/3;
@@ -7776,7 +7870,7 @@ window.createHinakoFacialRig=function(T,options={}){
     const y=lidArc(r,x,upper),closedY=arc(r.closedCurve,x);
     const span=outer>=1?0:Math.sin(Math.PI*outer)**.55;
     const nasal=1-smooth(.04,.206,outer),temporal=smooth(.69,1,outer);
-    const pigment=smooth(.105,.32,outer)*(1-smooth(.88,1,outer));
+    const pigment=smooth(.093,.277,outer)*(1-smooth(.897,1,outer));
     const rim=upper?lid.clone().lerp(rootTone,pigment):lower.clone().lerp(wetTone,.48);
     const edge=rim.clone().lerp(wetTone,.53*nasal+.49*temporal);
     const crest=vertex(rim,.05,.15);
@@ -7789,7 +7883,7 @@ window.createHinakoFacialRig=function(T,options={}){
   // The posterior face turns under the rim, meeting the globe from behind.
   for(const s of samples){
    const {upper,nasal,temporal,crest,lip,bead}=s;
-   const border=upper?lid.clone().lerp(rootTone,.36*(1-nasal)*(1-temporal)):lower;
+   const border=upper?lid.clone().lerp(rootTone,.58*(1-nasal)*(1-temporal)):lower;
    // Pinpoint depression on the papilla. A shading and geometry cue, not
    // an open hole to the underside of the skin.
    const d=s.outer*(s.r.xmax-s.r.xmin);
@@ -7814,8 +7908,8 @@ window.createHinakoFacialRig=function(T,options={}){
    // to it. Both descend beneath the eyelids as the eyes close.
    const rows=[],caruncle=[],semilunar=[];
    canthi.push({rows,caruncle,semilunar});
-   const rose=colour(0x98554e),tip=colour(0xbe6860),fold=colour(0xc18579);
-   const limbal=colour(0xa07c78),recess=colour(0x843b39);
+   const rose=colour(0x985546),tip=colour(0xb26b5e),fold=colour(0xa76e62);
+   const limbal=colour(0xa9807a),recess=colour(0x903f38);
    const bell=(x,w)=>Math.exp(-((x/w)**2));
    for(let j=0;j<=slices;j++){
     const bottom=at(j,1),top=at(j,0),t=station(j)/station(slices);
@@ -7827,15 +7921,15 @@ window.createHinakoFacialRig=function(T,options={}){
      const arch=.627-.115*s-.07*(v-.5);
      const plica=bell(t-arch,.069),sulcus=bell(t-arch+.103,.066);
      const tone=rose.clone().lerp(tip,med).lerp(recess,.64*sulcus)
-      .lerp(fold,.87*plica).lerp(limbal,smooth(arch-.024,arch+.141,t));
+      .lerp(fold,.53*plica).lerp(limbal,smooth(arch-.024,arch+.141,t));
      // Contact shadow from the palpebral edge. The tear layer breaks
      // into a narrow highlight on the convex side of each fold.
      tone.multiplyScalar((.74+.26*s)*(.86+.14*smooth(.05,.34,t)));
-     const id=vertex(tone,.26+.56*med+.35*plica,.19);
+     const id=vertex(tone,.205+.75*med+.165*plica,.36);
      ids.push(id);
      if(med>.078)caruncle.push(id);
      if(plica>.135)semilunar.push(id);
-     points.push({id,v,relief:s*(.00104*med+.00058*plica-.000155*sulcus-.000205)-.00149*smooth(.46,.86,t)*s,
+     points.push({id,v,relief:1e-6*sculpt.fold[(j-1)*(bands-1)+i-1]+s*(.00104*med+.00058*plica-.000155*sulcus-.000205)-.00149*smooth(.46,.86,t)*s,
        spread:.00015*s*Math.sin(t*Math.PI),s});
     }
     ids.push(top.bead);
@@ -7876,9 +7970,9 @@ window.createHinakoFacialRig=function(T,options={}){
    // Taper the temporal fan under the fringe, including the upward
    // sweep of the tips during a smile and strong crosswind.
    const taper=1-.205*smooth(.54,.79,u);
-   const length=(s.upper?(.00196+.00405*Math.sin(Math.PI*(u-.12)))*taper:.00188)*variation;
+   const length=(s.upper?(.00196+.00405*Math.sin(Math.PI*(u-.12)))*taper:.00207)*variation;
    const base=positions.length/3,dx=s.side*length*(u*.741+.163*Math.cos(i*1.49)+.053*Math.sin(i*.43));
-   lashes.push({base,root:i*3+1,upper:s.upper,length,dx,tilt:.096*cluster+.079*Math.sin(i*2.31),width:(s.upper?.000134:.000063)*variation});
+   lashes.push({base,root:i*3+1,upper:s.upper,length,dx,tilt:.096*cluster+.079*Math.sin(i*2.31),width:(s.upper?.000141:.000072)*variation});
    for(let j=0;j<5;j++){
     positions.push(s.x,s.y,0);moisture.push(-1,0);
     const tip=s.upper?lashTip:lowerTip,rootColour=s.upper?lashBase:lowerBase;
@@ -7900,7 +7994,7 @@ window.createHinakoFacialRig=function(T,options={}){
    shader.fragmentShader='varying vec2 vHinakoFilm;\nuniform float hinakoExposed;\n'+
     shader.fragmentShader.replace('#include <roughnessmap_fragment>',`
      #include <roughnessmap_fragment>
-     roughnessFactor=mix(roughnessFactor,.245,smoothstep(.24,.76,vHinakoFilm.x)*hinakoExposed);`)
+     roughnessFactor=mix(roughnessFactor,.355,smoothstep(.24,.76,vHinakoFilm.x)*hinakoExposed);`)
     .replace('#include <opaque_fragment>',`
      float film=smoothstep(.24,.90,vHinakoFilm.x)*hinakoExposed;
      float incidence=clamp(dot(geometryNormal,geometryViewDir),0.0,1.0);
@@ -7911,14 +8005,16 @@ window.createHinakoFacialRig=function(T,options={}){
      #if NUM_DIR_LIGHTS > 0
       illumination+=.23*directionalLights[0].color;
      #endif
-     vec3 tissue=illumination*diffuseColor.rgb*.42;
+     vec3 tissue=illumination*diffuseColor.rgb*.426;
      float lash=step(vHinakoFilm.x,-.5);
      outgoingLight=mix(totalDiffuse,tissue,vHinakoFilm.y)+.08*totalSpecular;
      outgoingLight=mix(outgoingLight,tissue*.91,lash);
-     outgoingLight+=illumination*film*(.004+.010*incidence)+.84*film*totalSpecular;
+     outgoingLight+=illumination*film*(.003+.008*incidence)+.28*film*totalSpecular;
+     float bead=smoothstep(.775,.934,vHinakoFilm.x)*hinakoExposed;
+     outgoingLight+=illumination*bead*(.09+.256*incidence);
      #include <opaque_fragment>`);
   };
-  material.customProgramCacheKey=()=> 'hinako-lid-wet-margin-v23';
+  material.customProgramCacheKey=()=> 'hinako-lid-wet-margin-v24';
   const mesh=new T.Mesh(g,material);mesh.name='阳菜子 · 立体眼睑内缘';
   mesh.frustumCulled=false;mesh.castShadow=mesh.receiveShadow=true;mesh.userData.hinakoEyelidMargin=true;root.add(mesh);
   report.upperLashes=lashes.filter(l=>l.upper).length;
@@ -7930,16 +8026,16 @@ window.createHinakoFacialRig=function(T,options={}){
     const {eye,upper,span,side,nasal,temporal,outer:u,row}=s;
     const dir=upper?1:-1,c=eye.centre,x=s.x;
     const y=blend(s.y,s.closedY,blink);
-    const width=(upper?.00166+.00048*smooth(.43,.87,u):.00079+.00059*smooth(.54,.81,u))*span;
+    const width=(upper?.00158+.00029*smooth(.43,.87,u):.00072+.00031*smooth(.54,.85,u))*span;
     const slide=width*(1-blink)*(1+.55*nasal);
-    const rise=(upper?.00057:.00029)*span;
+    const rise=(upper?.00059:.00023)*span;
     const y1=y-dir*slide;
-    const shell=(a,b)=>c.z+Math.sqrt(Math.max(.000001,eye.envelopeRadius**2-(a-c.x)**2-(b-c.y)**2));
+    const shell=(a,b)=>c.z+Math.sqrt(Math.max(.000001,eye.lidRadius**2-(a-c.x)**2-(b-c.y)**2));
     // The lacrimal lake stands clear of the sclera at the nose. The
     // medial commissure sits behind the lash line and in front of the
     // globe. Derive the transition from the registered eye edge depth.
-    const pool=c.z+.01787-.00168*smooth(0,.128,u);
-    const onBall=shell(x,y1);
+    const pool=c.z+.01787-.00168*smooth(0,.128,u)+reliefAt(sculpt.recess,u);
+    const onBall=eyeAssemblies.wetDepth(eye,x,y1,shell(x,y1));
     const skinZ=rimSurface(s.r,x,y,upper,blink);
     const wetZ=softUnion(onBall+.00007,pool-.011*smooth(.15,.264,u),.00174)+.00014*temporal;
     const edgeZ=blend(skinZ,wetZ,smooth(0,.068,u)*(1-smooth(.794,.991,u)));
@@ -7968,8 +8064,8 @@ window.createHinakoFacialRig=function(T,options={}){
     const contactX=x-s.side*.00118*roll;
     for(let i=1;i<=3;i++){
      const y=y0+h*(i-1)*.5;
-     const front=c.z+Math.sqrt(Math.max(1e-7,eye.envelopeRadius**2-(contactX-c.x)**2-(y-c.y)**2));
-     p.setXYZ(ids[i],contactX,y,front-.000018);
+     const front=c.z+Math.sqrt(Math.max(1e-7,eye.lidRadius**2-(contactX-c.x)**2-(y-c.y)**2));
+     p.setXYZ(ids[i],contactX,y,eyeAssemblies.wetDepth(eye,contactX,y,front)-.000018);
     }
    }
    for(const {bottom,top,points} of corners){
@@ -7984,10 +8080,12 @@ window.createHinakoFacialRig=function(T,options={}){
    }
    for(const {base,root,upper,length,dx,width,tilt} of lashes){
     const x=p.getX(root),y=p.getY(root),z=p.getZ(root)+.00006;
-    const rise=length*(upper?.525-1.06*blink+tilt:-.65+tilt),reach=length*(upper?.905-.15*blink:.72);
-    const midX=x+dx*.50,midY=y+rise*.392-.000053,midZ=z+reach*.553;
-    p.setXYZ(base,x-width,y,z);p.setXYZ(base+1,x+width,y,z);
-    p.setXYZ(base+2,midX-width*.66,midY,midZ);p.setXYZ(base+3,midX+width*.66,midY,midZ);
+    const rise=length*(upper?.467-1.04*blink+tilt:-.65+tilt),reach=length*(upper?.905-.15*blink:.72);
+    const midX=x+dx*.50,midY=y+rise*.288-.000096,midZ=z+reach*.553;
+    // Curl each lash ribbon across the lid, retaining a slender edge in profile.
+    const roll=Math.sign(x)*width*(upper?.49+tilt:-.50);
+    p.setXYZ(base,x-width,y-roll,z);p.setXYZ(base+1,x+width,y+roll,z);
+    p.setXYZ(base+2,midX-width*.71,midY-roll*.82,midZ);p.setXYZ(base+3,midX+width*.71,midY+roll*.82,midZ);
     p.setXYZ(base+4,x+dx,y+rise,z+reach);
    }
    p.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();
@@ -8018,7 +8116,7 @@ window.createHinakoFacialRig=function(T,options={}){
   }
   update(0);return{mesh,steps,canthi,vertexGroups,get triangles(){return Math.min(g.drawRange.count,g.index.count)/3;},setDetail,update,dispose(){mesh.removeFromParent();g.dispose();material.dispose();}};
  }
- const lidMargins=createLidMargins();report.lidMarginTriangles=lidMargins.triangles;report.canthusRevision=23;
+ const lidMargins=createLidMargins();report.lidMarginTriangles=lidMargins.triangles;report.canthusRevision=23;report.lidSculpt=24;
  const oral=window.createHinakoOralParts&&options.oralAsset?window.createHinakoOralParts(T,{asset:options.oralAsset,parent:root,jawPivot:jawPivot.toArray(),landmarks:data}):null;
  if(oral){report.teeth=true;report.tongue=!!oral.metrics?.tongueInLowerMesh;report.oral=oral.metrics;}else{report.teeth=false;report.tongue=false;}
  report.drawCalls=eyeAssemblies.metrics.drawCalls+1+(oral?(oral.metrics?.drawCalls||2):0);report.nativeLidVertices=levels[0].metrics.lidVertices;report.nativeJawVertices=levels[0].metrics.jawVertices;
@@ -8043,11 +8141,12 @@ window.createHinakoFacialRig=function(T,options={}){
   }
   const lidPose=clamp(.139+.861*blink+(.081*engagement-.051*brow)*(1-blink)+follow,0,1);
   for(const level of levels)if(level.lod===lod||manual)level.deform(lidPose,open,smile,brow,purse);
-  if(Math.abs(lidPose-lastBlink)>1e-5)lidMargins.update(lidPose);
-  if(Math.abs(gazeX-lastGazeX)>1e-5||Math.abs(gazeY-lastGazeY)>1e-5||Math.abs(focus-lastFocus)>1e-5){
+  const tracked=Math.abs(gazeX-lastGazeX)>1e-5||Math.abs(gazeY-lastGazeY)>1e-5||Math.abs(focus-lastFocus)>1e-5;
+  if(tracked){
    eyeAssemblies.setGaze(gazeX,gazeY,focus);
    lastGazeX=gazeX;lastGazeY=gazeY;lastFocus=focus;
   }
+  if(tracked||Math.abs(lidPose-lastBlink)>1e-5)lidMargins.update(lidPose);
   if(oral){
    if(Math.abs(open-lastOpen)>1e-5||Math.abs(tongue-report.tongueDrive)>1e-5)oral.update(open,tongue);
    if(Math.abs(open-lastOpen)>1e-5||Math.abs(smile-report.smile)>1e-5||Math.abs(purse-report.purse)>1e-5)updateLipMargins(open,smile,purse);

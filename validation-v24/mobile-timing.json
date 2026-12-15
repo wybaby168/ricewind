@@ -1,0 +1,809 @@
+{
+  "mobileEmulation": true,
+  "physicalDevice": false,
+  "viewport": {
+    "width": 412,
+    "height": 804
+  },
+  "deviceScaleFactor": 3,
+  "browser": "Chrome 159.0.8154.59",
+  "clock": "real-time rAF",
+  "presets": {
+    "medium": {
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "version": "24.0.0",
+      "script": "ricewind-c62461a16aea.js",
+      "samples": {
+        "ride": {
+          "surface": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+          "lod": "low",
+          "dna": {
+            "backend": "OpenRigLogic",
+            "version": "13.2.9",
+            "solves": 166,
+            "lod": 1,
+            "creator": true,
+            "cheekL": 0,
+            "cheekR": 0,
+            "nostril": 0.2618698179721832,
+            "round": 0,
+            "nativeMuscles": [
+              "brow",
+              "cheek",
+              "breath"
+            ]
+          },
+          "solves": 96,
+          "audio": true,
+          "breaths": 4,
+          "greetings": 0,
+          "mode": "ride",
+          "camera": 0,
+          "preset": "medium",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            563,
+            1099
+          ],
+          "scale": 1,
+          "seconds": 4.316,
+          "callbacks": 259,
+          "changed": 259,
+          "hidden": false,
+          "renderedFPS": 60.002,
+          "p95IntervalMs": 16.8,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 799420,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            1.813,
+            4.268
+          ],
+          "lips": [
+            0.057,
+            0.62
+          ],
+          "smiles": [
+            0,
+            0
+          ],
+          "distance": 14.389
+        },
+        "run": {
+          "surface": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+          "lod": "low",
+          "dna": {
+            "backend": "OpenRigLogic",
+            "version": "13.2.9",
+            "solves": 341,
+            "lod": 1,
+            "creator": true,
+            "cheekL": 0,
+            "cheekR": 0,
+            "nostril": 0.9941954016685486,
+            "round": 0,
+            "nativeMuscles": [
+              "brow",
+              "cheek",
+              "breath"
+            ]
+          },
+          "solves": 98,
+          "audio": true,
+          "breaths": 5,
+          "greetings": 0,
+          "mode": "walk",
+          "camera": 0,
+          "preset": "medium",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            563,
+            1099
+          ],
+          "scale": 1,
+          "seconds": 4.316,
+          "callbacks": 259,
+          "changed": 259,
+          "hidden": false,
+          "renderedFPS": 60.002,
+          "p95IntervalMs": 16.8,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 682571,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            3.05,
+            3.05
+          ],
+          "lips": [
+            0.112,
+            0.868
+          ],
+          "smiles": [
+            0,
+            0
+          ],
+          "distance": 13.166
+        },
+        "portrait": {
+          "surface": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+          "lod": "high",
+          "dna": {
+            "backend": "OpenRigLogic",
+            "version": "13.2.9",
+            "solves": 496,
+            "lod": 0,
+            "creator": true,
+            "cheekL": 0.13223965466022491,
+            "cheekR": 0.12291260808706284,
+            "nostril": 0.15616491436958313,
+            "round": 0,
+            "nativeMuscles": [
+              "brow",
+              "cheek",
+              "breath"
+            ]
+          },
+          "solves": 108,
+          "audio": true,
+          "breaths": 3,
+          "greetings": 0,
+          "mode": "walk",
+          "camera": 3,
+          "preset": "medium",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            563,
+            1099
+          ],
+          "scale": 1,
+          "seconds": 4.916,
+          "callbacks": 295,
+          "changed": 295,
+          "hidden": false,
+          "renderedFPS": 60.003,
+          "p95IntervalMs": 16.8,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 702103,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "lips": [
+            0.031,
+            0.423
+          ],
+          "smiles": [
+            0.318,
+            0.402
+          ],
+          "distance": 0
+        },
+        "close": {
+          "surface": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+          "lod": "high",
+          "dna": {
+            "backend": "OpenRigLogic",
+            "version": "13.2.9",
+            "solves": 616,
+            "lod": 0,
+            "creator": true,
+            "cheekL": 0.00007629975880263373,
+            "cheekR": 0.00007091822772054002,
+            "nostril": 0.10075566172599792,
+            "round": 0,
+            "nativeMuscles": [
+              "brow",
+              "cheek",
+              "breath"
+            ]
+          },
+          "solves": 102,
+          "audio": true,
+          "breaths": 0,
+          "greetings": 0,
+          "mode": "walk",
+          "camera": 3,
+          "preset": "medium",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            563,
+            1099
+          ],
+          "scale": 1,
+          "seconds": 4.716,
+          "callbacks": 283,
+          "changed": 283,
+          "hidden": false,
+          "renderedFPS": 60.002,
+          "p95IntervalMs": 16.7,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 702103,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "lips": [
+            0,
+            0
+          ],
+          "smiles": [
+            0,
+            0.93
+          ],
+          "distance": 0
+        },
+        "wave": {
+          "surface": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+          "lod": "high",
+          "dna": {
+            "backend": "OpenRigLogic",
+            "version": "13.2.9",
+            "solves": 813,
+            "lod": 0,
+            "creator": true,
+            "cheekL": 0.5879992842674255,
+            "cheekR": 0.5465268492698669,
+            "nostril": 0.00022819390869699419,
+            "round": 0.006259056273847818,
+            "nativeMuscles": [
+              "brow",
+              "cheek",
+              "breath"
+            ]
+          },
+          "solves": 193,
+          "audio": true,
+          "breaths": 0,
+          "greetings": 1,
+          "mode": "walk",
+          "camera": 3,
+          "preset": "medium",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            563,
+            1099
+          ],
+          "scale": 1,
+          "seconds": 3.216,
+          "callbacks": 193,
+          "changed": 193,
+          "hidden": false,
+          "renderedFPS": 60.003,
+          "p95IntervalMs": 16.7,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 699265,
+          "wave": [
+            0,
+            1
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "lips": [
+            0.005,
+            0.978
+          ],
+          "smiles": [
+            0.009,
+            0.784
+          ],
+          "distance": 0
+        },
+        "hair": {
+          "surface": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+          "lod": "high",
+          "dna": {
+            "backend": "OpenRigLogic",
+            "version": "13.2.9",
+            "solves": 925,
+            "lod": 0,
+            "creator": true,
+            "cheekL": 0.020914284512400627,
+            "cheekR": 0.019439170137047768,
+            "nostril": 0.022233271971344948,
+            "round": 0,
+            "nativeMuscles": [
+              "brow",
+              "cheek",
+              "breath"
+            ]
+          },
+          "solves": 75,
+          "audio": true,
+          "breaths": 0,
+          "greetings": 1,
+          "mode": "walk",
+          "camera": 3,
+          "preset": "medium",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            563,
+            1099
+          ],
+          "scale": 1,
+          "seconds": 3.317,
+          "callbacks": 199,
+          "changed": 199,
+          "hidden": false,
+          "renderedFPS": 60.001,
+          "p95IntervalMs": 16.8,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 627199,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            -0.131,
+            1.128
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "lips": [
+            0,
+            0.14
+          ],
+          "smiles": [
+            0,
+            0.38
+          ],
+          "distance": 0
+        }
+      }
+    },
+    "low": {
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "version": "24.0.0",
+      "script": "ricewind-c62461a16aea.js",
+      "samples": {
+        "ride": {
+          "surface": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+          "lod": "low",
+          "dna": {
+            "backend": "OpenRigLogic",
+            "version": "13.2.9",
+            "solves": 195,
+            "lod": 1,
+            "creator": true,
+            "cheekL": 0,
+            "cheekR": 0,
+            "nostril": 0.3829807639122009,
+            "round": 0,
+            "nativeMuscles": [
+              "brow",
+              "cheek",
+              "breath"
+            ]
+          },
+          "solves": 87,
+          "audio": true,
+          "breaths": 4,
+          "greetings": 0,
+          "mode": "ride",
+          "camera": 0,
+          "preset": "low",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            412,
+            804
+          ],
+          "scale": 1,
+          "seconds": 4.316,
+          "callbacks": 259,
+          "changed": 259,
+          "hidden": false,
+          "renderedFPS": 60.002,
+          "p95IntervalMs": 16.8,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 448078,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            1.812,
+            4.275
+          ],
+          "lips": [
+            0.069,
+            0.6
+          ],
+          "smiles": [
+            0,
+            0
+          ],
+          "distance": 14.389
+        },
+        "run": {
+          "surface": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+          "lod": "low",
+          "dna": {
+            "backend": "OpenRigLogic",
+            "version": "13.2.9",
+            "solves": 355,
+            "lod": 1,
+            "creator": true,
+            "cheekL": 0,
+            "cheekR": 0,
+            "nostril": 0.03957255184650421,
+            "round": 0,
+            "nativeMuscles": [
+              "brow",
+              "cheek",
+              "breath"
+            ]
+          },
+          "solves": 87,
+          "audio": true,
+          "breaths": 4,
+          "greetings": 0,
+          "mode": "walk",
+          "camera": 0,
+          "preset": "low",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            412,
+            804
+          ],
+          "scale": 1,
+          "seconds": 4.316,
+          "callbacks": 259,
+          "changed": 259,
+          "hidden": false,
+          "renderedFPS": 60.004,
+          "p95IntervalMs": 16.7,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 358420,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            3.05,
+            3.05
+          ],
+          "lips": [
+            0.092,
+            0.864
+          ],
+          "smiles": [
+            0,
+            0
+          ],
+          "distance": 13.166
+        },
+        "portrait": {
+          "surface": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+          "lod": "high",
+          "dna": {
+            "backend": "OpenRigLogic",
+            "version": "13.2.9",
+            "solves": 494,
+            "lod": 0,
+            "creator": true,
+            "cheekL": 0.0852341428399086,
+            "cheekR": 0.07922245562076569,
+            "nostril": 0.21349593997001648,
+            "round": 0,
+            "nativeMuscles": [
+              "brow",
+              "cheek",
+              "breath"
+            ]
+          },
+          "solves": 98,
+          "audio": true,
+          "breaths": 3,
+          "greetings": 0,
+          "mode": "walk",
+          "camera": 3,
+          "preset": "low",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            412,
+            804
+          ],
+          "scale": 1,
+          "seconds": 4.916,
+          "callbacks": 295,
+          "changed": 295,
+          "hidden": false,
+          "renderedFPS": 60.003,
+          "p95IntervalMs": 16.8,
+          "worstIntervalMs": 16.8,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 436715,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "lips": [
+            0.006,
+            0.43
+          ],
+          "smiles": [
+            0.318,
+            0.402
+          ],
+          "distance": 0
+        },
+        "close": {
+          "surface": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+          "lod": "high",
+          "dna": {
+            "backend": "OpenRigLogic",
+            "version": "13.2.9",
+            "solves": 602,
+            "lod": 0,
+            "creator": true,
+            "cheekL": 0.00018827526946552098,
+            "cheekR": 0.0001749959628796205,
+            "nostril": 0.06627171486616135,
+            "round": 0,
+            "nativeMuscles": [
+              "brow",
+              "cheek",
+              "breath"
+            ]
+          },
+          "solves": 91,
+          "audio": true,
+          "breaths": 0,
+          "greetings": 0,
+          "mode": "walk",
+          "camera": 3,
+          "preset": "low",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            412,
+            804
+          ],
+          "scale": 1,
+          "seconds": 4.716,
+          "callbacks": 266,
+          "changed": 266,
+          "hidden": false,
+          "renderedFPS": 56.398,
+          "p95IntervalMs": 33.3,
+          "worstIntervalMs": 33.4,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 436715,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "lips": [
+            0,
+            0
+          ],
+          "smiles": [
+            0,
+            0.93
+          ],
+          "distance": 0
+        },
+        "wave": {
+          "surface": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+          "lod": "high",
+          "dna": {
+            "backend": "OpenRigLogic",
+            "version": "13.2.9",
+            "solves": 797,
+            "lod": 0,
+            "creator": true,
+            "cheekL": 0.5653988122940063,
+            "cheekR": 0.5255204439163208,
+            "nostril": 0.13510212302207947,
+            "round": 0.00791025161743164,
+            "nativeMuscles": [
+              "brow",
+              "cheek",
+              "breath"
+            ]
+          },
+          "solves": 192,
+          "audio": true,
+          "breaths": 0,
+          "greetings": 1,
+          "mode": "walk",
+          "camera": 3,
+          "preset": "low",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            412,
+            804
+          ],
+          "scale": 1,
+          "seconds": 3.217,
+          "callbacks": 192,
+          "changed": 192,
+          "hidden": false,
+          "renderedFPS": 59.69,
+          "p95IntervalMs": 16.7,
+          "worstIntervalMs": 33.3,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 435775,
+          "wave": [
+            0,
+            1
+          ],
+          "brush": [
+            0,
+            0
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "lips": [
+            0.005,
+            0.978
+          ],
+          "smiles": [
+            0.009,
+            0.771
+          ],
+          "distance": 0
+        },
+        "hair": {
+          "surface": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+          "lod": "high",
+          "dna": {
+            "backend": "OpenRigLogic",
+            "version": "13.2.9",
+            "solves": 901,
+            "lod": 0,
+            "creator": true,
+            "cheekL": 0.02306860126554966,
+            "cheekR": 0.021441541612148285,
+            "nostril": 0.11223466694355011,
+            "round": 0,
+            "nativeMuscles": [
+              "brow",
+              "cheek",
+              "breath"
+            ]
+          },
+          "solves": 66,
+          "audio": true,
+          "breaths": 0,
+          "greetings": 1,
+          "mode": "walk",
+          "camera": 3,
+          "preset": "low",
+          "mobile": true,
+          "post": false,
+          "profile": "mobile",
+          "buffer": [
+            412,
+            804
+          ],
+          "scale": 1,
+          "seconds": 3.317,
+          "callbacks": 196,
+          "changed": 196,
+          "hidden": false,
+          "renderedFPS": 59.098,
+          "p95IntervalMs": 16.8,
+          "worstIntervalMs": 33.4,
+          "intervalsOver50ms": 0,
+          "meanTriangles": 363915,
+          "wave": [
+            0,
+            0
+          ],
+          "brush": [
+            -0.127,
+            1.127
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "lips": [
+            0,
+            0.14
+          ],
+          "smiles": [
+            0,
+            0.38
+          ],
+          "distance": 0
+        }
+      }
+    }
+  },
+  "errors": [],
+  "passed": true
+}

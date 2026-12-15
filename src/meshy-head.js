@@ -273,13 +273,17 @@ window.graftHinakoMeshyHead=function(T,options){
     warmth-=vec3(.013,.022,.019)*vHinakoSheen.y;
     warmth+=vec3(.018,.007,.009)*vHinakoSheen.z-vec3(.064,.079,.074)*vHinakoSheen.w;
     float radius=eye.x*eye.x;
-    float margin=eye.y-(10.30-.025*radius+.084*eye.x);
-    float lid=vHinakoSocket.z*exp2(-radius*.0040);
-    float crease=exp2(-1.13*margin*margin)*lid;
+    float margin=eye.y-(10.94-.0283*radius+.09*eye.x);
+    float lid=vHinakoSocket.z*exp2(-radius*.00285);
+    float crease=exp2(-1.63*margin*margin)*lid;
     float shelf=exp2(-.078*margin*margin)*lid;
-    float roll=eye.y+9.15-.0102*radius-.037*eye.x;
+    float roll=eye.y+8.89-.0139*radius-.077*eye.x;
     float meniscus=exp2(-.43*roll*roll)*lid;
-    warmth-=vec3(.276,.325,.304)*crease+vec3(.031,.057,.052)*shelf;
+    // Soft root shadow around the upper lash line and the outer junction.
+    float outerLid=exp2(-.039*(eye.x-15.)*(eye.x-15.)-.085*(eye.y-1.)*(eye.y-1.))*vHinakoSocket.z;
+    float lashRoot=exp2(-.38*(margin+2.95)*(margin+2.95))*lid;
+    warmth-=vec3(.382,.423,.388)*outerLid+vec3(.337,.347,.345)*lashRoot;
+    warmth-=vec3(.432,.493,.465)*crease+vec3(.031,.046,.042)*shelf;
     // Fade the inherited trough in the base colour, retaining the
     // fine moist edge and a gradual turn from the lid to the cheek.
     // Contrast is confined to existing brow hairs; leave forehead skin lit.
@@ -288,8 +292,8 @@ window.graftHinakoMeshyHead=function(T,options){
     warmth*=1.-.36*browZone*hairInk;
     float pocket=lid*exp2(-.11*(roll+3.1)*(roll+3.1));
     float cushion=lid*exp2(-.22*(roll-.6)*(roll-.6));
-    warmth+=vec3(.047,.022,.018)*meniscus
-           +vec3(.25,.32,.316)*pocket-vec3(.167,.154,.14)*cushion;
+    warmth+=vec3(.075,.087,.085)*meniscus
+           +vec3(.21,.274,.273)*pocket-vec3(.113,.13,.131)*cushion;
     warmth*=vec3(1.0)-vHinakoComplexion.w*vec3(.95,1.05,1.03);
     float seam=clamp(vHinakoNeckBlend,.0,1.0);
     diffuseColor.rgb=mix(diffuseColor.rgb*warmth,vHinakoNeckColor,seam);`);

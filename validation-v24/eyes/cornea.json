@@ -1,0 +1,55 @@
+{
+  "version": 24,
+  "passed": true,
+  "sources": {
+    "art/hinako-lids-v24.blend": "a19e566b44e7aa4f1b0e669931359b73997174a8004bf8272de9a342ad901d11",
+    "authoring/eyes/sculpt.py": "71cbed82325001ec58d1273a1ad088f395351836c7c5504772ad95f238446c24",
+    "src/eye-parts.js": "cf9793f1e0f20f4ba2021d1cdf597c4e2e2ce04ad4e16ebba5e71adf2ee56354",
+    "src/facial-rig.js": "e3b3592cfab81a80bb7058a5126e8c3029853cb49af9407b9ad950b1e78236cd",
+    "src/meshy-head.js": "593a5d4c53b04c78cc03654f84a3df69645db564394d925441d3d7e44eae039e"
+  },
+  "checks": [
+    {
+      "lod": "high",
+      "side": "negativeX",
+      "step": 0,
+      "sag": 2.52922,
+      "clearance": 0.322,
+      "travel": 0.71062,
+      "slip": 0,
+      "residual": 0
+    },
+    {
+      "lod": "high",
+      "side": "positiveX",
+      "step": 0,
+      "sag": 2.52922,
+      "clearance": 0.322,
+      "travel": 0.67811,
+      "slip": 0,
+      "residual": 0
+    },
+    {
+      "lod": "low",
+      "side": "negativeX",
+      "step": 0,
+      "sag": 2.52922,
+      "clearance": 0.322,
+      "travel": 0.71062,
+      "slip": 0,
+      "residual": 0
+    },
+    {
+      "lod": "low",
+      "side": "positiveX",
+      "step": 0,
+      "sag": 2.52922,
+      "clearance": 0.322,
+      "travel": 0.67811,
+      "slip": 0,
+      "residual": 0
+    }
+  ],
+  "unit": "canonical mm",
+  "method": "Pupil-to-iris join, cap apex above limbus and pupil centre. Maximum anterior travel, lateral/vertical slip and residual of the wet edge after a gaze change at fixed lid pose. Ranges are art regression checks for this model."
+}

@@ -16,7 +16,7 @@ bpy.ops.import_scene.gltf(filepath=str(out/'Hinako-poses.glb'),merge_vertices=Fa
 created=[o for o in bpy.data.objects if o not in known]
 byname={o.name.split('.')[0]:o for o in created if o.type=='MESH'}
 assert set(old)==set(byname)
-manifest=json.loads((root/'art/hinako-head-modules-v23.json').read_text())
+manifest=json.loads((root/'art/hinako-head-modules-v24.json').read_text())
 modules=manifest['modules']
 expected={m['name']:(m['vertices'],m['triangles']) for m in modules}
 keys={}
@@ -66,7 +66,7 @@ for o in created:
  if o.type!='MESH' or o.name.startswith('Hair_'):bpy.data.objects.remove(o,do_unlink=True)
 for o in collection.objects:
  if o.type=='EMPTY' and 'STATIC_AUTHORING' in o.name:
-  o.name='Hinako • V23'
+  o.name='Hinako • V24'
   o['animated']=True
   o['liveRuntime']='Ricewind · OpenRigLogic 13.2.9 · WebGL 2'
 # Keep V18's editable layer stack, add the actual V22 neutral transfer as a
@@ -175,12 +175,14 @@ scene.cycles.use_denoising=True
 scene.frame_set(50)
 scene['FaceSolver']='Epic OpenRigLogic 13.2.9 · custom behaviour'
 scene['DNA_SHA256']=hashlib.sha256((root/'src/metahuman/hinako.dna').read_bytes()).hexdigest()
-scene['Version']='23.0.0'
-scene['Surface_SHA256']=json.loads((root/'validation-v23/surface.json').read_text())['surfaceSHA256']
-scene['Source']='MH_Hinako_Rig • game retopology'
-note=bpy.data.texts.new('V23 · 眼角与表情校准')
-note.write('阳菜子　/　MetaHuman 游戏拓扑与表情检查\n\n时间线上从第 0 帧开始播放。第 27 帧闭眼，第 50 帧微笑，第 65 帧开口，第 122 帧吸气。\n')
+scene['Version']='24.0.0'
+scene['Surface_SHA256']=json.loads((root/'validation-v24/surface.json').read_text())['surfaceSHA256']
+scene['Source']='Hinako • web portrait / eyelid study 24'
+scene['LidSculpt_SHA256']=hashlib.sha256((root/'art/hinako-lids-v24.blend').read_bytes()).hexdigest()
+note=bpy.data.texts.new('V24 · 眼角与表情校准')
+note.write('阳菜子　/　网页人物眼周与表情检查\n\n时间线上从第 0 帧开始播放。第 27 帧闭眼，第 50 帧微笑，第 65 帧开口，第 122 帧吸气。\n')
 note.write('Eyelid_Inner_Margins 保留左右眼共 19 个顶点组。Caruncle 为泪阜，Plica 为半月皱襞，Lacrimal_lake 为内眦区，Punctum 为泪点，Meniscus 为泪河。L 和 R 延用游戏模块的屏幕左右命名。\n')
+note.write('眼睑雕刻源文件为同目录的 hinako-lids-v24.blend，三个图层分别调整眼睑弧线、内眼角深度、半月皱襞。生成脚本见 authoring/eyes/sculpt.py。\n')
 note.write('第二组的高低模分别保留 V21 基础脸型和 V22 眼睑、颧颊支撑两个独立形态键。\n')
 note.write('第一组包含从游戏中采样的表情形态键。眼球和下颌在游戏里由关节连续旋转，样片用顶点插值记录关键姿态。\n编辑单个形态前先静音对应的动作轨道。第二组是保留的中性雕刻模型。\n')
 bpy.ops.object.select_all(action='DESELECT')

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>阳菜子的眼角与表情　/　稻风 V24</title>
+<style>
+:root{--paper:#f6f5ed;--ink:#203e33;--muted:#54695e;--line:#d0d8c9;--active:#225341;--hint:#925331}
+*{box-sizing:border-box}body{margin:auto;padding:0 clamp(15px,4.4vw,65px);max-width:1260px;background:var(--paper);color:var(--ink);font:16px/1.72 system-ui,"PingFang SC",sans-serif}
+header,footer,nav,.row,.flex{display:flex;flex-wrap:wrap;align-items:center;gap:10px 17px}header,footer,.row{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--line);font-size:14px}a{color:var(--active);text-decoration-thickness:1px;text-underline-offset:.35em}
+header a{text-decoration:none}header a:hover{text-decoration:underline}header b{font-size:19px;letter-spacing:.05em}
+small{font:600 12px/1.8 system-ui,sans-serif;color:var(--hint);letter-spacing:.13em}h1,h2{margin:.21em 0;font:600 clamp(31px,4.3vw,58px)/1.3 "Songti SC",serif;letter-spacing:.04em}h2{font-size:clamp(26px,3vw,37px)}
+p{margin:.9em 0;max-width:38em;color:var(--muted)}section{padding:clamp(30px,4.5vw,66px) 0;border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(18px,4.2vw,52px);align-items:center}
+.intro{grid-template-columns:1fr 1.16fr}figure{margin:0;min-width:0}video,img{width:100%;height:auto;display:block}video{background:#e4e5ea}#film{aspect-ratio:1}
+button{font:inherit;font-size:15px;cursor:pointer;padding:7px 15px;min-height:42px;background:transparent;border:1px solid #9eafa3;border-radius:2px;color:var(--active)}
+button[aria-pressed=true],button:hover{background:var(--active);color:white;border-color:var(--active)}:focus-visible{outline:3px solid #bd7336;outline-offset:4px}
+.flex{gap:8px;padding:.7em 0}#seek button{border:none;background:none;text-decoration:underline;text-underline-offset:.36em;padding:0 8px 0 0;color:var(--active)}
+#seek button:hover{color:var(--hint)}.stage{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;background:#e4e5ea;--split:50%}
+.stage>*{position:absolute;top:0;left:0}.stage #left{width:300%;max-width:none;transform:translateX(var(--offset,0%));clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.stage #left.single{width:100%;transform:none;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.stage::after{content:"";position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;pointer-events:none;box-shadow:0 0 9px #29261988}
+.stage output{background:#15392de3;color:white;font-size:13px;padding:3px 12px;top:auto;bottom:12px;left:12px;z-index:2}.stage #v{left:auto;right:12px}
+.stage input{opacity:0;height:100%;width:100%;margin:0;cursor:ew-resize;z-index:3}.stage:focus-within{outline:3px solid var(--hint)}
+.stage i{top:50%;left:var(--split);transform:translate(-50%,-50%);background:#fff;color:var(--active);z-index:1;border-radius:50%;font:20px/36px system-ui;text-align:center;width:36px;box-shadow:0 1px 12px #0003}
+label,figcaption{font-size:14px;color:var(--muted)}figcaption{margin-top:.65em}#face{aspect-ratio:1;object-fit:cover}.detail{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:25px}.detail img{aspect-ratio:2.7;object-fit:cover}.detail img.side{aspect-ratio:2.25}footer{padding:25px 0 55px;font-size:14px}
+@media(max-width:740px){.split{grid-template-columns:1fr}#compare figure{order:2}header nav{font-size:13px}.detail{grid-template-columns:1fr}button{padding:6px 12px}.intro p{margin:.75em 0}h1{margin-top:5px}header{gap:7px}nav{gap:10px 15px}}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+.views figure{position:relative}.views img{width:100%;display:block}
+.views figcaption{position:absolute;top:4%;left:5%;padding:3px 8px;border-radius:4px;background:#f8f5ebdc;color:#253c32;margin:0}
+#scene p{max-width:59em}#scene .row{align-items:start}
+#scene small{display:block;margin-bottom:4px}
+#corner p{max-width:55em}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:1.2rem 0}
+.duo img{width:100%;display:block;background:#e6ded4;aspect-ratio:2.25;object-fit:contain}
+.duo figure:last-child figcaption{font-weight:600;color:var(--ink)}
+#corner .row{align-items:baseline}#corner .flex{margin-top:1.3rem}
+@media(max-width:740px){.duo{grid-template-columns:minmax(0,1fr);gap:12px}.duo figcaption{margin-top:.25rem}}
+#game{padding-top:32px}
+#game .row{align-items:center}
+#game h1{font-size:clamp(29px,4.2vw,51px)}
+#frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:6px 0 16px}
+#frames img{position:absolute;top:0;left:0}
+#frames a{overflow:hidden;display:block;min-height:0;position:relative;background:#e1e2da}
+#frames strong{font-weight:600;color:var(--ink)}
+#game p{margin:6px 0 12px;max-width:50em}
+#angles24{margin-top:6px}
+#game[data-region="eye"] img{width:100%;aspect-ratio:2.25}
+@media(max-width:670px){
+ #frames{grid-template-columns:1fr;gap:12px}
+ #frames figure{display:flex;flex-direction:column-reverse}
+ #frames figcaption{margin:0 0 3px}
+ #game .row{gap:0}
+}
+</style>
+<header><b>稻风　<small>HINAKO &nbsp; / &nbsp; 24</small></b><nav><a href="#game">游戏特写</a><a href="#corner">眼角对照</a><a href="#scene">实景对照</a><a href="#compare">三视图</a><a href="#expressions">表情</a><a href="#lids">眼睑</a><a href="#study">建模</a><a href="#field">游戏画面</a></nav></header>
+<main>
+<section id="game">
+<small>RICEWIND　/　15:30　/　游戏特写</small>
+<h1>阳菜子转过脸来</h1>
+<p>从正面看内眼角的高光，再转到侧面看虹膜与睑缘的交界。左右两版都在同一条田间小路取景。点图可查看未经裁切的原帧。</p>
+<div class="row">
+<div class="flex" id="angles24"><button>正面</button><button>斜侧</button><button>近侧面</button><button>侧面</button></div>
+<div class="flex" id="detail24"><button>整脸</button><button>眼周</button></div>
+</div>
+<div id="frames">
+<figure><a href="../art/hinako-v18-design.png"><img alt="圆脸三视图"></a><figcaption>圆脸设定</figcaption></figure>
+<figure><a href="study-before/front.jpg"><img alt="V23 游戏原帧"></a><figcaption>V23　调整前</figcaption></figure>
+<figure><a href="study/front.jpg"><img alt="V24 游戏原帧"></a><figcaption><strong>V24　眼周精修</strong></figcaption></figure>
+</div>
+<div class="row"><span>三视图只画了一个侧面，两档侧拍共用这张设定。</span><nav><a href="../art/hinako-v24-playable.jpg">查看游戏实景</a><a href="../art/hinako-v24-in-game-eyes.jpg">四组眼周对照</a></nav></div>
+</section>
+<section id="corner">
+<small>WEBGL　/　V23 → V24</small>
+<h2>内眼角的起伏</h2>
+<p>从鼻侧看，内眼角有一小块圆润的泪阜。沿着它往眼白看，能看到弯月形的皱襞。切到半闭眼，观察两者怎样随眼睑收拢。</p>
+<div id="cornerTabs" class="flex"><button>斜侧</button><button>另一侧</button><button>近侧面</button><button>半闭眼</button><button>正面</button><button>转眼</button><button>闭眼</button></div>
+<div class="duo">
+<figure><a href="../validation-v23/portrait/eye-turn.png"><img id="oldEye" src="../validation-v23/portrait/eye-turn.png" alt="V23 斜侧"></a><figcaption>V23　调整前</figcaption></figure>
+<figure><a href="portrait/eye-turn.png"><img id="newEye" src="portrait/eye-turn.png" alt="V24 斜侧"></a><figcaption>V24　眼角与角膜精修</figcaption></figure></div>
+<div class="row"><span>同一台网页相机，隐藏发束。点图查看原尺寸。</span><nav><a href="../art/hinako-v24-canthus.jpg">三组侧视</a><a href="eyes/canthus.json">几何测量</a><a href="eyes/eye-socket.json">眼窝检查</a></nav></div>
+</section>
+<section class="split intro">
+<div><small>01　声音与动作</small><h2>风吹过刘海时</h2>
+<p>“你好呀！今天的风，很舒服呢。”</p>
+<p>按下播放，看阳菜子抬眼、挥手，说完最后一个字，再把被风吹乱的短发拨到耳后。点下方时间可跳到对应动作。</p>
+<div id="seek" class="flex"><button data-time=".88">00:01 问候</button><button data-time="2.73">00:03 圆唇</button><button data-time="5.68">00:06 撩发</button></div>
+<small>WEBGL　/　9.4 s　/　有声</small></div>
+<video id="film" playsinline preload="metadata" controls poster="portrait/front.png" src="portrait.mp4" aria-label="阳菜子打招呼和撩发的有声特写"></video>
+</section>
+<section id="scene"><small>02　浏览器实景</small><h2>同一段路上的两次回眸</h2>
+<p>两版都在下午三点半停下车，用相同机位和光照拍摄。切换角度看眼睛和笑容，点开查看完整画布。竖屏由桌面 Chrome 模拟。</p>
+<div class="row"><div><small>镜头</small><div class="flex" id="pose"><button>正面</button><button>斜侧</button><button>侧面</button><button>打招呼</button><button>原始距离</button></div></div>
+<div><small>画布</small><div class="flex" id="format"><button>竖屏</button><button>桌面</button></div></div></div>
+<div class="views"><figure><a id="beforeLink" href="prior-mobile/front.jpg"><img id="before" src="prior-mobile/front.jpg" alt="V23"></a><figcaption>V23</figcaption></figure>
+<figure><a id="afterLink" href="game-mobile/front.jpg"><img id="after" src="game-mobile/front.jpg" alt="V24"></a><figcaption>V24</figcaption></figure></div>
+<p><a href="../art/hinako-v24-game-front.jpg">对照圆脸设定和两版游戏正面</a>　<a href="../art/hinako-v24-game.jpg">对照两版游戏的取景范围</a></p></section>
+<section id="compare" class="split">
+<figure><div class="stage" id="stage">
+<img id="right" src="portrait/front.png" alt="V24 模型正面"><img id="left" src="../art/hinako-v18-design.png" alt="圆脸设定">
+<output id="caption">圆脸设定</output><output id="v">V24</output><i aria-hidden="true">↔</i><input id="range" type="range" aria-label="左图占比" value="50" min="0" max="100">
+</div><figcaption>拖动分界线可以对比设定和网页里的阳菜子。键盘方向键可微调。</figcaption></figure>
+<div><small>03　轮廓与比例</small><h2>从正面转向侧面</h2><p>对照时以两耳外缘的宽度定标。留意眼角、鼻尖和下巴的相对位置，也可以切换到上个版本，观察内眼角、眼睑和眼白的交界。</p>
+<label>左侧图像</label><div id="source" class="flex"><button>圆脸设定</button><button>V23</button></div>
+<label>视角</label><div id="angles" class="flex"><button>正面</button><button>斜侧</button><button>侧面</button></div>
+<a href="../art/hinako-v24-angles.jpg">并排查看原画和两版网页模型</a><br><a href="../art/hinako-v24-front.jpg">并排查看原画和两版网页正面</a></div>
+</section>
+<section id="expressions" class="split">
+<div><small>04　表情与视线</small><h2>一个笑容里的细节</h2>
+<p>切换姿态，看眼睑和颧部怎样随嘴角变化。这里固定相机和光线，使用网页游戏里的脸部、眼球和口腔模型逐帧求解。</p>
+<div id="pick" class="flex"><button>平视</button><button>看远处</button><button>微笑</button><button>闭眼</button><button>吸气</button><button>问候</button></div>
+<p id="note" aria-live="polite"></p><a href="../art/hinako-v24-expressions.jpg">并排查看六种表情</a></div>
+<figure><img id="face" src="portrait/neutral.png" alt="平视"></figure>
+</section>
+<section id="lids"><small>05　眼球与眼睑</small><h2>贴近眼角看</h2>
+<p>三张正脸按两耳外缘定标。下图把同一位置放大四倍。虹膜宽度按五条水平像素线的明暗边界取中位数，两眼再取平均。上睫毛至虹膜下缘的高度包含睫毛。读数约有 1 像素误差。</p>
+<figure><a href="../art/hinako-v24-eyes.jpg"><img loading="lazy" src="../art/hinako-v24-eyes.jpg" alt="从上到下依次为设定、V23、V24，保留原始像素比例"></a><figcaption><a href="eyes/registration.json">查看两眼各自的测量值</a></figcaption></figure>
+<p>临时隐藏发束，观察角膜、睑缘和内眦结构。点图片可以打开原始分辨率。</p>
+<div class="detail">
+<figure><a href="portrait/open.png"><img src="portrait/open.png" alt="平视"></a><figcaption>平视</figcaption></figure>
+<figure><a href="portrait/closed.png"><img src="portrait/closed.png" alt="闭眼"></a><figcaption>闭眼</figcaption></figure>
+<figure><a href="portrait/eye-turn.png"><img class="side" src="portrait/eye-turn.png" alt="斜侧眼睑"></a><figcaption>斜侧</figcaption></figure>
+<figure><a href="portrait/eye-side.png"><img class="side" src="portrait/eye-side.png" alt="接近侧脸时的角膜"></a><figcaption>接近侧面</figcaption></figure>
+</div></section>
+<section id="study" class="split">
+<figure><a href="Blender.png"><img src="Blender.png" alt="Blender 灯光下的头模" loading="lazy"></a></figure>
+<div><small>06　形态键</small><h2>在 Blender 里检查</h2><p>左眼和右眼各有独立的眼球、虹膜、瞳孔和角膜。Eyelid_Inner_Margins 网格有 19 个顶点组，可分选泪阜、半月皱襞、睑缘、泪点、泪河和睫毛。拖动时间线到第 27 帧看眨眼，第 50 帧看微笑，第 65 帧看问候，第 75 帧看圆唇。</p>
+<nav><a href="../art/hinako-lids-v24.blend">眼睑雕刻图层</a><a href="../art/hinako-v24.blend">Blender 工程</a><a href="../art/hinako-poses-v24.glb">动画 GLB</a><a href="portrait/normals.png">面部法线</a></nav></div></section>
+<section id="field"><small>07　田野里的光</small><h2>回到游戏里</h2><p>同一套表情放进日光和风里。下面是浏览器实际操作录像。</p><video playsinline preload="metadata" controls src="play.mp4" aria-label="浏览器游戏演示"></video></section>
+</main>
+<footer><a href="https://wybaby168.github.io/ricewind/">去田野骑车 ↗</a><a href="README.md">检查记录</a><a href="#">回到顶部 ↑</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const film=el('film');
+for(const b of el('seek').children)b.onclick=()=>{film.currentTime=Number(b.dataset.time);film.play()};
+for(const v of document.querySelectorAll('video'))v.onplay=()=>{for(const o of document.querySelectorAll('video'))if(o!==v)o.pause()};
+function select(group,callback){
+ const list=[...el(group).children];
+ list.forEach((b,i)=>b.onclick=()=>{list.forEach(item=>item.setAttribute('aria-pressed',String(item===b)));callback(i,b.textContent)});
+ list[0].click();
+}
+// Normalised crops are keyed to the fixed camera sequence. The links
+// always retain the entire unmodified game canvas and design sheet.
+let current=0,closeup=false;
+function showGame(){
+ const name=['front','turn','oblique','profile'][current];
+ const panel=Math.min(2,current);
+ const frame=el('game');frame.dataset.region=closeup?'eye':'face';
+ [...el('frames').querySelectorAll('img')].forEach((img,i)=>{
+  const url=i===0?'../art/hinako-v18-design.png':(i===1?'study-before/':'study/')+name+'.jpg';
+  const width=i===0?2172:1720,height=i===0?724:1520;
+  const [x,y,w]=i===0
+   ?(closeup?[[269,219,262],[936,225,205],[1546,222,218]][panel]:[[153,0,495],[830,0,495],[1489,0,495]][panel])
+   :(closeup?[[558,410,604],[236,410,608],[240,422,480],[246,422,480]][current]:[[319,0,1080],[66,0,1080],[142,0,1080],[229,0,1080]][current]);
+  const h=closeup?w/2.25:w*1.08;
+  const box=img.closest('a');
+  box.href=url;box.style.aspectRatio=String(w/h);
+  img.style.cssText='width:'+width/w*100+'%;max-width:none;height:auto;aspect-ratio:auto;transform:translate('+(-100*x/width)+'%,'+(-100*y/height)+'%)';
+  img.src=url;
+ });
+}
+select('angles24',i=>{current=i;showGame()});
+select('detail24',i=>{closeup=!!i;showGame()});
+select('cornerTabs',(i,label)=>{
+ const name=['eye-turn','eye-opposite','eye-side','eye-half','open','glance','closed'][i];
+ for(const [id,base,version] of [['oldEye','../validation-v23/','V23'],['newEye','','V24']]){
+  const img=el(id),file=base+'portrait/'+name+'.png';
+  img.closest('a').href=file;
+  img.style.aspectRatio=i<4?'864/384':'1024/352';
+  img.alt=version+' '+label;img.src=file;
+ }
+});
+let pose=0,wide=false;
+function gameView(){
+ const name=['front','turn','profile','greet','default'][pose];
+ for(const [id,folder] of [['before','prior'],['after','game']]){
+  const file=folder+(wide?'':'-mobile')+'/'+name+'.jpg';
+  el(id+'Link').href=file;el(id).src=file;
+  el(id).alt=(id==='before'?'V23':'V24')+' '+el('pose').children[pose].textContent;
+ }
+}
+select('pose',i=>{pose=i;gameView()});select('format',i=>{wide=i===1;gameView()});
+let v=0,a=0;
+function compare(){
+ const src=['front','turn','profile'][a]+'.png',left=el('left'),right=el('right'),stage=el('stage');
+ const title=['正面','斜侧','侧面'][a],tag=v?'V23':'圆脸设定';
+ el('caption').value=tag;
+ left.classList.toggle('single',Boolean(v));
+ left.alt=tag+title;right.alt='V24 模型'+title;
+ left.src=v?'../validation-v23/portrait/'+src:'../art/hinako-v18-design.png';
+ right.src='portrait/'+src;stage.style.setProperty('--offset',(-a*100/3)+'%');slide();
+}
+function slide(){
+ const x=Number(el('range').value);
+ el('stage').style.setProperty('--split',x+'%');
+ el('stage').style.setProperty('--cut',(a*100+x)/3+'%');
+}
+el('range').oninput=slide;select('source',i=>{v=i;compare()});select('angles',i=>{a=i;compare()});
+select('pick',(i,title)=>{
+ el('face').src='portrait/'+['neutral','aside','smile','rest','inhale','word'][i]+'.png';
+ el('face').alt=title;
+ el('note').textContent=['观察眼睑和虹膜的交界。','瞳孔向一侧上方移动，上睑跟随。','嘴角上扬，脸颊抬高，眼裂轻微收窄。','上下眼睑在眼球前方相接。','下颌微降，鼻翼随吸气展开。','上牙和舌尖随口型露出。'][i];
+});
+</script>
+</html>

@@ -6,12 +6,12 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 const url=process.argv[2]||'http://127.0.0.1:4173/',dir=process.argv[3]||'work/scenes';
-const mobile=process.argv.includes('--mobile');
+const mobile=process.argv.includes('--mobile'),study=process.argv.includes('--study');
 fs.mkdirSync(dir,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--enable-unsafe-swiftshader']});
 const errors=[],summary={mobileEmulation:mobile,simulationHz:60,shots:[],errors};
 async function sequence(){
- const page=await browser.newPage({viewport:mobile?{width:430,height:854}:{width:1032,height:912},deviceScaleFactor: mobile?2:1,hasTouch:mobile,isMobile:mobile});
+ const page=await browser.newPage({viewport:mobile?{width:430,height:854}:study?{width:1720,height:1520}:{width:1032,height:912},deviceScaleFactor: mobile?2:1,hasTouch:mobile,isMobile:mobile});
  page.on('pageerror',e=>errors.push(e.message));
  page.on('console',e=>{if(e.type()==='error')errors.push(e.text().slice(0,480))});
  await page.addInitScript(()=>{
@@ -21,7 +21,7 @@ async function sequence(){
    window.drawGame=fn;
    return -1;
   };
-  window.advance=(steps,capture)=>{
+  window.advance=(steps,capture,study)=>{
    for(let j=0;j<steps;j++)window.drawGame(window.stamp+=1000/60);
    const s=Ricewind.getState(),c=s.characterDiagnostics,a=s.atmosphere;
    const sample={mode:s.mode,speed:s.speed,x:s.x,z:s.z,head:s.heading,run:c.runBlend||0,
@@ -31,7 +31,7 @@ async function sequence(){
     camera:s.render.cameraMode,focus:a.focus,wind:a.wind,shafts:a.shafts,day:a.daylight,
     mist:a.fogDensity,quality:s.quality,shadows:s.render.shadows,post:s.render.postProcessing,
     triangles:s.triangles,width:s.render.width,height:s.render.height,lost:s.render.contextLost};
-   return {sample,img:capture?document.querySelector('#scene canvas').toDataURL('image/jpeg',.96).split(',')[1]:null};
+   return {sample,img:capture?document.querySelector('#scene canvas').toDataURL('image/jpeg',study?.99:.96).split(',')[1]:null};
   };
  });
  try{
@@ -62,7 +62,7 @@ async function sequence(){
   await press('h');await press('f');await step(6);
   for(let j=0;j<3;j++)await press('c');
   const record=async (name,n)=>{
-   const {sample,img}=await page.evaluate(n=>advance(n,true),n);
+   const {sample,img}=await page.evaluate(([n,study])=>advance(n,true,study),[n,study]);
    assert(sample.camera===3&&sample.mode==='walk'&&!sample.lost);
    fs.writeFileSync(join(dir,name+'.jpg'),Buffer.from(img,'base64'));
    summary.shots.push({name,...sample});
@@ -71,7 +71,12 @@ async function sequence(){
   await drag(-22);
   await zoom(-545);await record('front',49);
   await drag(-118);await record('turn',50);
-  await drag(-130);await record('profile',47);
+  if(study){
+   // 0.006 radians per drag pixel. The near profile retains the far
+   // lashes in frame. Also retain the usual full profile as a check.
+   await drag(-92);await record('oblique',44);
+   await drag(-38);await record('profile',39);
+  }else{await drag(-130);await record('profile',47)}
   await drag(225);await step(50);
   await press('g');await record('greet',54);
   assert.deepEqual(errors,[]);

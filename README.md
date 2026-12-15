@@ -1,6 +1,6 @@
 # 稻风 · 阳菜子的夏日
 
-**[直接游玩](https://wybaby168.github.io/ricewind/)**　·　[下载离线版](https://github.com/wybaby168/ricewind/raw/main/standalone/ricewind.html)　·　[头部建模工程](art/hinako-v23.blend)　·　[实测记录](validation-v23/README.md)
+**[直接游玩](https://wybaby168.github.io/ricewind/)**　·　[下载离线版](https://github.com/wybaby168/ricewind/raw/main/standalone/ricewind.html)　·　[头部建模工程](art/hinako-v24.blend)　·　[实测记录](validation-v24/README.md)
 
 在水田与山林之间骑行，在外婆的老屋门口停下车，翻翻相册，听一会儿风铃。沿途有五张明信片可以收集。天气和光线随时间改变，也可以在旅途设置里选择清晨、晴空或一场阵雨。
 
@@ -18,19 +18,19 @@
 
 <br clear="right">
 
-## 阳菜子 · V23
+## 阳菜子 · V24
 
-[![左侧 V22、右侧 V23。斜侧、另一侧和接近侧面的网页眼角对照](art/hinako-v23-canthus.jpg)](art/hinako-v23-canthus.jpg)
+[![游戏里的正面、近侧面和侧面，下面是同一张画面的眼部裁切](art/hinako-v24-playable.jpg)](art/hinako-v24-playable.jpg)
 
-转到侧面，可以看到内眼角圆钝的泪阜和贴近眼白的半月皱襞。睑缘沿眼球表面滑动，眨眼时内眼角的起伏随之收拢。上图隐藏了发束，下图是实际游戏里的角色。
+在 Blender 里分别调整上下睑弧线、内眼角深度和半月皱襞，收小眼角高光。眼球转动时，湿缘沿着角膜起伏移动。保留原来的虹膜大小和眼距。
 
-[![圆脸设定、V22 和 V23 的网页实景](art/hinako-v23-game-front.jpg)](art/hinako-v23-game.jpg)
+[![圆脸设定、V23 和 V24 实际游戏的四个视角](art/hinako-v24-in-game-eyes.jpg)](art/hinako-v24-in-game-eyes.jpg)
 
-[实景转头](art/hinako-v23-game.jpg)　·　[三视图](art/hinako-v23-angles.jpg)　·　[眼睛比例](art/hinako-v23-eyes.jpg)　·　[表情](art/hinako-v23-expressions.jpg)　·　[有声特写](https://github.com/wybaby168/ricewind/raw/main/validation-v23/portrait.mp4)　·　[游戏录像](https://github.com/wybaby168/ricewind/raw/main/validation-v23/play.mp4)
+[实景转头](art/hinako-v24-game.jpg)　·　[三视图](art/hinako-v24-angles.jpg)　·　[眼睛比例](art/hinako-v24-eyes.jpg)　·　[表情](art/hinako-v24-expressions.jpg)　·　[有声特写](https://github.com/wybaby168/ricewind/raw/main/validation-v24/portrait.mp4)　·　[游戏录像](https://github.com/wybaby168/ricewind/raw/main/validation-v24/play.mp4)
 
-下载后打开[本地对照页](validation-v23/review.html#corner)，可切换七组眼部特写，并拖动分界线和设定图比较。V23 继续使用 V22 的 MetaHuman 配准头模，在网页生成动态内眦、睑缘和睫毛。[建模记录](validation-v23/README.md)包含解剖参考、测量方法与真机数据。
+下载后打开[本地对照页](validation-v24/review.html#game)，可在整脸和眼周之间切换，点图查看游戏原帧。[建模记录](validation-v24/README.md)包含拍摄方法、两档模型的眼眶检查和手机实测。
 
-[可编辑 Blender 工程](art/hinako-v23.blend)　·　[动画 GLB](art/hinako-poses-v23.glb)　·　[分件 GLB](art/hinako-head-modules-v23.glb)　·　[制作说明](authoring/metahuman/README.md)
+[可编辑眼睑](art/hinako-lids-v24.blend)　·　[头部与表情工程](art/hinako-v24.blend)　·　[动画 GLB](art/hinako-poses-v24.glb)　·　[分件 GLB](art/hinako-head-modules-v24.glb)　·　[制作说明](authoring/eyes/README.md)
 
 ### 眼球与眼睑 · V18.5
 
@@ -89,16 +89,16 @@
 
 [![V14 与 V15 日落对照](art/hinako-v15-light.jpg)](art/hinako-v15-light.jpg)
 
-| 文件合计 | V22 | V23 |
+| 文件合计 | V23 | V24 |
 | --- | ---: | ---: |
-| 手机网页首载 | 8.382 MB | 8.385 MB |
-| 完整离线 HTML | 15.087 MB | 15.090 MB |
+| 手机网页首载 | 8.385 MB | 8.391 MB |
+| 完整离线 HTML | 15.090 MB | 15.096 MB |
 
-一台安卓手机中画质短测平均骑行 46.5 帧、跑步 49.6 帧、放大特写 51.7 帧。见[真机原始数据](validation-v23/android.json)。
+一台安卓手机中画质短测平均骑行 47.6 帧、跑步 50.3 帧、放大特写 51.4 帧。见[真机原始数据](validation-v24/android.json)。
 
 网页加载发根、发束范围和 Blender 引导曲线，再按距离生成 503 束或 146 束头发。压缩前后两档共十个模块的渲染数据完全一致。桌面和移动版分别使用不同尺寸的纹理。首载为浏览器选择的文件总大小，实际网络流量受缓存和传输压缩影响。
 
-[角色与动作检查、手机测试范围和网页验证](validation-v23/README.md)　·　[手机浏览器模拟帧间隔](validation-v23/mobile-timing.json)
+[角色与动作检查、手机测试范围和网页验证](validation-v24/README.md)　·　[手机浏览器模拟帧间隔](validation-v24/mobile-timing.json)
 
 ## 开发与美术
 

@@ -1,4 +1,4 @@
-# 稻风 V23 · 开发与模型制作
+# 稻风 V24 · 开发与模型制作
 
 游玩入口和按键见 [README](README.md)。构建后的文件已随项目提供。改动网页源码时需要重新构建，游戏本身无需安装 Blender、Python 或连接 Meshy。
 
@@ -49,6 +49,7 @@ RICEWIND_VALIDATION_DIR=work/mobile npm run verify:skin
 RICEWIND_VALIDATION_DIR=work/desktop RICEWIND_SKIN_PROFILE=desktop npm run verify:skin
 node tests/v17-portrait.mjs work/portrait --audit-return
 node tests/v23-canthus.mjs
+node tests/v24-cornea.mjs
 ffmpeg -i work/audio-film/play.webm -vf 'fps=30,format=yuv420p' -c:v libx264 -crf 18 -c:a aac -b:a 160k -movflags +faststart work/summer.mp4
 ```
 
@@ -56,7 +57,7 @@ ffmpeg -i work/audio-film/play.webm -vf 'fps=30,format=yuv420p' -c:v libx264 -cr
 
 ## 在 Blender 中继续加工
 
-打开 [art/hinako-v23.blend](art/hinako-v23.blend)。工程在 Blender 5.2.1 LTS 下制作，贴图已打包。可以按 F12 检查 Cycles 灯光下的微笑特写，将时间线拨回 0 帧可查看中性头部。游戏自定义的眼睛、皮肤与发丝着色以 WebGL 实际画面为准。
+打开 [art/hinako-v24.blend](art/hinako-v24.blend)。工程在 Blender 5.2.1 LTS 下制作，贴图已打包。可以按 F12 检查 Cycles 灯光下的微笑特写，将时间线拨回 0 帧可查看中性头部。游戏自定义的眼睛、皮肤与发丝着色以 WebGL 实际画面为准。
 
 - 集合 01 是游戏中性姿态导出的 18 个独立部件。可以单独选中 `Hair_Clip`、`Hair_Fringe`、`Skin_And_Neck`、左右眼等。
 - 集合 02 默认隐藏。隐藏集合 01 和 04，再启用 02，单独查看高模或低模并聚焦所选对象。每档均含 Basis、原来的 25 个形态键和分开的 `V21 • MetaHuman face`、`V22 • Eyelids and cheek support`。集合 02 使用角色原始坐标，集合 01 使用头骨局部坐标。
@@ -75,13 +76,13 @@ ffmpeg -i work/audio-film/play.webm -vf 'fps=30,format=yuv420p' -c:v libx264 -cr
 
 ## 将面部接入游戏
 
-V23 的眼角由 `src/facial-rig.js` 动态构造。先看[侧面特写](art/hinako-v23-canthus.jpg)，再从 Blender 的集合 01 选择 `Eyelid_Inner_Margins`。切到编辑模式，在顶点组中选择 Caruncle、Plica 或 Meniscus。网页运行时通过同一组睑缘采样点计算开合，修改造型后需同步运行时参数并重新导出分件。
+从 [Blender 眼睑雕刻文件](art/hinako-lids-v24.blend)调整眼睑弧线、内眼角深度和半月皱襞。按照[眼周制作说明](authoring/eyes/README.md)回写到 `src/facial-rig.js` 并构建。用[游戏原帧对照](validation-v24/review.html#game)观察造型，或从主工程集合 01 选择 `Eyelid_Inner_Margins`，在编辑模式检查 Caruncle、Plica 和 Meniscus 顶点组。
 
-游戏构建直接读取 `src/assets/hinako-head-v22.glb`、`hinako-bob-v22.glb` 和 `src/metahuman/muscles.json`。修改源角色时，按[制作说明](authoring/metahuman/README.md)用 V21 网格和 V22 眼眶位移运行 Blender 精修脚本。更改原生曲面时先重新投射并导出表情位移。用 `node tests/v22-surface.mjs` 比较启用与关闭位移的结果，运行 `npm run export:head` 导出[当前 18 部件](art/hinako-head-modules-v22.glb)。[游戏三视图](art/hinako-v22-angles.jpg)与[眼周细节](validation-v23/review.html#lids)可用于检查轮廓和眨眼。
+游戏构建直接读取 `src/assets/hinako-head-v22.glb`、`hinako-bob-v22.glb` 和 `src/metahuman/muscles.json`。修改源角色时，按[制作说明](authoring/metahuman/README.md)用 V21 网格和 V22 眼眶位移运行 Blender 精修脚本。更改原生曲面时先重新投射并导出表情位移。用 `node tests/v22-surface.mjs` 比较启用与关闭位移的结果，运行 `npm run export:head` 导出[当前 18 部件](art/hinako-head-modules-v24.glb)。[游戏三视图](art/hinako-v24-angles.jpg)与[眼周细节](validation-v24/review.html#lids)可用于检查轮廓和眨眼。
 
 ## 重建 V18 基础网格
 
-下列步骤用于重建转移前的基础网格。要让这些改动进入 V23，请在重建基础网格后重新执行面部转移和网页精修。重做造型时先从 [Sculta 发布页](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7) 取得对应系统版本，再将 `sculta` 放到 PATH 中。MCP 可用于交互检查。以下离线重建命令调用 CLI，无需额外账户或生成积分。
+下列步骤用于重建转移前的基础网格。要让这些改动进入 V24，请在重建基础网格后重新执行面部转移和网页精修。重做造型时先从 [Sculta 发布页](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7) 取得对应系统版本，再将 `sculta` 放到 PATH 中。MCP 可用于交互检查。以下离线重建命令调用 CLI，无需额外账户或生成积分。
 
 [Meshy 7.5 来源记录](art/hinako-v18-meshy.json)列出四份原始 GLB 的 SHA-256、面数与采样字段。项目已包含 [拟合数据](art/hinako-v18-fit.npz)。常规重建从这份数据开始，无需调用生成服务。使用原始高模核对时，把 `anatomy.glb`、`face.glb`、`ear.glb` 和 `design.glb` 放在同一个目录，用安装了 NumPy 的 Python 3.11 或更新版本执行 `python3 scripts/sample-v18-meshy.py 目录路径`，会重新写入采样数据和来源记录。使用 `blender -b --factory-startup --python-exit-code 1 -P scripts/parts-v18.py -- 目录路径` 可生成四个独立的展示曲面，分体展示仅供造型检查。
 
@@ -130,13 +131,13 @@ npm run verify:package
 
 ## 动作和头发
 
-- `src/meshy-character.js` 从原有 Meshy 步行、跑步片段中测量脚踝的落地相位。步频按实际移动速度调整，肩和骨盆反向转动。用脚掌接地点求鞋跟抬起和脚尖离地，双腿由两段式逆向运动学求解。坡度、门槛和停步测试见 [run.json](validation-v23/run.json)。
+- `src/meshy-character.js` 从原有 Meshy 步行、跑步片段中测量脚踝的落地相位。步频按实际移动速度调整，肩和骨盆反向转动。用脚掌接地点求鞋跟抬起和脚尖离地，双腿由两段式逆向运动学求解。坡度、门槛和停步测试见 [run.json](validation-v24/run.json)。
 - `src/hair-modules.js` 控制发缝、刘海、鬓角和后发的弧线、深度与发梢运动。`src/hair-material.js` 生成八格发丝纹理，设置方向性高光和边缘覆盖率。着色调整需重新导出头模清单和构建网页，几何变化还需重做 Blender 组装与碰撞检查。
-- `src/facial-rig.js` 控制眼睑、注视距离与微小眼动。`src/eye-parts.js` 在眼球局部坐标中旋转虹膜、瞳孔和角膜。站定后切至正面近景可观察视线变化。用 `RICEWIND_ART_VERSION=23 RICEWIND_VALIDATION_DIR=validation-v23 node tests/v13-eye-socket.mjs` 检测两侧、不同俯仰角下的眼角漏缝，附加 `--far-detail` 复测远侧眼。
+- `src/facial-rig.js` 控制眼睑、注视距离与微小眼动。`src/eye-parts.js` 在眼球局部坐标中旋转虹膜、瞳孔和角膜。站定后切至正面近景可观察视线变化。用 `RICEWIND_ART_VERSION=24 RICEWIND_VALIDATION_DIR=validation-v24 node tests/v13-eye-socket.mjs` 检测两侧、不同俯仰角下的眼角漏缝，附加 `--far-detail` 复测远侧眼。
 
 ## 版本与交付
 
 - `main` 包含游戏、模型、开发工具和测试数据。`gh-pages` 只发布 `dist/` 的内容。
-- [验收说明](validation-v23/README.md)记录角色、触屏模拟与公开部署检查。下载工程后打开[表情手记](validation-v23/review.html)，可跳转到说话或撩发的时间点，叠看设定图和游戏模型。
-- `EXPORT_INFO.json`、[素材指南](docs/ASSET_GUIDE_中文.md)和 `validation-v5/` 至 `validation-v17/` 为历史资料。历史脚本可能依赖旧装配方式。V23 的角色检查通过 `tests/verify-character.mjs` 将既有几何断言显式应用到当前两级模型。
+- [验收说明](validation-v24/README.md)记录角色、触屏模拟与公开部署检查。下载工程后打开[表情手记](validation-v24/review.html)，可跳转到说话或撩发的时间点，叠看设定图和游戏模型。
+- `EXPORT_INFO.json`、[素材指南](docs/ASSET_GUIDE_中文.md)和 `validation-v5/` 至 `validation-v17/` 为历史资料。历史脚本可能依赖旧装配方式。V24 的角色检查通过 `tests/verify-character.mjs` 将既有几何断言显式应用到当前两级模型。
 - [V11 公共快照](https://github.com/wybaby168/ricewind/tree/v11.0.0)保留原游戏和离线文件，已移除旧站点配置及历史账户余额。

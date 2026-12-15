@@ -1,0 +1,235 @@
+{
+  "version": 24,
+  "passed": true,
+  "sources": {
+    "facial-rig.js": "e3b3592cfab81a80bb7058a5126e8c3029853cb49af9407b9ad950b1e78236cd",
+    "eye-parts.js": "cf9793f1e0f20f4ba2021d1cdf597c4e2e2ce04ad4e16ebba5e71adf2ee56354"
+  },
+  "poses": 60,
+  "eyePoses": 120,
+  "railSegments": 88,
+  "groups": 19,
+  "method": "Canonical model mm. Height is maximum separation of wet margins within the nasal panel. Caruncle and plica report peak anterior displacement relative to the local wet-edge chord. Regression limits for this model only. Five gaze directions per pose, tabulated at centre.",
+  "samples": [
+    {
+      "lod": "high",
+      "eye": "negativeX",
+      "blink": 0,
+      "apex": 0,
+      "height": 7.30419,
+      "caruncle": 0.487,
+      "plica": 0.23448,
+      "lateralOffset": 1.36478
+    },
+    {
+      "lod": "high",
+      "eye": "positiveX",
+      "blink": 0,
+      "apex": 0,
+      "height": 7.54863,
+      "caruncle": 0.487,
+      "plica": 0.23448,
+      "lateralOffset": 1.35363
+    },
+    {
+      "lod": "high",
+      "eye": "negativeX",
+      "blink": 0.25,
+      "apex": 0,
+      "height": 5.47808,
+      "caruncle": 0.487,
+      "plica": 0.23448
+    },
+    {
+      "lod": "high",
+      "eye": "positiveX",
+      "blink": 0.25,
+      "apex": 0,
+      "height": 5.66149,
+      "caruncle": 0.487,
+      "plica": 0.23448
+    },
+    {
+      "lod": "high",
+      "eye": "negativeX",
+      "blink": 0.5,
+      "apex": 0,
+      "height": 3.6521,
+      "caruncle": 0.07483,
+      "plica": -0.0748
+    },
+    {
+      "lod": "high",
+      "eye": "positiveX",
+      "blink": 0.5,
+      "apex": 0,
+      "height": 3.77429,
+      "caruncle": 0.07482,
+      "plica": -0.0748
+    },
+    {
+      "lod": "high",
+      "eye": "negativeX",
+      "blink": 0.75,
+      "apex": 0,
+      "height": 1.82605,
+      "caruncle": -0.24902,
+      "plica": -0.2483
+    },
+    {
+      "lod": "high",
+      "eye": "positiveX",
+      "blink": 0.75,
+      "apex": 0,
+      "height": 1.88714,
+      "caruncle": -0.24902,
+      "plica": -0.2483
+    },
+    {
+      "lod": "high",
+      "eye": "negativeX",
+      "blink": 0.9,
+      "apex": 0,
+      "height": 0.7304,
+      "caruncle": -0.32635,
+      "plica": -0.32623
+    },
+    {
+      "lod": "high",
+      "eye": "positiveX",
+      "blink": 0.9,
+      "apex": 0,
+      "height": 0.75483,
+      "caruncle": -0.32635,
+      "plica": -0.32623
+    },
+    {
+      "lod": "high",
+      "eye": "negativeX",
+      "blink": 1,
+      "apex": 0,
+      "height": 0,
+      "caruncle": -0.34141,
+      "plica": -0.34141
+    },
+    {
+      "lod": "high",
+      "eye": "positiveX",
+      "blink": 1,
+      "apex": 0,
+      "height": 0,
+      "caruncle": -0.34141,
+      "plica": -0.34141
+    },
+    {
+      "lod": "low",
+      "eye": "negativeX",
+      "blink": 0,
+      "apex": 0,
+      "height": 7.30419,
+      "caruncle": 0.487,
+      "plica": 0.23448,
+      "lateralOffset": 1.36478
+    },
+    {
+      "lod": "low",
+      "eye": "positiveX",
+      "blink": 0,
+      "apex": 0,
+      "height": 7.54863,
+      "caruncle": 0.487,
+      "plica": 0.23448,
+      "lateralOffset": 1.35363
+    },
+    {
+      "lod": "low",
+      "eye": "negativeX",
+      "blink": 0.25,
+      "apex": 0,
+      "height": 5.47808,
+      "caruncle": 0.487,
+      "plica": 0.23448
+    },
+    {
+      "lod": "low",
+      "eye": "positiveX",
+      "blink": 0.25,
+      "apex": 0,
+      "height": 5.66149,
+      "caruncle": 0.487,
+      "plica": 0.23448
+    },
+    {
+      "lod": "low",
+      "eye": "negativeX",
+      "blink": 0.5,
+      "apex": 0,
+      "height": 3.6521,
+      "caruncle": 0.07483,
+      "plica": -0.0748
+    },
+    {
+      "lod": "low",
+      "eye": "positiveX",
+      "blink": 0.5,
+      "apex": 0,
+      "height": 3.77429,
+      "caruncle": 0.07482,
+      "plica": -0.0748
+    },
+    {
+      "lod": "low",
+      "eye": "negativeX",
+      "blink": 0.75,
+      "apex": 0,
+      "height": 1.82605,
+      "caruncle": -0.24902,
+      "plica": -0.2483
+    },
+    {
+      "lod": "low",
+      "eye": "positiveX",
+      "blink": 0.75,
+      "apex": 0,
+      "height": 1.88714,
+      "caruncle": -0.24902,
+      "plica": -0.2483
+    },
+    {
+      "lod": "low",
+      "eye": "negativeX",
+      "blink": 0.9,
+      "apex": 0,
+      "height": 0.7304,
+      "caruncle": -0.32635,
+      "plica": -0.32623
+    },
+    {
+      "lod": "low",
+      "eye": "positiveX",
+      "blink": 0.9,
+      "apex": 0,
+      "height": 0.75483,
+      "caruncle": -0.32635,
+      "plica": -0.32623
+    },
+    {
+      "lod": "low",
+      "eye": "negativeX",
+      "blink": 1,
+      "apex": 0,
+      "height": 0,
+      "caruncle": -0.34141,
+      "plica": -0.34141
+    },
+    {
+      "lod": "low",
+      "eye": "positiveX",
+      "blink": 1,
+      "apex": 0,
+      "height": 0,
+      "caruncle": -0.34141,
+      "plica": -0.34141
+    }
+  ]
+}

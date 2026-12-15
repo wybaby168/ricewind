@@ -1,0 +1,124 @@
+{
+  "version": "5.2.1 LTS",
+  "sculpt": {
+    "High": {
+      "vertices": 20422,
+      "maxErrorM": 1.4901161193847656e-08
+    },
+    "Low": {
+      "vertices": 10877,
+      "maxErrorM": 1.4901161193847656e-08
+    }
+  },
+  "animatedMeshes": {
+    "Eye_Left_Cornea": [
+      "LookUp",
+      "LookDown",
+      "LookLeft",
+      "LookRight"
+    ],
+    "Eye_Left_Globe": [
+      "LookUp",
+      "LookDown",
+      "LookLeft",
+      "LookRight"
+    ],
+    "Eye_Left_Iris": [
+      "LookUp",
+      "LookDown",
+      "LookLeft",
+      "LookRight"
+    ],
+    "Eye_Left_Pupil": [
+      "LookUp",
+      "LookDown",
+      "LookLeft",
+      "LookRight"
+    ],
+    "Eye_Right_Cornea": [
+      "LookUp",
+      "LookDown",
+      "LookLeft",
+      "LookRight"
+    ],
+    "Eye_Right_Globe": [
+      "LookUp",
+      "LookDown",
+      "LookLeft",
+      "LookRight"
+    ],
+    "Eye_Right_Iris": [
+      "LookUp",
+      "LookDown",
+      "LookLeft",
+      "LookRight"
+    ],
+    "Eye_Right_Pupil": [
+      "LookUp",
+      "LookDown",
+      "LookLeft",
+      "LookRight"
+    ],
+    "Eyelid_Inner_Margins": [
+      "BlinkHalf",
+      "Blink",
+      "Smile",
+      "BrowLift",
+      "Greeting",
+      "Rounded",
+      "LookUp",
+      "LookDown",
+      "LookLeft",
+      "LookRight"
+    ],
+    "Oral_LowerArch_And_Tongue": [
+      "JawOpen",
+      "Greeting",
+      "Rounded",
+      "Inhale"
+    ],
+    "Oral_UpperArch": [
+      "Smile",
+      "JawOpen",
+      "Greeting",
+      "Rounded",
+      "Inhale"
+    ],
+    "Skin_And_Neck": [
+      "BlinkHalf",
+      "Blink",
+      "Smile",
+      "BrowLift",
+      "JawOpen",
+      "Greeting",
+      "Rounded",
+      "Inhale",
+      "LookUp",
+      "LookDown"
+    ]
+  },
+  "lidGroups": {
+    "Caruncle.L": 93,
+    "Plica.L": 52,
+    "Lacrimal_lake.L": 375,
+    "Lid.Upper.L": 729,
+    "Meniscus.Upper.L": 243,
+    "Punctum.Upper.L": 1,
+    "Lid.Lower.L": 729,
+    "Meniscus.Lower.L": 243,
+    "Punctum.Lower.L": 1,
+    "Caruncle.R": 93,
+    "Plica.R": 52,
+    "Lacrimal_lake.R": 375,
+    "Lid.Upper.R": 729,
+    "Meniscus.Upper.R": 243,
+    "Punctum.Upper.R": 1,
+    "Lid.Lower.R": 729,
+    "Meniscus.Lower.R": 243,
+    "Punctum.Lower.R": 2,
+    "Lashes": 720
+  },
+  "frames": 154,
+  "poseChecks": 6,
+  "dna": "ecebdaa887f93fdeb2f2ab6f6cc3abf13b1d96ab14281e51506b0c18b2135f3e"
+}

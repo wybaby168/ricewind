@@ -1,0 +1,351 @@
+{
+  "url": "http://127.0.0.1:4247/",
+  "commit": "local",
+  "runs": [
+    {
+      "profile": "mobile",
+      "assets": [
+        {
+          "name": "assets/bark-0fbc49b723d8.webp",
+          "status": 200,
+          "bytes": 131574,
+          "match": true
+        },
+        {
+          "name": "assets/fabric-2f25d1470809.webp",
+          "status": 200,
+          "bytes": 102380,
+          "match": true
+        },
+        {
+          "name": "assets/ground-1b2eb82625a0.webp",
+          "status": 200,
+          "bytes": 129678,
+          "match": true
+        },
+        {
+          "name": "assets/hair-365983f23c62.bin",
+          "status": 200,
+          "bytes": 176483,
+          "match": true
+        },
+        {
+          "name": "assets/hair-ce7e1dd25bda.webp",
+          "status": 200,
+          "bytes": 37178,
+          "match": true
+        },
+        {
+          "name": "assets/head-7bf0d48a5f88.bin",
+          "status": 200,
+          "bytes": 1945754,
+          "match": true
+        },
+        {
+          "name": "assets/mountainPanorama-ecb0c8407143.webp",
+          "status": 200,
+          "bytes": 488586,
+          "match": true
+        },
+        {
+          "name": "assets/oral-e2c5bf4f6341.bin",
+          "status": 200,
+          "bytes": 358391,
+          "match": true
+        },
+        {
+          "name": "assets/ricewind-c62461a16aea.js",
+          "status": 200,
+          "bytes": 2276211,
+          "match": true
+        },
+        {
+          "name": "assets/rig-f62bc2a4e253.bin",
+          "status": 200,
+          "bytes": 2414688,
+          "match": true
+        },
+        {
+          "name": "assets/road-cc6ffdf5deec.webp",
+          "status": 200,
+          "bytes": 124134,
+          "match": true
+        },
+        {
+          "name": "assets/roof-fcbaa0c579a7.webp",
+          "status": 200,
+          "bytes": 83746,
+          "match": true
+        },
+        {
+          "name": "assets/wood-38c38818716f.webp",
+          "status": 200,
+          "bytes": 78582,
+          "match": true
+        },
+        {
+          "name": "index.html",
+          "status": 200,
+          "bytes": 43724,
+          "match": true
+        }
+      ],
+      "errors": [],
+      "version": "24.0.0",
+      "surface": {
+        "character": "MH_Hinako_Rig",
+        "revision": 22,
+        "sha256": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+        "high": 1116,
+        "low": 1060,
+        "positions": [
+          "3104b4ead02fcf72137b6fb4ffe5953ee53b3f06943bf202c1e35f4702682ba1",
+          "50c37bbc10ad8d76845477657b29d67d24e7fbb5f32317aa7928d717e2af7985"
+        ]
+      },
+      "ride": {
+        "mode": "ride",
+        "x": 5.761882818219752,
+        "breaths": 2,
+        "bpm": 24.168197309004768,
+        "quality": "medium",
+        "triangles": 777540,
+        "speed": 2.316939556164299
+      },
+      "moving": true,
+      "quality": "medium",
+      "wave": {
+        "audible": true,
+        "voice": true,
+        "seconds": 0.19866666666666694,
+        "elapsed": 0.6186666666666669,
+        "gesture": "greet",
+        "shot": "greet",
+        "mouth": 0.6312860488891602,
+        "tongue": 0.275642991065979,
+        "dna": {
+          "backend": "OpenRigLogic",
+          "version": "13.2.9",
+          "solves": 165,
+          "lod": 0,
+          "creator": true,
+          "cheekL": 0.14083433151245117,
+          "cheekR": 0.13090108335018158,
+          "nostril": 0.013123221695423126,
+          "round": 0.24420225620269775,
+          "nativeMuscles": [
+            "brow",
+            "cheek",
+            "breath"
+          ]
+        },
+        "wave": 0.6519953275034297,
+        "contact": 0
+      },
+      "hair": {
+        "audible": true,
+        "voice": false,
+        "seconds": 3.366666666666668,
+        "elapsed": 1.8165999999999691,
+        "gesture": "hair",
+        "shot": "hair",
+        "mouth": 0.13999999761581422,
+        "tongue": 0.3400000035762787,
+        "dna": {
+          "backend": "OpenRigLogic",
+          "version": "13.2.9",
+          "solves": 404,
+          "lod": 0,
+          "creator": true,
+          "cheekL": 0.11702247709035873,
+          "cheekR": 0.10876872390508652,
+          "nostril": 0.1719823181629181,
+          "round": 0,
+          "nativeMuscles": [
+            "brow",
+            "cheek",
+            "breath"
+          ]
+        },
+        "wave": 0,
+        "contact": 0.7013618742968849
+      }
+    },
+    {
+      "profile": "desktop",
+      "assets": [
+        {
+          "name": "assets/bark-0fbc49b723d8.webp",
+          "status": 200,
+          "bytes": 131574,
+          "match": true
+        },
+        {
+          "name": "assets/fabric-2f25d1470809.webp",
+          "status": 200,
+          "bytes": 102380,
+          "match": true
+        },
+        {
+          "name": "assets/ground-1b2eb82625a0.webp",
+          "status": 200,
+          "bytes": 129678,
+          "match": true
+        },
+        {
+          "name": "assets/hair-365983f23c62.bin",
+          "status": 200,
+          "bytes": 176483,
+          "match": true
+        },
+        {
+          "name": "assets/hair-ce7e1dd25bda.webp",
+          "status": 200,
+          "bytes": 37178,
+          "match": true
+        },
+        {
+          "name": "assets/head-016d5c6ca309.bin",
+          "status": 200,
+          "bytes": 4474276,
+          "match": true
+        },
+        {
+          "name": "assets/mountainPanorama-ecb0c8407143.webp",
+          "status": 200,
+          "bytes": 488586,
+          "match": true
+        },
+        {
+          "name": "assets/oral-e2c5bf4f6341.bin",
+          "status": 200,
+          "bytes": 358391,
+          "match": true
+        },
+        {
+          "name": "assets/ricewind-c62461a16aea.js",
+          "status": 200,
+          "bytes": 2276211,
+          "match": true
+        },
+        {
+          "name": "assets/rig-b16b28900ee9.bin",
+          "status": 200,
+          "bytes": 3397566,
+          "match": true
+        },
+        {
+          "name": "assets/road-cc6ffdf5deec.webp",
+          "status": 200,
+          "bytes": 124134,
+          "match": true
+        },
+        {
+          "name": "assets/roof-fcbaa0c579a7.webp",
+          "status": 200,
+          "bytes": 83746,
+          "match": true
+        },
+        {
+          "name": "assets/wood-38c38818716f.webp",
+          "status": 200,
+          "bytes": 78582,
+          "match": true
+        },
+        {
+          "name": "index.html",
+          "status": 200,
+          "bytes": 43724,
+          "match": true
+        }
+      ],
+      "errors": [],
+      "version": "24.0.0",
+      "surface": {
+        "character": "MH_Hinako_Rig",
+        "revision": 22,
+        "sha256": "f0c083392753522639730b7ce7009e52c02e8ba8fa6fd4d338262a6d77b13119",
+        "high": 1116,
+        "low": 1060,
+        "positions": [
+          "3104b4ead02fcf72137b6fb4ffe5953ee53b3f06943bf202c1e35f4702682ba1",
+          "50c37bbc10ad8d76845477657b29d67d24e7fbb5f32317aa7928d717e2af7985"
+        ]
+      },
+      "ride": {
+        "mode": "ride",
+        "x": 6.256894028524054,
+        "breaths": 2,
+        "bpm": 24.57322092156795,
+        "quality": "high",
+        "triangles": 3099965,
+        "speed": 2.4943306152064175
+      },
+      "moving": true,
+      "quality": "high",
+      "wave": {
+        "audible": true,
+        "voice": true,
+        "seconds": 0.17200000000000054,
+        "elapsed": 0.5920000000000005,
+        "gesture": "greet",
+        "shot": "greet",
+        "mouth": 0.7952777862548828,
+        "tongue": 0.3576388955116272,
+        "dna": {
+          "backend": "OpenRigLogic",
+          "version": "13.2.9",
+          "solves": 181,
+          "lod": 0,
+          "creator": true,
+          "cheekL": 0.18484999239444733,
+          "cheekR": 0.1718122512102127,
+          "nostril": 0.10982387512922287,
+          "round": 0.1554841697216034,
+          "nativeMuscles": [
+            "brow",
+            "cheek",
+            "breath"
+          ]
+        },
+        "wave": 0.6116562500000008,
+        "contact": 0
+      },
+      "hair": {
+        "audible": true,
+        "voice": false,
+        "seconds": 3.356,
+        "elapsed": 1.8165999999999833,
+        "gesture": "hair",
+        "shot": "hair",
+        "mouth": 0.13999999761581422,
+        "tongue": 0.3400000035762787,
+        "dna": {
+          "backend": "OpenRigLogic",
+          "version": "13.2.9",
+          "solves": 371,
+          "lod": 0,
+          "creator": true,
+          "cheekL": 0.11702247709035873,
+          "cheekR": 0.10876872390508652,
+          "nostril": 0.0504058301448822,
+          "round": 0,
+          "nativeMuscles": [
+            "brow",
+            "cheek",
+            "breath"
+          ]
+        },
+        "wave": 0,
+        "contact": 0.7428843658379124
+      },
+      "download": {
+        "filename": "ricewind.html",
+        "bytes": 15095987,
+        "sha256": "0d3d0f4e58c63e5f3eea33c3572c30c2a928b0afba0c0b088cdf8c03363ba705",
+        "match": true
+      }
+    }
+  ],
+  "passed": true
+}

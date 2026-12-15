@@ -11,6 +11,10 @@
 3. [metahuman.js](../../src/metahuman.js) 在模型解码时加载求解器。它只接受随游戏打包的固定格式。若浏览器禁止运行 WASM，保留基础的程序表情。[facial-rig.js](../../src/facial-rig.js) 将结果传递给眉、颊、眼睑、口腔和鼻翼。眼球绕实测球心旋转，上下睑缘按视线和眨眼比例重新贴合。
 4. 播放器内的 `hinako.dna` 只保存为网页设计的精简行为。它没有网格、完整人脸绑定或 Creator 身体模型，不能作为 Creator 的整套角色 DNA 导入。游戏不连接 Epic 服务，玩家无需安装 Unreal Editor。
 
+## V24 的眼周形态键
+
+[Blender 雕刻源文件](../../art/hinako-lids-v24.blend)控制内眼角深度、上下睑弧线和半月皱襞。修改、回写、生成网页实景和导出表情工程的具体步骤见[眼周制作说明](../eyes/README.md)。测试命令 `node tests/v24-cornea.mjs` 检查两档模型的角膜剖面及湿缘随视线移动的情况。
+
 ## V23 的内眦与睑缘
 
 沿用 V22 的中性头模、表情位移和眼球中心。根据[装配区段](../../validation-v23/eyes/assembly-sections.json)确定鼻侧和颞侧的深度趋势。可选脚本 `measure23.py` 接受本地 HinakoCreator 工作区路径，需要私有 Tools 和配准后的本机数据。公开包直接使用测量结果。

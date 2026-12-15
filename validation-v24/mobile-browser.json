@@ -1,0 +1,203 @@
+{
+  "mobileEmulation": true,
+  "physicalDevice": false,
+  "errors": [],
+  "warnings": [],
+  "checks": [
+    "touch viewport selects the mobile renderer",
+    "mobile drawing buffer stays within budget",
+    "balanced or low initial preset",
+    "two fingers can turn right and slide up to sprint",
+    "touch cancellation releases all controls",
+    "brake and dismount",
+    "upward swipe triggers a real run on foot",
+    "releasing the sprint settles into an idle pose",
+    "portrait camera available on narrow screens",
+    "two-finger zoom",
+    "pause freezes rendering",
+    "pause resumes rendering",
+    "diary freezes rendering",
+    "diary resumes rendering",
+    "eight landscape and portrait layouts fit without overlapping controls",
+    "settings can be scrolled by touch",
+    "WebGL recovery pauses safely at low quality",
+    "restored scene still renders in walking mode",
+    "no browser errors"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "width": 640,
+      "height": 300,
+      "issues": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "issues": []
+    },
+    {
+      "width": 412,
+      "height": 804,
+      "issues": []
+    }
+  ],
+  "readyMs": 3490,
+  "initial": {
+    "version": "24.0.0",
+    "profile": "mobile",
+    "quality": "medium",
+    "mode": "ride",
+    "steer": 0,
+    "distance": 0,
+    "sprinting": false,
+    "speed": 0,
+    "render": {
+      "frame": 40,
+      "calls": 145,
+      "triangles": 759722,
+      "points": 280,
+      "lines": 540,
+      "mobile": true,
+      "shadows": true,
+      "postProcessing": false,
+      "paused": false,
+      "contextLost": false,
+      "cameraMode": 0,
+      "gestureCamera": "",
+      "zoom": 1,
+      "geometries": 87,
+      "textures": 18,
+      "pixelRatio": 1.3681043140398965,
+      "width": 563,
+      "height": 1099,
+      "resolutionScale": 1,
+      "smoothedFrameMs": 16.666666666666668,
+      "adaptiveAdjustments": 0,
+      "adaptiveReason": "quality-selection"
+    }
+  },
+  "ride": {
+    "version": "24.0.0",
+    "profile": "mobile",
+    "quality": "medium",
+    "mode": "ride",
+    "steer": -0.48098556812422844,
+    "distance": 0.25748322562439246,
+    "sprinting": true,
+    "speed": 0.9351815443198802,
+    "render": {
+      "frame": 148,
+      "calls": 151,
+      "triangles": 775303,
+      "points": 280,
+      "lines": 540,
+      "mobile": true,
+      "shadows": true,
+      "postProcessing": false,
+      "paused": false,
+      "contextLost": false,
+      "cameraMode": 0,
+      "gestureCamera": "",
+      "zoom": 1,
+      "geometries": 108,
+      "textures": 19,
+      "pixelRatio": 1.3681043140398965,
+      "width": 563,
+      "height": 1099,
+      "resolutionScale": 1,
+      "smoothedFrameMs": 19.276815580393365,
+      "adaptiveAdjustments": 0,
+      "adaptiveReason": "quality-selection"
+    }
+  },
+  "jog": {
+    "version": "24.0.0",
+    "profile": "mobile",
+    "quality": "medium",
+    "mode": "walk",
+    "sprinting": true,
+    "speed": 3.050000000000108,
+    "render": {
+      "frame": 299,
+      "calls": 151,
+      "triangles": 789086,
+      "points": 280,
+      "lines": 540,
+      "mobile": true,
+      "shadows": true,
+      "postProcessing": false,
+      "paused": false,
+      "contextLost": false,
+      "cameraMode": 0,
+      "gestureCamera": "",
+      "zoom": 1,
+      "geometries": 112,
+      "textures": 19,
+      "pixelRatio": 1.3681043140398965,
+      "width": 563,
+      "height": 1099,
+      "resolutionScale": 1,
+      "smoothedFrameMs": 17.498018796736677,
+      "adaptiveAdjustments": 0,
+      "adaptiveReason": "quality-selection"
+    }
+  },
+  "restored": {
+    "version": "24.0.0",
+    "profile": "mobile",
+    "quality": "low",
+    "mode": "walk",
+    "sprinting": false,
+    "speed": 0,
+    "render": {
+      "frame": 67,
+      "calls": 71,
+      "triangles": 392886,
+      "points": 280,
+      "lines": 540,
+      "mobile": true,
+      "shadows": false,
+      "postProcessing": false,
+      "paused": false,
+      "contextLost": false,
+      "cameraMode": 0,
+      "gestureCamera": "",
+      "zoom": 1,
+      "geometries": 70,
+      "textures": 17,
+      "pixelRatio": 1,
+      "width": 412,
+      "height": 804,
+      "resolutionScale": 1,
+      "smoothedFrameMs": 16.66673247418066,
+      "adaptiveAdjustments": 0,
+      "adaptiveReason": "quality-selection"
+    }
+  },
+  "passed": true
+}

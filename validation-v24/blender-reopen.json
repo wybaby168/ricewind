@@ -1,0 +1,34 @@
+{
+  "version": "24.0.0",
+  "blender": "5.2.1 LTS",
+  "lidVertices": 5268,
+  "triangles": 8848,
+  "vertexGroups": 19,
+  "poses": [
+    {
+      "frame": 0,
+      "blink": 0.0
+    },
+    {
+      "frame": 16,
+      "blink": 0.0
+    },
+    {
+      "frame": 27,
+      "blink": 1.0
+    },
+    {
+      "frame": 50,
+      "blink": 0.0
+    },
+    {
+      "frame": 65,
+      "blink": 0.0
+    },
+    {
+      "frame": 122,
+      "blink": 0.0
+    }
+  ],
+  "passed": true
+}

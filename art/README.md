@@ -1,3 +1,11 @@
+# 阳菜子 V24 · 眼周精修
+
+[眼睑雕刻图层](hinako-lids-v24.blend)　·　[带表情的头部工程](hinako-v24.blend)　·　[动画 GLB](hinako-poses-v24.glb)　·　[18 个部件](hinako-head-modules-v24.glb)　·　[制作与回写](../authoring/eyes/README.md)
+
+[![下午三点半的网页游戏实景](hinako-v24-playable.jpg)](../validation-v24/review.html#game)
+
+[眼周对照](hinako-v24-in-game-eyes.jpg)保留头发与日光。[眼睑特写](hinako-v24-canthus.jpg)暂时隐藏头发，方便检查眼角的小曲面和睫毛。
+
 # 阳菜子 V23 · 动态眼角
 
 [Blender 工程](hinako-v23.blend)　·　[动画 GLB](hinako-poses-v23.glb)　·　[18 个部件](hinako-head-modules-v23.glb)　·　[装配与顶点组](hinako-head-modules-v23.json)　·　[游戏实景](hinako-v23-game-front.jpg)
